@@ -1,0 +1,771 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ShopExchangeBuyLimitUnlimited",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "3a84e80c868afc8cb990589d9d3b0d5cacd5b3beef659c1c6ab482aad3d83c7e",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "ab08c96b57e3ce2b5a8a0f850af023242650f4f7f2b9a8a79ee73c5e2a768b5d",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "cb42b20110b8016fd61bad79b1372d0682055d6e126e64f2cd98919830b761c9",
+  "cases": [
+    {
+      "id": "TC-1",
+      "title": "type=10 buy_limit=-1 校验通过",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "AC-1",
+        "BR-1",
+        "EX-1"
+      ],
+      "designIds": [
+        "DC-3",
+        "DC-1",
+        "TW-1"
+      ],
+      "setup": [
+        "构造 XLSShopExchange: type=10, buy_limit=-1, expend/content 合法, parameter=0"
+      ],
+      "trigger": [
+        "调用 checkInitData()"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "checkInitData return",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "server startup",
+            "operator": "N_A",
+            "expected": "校验通过不阻断启动"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "纯校验无副作用"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老 buy_limit>0 路径",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/common/vo/xls/XLSShopExchangeCheckInitDataTest.java#type10_buyLimit_minus1_ok"
+    },
+    {
+      "id": "TC-2",
+      "title": "type=12 buy_limit=-1 校验通过",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "AC-2",
+        "BR-1"
+      ],
+      "designIds": [
+        "DC-3"
+      ],
+      "setup": [
+        "构造 XLSShopExchange: type=12, buy_limit=-1, 其余合法"
+      ],
+      "trigger": [
+        "调用 checkInitData()"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "checkInitData return",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "server startup",
+            "operator": "N_A",
+            "expected": "校验通过不阻断启动"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "纯校验无副作用"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老逻辑",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/common/vo/xls/XLSShopExchangeCheckInitDataTest.java#type12_buyLimit_minus1_ok"
+    },
+    {
+      "id": "TC-3",
+      "title": "type=10 buy_limit=0 校验失败",
+      "priority": "P0",
+      "testTypes": [
+        "NEGATIVE"
+      ],
+      "requirementIds": [
+        "AC-3",
+        "BR-1"
+      ],
+      "designIds": [
+        "DC-3"
+      ],
+      "setup": [
+        "构造 type=10, buy_limit=0, 其余合法"
+      ],
+      "trigger": [
+        "调用 checkInitData()"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "checkInitData return",
+            "operator": "EQ",
+            "expected": false
+          }
+        ],
+        "serverState": [
+          {
+            "target": "server startup",
+            "operator": "N_A",
+            "expected": "启动退出 System.exit(1)"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "error log",
+            "operator": "CONTAINS",
+            "expected": "buy_limit不合法"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老逻辑",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/common/vo/xls/XLSShopExchangeCheckInitDataTest.java#type10_buyLimit0_fail"
+    },
+    {
+      "id": "TC-4",
+      "title": "type=11 buy_limit=-1 校验失败(11 不在允许集合)",
+      "priority": "P0",
+      "testTypes": [
+        "NEGATIVE"
+      ],
+      "requirementIds": [
+        "AC-4",
+        "BR-1"
+      ],
+      "designIds": [
+        "DC-3"
+      ],
+      "setup": [
+        "构造 type=11, buy_limit=-1, 其余合法"
+      ],
+      "trigger": [
+        "调用 checkInitData()"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "checkInitData return",
+            "operator": "EQ",
+            "expected": false
+          }
+        ],
+        "serverState": [
+          {
+            "target": "startup",
+            "operator": "N_A",
+            "expected": "校验失败拒绝启动"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "error log",
+            "operator": "CONTAINS",
+            "expected": "buy_limit不合法"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老逻辑",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/common/vo/xls/XLSShopExchangeCheckInitDataTest.java#type11_buyLimit_minus1_fail"
+    },
+    {
+      "id": "TC-5",
+      "title": "type=8 buy_limit=-1 校验失败(老类型不变)",
+      "priority": "P0",
+      "testTypes": [
+        "NEGATIVE"
+      ],
+      "requirementIds": [
+        "AC-5",
+        "BR-1"
+      ],
+      "designIds": [
+        "DC-3",
+        "DR-2"
+      ],
+      "setup": [
+        "构造 type=8, buy_limit=-1, 其余合法"
+      ],
+      "trigger": [
+        "调用 checkInitData()"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "checkInitData return",
+            "operator": "EQ",
+            "expected": false
+          }
+        ],
+        "serverState": [
+          {
+            "target": "startup",
+            "operator": "N_A",
+            "expected": "校验失败拒绝启动"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "error log",
+            "operator": "CONTAINS",
+            "expected": "buy_limit不合法"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老类型 type=8 行为",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/common/vo/xls/XLSShopExchangeCheckInitDataTest.java#type8_buyLimit_minus1_fail"
+    },
+    {
+      "id": "TC-6",
+      "title": "type=2 buy_limit=5 校验通过(老逻辑回归)",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "requirementIds": [
+        "AC-6",
+        "BR-4"
+      ],
+      "designIds": [
+        "DC-3",
+        "DR-3"
+      ],
+      "setup": [
+        "构造 type=2, buy_limit=5, 其余合法"
+      ],
+      "trigger": [
+        "调用 checkInitData()"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "checkInitData return",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "startup",
+            "operator": "N_A",
+            "expected": "校验通过不阻断启动"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "纯校验无副作用"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老逻辑",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/common/vo/xls/XLSShopExchangeCheckInitDataTest.java#type2_buyLimit5_ok"
+    },
+    {
+      "id": "TC-7",
+      "title": "type=10 buy_limit=-2 校验失败(其它负值)",
+      "priority": "P1",
+      "testTypes": [
+        "NEGATIVE",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "BR-1"
+      ],
+      "designIds": [
+        "DC-3"
+      ],
+      "setup": [
+        "构造 type=10, buy_limit=-2, 其余合法"
+      ],
+      "trigger": [
+        "调用 checkInitData()"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "checkInitData return",
+            "operator": "EQ",
+            "expected": false
+          }
+        ],
+        "serverState": [
+          {
+            "target": "startup",
+            "operator": "N_A",
+            "expected": "校验失败拒绝启动"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "error log",
+            "operator": "CONTAINS",
+            "expected": "buy_limit不合法"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老逻辑",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/common/vo/xls/XLSShopExchangeCheckInitDataTest.java#type10_buyLimit_minus2_fail"
+    },
+    {
+      "id": "TC-8",
+      "title": "isUnlimitedBuyLimit 仅 -1 为真",
+      "priority": "P1",
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "BR-2"
+      ],
+      "designIds": [
+        "DC-2",
+        "DR-1"
+      ],
+      "setup": [
+        "构造 buy_limit=-1 与 buy_limit=5 两个实例"
+      ],
+      "trigger": [
+        "调用 isUnlimitedBuyLimit()"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "-1 实例返回",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "5 实例返回",
+            "operator": "EQ",
+            "expected": false
+          }
+        ],
+        "serverState": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "纯方法无副作用"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "无额外副作用"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老逻辑",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/common/vo/xls/XLSShopExchangeCheckInitDataTest.java#isUnlimited_true_only_when_minus1"
+    },
+    {
+      "id": "TC-9",
+      "title": "红点扫描:-1 不跳过 / 正限购达上限跳过",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "BR-2"
+      ],
+      "designIds": [
+        "DC-4"
+      ],
+      "setup": [
+        "构造 buy_limit=-1(已购9999) 与 buy_limit=1(已购1)"
+      ],
+      "trigger": [
+        "求值 !isUnlimitedBuyLimit() && buyCount >= buy_limit"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "-1 跳过条件",
+            "operator": "EQ",
+            "expected": false
+          },
+          {
+            "target": "正限购达上限跳过",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "纯逻辑等价断言"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "无额外副作用"
+          }
+        ],
+        "regression": [
+          {
+            "target": "正限购老红点行为",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/game/helper/air/shop/ActivityShop/ActivityCommonShopHelperBuyLimitTest.java#redPoint_unlimited_notSkipped"
+    },
+    {
+      "id": "TC-10",
+      "title": "库存:-1 下发 -1 / 正限购正常",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "BR-2"
+      ],
+      "designIds": [
+        "DC-5"
+      ],
+      "setup": [
+        "构造 buy_limit=-1 与 buy_limit=3(已购1)"
+      ],
+      "trigger": [
+        "求值 isUnlimitedBuyLimit() ? -1 : Math.max(0, buy_limit - buyCount)"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "-1 stock",
+            "operator": "EQ",
+            "expected": -1
+          },
+          {
+            "target": "正限购 stock",
+            "operator": "EQ",
+            "expected": 2
+          }
+        ],
+        "serverState": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "纯逻辑等价断言"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "无额外副作用"
+          }
+        ],
+        "regression": [
+          {
+            "target": "正限购 stock 行为",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "无"
+      ],
+      "automationCarrier": "src/test/java/com/joyfort/minigame/game/helper/air/shop/ActivityShop/ActivityCommonShopHelperBuyLimitTest.java#stock_unlimited_is_minus1"
+    },
+    {
+      "id": "TC-11",
+      "title": "type=10/12 -1 商品超额购买不被阻断 / stock=-1",
+      "priority": "P1",
+      "testTypes": [
+        "INTEGRATION"
+      ],
+      "requirementIds": [
+        "AC-7",
+        "BR-2"
+      ],
+      "designIds": [
+        "DC-6",
+        "DC-7",
+        "TW-2"
+      ],
+      "setup": [
+        "type=10/12 路由到 ActivityCommonShopHelper(前置依赖,待其它改动提供)",
+        "buy_limit=-1 商品"
+      ],
+      "trigger": [
+        "正式协议 buyShopItem 多次超额购买 + getShopInfo"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "购买结果",
+            "operator": "EQ",
+            "expected": "success"
+          },
+          {
+            "target": "stock",
+            "operator": "EQ",
+            "expected": -1
+          }
+        ],
+        "serverState": [
+          {
+            "target": "购买次数",
+            "operator": "GT",
+            "expected": 1
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "无额外副作用"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老类型",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "清理测试玩家商店记录"
+      ],
+      "automationCarrier": "JSP/Tomcat path-B (deferred: pending type 10/12 routing to ActivityCommonShopHelper)"
+    },
+    {
+      "id": "TC-12",
+      "title": "type=10/12 -1 零消耗商品仍 3 次封顶",
+      "priority": "P1",
+      "testTypes": [
+        "INTEGRATION",
+        "NEGATIVE"
+      ],
+      "requirementIds": [
+        "AC-8",
+        "BR-3"
+      ],
+      "designIds": [
+        "DC-6"
+      ],
+      "setup": [
+        "type=10/12 路由就绪",
+        "buy_limit=-1 且 cost<=0 商品"
+      ],
+      "trigger": [
+        "正式协议 buyShopItem 第 4 次零元购"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "第4次结果",
+            "operator": "EQ",
+            "expected": "fail"
+          },
+          {
+            "target": "code",
+            "operator": "EQ",
+            "expected": "ERROR_CODE_40200_数量超过购买限制"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "已购次数",
+            "operator": "EQ",
+            "expected": 3
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "无额外副作用"
+          }
+        ],
+        "regression": [
+          {
+            "target": "零元购 3 次上限",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "清理商店记录"
+      ],
+      "automationCarrier": "JSP/Tomcat path-B (deferred: pending type 10/12 routing to ActivityCommonShopHelper)"
+    },
+    {
+      "id": "TC-13",
+      "title": "type=2/3/8 老商店购买与库存不变",
+      "priority": "P1",
+      "testTypes": [
+        "INTEGRATION"
+      ],
+      "requirementIds": [
+        "AC-9",
+        "BR-4"
+      ],
+      "designIds": [
+        "DC-3"
+      ],
+      "setup": [
+        "老类型 type=2/3/8 正常 buy_limit>0 配置"
+      ],
+      "trigger": [
+        "正式协议 getShopInfo + buyShopItem"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "stock",
+            "operator": "UNCHANGED",
+            "expected": true
+          },
+          {
+            "target": "购买限购",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "购买次数",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "none",
+            "operator": "N_A",
+            "expected": "无额外副作用"
+          }
+        ],
+        "regression": [
+          {
+            "target": "老类型全链路",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "清理记录"
+      ],
+      "automationCarrier": "JSP/Tomcat path-B (deferred: regression, pending type 2/3/8 routing)"
+    }
+  ],
+  "riskExemptions": []
+}

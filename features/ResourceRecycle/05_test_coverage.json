@@ -1,0 +1,636 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ResourceRecycle",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "cfb74e619d08f939e5585d5eb66d8f7c29799e9c097b207a93ca8d82b528fa86",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "03206896f3ed0d0a85e55629aa45024333d84d607cb746f35d090b4e12360dcf",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "a89fed00a0a88770f1cb4b0ba88a68141b4aa9392002520fdcde1bef7db63d61",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "FunctionIndex 60 常量与 function_unlock.xlsx id=60 一一对应",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL"],
+      "requirementIds": ["AC-1", "BR-1"],
+      "designIds": ["DC-1", "DC-2", "DC-3", "TW-1"],
+      "setup": ["编译通过；function_unlock.xlsx 含 id=60 行"],
+      "trigger": ["JUnit 断言 FunctionIndex.RESOURCE_RECYCLE_SHOP.getIndex()==60；PlayerOptionParam 命令常量；ShopStatusEnum.RecycleShop.getIndex()==9"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议调用", "operator": "N_A", "expected": "纯常量断言，无协议触发" }
+        ],
+        "serverState": [
+          { "target": "枚举项存在且 index=60", "operator": "EQ", "expected": 60 }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "纯常量断言无副作用" }
+        ],
+        "regression": [
+          { "target": "既有 FunctionIndex 枚举项", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["无"],
+      "automationCarrier": "src/test/game/TestResourceRecycleShopLogic.java#testConstantsDefined"
+    },
+    {
+      "id": "TC-02",
+      "title": "function 60 未解锁时回收位为 0，列表/购买返回 30001",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "NEGATIVE"],
+      "requirementIds": ["AC-2", "BR-1"],
+      "designIds": ["DC-4", "DC-5", "DR-1", "TW-2"],
+      "setup": ["新建/获取测试玩家；FunctionHelper.closeFunction(player,60) 或未置位；清理回收商店 Redis/Mongo"],
+      "trigger": ["发送 GET_SHOP_LIST_STATUS；发送 GET_SHOP_EXCHANGE_ITEMS shopType=10；发送 PURCHASE_SHOP_EXCHANGE_ITEM"],
+      "assertions": {
+        "protocol": [
+          { "target": "shopStatus bit11", "operator": "EQ", "expected": 0 },
+          { "target": "列表响应 code", "operator": "EQ", "expected": 30001 },
+          { "target": "购买响应 code", "operator": "EQ", "expected": 30001 }
+        ],
+        "serverState": [
+          { "target": "AirShopStock 落地", "operator": "N_A", "expected": "被前置门挡住，不应写入 AirShopStock" }
+        ],
+        "sideEffects": [
+          { "target": "Redis/Mongo", "operator": "N_A", "expected": "未进入主体逻辑，无写入" }
+        ],
+        "regression": [
+          { "target": "既有商店 bit", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["清理测试玩家回收 Redis key"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-unlocked-gate"
+    },
+    {
+      "id": "TC-03",
+      "title": "function 60 解锁后 GET_SHOP_LIST_STATUS bit11=1",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "STATE_TRANSITION"],
+      "requirementIds": ["AC-3", "BR-1"],
+      "designIds": ["DC-4", "DR-1", "TW-2"],
+      "setup": ["FunctionHelper.openFunction(player,60)；持久化到 Redis"],
+      "trigger": ["发送 GET_SHOP_LIST_STATUS"],
+      "assertions": {
+        "protocol": [
+          { "target": "shopStatus & (1<<9)", "operator": "GT", "expected": 0 }
+        ],
+        "serverState": [
+          { "target": "ResourceRecycleShopHelper.isOpen(player)", "operator": "EQ", "expected": true }
+        ],
+        "sideEffects": [
+          { "target": "function 60 解锁位", "operator": "EQ", "expected": "已落地到玩家 function 数据" }
+        ],
+        "regression": [
+          { "target": "既有商店 bit", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["可选：closeFunction 还原；本 JSP 在 finally 清理"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-bit11-set"
+    },
+    {
+      "id": "TC-04",
+      "title": "解锁后 4 类型列表返回 id+stock，不下发静态配置详情",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "INTEGRATION"],
+      "requirementIds": ["AC-4", "BR-2"],
+      "designIds": ["DC-5", "DC-8", "DR-2", "TW-2"],
+      "setup": ["function 60 解锁；type 10/11/12/13 在 shop_exchange.xlsx 中均有行"],
+      "trigger": ["依次发送 GET_SHOP_EXCHANGE_ITEMS shopType=10/11/12/13"],
+      "assertions": {
+        "protocol": [
+          { "target": "itemInfoList 非空", "operator": "NOT_EMPTY", "expected": true },
+          { "target": "元素 key 集合 ⊆ {id,stock}", "operator": "EQ", "expected": true },
+          { "target": "响应不含 expend/content", "operator": "NOT_CONTAINS", "expected": "expend" },
+          { "target": "currency 非空", "operator": "NOT_EMPTY", "expected": true }
+        ],
+        "serverState": [
+          { "target": "AirShopStock(uid=RECYCLE)", "operator": "EQ", "expected": "首次访问时落地且 uid=RECYCLE" }
+        ],
+        "sideEffects": [
+          { "target": "Redis 即写 + Mongo 节流写", "operator": "EQ", "expected": "4 类各一份 AirShopStock" }
+        ],
+        "regression": [
+          { "target": "既有商店列表", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["清理 4 类回收 Redis key"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-list-4-types"
+    },
+    {
+      "id": "TC-05",
+      "title": "type 10/12（buy_limit=-1）stock=-1 且可超额购买",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "BOUNDARY", "INTEGRATION"],
+      "requirementIds": ["AC-5", "BR-2", "BR-4"],
+      "designIds": ["DC-5", "DR-2", "DR-3", "TW-1", "TW-2"],
+      "setup": ["function 60 解锁；type 10/12 各一 buy_limit=-1 商品；准备充足消耗货币"],
+      "trigger": ["GET_SHOP_EXCHANGE_ITEMS shopType=10/12 断言 stock=-1；PURCHASE count>常见正限购；再次列表断言 stock 仍 -1"],
+      "assertions": {
+        "protocol": [
+          { "target": "列表 stock(buy_limit=-1 商品)", "operator": "EQ", "expected": -1 },
+          { "target": "购买 result", "operator": "EQ", "expected": 1 },
+          { "target": "collected_* 任一非空", "operator": "NOT_EMPTY", "expected": true },
+          { "target": "再次列表 stock", "operator": "EQ", "expected": -1 }
+        ],
+        "serverState": [
+          { "target": "buyShopItems.get(goodsId)", "operator": "GT", "expected": 0 },
+          { "target": "AirShopStock.uid", "operator": "EQ", "expected": "RECYCLE" }
+        ],
+        "sideEffects": [
+          { "target": "消耗货币", "operator": "DECREASES_BY", "expected": "cost*count" },
+          { "target": "奖励资源", "operator": "INCREASES_BY", "expected": "reward*count" }
+        ],
+        "regression": [
+          { "target": "既有商店限购行为", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["清理 type 10/12 回收 Redis key；可选 closeFunction"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-unlimited-purchase"
+    },
+    {
+      "id": "TC-06",
+      "title": "type 11/13（buy_limit>0）终身限购，买满后 40200，stock 递减至 0",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "BOUNDARY", "STATE_TRANSITION"],
+      "requirementIds": ["AC-6", "BR-4", "EX-1"],
+      "designIds": ["DC-5", "DR-3", "DR-5", "TW-2"],
+      "setup": ["function 60 解锁；type 11/13 各一 buy_limit>0 商品；准备充足消耗货币"],
+      "trigger": ["列表断言 stock=buy_limit；循环购买至 buy_limit；再购买断言 40200；列表断言 stock=0"],
+      "assertions": {
+        "protocol": [
+          { "target": "首次 stock", "operator": "EQ", "expected": "buy_limit(读取值)" },
+          { "target": "买满前最后一次 result", "operator": "EQ", "expected": 1 },
+          { "target": "超限响应 code", "operator": "EQ", "expected": 40200 },
+          { "target": "买满后 stock", "operator": "EQ", "expected": 0 }
+        ],
+        "serverState": [
+          { "target": "buyShopItems.get(goodsId)", "operator": "EQ", "expected": "buy_limit(读取值)" },
+          { "target": "AirShopStock.uid", "operator": "EQ", "expected": "RECYCLE" }
+        ],
+        "sideEffects": [
+          { "target": "Mongo CommonShopEntry", "operator": "EQ", "expected": "节流写入，与 Redis 一致" }
+        ],
+        "regression": [
+          { "target": "既有商店限购", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["清理 type 11/13 回收 Redis key"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-lifetime-limit"
+    },
+    {
+      "id": "TC-07",
+      "title": "购买成功扣消耗/发奖/持久化(Redis+Mongo)/协议资源同步",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "INTEGRATION", "STATE_TRANSITION"],
+      "requirementIds": ["AC-7", "BR-3", "BR-5"],
+      "designIds": ["DC-5", "DC-8", "DR-2", "DR-4", "DR-6", "DR-7", "TW-2"],
+      "setup": ["function 60 解锁；type 10 任一可购买商品；消耗货币充足；背包有空位"],
+      "trigger": ["记录 before；PURCHASE count=1；校验协议字段；读取 Redis/Mongo AirShopStock"],
+      "assertions": {
+        "protocol": [
+          { "target": "result", "operator": "EQ", "expected": 1 },
+          { "target": "consume_items 非空", "operator": "NOT_EMPTY", "expected": true },
+          { "target": "info.remainNum", "operator": "EQ", "expected": "before - cost" },
+          { "target": "collected_* 任一非空", "operator": "NOT_EMPTY", "expected": true }
+        ],
+        "serverState": [
+          { "target": "Redis AirShopStock.buyShopItems.get(goodsId)", "operator": "EQ", "expected": 1 },
+          { "target": "Mongo CommonShopEntry.data.uid", "operator": "EQ", "expected": "RECYCLE" },
+          { "target": "Mongo 与 Redis buyShopItems 一致", "operator": "EQ", "expected": true }
+        ],
+        "sideEffects": [
+          { "target": "TAOperationType.PURCHASE_COMMON_SHOP_ITEM 埋点", "operator": "N_A", "expected": "依赖 TA 链路，本 TC 不校验" }
+        ],
+        "regression": [
+          { "target": "既有商店购买", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["清理回收 Redis key；恢复消耗货币（可选）"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-purchase-persistence"
+    },
+    {
+      "id": "TC-08",
+      "title": "零元购 3 次封顶（cost<=0，与 buy_limit 是否 -1 无关）",
+      "priority": "P0",
+      "testTypes": ["NEGATIVE", "BOUNDARY", "INTEGRATION"],
+      "requirementIds": ["AC-8", "BR-3"],
+      "designIds": ["DC-5", "DR-5", "TW-1", "TW-2"],
+      "setup": ["function 60 解锁；shop_exchange.xlsx 中存在 expend.num<=0 的回收商品（若无可标记环境阻塞）"],
+      "trigger": ["连续购买 3 次 count=1 断言成功；第 4 次断言 40200"],
+      "assertions": {
+        "protocol": [
+          { "target": "第1-3次 result", "operator": "EQ", "expected": 1 },
+          { "target": "第4次 code", "operator": "EQ", "expected": 40200 }
+        ],
+        "serverState": [
+          { "target": "buyShopItems.get(goodsId)", "operator": "EQ", "expected": 3 }
+        ],
+        "sideEffects": [
+          { "target": "消耗", "operator": "N_A", "expected": "零消耗商品不扣资源" },
+          { "target": "奖励", "operator": "EQ", "expected": "前 3 次发奖，第 4 次不发" }
+        ],
+        "regression": [
+          { "target": "既有零元购封顶", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["清理回收 Redis key"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-zero-cost-cap"
+    },
+    {
+      "id": "TC-09",
+      "title": "消耗不足 2001 / 背包满 9001 / 商品不存在 40203",
+      "priority": "P0",
+      "testTypes": ["NEGATIVE", "BOUNDARY"],
+      "requirementIds": ["AC-9", "BR-3"],
+      "designIds": ["DC-5", "DR-5", "TW-2"],
+      "setup": ["function 60 解锁；type 10/11 各一可购买商品"],
+      "trigger": ["goodsId=0 购买→40203；消耗置 cost-1 购买→2001；背包填满购买→9001"],
+      "assertions": {
+        "protocol": [
+          { "target": "商品不存在 code", "operator": "EQ", "expected": 40203 },
+          { "target": "消耗不足 code", "operator": "EQ", "expected": 2001 },
+          { "target": "背包满 code", "operator": "EQ", "expected": 9001 }
+        ],
+        "serverState": [
+          { "target": "buyShopItems", "operator": "UNCHANGED", "expected": true },
+          { "target": "消耗/奖励", "operator": "UNCHANGED", "expected": true }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "Fast-Fail 在扣消耗/发奖前返回" }
+        ],
+        "regression": [
+          { "target": "既有错误码语义", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["恢复背包与货币"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-error-codes"
+    },
+    {
+      "id": "TC-10",
+      "title": "删号清理覆盖 shopType 10/11/12/13",
+      "priority": "P1",
+      "testTypes": ["INTEGRATION", "RECOVERY"],
+      "requirementIds": ["AC-10", "BR-6", "EX-2"],
+      "designIds": ["DC-7", "TW-2"],
+      "setup": ["测试玩家已有至少一类回收 AirShopStock 落地（先执行一次 list/buy）"],
+      "trigger": ["调 DailyShopDao.deleteCommonShop(player)；遍历 10/11/12/13 断言 Redis/Mongo 均为 null"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议", "operator": "N_A", "expected": "纯持久化层验证，非业务协议" }
+        ],
+        "serverState": [
+          { "target": "Redis AirShopStock(10/11/12/13)", "operator": "EQ", "expected": "null" },
+          { "target": "Mongo CommonShopEntry(10/11/12/13)", "operator": "EQ", "expected": "null" }
+        ],
+        "sideEffects": [
+          { "target": "既有 type 1/2 清理", "operator": "UNCHANGED", "expected": true }
+        ],
+        "regression": [
+          { "target": "deleteCommonShop 老逻辑", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["已完成（删除即清理）"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-delete-cleanup"
+    },
+    {
+      "id": "TC-11",
+      "title": "既有周期商店（type 1/2/3/4/5/6/8）行为不变（回归）",
+      "priority": "P1",
+      "testTypes": ["INTEGRATION", "COMPATIBILITY"],
+      "requirementIds": ["AC-11", "BR-7"],
+      "designIds": ["DC-1", "DC-2", "DC-3", "DC-4", "DC-5", "DC-6", "DC-7", "DR-1", "TW-2"],
+      "setup": ["function 60 解锁；既有周期商店原有测试链路可运行"],
+      "trigger": ["GET_SHOP_LIST_STATUS 对照基线；type 8 GET_COMMON_SHOP_ITEMS + PURCHASE_COMMON_SHOP_ITEM；可选复用 ai_deepspacetreasure_auto_verify.jsp"],
+      "assertions": {
+        "protocol": [
+          { "target": "既有商店 bit", "operator": "UNCHANGED", "expected": true },
+          { "target": "type 8 列表/购买", "operator": "UNCHANGED", "expected": true }
+        ],
+        "serverState": [
+          { "target": "既有 AirShopStock(type 1/2/.../8)", "operator": "UNCHANGED", "expected": true }
+        ],
+        "sideEffects": [
+          { "target": "无交叉污染", "operator": "EQ", "expected": true }
+        ],
+        "regression": [
+          { "target": "既有周期商店全链路", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["按既有商店测试约定"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-legacy-regression（可选复用 ai_deepspacetreasure_auto_verify.jsp）"
+    },
+    {
+      "id": "TC-12",
+      "title": "count<1 被参数错误拦截（carry-forward Task 3 MINOR-1）",
+      "priority": "P0",
+      "testTypes": ["NEGATIVE", "BOUNDARY"],
+      "requirementIds": ["AC-9", "BR-3"],
+      "designIds": ["DC-5", "DR-5", "TW-2"],
+      "setup": ["function 60 解锁；type 10 一 buy_limit=-1 商品 + type 11 一 buy_limit>0 商品"],
+      "trigger": ["对 buy_limit>0 商品：PURCHASE count=0 / count=-1；对 buy_limit=-1 商品：PURCHASE count=0 / count=-1，诚实记录"],
+      "assertions": {
+        "protocol": [
+          { "target": "buy_limit>0 商品 count=0 code", "operator": "EQ", "expected": 2006 },
+          { "target": "buy_limit>0 商品 count=-1 code", "operator": "EQ", "expected": 2006 },
+          { "target": "buy_limit=-1 商品 count=0 行为", "operator": "EQ", "expected": "Action 层 count<1 守卫（ResourceRecycleShopAction L97-101）先于 helper 短路，对所有类型（含 10/12 不限购）均返回 2006；本 TC 仅记录响应不硬断言" },
+          { "target": "buy_limit=-1 商品 count=-1 行为", "operator": "EQ", "expected": "同上：Action 层守卫同样返回 2006" }
+        ],
+        "serverState": [
+          { "target": "buyShopItems", "operator": "UNCHANGED", "expected": true }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "失败分支不扣消耗不发奖" }
+        ],
+        "regression": [
+          { "target": "Task 4 MINOR-1 关闭状态", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["清理回收 Redis key"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-count-guard"
+    },
+    {
+      "id": "TC-13",
+      "title": "跨商店 goodsId 经 type-10 端点提交（carry-forward Task 4 MINOR-1）",
+      "priority": "P1",
+      "testTypes": ["NEGATIVE", "INTEGRATION"],
+      "requirementIds": ["AC-9", "BR-3"],
+      "designIds": ["DC-5", "DR-1", "TW-2"],
+      "setup": ["function 60 解锁；type 8 配置存在；玩家持有足够 type 8 商品消耗货币"],
+      "trigger": ["从 shop_exchange.xlsx type 8 取 goodsId；PURCHASE shopType=10 goodsId=<type-8> count=1；诚实记录响应"],
+      "assertions": {
+        "protocol": [
+          { "target": "响应 result 或 code", "operator": "EQ", "expected": "不预设；若 result=1 则暴露 MINOR-1 跨商店泄漏，标 FAIL 交 final review；若 STATE=fail 则记录 code 并分析阻断来源" }
+        ],
+        "serverState": [
+          { "target": "若成功：AirShopStock(shopType=10).buyShopItems 写入 type-8 goodsId", "operator": "EQ", "expected": "数据语义错乱（MINOR-1 危害）" }
+        ],
+        "sideEffects": [
+          { "target": "若成功：扣 type-8 消耗发 type-8 奖励", "operator": "EQ", "expected": "跨商店副作用泄漏" }
+        ],
+        "regression": [
+          { "target": "MINOR-1 诚实暴露", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["清理回收 Redis key；若成功购买则恢复货币/奖励"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-cross-shop-leak"
+    },
+    {
+      "id": "TC-14",
+      "title": "type 10-13 配置行 parameter==0（carry-forward Task 3 MINOR-2）",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "BOUNDARY"],
+      "requirementIds": ["AC-1", "BR-3"],
+      "designIds": ["DC-5", "DR-1", "TW-1"],
+      "setup": ["shop_exchange.xlsx 含 type 10-13 配置"],
+      "trigger": ["路径 A JUnit：遍历 getXLSShopExchangeByType(t) t=10/11/12/13 断言每行 parameter==0；路径 B JSP：运行时再读一次防 xlsx 漂移"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议", "operator": "N_A", "expected": "纯配置读取断言" }
+        ],
+        "serverState": [
+          { "target": "type 10-13 所有行 parameter", "operator": "EQ", "expected": 0 }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "纯配置读取无副作用" }
+        ],
+        "regression": [
+          { "target": "若任一行 parameter>0", "operator": "EQ", "expected": "标 FAIL 并回流 design-architect（设计契约缺口）" }
+        ]
+      },
+      "cleanup": ["无"],
+      "automationCarrier": "src/test/game/TestResourceRecycleShopLogic.java#testParameterZeroForRecycleTypes + WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-parameter-check"
+    },
+    {
+      "id": "TC-15",
+      "title": "TAOperationType.RECYCLE_SHOP(282) 常量与启动校验",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL"],
+      "requirementIds": ["AC-12", "BR-9"],
+      "designIds": ["DC-11", "TW-3"],
+      "setup": ["服务器可编译；TAOperationType 含 RECYCLE_SHOP 枚举项"],
+      "trigger": ["路径 A JUnit 断言 TAOperationType.RECYCLE_SHOP.getType()==282；路径 B 启动 checkTAOperationTypeRepeat() 不报重复退出"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议", "operator": "N_A", "expected": "纯枚举/启动校验" }
+        ],
+        "serverState": [
+          { "target": "RECYCLE_SHOP.getType()", "operator": "EQ", "expected": 282 },
+          { "target": "excludeTypes 集合", "operator": "NOT_CONTAINS", "expected": 282 }
+        ],
+        "sideEffects": [
+          { "target": "资源流水 S_ITEM_CHANGE opType", "operator": "UNCHANGED", "expected": 70 }
+        ],
+        "regression": [
+          { "target": "既有 TAOperationType 枚举项", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["无"],
+      "automationCarrier": "src/test/game/TestResourceRecycleShopLogic.java#testRecycleShopTaOperationType（已跑过）；路径 B 启动校验待联调补验"
+    },
+    {
+      "id": "TC-16",
+      "title": "TAEventParam 双事件名常量",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL"],
+      "requirementIds": ["AC-12", "BR-9"],
+      "designIds": ["DC-12", "TW-3"],
+      "setup": ["服务器可编译；TAEventParam 含 S_RESOURCE_RECYCLE / S_SHOP_PURCHASE 常量"],
+      "trigger": ["JUnit 断言 S_RESOURCE_RECYCLE==\"S_RESOURCE_RECYCLE\"；S_SHOP_PURCHASE==\"S_SHOP_PURCHASE\"；与既有 S_SHOP_BUY 不重名并存"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议", "operator": "N_A", "expected": "纯常量断言" }
+        ],
+        "serverState": [
+          { "target": "S_RESOURCE_RECYCLE 常量值", "operator": "EQ", "expected": "S_RESOURCE_RECYCLE" },
+          { "target": "S_SHOP_PURCHASE 常量值", "operator": "EQ", "expected": "S_SHOP_PURCHASE" }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "纯常量断言无副作用" }
+        ],
+        "regression": [
+          { "target": "既有 TAEventParam 常量（含 S_SHOP_BUY）", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["无"],
+      "automationCarrier": "src/test/game/TestResourceRecycleShopLogic.java#testRecycleShopTaEventNames"
+    },
+    {
+      "id": "TC-17",
+      "title": "checkInitData content 单条约束 type 10/11/12/13",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "BOUNDARY"],
+      "requirementIds": ["AC-12", "BR-9"],
+      "designIds": ["DC-15", "DR-8", "TW-3"],
+      "setup": ["服务器可编译；XLSShopExchange.checkInitData 含 type 10/11/12/13 的 content 单条分支"],
+      "trigger": ["路径 A JUnit：type=10 content 多条→checkInitData==false；content 单条→==true；路径 B 启动期 content 多条→log.error 停止加载"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议", "operator": "N_A", "expected": "纯配置校验" }
+        ],
+        "serverState": [
+          { "target": "content 多条 checkInitData", "operator": "EQ", "expected": false },
+          { "target": "content 单条 checkInitData", "operator": "EQ", "expected": true }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "纯配置校验无副作用" }
+        ],
+        "regression": [
+          { "target": "其他类型 content 校验行为", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["无"],
+      "automationCarrier": "src/test/game/TestResourceRecycleShopLogic.java#testCheckInitDataContentSingleEntryForRecycleShop（已跑过）；路径 B 启动拦截待联调补验"
+    },
+    {
+      "id": "TC-18",
+      "title": "buildRecycleShopTaJson 资源回收（shopType 10/12）事件名+字段展平+count倍乘",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "BOUNDARY"],
+      "requirementIds": ["AC-12", "AC-13", "BR-9"],
+      "designIds": ["DC-13", "DC-14", "DR-8", "TW-3"],
+      "setup": ["服务器可编译；buildRecycleShopTaJson 为 public static（可测性拆分 DC-13.1）"],
+      "trigger": ["构造 expend=[{type:16,uid:412,num:100}] content=[{type:16,uid:3001,num:50}]；调 buildRecycleShopTaJson(player,shopType=10,cfg,count=2,uids=null)；断言事件名/字段/倍乘"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议", "operator": "N_A", "expected": "纯函数测试" }
+        ],
+        "serverState": [
+          { "target": "eventName", "operator": "EQ", "expected": "S_RESOURCE_RECYCLE" },
+          { "target": "playerId", "operator": "EQ", "expected": 1001 },
+          { "target": "opType", "operator": "EQ", "expected": 282 },
+          { "target": "shopType", "operator": "EQ", "expected": 10 },
+          { "target": "ctype/bid/costNum", "operator": "EQ", "expected": "16 / 412 / 200(100×2)" },
+          { "target": "get_type/id/num", "operator": "EQ", "expected": "16 / 3001 / 100(50×2)" }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "buildRecycleShopTaJson 仅组装字段不上报" }
+        ],
+        "regression": [
+          { "target": "既有 TA 方法（TaHelper/ItemTaHelper）", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["无"],
+      "automationCarrier": "src/test/game/TestResourceRecycleShopLogic.java#testBuildRecycleShopTaJsonResourceRecycle"
+    },
+    {
+      "id": "TC-19",
+      "title": "buildRecycleShopTaJson 商品购买（shopType 11/13）事件名+字段展平+count倍乘",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "BOUNDARY"],
+      "requirementIds": ["AC-12", "BR-9"],
+      "designIds": ["DC-13", "DC-14", "DR-8", "TW-3"],
+      "setup": ["同 TC-18"],
+      "trigger": ["构造 expend=[{type:16,uid:3001,num:50}] content=[{type:16,uid:412,num:1}]；调 buildRecycleShopTaJson(player,shopType=11,cfg,count=3,uids=null)；断言事件名/字段/倍乘"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议", "operator": "N_A", "expected": "纯函数测试" }
+        ],
+        "serverState": [
+          { "target": "eventName", "operator": "EQ", "expected": "S_SHOP_PURCHASE" },
+          { "target": "shopType", "operator": "EQ", "expected": 11 },
+          { "target": "opType", "operator": "EQ", "expected": 282 },
+          { "target": "ctype/bid/costNum", "operator": "EQ", "expected": "16 / 3001 / 150(50×3)" },
+          { "target": "get_type/id/num", "operator": "EQ", "expected": "16 / 412 / 3(1×3)" }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "仅组装字段不上报" }
+        ],
+        "regression": [
+          { "target": "既有 TA 方法", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["无"],
+      "automationCarrier": "src/test/game/TestResourceRecycleShopLogic.java#testBuildRecycleShopTaJsonShopPurchase"
+    },
+    {
+      "id": "TC-20",
+      "title": "buildRecycleShopTaJson type=13 舰炮取值 ctype=13/bid=expend.uid/costNum=uids.size",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL"],
+      "requirementIds": ["AC-14", "BR-8", "BR-9"],
+      "designIds": ["DC-10", "DC-13", "DC-14", "DR-8", "TW-3"],
+      "setup": ["同 TC-18；type=13 舰炮商品 expend 含 type=13，uids 非空"],
+      "trigger": ["构造 expend=[{type:13,uid:101,num:100}] content=[{type:16,uid:412,num:1}] uids=[5001,5002,5003]；调 buildRecycleShopTaJson(player,shopType=13,cfg,count=1,uids)；断言取值"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议", "operator": "N_A", "expected": "纯函数测试" }
+        ],
+        "serverState": [
+          { "target": "eventName", "operator": "EQ", "expected": "S_SHOP_PURCHASE" },
+          { "target": "ctype", "operator": "EQ", "expected": 13 },
+          { "target": "bid", "operator": "EQ", "expected": 101 },
+          { "target": "costNum", "operator": "EQ", "expected": 3 },
+          { "target": "get_type/id/num", "operator": "EQ", "expected": "16 / 412 / 1(1×1)" }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "costNum 不经 drop 解析不 ×count" }
+        ],
+        "regression": [
+          { "target": "既有 TA 方法", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["无"],
+      "automationCarrier": "src/test/game/TestResourceRecycleShopLogic.java#testBuildRecycleShopTaJsonType13ShipGun"
+    },
+    {
+      "id": "TC-21",
+      "title": "buildRecycleShopTaJson 零元购 costNum=0 照发",
+      "priority": "P0",
+      "testTypes": ["FUNCTIONAL", "BOUNDARY"],
+      "requirementIds": ["AC-13", "BR-9"],
+      "designIds": ["DC-14", "DR-8", "TW-3"],
+      "setup": ["同 TC-18；expend.num=0（零消耗）"],
+      "trigger": ["构造 expend=[{type:16,uid:412,num:0}] content=[{type:16,uid:3001,num:50}]；调 buildRecycleShopTaJson(player,shopType=10,cfg,count=1,uids=null)；断言照常上报"],
+      "assertions": {
+        "protocol": [
+          { "target": "无协议", "operator": "N_A", "expected": "纯函数测试" }
+        ],
+        "serverState": [
+          { "target": "eventName", "operator": "EQ", "expected": "S_RESOURCE_RECYCLE" },
+          { "target": "costNum", "operator": "EQ", "expected": 0 },
+          { "target": "ctype/bid", "operator": "EQ", "expected": "16 / 412（仍按 expend 填入）" }
+        ],
+        "sideEffects": [
+          { "target": "无", "operator": "N_A", "expected": "不跳过零元购打点" }
+        ],
+        "regression": [
+          { "target": "零元购封顶校验（DC-9.1 step8）", "operator": "UNCHANGED", "expected": "互不影响，由 TC-08 覆盖" }
+        ]
+      },
+      "cleanup": ["无"],
+      "automationCarrier": "src/test/game/TestResourceRecycleShopLogic.java#testBuildRecycleShopTaJsonZeroCost"
+    },
+    {
+      "id": "TC-22",
+      "title": "TA 上报触发时序/批量多条/失败不发/资源流水回归（路径 B 业务闭环）",
+      "priority": "P0",
+      "testTypes": ["INTEGRATION", "STATE_TRANSITION"],
+      "requirementIds": ["AC-12", "AC-13", "AC-14", "BR-9"],
+      "designIds": ["DC-9", "DC-13", "DC-14", "DR-6", "DR-8", "TW-3"],
+      "setup": ["function 60 解锁；shop_exchange.xlsx 含 type 10/11/12/13 配置；测试环境可开 ThinkingDataUtils.isDebugModel 或对 trackFlyEvent 打桩捕获"],
+      "trigger": ["shopType=10 单条成功购买观察 S_RESOURCE_RECYCLE 时序；shopType=11 批量 3 条观察 3 条 S_SHOP_PURCHASE；失败分支（40203/2001/40200/9001）观察 0 条；shopType=13 type=13 舰炮观察 ctype=13/costNum=uids数量；同一购买观察 S_ITEM_CHANGE type=70"],
+      "assertions": {
+        "protocol": [
+          { "target": "成功购买 result", "operator": "EQ", "expected": 1 },
+          { "target": "失败分支 code", "operator": "EQ", "expected": "40203/2001/40200/9001 之一" }
+        ],
+        "serverState": [
+          { "target": "成功后 AirShopStock.buyShopItems 累加", "operator": "GT", "expected": 0 },
+          { "target": "失败分支 mutation", "operator": "UNCHANGED", "expected": true }
+        ],
+        "sideEffects": [
+          { "target": "成功后 TA 自定义事件条数", "operator": "EQ", "expected": "每 goodsId 1 条；批量 N 条 → N 条" },
+          { "target": "失败分支 TA 事件条数", "operator": "EQ", "expected": 0 },
+          { "target": "资源流水 S_ITEM_CHANGE opType", "operator": "EQ", "expected": 70 }
+        ],
+        "regression": [
+          { "target": "既有资源流水 S_ITEM_CHANGE 路径", "operator": "UNCHANGED", "expected": true }
+        ]
+      },
+      "cleanup": ["清理回收 Redis key；关闭测试环境 TA debug 桩"],
+      "automationCarrier": "WebRoot/air/ai_resource_recycle_auto_verify.jsp#step-ta-tracking（联调补验——待跑，披露）"
+    }
+  ],
+  "riskExemptions": []
+}

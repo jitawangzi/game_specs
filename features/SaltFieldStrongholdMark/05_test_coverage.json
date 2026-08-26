@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "SaltFieldStrongholdMark",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "3921c4ff34603bf3f282bd31d4fbdbca9e7aae11721915f7d710f58c34bdbb57",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "a3221f5917fcee1c925ef8d0feac551254bdeb700ab672680ad6f4f88f96b95f",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "fa291965f1b5354e23fbb25eea70f6d19095ead513482c08d033182a1afb5ccb",
+  "cases": [
+    {
+      "priority": "P1",
+      "title": "标记有效据点成功",
+      "requirementIds": [
+        "BR-01",
+        "BR-06",
+        "AC-01"
+      ],
+      "automationCarrier": "test.saltfield.TestSaltFieldStrongholdMark#testTC01_MarkStrongholdSuccess",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "status": "AUTOMATED",
+      "designIds": [
+        "DC-01",
+        "DC-04",
+        "DC-05",
+        "DC-06",
+        "DC-07",
+        "DR-01",
+        "DR-02",
+        "DR-03",
+        "DR-04",
+        "TW-01",
+        "TW-02"
+      ],
+      "id": "TC-01"
+    },
+    {
+      "priority": "P1",
+      "title": "取消标记据点成功",
+      "requirementIds": [
+        "BR-01",
+        "BR-06",
+        "AC-02"
+      ],
+      "automationCarrier": "test.saltfield.TestSaltFieldStrongholdMark#testTC02_CancelMarkStrongholdSuccess",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "status": "AUTOMATED",
+      "designIds": [
+        "DC-01",
+        "DC-04",
+        "DC-06",
+        "DC-07",
+        "DR-04"
+      ],
+      "id": "TC-02"
+    },
+    {
+      "priority": "P1",
+      "title": "标记数量上限精确拦截与热更支持",
+      "requirementIds": [
+        "BR-02",
+        "EX-03",
+        "AC-03",
+        "AC-06"
+      ],
+      "automationCarrier": "test.saltfield.TestSaltFieldStrongholdMark#testTC03_MarkLimitInterception",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "status": "AUTOMATED",
+      "designIds": [
+        "DC-02",
+        "DC-03",
+        "DC-07"
+      ],
+      "id": "TC-03"
+    },
+    {
+      "priority": "P1",
+      "title": "标记操作幂等性验证与单线程串行执行",
+      "requirementIds": [
+        "EX-04",
+        "BR-05"
+      ],
+      "automationCarrier": "test.saltfield.TestSaltFieldStrongholdMark#testTC04_Idempotency",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "status": "AUTOMATED",
+      "designIds": [
+        "DC-07"
+      ],
+      "id": "TC-04"
+    },
+    {
+      "priority": "P1",
+      "title": "无效据点地块与异常拦截",
+      "requirementIds": [
+        "BR-04",
+        "EX-05"
+      ],
+      "automationCarrier": "test.saltfield.TestSaltFieldStrongholdMark#testTC05_InvalidStronghold",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "status": "AUTOMATED",
+      "designIds": [
+        "DC-02",
+        "DC-07",
+        "DR-03"
+      ],
+      "id": "TC-05"
+    },
+    {
+      "priority": "P1",
+      "title": "进场下发、淘汰拦截与军团数据隔离",
+      "requirementIds": [
+        "BR-03",
+        "EX-01",
+        "EX-02",
+        "AC-04",
+        "AC-05"
+      ],
+      "automationCarrier": "test.saltfield.TestSaltFieldStrongholdMark#testTC06_SerializationIsolationAndElimination",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "status": "AUTOMATED",
+      "designIds": [
+        "DC-05",
+        "DC-08",
+        "DR-02"
+      ],
+      "id": "TC-06"
+    }
+  ],
+  "riskExemptions": []
+}

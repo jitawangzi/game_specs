@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "PiAdapterP1",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "633926c14b26afbaf6a650882794bb2b835b6192f64788678eb23927b91ad4c0",
+    "approvedAt": "2026-08-18T13:38:42.8954068+08:00",
+    "approvedBy": "human:pi-b-authorization"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "5560ac28e84e75fffd70b8eeab2c91798ace4d9c0a35c1e3b9ea4f1be3f2fdfe",
+    "approvedAt": "2026-08-18T05:38:43.9979204+00:00",
+    "approvedBy": "human:pi-b-authorization"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "20260814-112231-70b4bac5",
+  "feature": "ResourceRecycle",
+  "specDirectory": "D:\\svn\\server_new\\.claude\\specs\\features\\ResourceRecycle",
+  "contractMode": "FEATURE",
+  "taskType": "BUSINESS_CHANGE",
+  "phase": "WAIT_DESIGN_APPROVAL",
+  "status": "WAIT_HUMAN",
+  "attempts": {
+    "implementation": 0,
+    "audit": 0,
+    "qa": 0
+  },
+  "scope": {
+    "files": [
+      "06_design_contract.md"
+    ],
+    "methods": [],
+    "baseline": ""
+  },
+  "testMode": "PROJECT_DEFINED",
+  "auditFixPolicy": "NONE",
+  "auditStages": [],
+  "auditStageIndex": 0,
+  "lastResult": "DESIGN_DRAFT_READY",
+  "lastHandoffSequence": 2,
+  "testCoverageSha256": "",
+  "failureAttempts": {},
+  "blockReason": "awaiting human design approval",
+  "nextPhase": "QA_PLAN",
+  "updatedAt": "2026-08-14T03:23:06.0591401+00:00"
+}

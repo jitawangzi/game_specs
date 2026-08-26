@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "AiSopArchitectureOptimizationR16",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "d77551d549541d02a05d971ced841f3a8882b0b057a514835bcc6055d24a193b",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "ea550318e9d473e2a157de21c179041f342c4b5ec9c3ec8863e874c8185420f1",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "80c9425ab3b74ac63a5d5a3af5e86470279c44736df6f773494bc6737e621763",
+  "cases": [
+    {
+      "status": "PLANNED",
+      "priority": "P1",
+      "title": "test-coverage.schema.json 契约精简与纯元数据模式验证",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "requirementIds": [
+        "BR-01"
+      ],
+      "designIds": [
+        "DC-01",
+        "DR-02"
+      ],
+      "id": "TC-01",
+      "automationCarrier": ".ai-sop/scripts/tests/workflow-state.tests.ps1"
+    },
+    {
+      "status": "PLANNED",
+      "priority": "P1",
+      "title": "ValidateTestCoverage 在 PLAN 阶段放行未创建测试类的覆盖计划",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "requirementIds": [
+        "BR-02",
+        "AC-01"
+      ],
+      "designIds": [
+        "DC-02"
+      ],
+      "id": "TC-02",
+      "automationCarrier": ".ai-sop/scripts/tests/workflow-state.tests.ps1"
+    },
+    {
+      "status": "PLANNED",
+      "priority": "P1",
+      "title": "ValidateTestCoverage 在 VERIFY 阶段严格校验 Carrier 物理存在性与 @Test",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "requirementIds": [
+        "BR-02"
+      ],
+      "designIds": [
+        "DC-02"
+      ],
+      "id": "TC-03",
+      "automationCarrier": ".ai-sop/scripts/tests/workflow-state.tests.ps1"
+    },
+    {
+      "status": "PLANNED",
+      "priority": "P1",
+      "title": "SyncCoverage 自动生成初始状态为 PLANNED 的纯元数据骨架",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "requirementIds": [
+        "BR-03"
+      ],
+      "designIds": [
+        "DC-03"
+      ],
+      "id": "TC-04",
+      "automationCarrier": ".ai-sop/scripts/tests/workflow-state.tests.ps1"
+    },
+    {
+      "status": "PLANNED",
+      "priority": "P1",
+      "title": "VerifyCompletion 在存在未跟踪源码文件时硬阻断交付",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "requirementIds": [
+        "BR-04",
+        "EX-01",
+        "AC-02"
+      ],
+      "designIds": [
+        "DC-04",
+        "DR-01"
+      ],
+      "id": "TC-05",
+      "automationCarrier": ".ai-sop/scripts/tests/workflow-state.tests.ps1"
+    },
+    {
+      "status": "PLANNED",
+      "priority": "P1",
+      "title": "CheckCompletion 与 VerifyCompletion 递归探测 Gradle 多模块编译产物",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "requirementIds": [
+        "BR-05"
+      ],
+      "designIds": [
+        "DC-05"
+      ],
+      "id": "TC-06",
+      "automationCarrier": ".ai-sop/scripts/tests/workflow-state.tests.ps1"
+    },
+    {
+      "status": "PLANNED",
+      "priority": "P1",
+      "title": "人工确认正向自然语言词库规范与全量 14 套测试套件回归",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "requirementIds": [
+        "BR-06",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-06",
+        "TW-01"
+      ],
+      "id": "TC-07",
+      "automationCarrier": ".ai-sop/scripts/tests/workflow-state.tests.ps1"
+    }
+  ],
+  "riskExemptions": []
+}

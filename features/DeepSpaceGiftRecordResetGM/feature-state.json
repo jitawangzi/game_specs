@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "DeepSpaceGiftRecordResetGM",
+  "tier": "T2",
+  "phase": "CLAIMED",
+  "ownerSession": {
+    "agent": "COPILOT",
+    "ownerId": "copilot-20260825-185200"
+  },
+  "completedSteps": [
+    "CLAIM"
+  ],
+  "nextAction": "implementation",
+  "updatedAt": "2026-08-25T10:52:57.6712512+00:00"
+}

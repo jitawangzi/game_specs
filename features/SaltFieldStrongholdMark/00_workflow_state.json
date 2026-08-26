@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "SaltFieldStrongholdMark",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "3921c4ff34603bf3f282bd31d4fbdbca9e7aae11721915f7d710f58c34bdbb57",
+    "approvedAt": "2026-08-24T17:53:39.1295971+08:00",
+    "approvedBy": "shuyongqiang"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "a3221f5917fcee1c925ef8d0feac551254bdeb700ab672680ad6f4f88f96b95f",
+    "approvedAt": "2026-08-24T09:53:40.7263127+00:00",
+    "approvedBy": "shuyongqiang"
+  }
+}

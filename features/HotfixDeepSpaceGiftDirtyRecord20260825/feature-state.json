@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "HotfixDeepSpaceGiftDirtyRecord20260825",
+  "tier": "T2",
+  "phase": "CLAIMED",
+  "ownerSession": {
+    "agent": "COPILOT",
+    "ownerId": "copilot-20260825-182500"
+  },
+  "completedSteps": [
+    "CLAIM"
+  ],
+  "nextAction": "implementation",
+  "updatedAt": "2026-08-25T10:24:52.0921799+00:00"
+}

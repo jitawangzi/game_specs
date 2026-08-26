@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "AiSopOptimizationR15",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "cf0cf55ede785f86b0bd50fe8e5f033380bfb4b491624a80276f49fda6790634",
+    "approvedAt": "2026-08-22T12:26:24.1185286+08:00",
+    "approvedBy": "shuyongqiang"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "b920f9400efff6c3a2aed5ba098f838442d32654041f772c9477943aa08df697",
+    "approvedAt": "2026-08-22T12:45:36.3111223+08:00",
+    "approvedBy": "shuyongqiang"
+  }
+}
