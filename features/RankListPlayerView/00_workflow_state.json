@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "RankListPlayerView",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "2eab20bdba0a6f4eb8a0d51e1617bbe6e36cd15a4afa7f425f4a8b2f5b289212",
+    "approvedAt": "2026-08-31T18:39:49.1090755+08:00",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "f74e1b840c81adc06a73e0877dfcfdc992a2392daebcd305ffd78480770b79dc",
+    "approvedAt": "2026-08-31T18:39:50.2431512+08:00",
+    "approvedBy": "user"
+  },
+  "baseline": "2288c912cb923ddee98055b9f07634b7443f24ed",
+  "inferredRisk": {
+    "baseline": "2288c912cb923ddee98055b9f07634b7443f24ed",
+    "changeSetDigest": "40116d3d28ee993d1dd83f02e12c863b46434c27c825cb407fa706790fdd8ff5",
+    "declaredTier": "T3",
+    "minRequiredTier": "T2",
+    "hasHighRisk": false,
+    "triggersHit": [],
+    "details": [
+      "Overlay git baseline '2288c912cb923ddee98055b9f07634b7443f24ed' is not in this repository; production risk is assessed from the SVN working copy.",
+      "Hybrid overlay git + SVN: semantic triggers scanned from SVN working copy, not overlay git",
+      "Feature-scoped semantic scan: kept 0 of 11 production diff files matching spec locators (TitanBossHelper, LegionHelper, IdHideHelper, SkinHelper, PlayerViewHelper, PlayerProcessImpl, CycleActivityAction, StageRankHelp). Excluded 11 unrelated workspace files."
+    ],
+    "evaluatedAt": "2026-09-03T10:09:56Z"
+  }
+}

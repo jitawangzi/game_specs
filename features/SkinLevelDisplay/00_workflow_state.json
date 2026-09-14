@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "SkinLevelDisplay",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "3d36de6861268236601b01821cf6902a61753247fca92b9b2a730916f1bac7ba",
+    "approvedAt": "2026-09-07T11:00:00Z",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "53d761ea23c70169236690373b900743ff2f509aafeb4a6ddcafbdacd38474e9",
+    "approvedAt": "2026-09-07T11:15:00Z",
+    "approvedBy": "user"
+  },
+  "baseline": "2288c912cb923ddee98055b9f07634b7443f24ed",
+  "inferredRisk": {
+    "baseline": "2288c912cb923ddee98055b9f07634b7443f24ed",
+    "changeSetDigest": "b5a18f4ab380124fc391025c04723f8fb5dccdad570ed3814ba11e91e1163526",
+    "declaredTier": "T3",
+    "minRequiredTier": "T3",
+    "hasHighRisk": true,
+    "triggersHit": [
+      "TYPE_EXTENSION",
+      "PUBLIC_ROUTING",
+      "STATE_PERSISTENCE_MUTATION",
+      "COMPAT_CONCURRENCY"
+    ],
+    "details": [
+      "Overlay git baseline '2288c912cb923ddee98055b9f07634b7443f24ed' is not in this repository; production risk is assessed from the SVN working copy.",
+      "Hybrid overlay git + SVN: semantic triggers scanned from SVN working copy, not overlay git",
+      "Feature-scoped semantic scan: kept 4 of 14 production diff files matching spec locators (SkinHelper, SkinAction, RankBaseHelp, StageRankHelp, ArenaHelper, MeleeBattleHelper, MeleePlayerMatch, WormholeTeamHelper). Excluded 10 unrelated workspace files.",
+      "Type/enum/strategy/handler extension detected in diff",
+      "Public routing / dispatcher / entry point switch-case or branch modified",
+      "State / persistence mutation or resource reset/grant detected",
+      "Concurrency / lock / serialization logic modified"
+    ],
+    "evaluatedAt": "2026-09-07T13:16:06Z"
+  }
+}

@@ -1,0 +1,103 @@
+# CaravanGuard 测试计划
+
+> 本文件先锁定车队类型扩展所共享的旧 PVP 分发行为，再登记后续实现任务的功能与故障注入载体。旧类型表征必须在生产代码变化前先绿，后续实现后保持不变并再次回归。
+
+## TC-PVP-LEGACY-ARENA 竞技场旧分发保持不变
+
+<!-- meta: { "id": "TC-PVP-LEGACY-ARENA", "title": "竞技场旧分发保持不变", "covers": ["DR-1.1", "TW-1.8"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanPvpLegacyCharacterization.java#testArenaLegacyNullGuardAndColdReload", "testTypes": ["CHARACTERIZATION"], "entryPointIds": ["ARENA_GET_OPPONENT", "ARENA_CHALLENGE_OPPONENT"], "variantKeys": ["竞技场_4"], "facetIds": ["QUERY", "MUTATE", "PERSIST", "RESET", "SERIALIZE"], "bypassesPriorQuery": false, "invariantIds": ["INV-PVP-LEGACY-UNTOUCHED"] } -->
+
+- Given: 正式 GM fixture 创建跨 JVM 唯一的双方玩家；防守方编队先用真实哨卫配置解析出正数 XLS ID，再移除主战哨卫实体；攻击方竞技场次数与检查时间被置为跨天旧值。
+- When: 先经 `ARENA_GET_OPPONENT` 观察，再重新置入跨天旧状态并经 `ARENA_CHALLENGE_OPPONENT` 发起正式挑战；本 Case 不声明绕过首次查询。
+- Then: 正式响应成功且产生战报；旧哨卫空值分支继续执行；Mongo 冷读的可用次数等于协议响应并体现懒重置后扣减一次。
+- Cleanup: 在跨进程测试锁内恢复竞技场全局开关与开放时间，并删除玩家、编队、PVP 缓存、竞技场排行及回放键。
+- 载体: `src/test/game/caravanguard/TestCaravanPvpLegacyCharacterization.java#testArenaLegacyNullGuardAndColdReload`
+
+## TC-PVP-LEGACY-STARCRAFT 星际争霸旧分发保持不变
+
+<!-- meta: { "id": "TC-PVP-LEGACY-STARCRAFT", "title": "星际争霸旧分发保持不变", "covers": ["DR-1.1", "TW-1.8"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanPvpLegacyCharacterization.java#testStarCraftLegacyBypassQueryAndColdReload", "testTypes": ["CHARACTERIZATION"], "entryPointIds": ["SC_BATTLE", "SC_BATTLE_MAIN_SCREEN", "SC_FIGHT_INFO", "SC_PLAYER_BATTLE_DETAIL"], "variantKeys": ["星际争霸_2"], "facetIds": ["QUERY", "MUTATE", "PERSIST", "SERIALIZE"], "bypassesPriorQuery": true, "invariantIds": ["INV-PVP-LEGACY-UNTOUCHED"] } -->
+
+- Given: 全新场景通过项目正式 fixture 创建跨 JVM 唯一的攻击方、防守方及真实备用防守玩家、活动期号与军团，并以现有 DAO 原语建立双方匹配、成员记录、101 防守编队及“XLS ID 可解析但主战实体缺失”的哨卫状态；备用成员保持存活，避免单成员全灭复活重置本次攻击状态。
+- When: 场景第一条业务协议就是 `SC_BATTLE`；战后才依次经 `SC_BATTLE_MAIN_SCREEN`、`SC_FIGHT_INFO` 观察并经 `SC_PLAYER_BATTLE_DETAIL` 回放。
+- Then: 战斗与回放协议成功；旧哨卫空值分支继续执行；根据正式响应 `fight.win` 锁定现有首存顺序：防守胜时 Mongo 冷读 `energy == defEnergy` 且 `1 <= energy < Arrange energy`，进攻胜时 Mongo 冷读 `energy == defEnergy == 0`，两支的 Mongo 首存均保持 `atked=0`；正式 Redis-first getter 重载的最终实体均为 `atked=1` 且 `energy == defEnergy`。
+- Cleanup: 在跨进程测试锁内恢复原 StarCraft 活动，删除玩家、军团、成员、编队、PVP 缓存、战斗信息及回放键。
+- 载体: `src/test/game/caravanguard/TestCaravanPvpLegacyCharacterization.java#testStarCraftLegacyBypassQueryAndColdReload`
+
+## TC-CARAVAN-PVP-FUNCTIONAL 车队快照缺失声明哨卫时失败关闭
+
+<!-- meta: { "id": "TC-CARAVAN-PVP-FUNCTIONAL", "title": "车队快照缺失声明哨卫时失败关闭", "covers": ["DR-1.1"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanPvpSnapshot.java#testCaravanSnapshotMissingDeclaredGuardFailsClosed", "testTypes": ["FUNCTIONAL"], "entryPointIds": ["PVPSimulationHelper#doSomeFights"], "variantKeys": ["CARAVAN_PVP"], "facetIds": ["VALIDATE", "MUTATE", "SERIALIZE"], "invariantIds": [] } -->
+
+- Given: 车队战斗快照声明了哨卫 UUID，但持久化快照缺少对应哨卫实体。
+- When: 通过车队正式战斗入口解析并执行快照。
+- Then: 失败关闭且不产生战斗结果、奖励或状态扣减。
+- Cleanup: 删除快照与测试车队数据。
+- 载体: `src/test/game/caravanguard/TestCaravanPvpSnapshot.java#testCaravanSnapshotMissingDeclaredGuardFailsClosed`
+
+## TC-CARAVAN-SNAPSHOT-IMMUTABLE 发车快照不受防守方实时养成变更污染
+
+<!-- meta: { "id": "TC-CARAVAN-SNAPSHOT-IMMUTABLE", "title": "发车快照不受防守方实时养成变更污染", "covers": ["BR-4", "AC-8", "DC-1.3", "DC-3.2", "DR-1.1", "TW-1.4"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanPvpSnapshot.java#testCaravanSnapshotRemainsImmutableAfterLiveUpgrade", "testTypes": ["FUNCTIONAL", "INTEGRATION"], "entryPointIds": ["CARAVAN_START_ESCORT", "CARAVAN_ROB_OPPONENT"], "variantKeys": ["CARAVAN_PVP"], "facetIds": ["INIT", "VALIDATE", "MUTATE", "PERSIST", "SERIALIZE"], "invariantIds": ["INV-CARAVAN-SNAPSHOT-IMMUTABLE"] } -->
+
+- Given: 防守方通过正式发车入口固化战机、装备、哨卫与属性快照，随后大幅修改 live 战机、装备与哨卫养成。
+- When: 攻击方通过正式抢夺入口执行 `CARAVAN_PVP`。
+- Then: 战斗输入严格等于发车时旧快照；Mongo 冷读防守方 Player/Guard/formation 不因离线推演被写回。
+- Cleanup: 删除车队、快照、战斗日志及双方玩家测试数据。
+- 载体: `src/test/game/caravanguard/TestCaravanPvpSnapshot.java#testCaravanSnapshotRemainsImmutableAfterLiveUpgrade`
+
+## TC-CARAVAN-ROB-RECOVERY 仅最新抢夺租约可完成战斗
+
+<!-- meta: { "id": "TC-CARAVAN-ROB-RECOVERY", "title": "仅最新抢夺租约可完成战斗", "covers": ["BR-6", "BR-7", "DC-3.1", "DC-4.2", "DR-1.2", "DR-1.4", "TW-1.5", "TW-1.7"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanRobStateMachine.java#testOnlyLatestLeaseTokenMayFinishBattle", "testTypes": ["RECOVERY", "CONCURRENCY"], "faultInjection": true, "entryPointIds": ["PlayerProcessImpl#loginPreBagSerialize:CaravanGuardHelper.recoverPendingOperations"], "facetIds": ["VALIDATE", "MUTATE", "PERSIST", "COMPENSATE"], "invariantIds": ["INV-ROB-RECOVERABLE", "INV-ROB-LEASE-FENCED", "INV-ROB-DAILY-QUOTA", "INV-PLAYER-LOCK-DEADLINE"] } -->
+
+- Given: 同一抢夺产生已过期旧租约与当前有效新租约。
+- When: 旧租约和新租约依次尝试完成战斗。
+- Then: 旧租约无权提交，新租约仅成功一次，资源与次数不重复变化。
+- Cleanup: 删除抢夺状态机与租约测试数据。
+- 载体: `src/test/game/caravanguard/TestCaravanRobStateMachine.java#testOnlyLatestLeaseTokenMayFinishBattle`
+
+## TC-CARAVAN-COMMAND-RECOVERY 淘汰命令序号不得再次执行
+
+<!-- meta: { "id": "TC-CARAVAN-COMMAND-RECOVERY", "title": "淘汰命令序号不得再次执行", "covers": ["BR-3", "DC-1.1", "DC-7.2", "DC-7.3", "TW-1.6"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanCommandIdempotency.java#testEvictedSequenceNeverExecutesAgain", "testTypes": ["RECOVERY", "IDEMPOTENCY"], "faultInjection": true, "entryPointIds": ["CARAVAN_UNLOCK_SLOT", "CARAVAN_REFRESH_QUALITY"], "facetIds": ["VALIDATE", "MUTATE", "PERSIST", "COMPENSATE"], "invariantIds": ["INV-REQUEST-WINDOW", "INV-COMMAND-COST-ATOMIC"] } -->
+
+- Given: 幂等窗口已记录并淘汰一个旧命令序号。
+- When: 故障恢复后重复投递该旧序号。
+- Then: 命令不再执行且业务状态保持一次性结果。
+- Cleanup: 删除命令幂等测试数据。
+- 载体: `src/test/game/caravanguard/TestCaravanCommandIdempotency.java#testEvictedSequenceNeverExecutesAgain`
+
+## TC-CARAVAN-CLAIM-RECOVERY 领奖等待战斗完成扣减
+
+<!-- meta: { "id": "TC-CARAVAN-CLAIM-RECOVERY", "title": "领奖等待战斗完成扣减", "covers": ["BR-8", "DC-4.4", "DR-1.4", "TW-1.5"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanClaimRecovery.java#testClaimWaitsForBattleDoneDeduction", "testTypes": ["RECOVERY", "CONCURRENCY"], "faultInjection": true, "entryPointIds": ["CARAVAN_GET_INFO", "CARAVAN_CLAIM_REWARD", "CARAVAN_GET_BATTLE_LOGS", "CARAVAN_GET_BATTLE_REPLAY"], "facetIds": ["QUERY", "VALIDATE", "MUTATE", "PERSIST", "COMPENSATE"], "invariantIds": ["INV-CLAIM-IDEMPOTENT"] } -->
+
+- Given: 抢夺战斗已开始但扣减事务尚未完成，同时发起车队领奖。
+- When: 注入延迟并恢复战斗完成流程。
+- Then: 领奖在扣减完成前不结算，恢复后只按最终货物状态结算一次。
+- Cleanup: 删除领奖与战斗事务测试数据。
+- 载体: `src/test/game/caravanguard/TestCaravanClaimRecovery.java#testClaimWaitsForBattleDoneDeduction`
+
+## TC-CARAVAN-DELETE-FENCE 过期删除栅栏恢复在线玩家
+
+<!-- meta: { "id": "TC-CARAVAN-DELETE-FENCE", "title": "过期删除栅栏恢复在线玩家", "covers": ["BR-9", "DC-5.2", "DR-1.5", "TW-1.3"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanDeleteFence.java#testExpiredDeletingFenceRestoresLivePlayer", "testTypes": ["RECOVERY"], "faultInjection": true, "entryPointIds": ["PlayerHelper#deletePlayer:CaravanGuardDeleteCoordinator.beforePlayerDelete", "CaravanGuardDeleteListener#onPlayerDelete"], "facetIds": ["PERSIST", "RESET", "COMPENSATE"], "invariantIds": ["INV-DELETE-FENCE"] } -->
+
+- Given: 在线玩家带有超过租约期限的删除中栅栏。
+- When: 恢复扫描器处理该记录。
+- Then: 玩家恢复为可服务状态且不会误删有效车队数据。
+- Cleanup: 删除栅栏测试数据。
+- 载体: `src/test/game/caravanguard/TestCaravanDeleteFence.java#testExpiredDeletingFenceRestoresLivePlayer`
+
+## TC-CARAVAN-MATCH-BOUNDED 匹配候选读取受预算约束
+
+<!-- meta: { "id": "TC-CARAVAN-MATCH-BOUNDED", "title": "匹配候选读取受预算约束", "covers": ["BR-5", "DC-2.2", "DC-2.4", "DR-1.3"], "priority": "P1", "carrier": "src/test/game/caravanguard/TestCaravanStartAndMatching.java#testCandidateReadNeverExceedsConfiguredBudget", "testTypes": ["FUNCTIONAL", "PERFORMANCE"], "faultInjection": true, "entryPointIds": ["CARAVAN_GET_OPPONENTS"], "facetIds": ["QUERY", "VALIDATE", "RESET"], "invariantIds": ["INV-MATCH-BOUNDED"] } -->
+
+- Given: 候选集合远大于单次配置读取预算，并包含失效候选。
+- When: 通过正式发车匹配流程读取候选。
+- Then: 读取数量不超过预算且失效候选不会导致无界重试。
+- Cleanup: 删除匹配候选测试集合。
+- 载体: `src/test/game/caravanguard/TestCaravanStartAndMatching.java#testCandidateReadNeverExceedsConfiguredBudget`
+
+## TC-CARAVAN-PROTOCOL-JOURNEY 个人协议主链经 Action 分发
+
+<!-- meta: { "id": "TC-CARAVAN-PROTOCOL-JOURNEY", "title": "个人协议主链经 Action 分发", "covers": ["AC-1", "AC-2", "AC-6", "AC-7", "AC-10", "DC-1", "DC-2", "DC-7", "DC-8", "DR-1", "DR-2", "TW-1"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney", "testTypes": ["FUNCTIONAL", "CHARACTERIZATION"], "entryPointIds": ["CARAVAN_GET_INFO", "CARAVAN_REFRESH_QUALITY", "CARAVAN_START_ESCORT", "CARAVAN_GET_OPPONENTS", "CARAVAN_CLAIM_REWARD", "CARAVAN_GET_BATTLE_LOGS", "CARAVAN_GET_BATTLE_REPLAY", "PlayerProcessImpl#loginPreBagSerialize:CaravanGuardHelper.recoverPendingOperations"], "variantKeys": ["CARAVAN_PVP"], "facetIds": ["INIT", "QUERY", "VALIDATE", "MUTATE", "PERSIST", "RESET", "SERIALIZE", "COMPENSATE"], "bypassesPriorQuery": false, "invariantIds": ["INV-REQUEST-WINDOW", "INV-CLAIM-IDEMPOTENT", "INV-MATCH-BOUNDED"] } -->
+
+- Given: 内存 DAO 与注入的 `CaravanGuardHelper` 绑定 `CaravanGuardAction`；槽 1 可刷新并发车。
+- When: 依次调用 `CARAVAN_GET_INFO`、`CARAVAN_REFRESH_QUALITY`、`CARAVAN_START_ESCORT`、`CARAVAN_GET_OPPONENTS`，拨到期后再 `CARAVAN_CLAIM_REWARD`，并观察战报/回放与登录非 Player 写恢复。
+- Then: 领奖 `result=1` 且 `slot.status=1`；对手回包含 `guild_train=null`；`reloadFresh("caravan_player")` 槽 IDLE，`reloadFresh("caravan_car")` 车 SETTLED。
+- Cleanup: 清理 Action/DAO ThreadLocal 与 PLAYER_LOCK。
+- 载体: `src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney`

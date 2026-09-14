@@ -1,0 +1,7 @@
+{
+  "command": ".\\gradlew compileTestJava --offline",
+  "exitCode": 0,
+  "executedAt": "2026-09-14T01:18:00Z",
+  "workingTreeDigest": "77f56ea8f7a0875a0d48e214be01bd19ebd9af88527765c08d2607a3a7365a77",
+  "details": "compileTestJava BUILD SUCCESSFUL in 2s; test --tests test.game.caravanguard.TestCaravanGuardProtocols BUILD SUCCESSFUL (7 tests, 0 failures); git checkpoint adaadcd mention login recover entryPointId"
+}
