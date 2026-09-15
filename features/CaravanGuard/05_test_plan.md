@@ -52,15 +52,15 @@
 - Cleanup: 删除抢夺状态机与租约测试数据。
 - 载体: `src/test/game/caravanguard/TestCaravanRobStateMachine.java#testOnlyLatestLeaseTokenMayFinishBattle`
 
-## TC-CARAVAN-COMMAND-RECOVERY 淘汰命令序号不得再次执行
+## TC-CARAVAN-REWARD-BOUNDARY 历史掠夺奖励不得跨协议补发
 
-<!-- meta: { "id": "TC-CARAVAN-COMMAND-RECOVERY", "title": "淘汰命令序号不得再次执行", "covers": ["BR-3", "DC-1.1", "DC-7.2", "DC-7.3", "TW-1.6"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanCommandIdempotency.java#testEvictedSequenceNeverExecutesAgain", "testTypes": ["RECOVERY", "IDEMPOTENCY"], "faultInjection": true, "entryPointIds": ["CARAVAN_UNLOCK_SLOT", "CARAVAN_REFRESH_QUALITY"], "facetIds": ["VALIDATE", "MUTATE", "PERSIST", "COMPENSATE"], "invariantIds": ["INV-REQUEST-WINDOW", "INV-COMMAND-COST-ATOMIC"] } -->
+<!-- meta: { "id": "TC-CARAVAN-REWARD-BOUNDARY", "title": "历史掠夺奖励不得跨协议补发", "covers": ["BR-7", "EX-9", "AC-12", "DC-4.3", "TW-1.9"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testUnrelatedProtocolsDoNotRecoverPendingRewards", "testTypes": ["RECOVERY", "FUNCTIONAL"], "faultInjection": true, "entryPointIds": ["CARAVAN_GET_INFO", "CARAVAN_GET_OPPONENTS", "CARAVAN_REFRESH_QUALITY"], "facetIds": ["QUERY", "MUTATE", "PERSIST", "COMPENSATE", "SERIALIZE"], "invariantIds": ["INV-COMMAND-COST-ATOMIC"] } -->
 
-- Given: 幂等窗口已记录并淘汰一个旧命令序号。
-- When: 故障恢复后重复投递该旧序号。
-- Then: 命令不再执行且业务状态保持一次性结果。
-- Cleanup: 删除命令幂等测试数据。
-- 载体: `src/test/game/caravanguard/TestCaravanCommandIdempotency.java#testEvictedSequenceNeverExecutesAgain`
+- Given: 构造一个已到 REWARD_PENDING、但原掠夺请求上下文已经丢失的历史 operation。
+- When: 玩家依次调用主界面、查询对手和刷新品质协议。
+- Then: 所有响应均不含历史奖励的 `collected_items`，也不增加玩家资源；内部恢复可将旧 operation 收口为 CANCELLED。
+- Cleanup: 删除历史 operation 与玩家测试数据。
+- 载体: `src/test/game/caravanguard/TestCaravanGuardProtocols.java#testUnrelatedProtocolsDoNotRecoverPendingRewards`
 
 ## TC-CARAVAN-CLAIM-RECOVERY 领奖等待战斗完成扣减
 
@@ -94,7 +94,7 @@
 
 ## TC-CARAVAN-PROTOCOL-JOURNEY 个人协议主链经 Action 分发
 
-<!-- meta: { "id": "TC-CARAVAN-PROTOCOL-JOURNEY", "title": "个人协议主链经 Action 分发", "covers": ["AC-1", "AC-2", "AC-6", "AC-7", "AC-10", "DC-1", "DC-2", "DC-7", "DC-8", "DR-1", "DR-2", "TW-1"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney", "testTypes": ["FUNCTIONAL", "CHARACTERIZATION"], "entryPointIds": ["CARAVAN_GET_INFO", "CARAVAN_REFRESH_QUALITY", "CARAVAN_START_ESCORT", "CARAVAN_GET_OPPONENTS", "CARAVAN_CLAIM_REWARD", "CARAVAN_GET_BATTLE_LOGS", "CARAVAN_GET_BATTLE_REPLAY", "PlayerProcessImpl#loginPreBagSerialize:CaravanGuardHelper.recoverPendingOperations"], "variantKeys": ["CARAVAN_PVP"], "facetIds": ["INIT", "QUERY", "VALIDATE", "MUTATE", "PERSIST", "RESET", "SERIALIZE", "COMPENSATE"], "bypassesPriorQuery": false, "invariantIds": ["INV-REQUEST-WINDOW", "INV-CLAIM-IDEMPOTENT", "INV-MATCH-BOUNDED"] } -->
+<!-- meta: { "id": "TC-CARAVAN-PROTOCOL-JOURNEY", "title": "个人协议主链经 Action 分发", "covers": ["AC-1", "AC-2", "AC-6", "AC-7", "AC-10", "DC-1", "DC-2", "DC-7", "DC-8", "DR-1", "DR-2", "TW-1"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney", "testTypes": ["FUNCTIONAL", "CHARACTERIZATION"], "entryPointIds": ["CARAVAN_GET_INFO", "CARAVAN_REFRESH_QUALITY", "CARAVAN_START_ESCORT", "CARAVAN_GET_OPPONENTS", "CARAVAN_CLAIM_REWARD", "CARAVAN_GET_BATTLE_LOGS", "CARAVAN_GET_BATTLE_REPLAY", "PlayerProcessImpl#loginPreBagSerialize:CaravanGuardHelper.recoverPendingOperations"], "variantKeys": ["CARAVAN_PVP"], "facetIds": ["INIT", "QUERY", "VALIDATE", "MUTATE", "PERSIST", "RESET", "SERIALIZE", "COMPENSATE"], "bypassesPriorQuery": false, "invariantIds": ["INV-CLAIM-IDEMPOTENT", "INV-MATCH-BOUNDED"] } -->
 
 - Given: 内存 DAO 与注入的 `CaravanGuardHelper` 绑定 `CaravanGuardAction`；槽 1 可刷新并发车。
 - When: 依次调用 `CARAVAN_GET_INFO`、`CARAVAN_REFRESH_QUALITY`、`CARAVAN_START_ESCORT`、`CARAVAN_GET_OPPONENTS`，拨到期后再 `CARAVAN_CLAIM_REWARD`，并观察战报/回放与登录非 Player 写恢复。

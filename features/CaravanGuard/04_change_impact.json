@@ -130,12 +130,6 @@
       "operation": "WRITE",
       "persisted": true,
       "persistenceTarget": "Mongo caravan_rob_quota"
-    },
-    {
-      "stateKey": "CaravanPlayerModel.requestWindow",
-      "operation": "WRITE",
-      "persisted": true,
-      "persistenceTarget": "Mongo caravan_player + Redis"
     }
   ],
   "behaviorVariants": [

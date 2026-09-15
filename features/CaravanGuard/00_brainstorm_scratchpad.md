@@ -42,3 +42,11 @@
 - Feature: `CaravanGuard`
 - ownerId: `SUPERPOWERS_ANTIGRAVITY_CaravanGuard_20260911_01`（agent=CURSOR）
 - tier: T3
+## 2026-09-15 简化改造共识
+
+- 用户确认：CaravanGuard 采用“正常请求与常规并发正确，极端基础设施故障不自动恢复”的复杂度边界。
+- 保留：统一玩家锁、车级互斥、车锁内二次校验、`CaravanCarModel.rev` Mongo CAS、失败日志和人工补偿能力。
+- 删除方向：历史奖励补发、登录/GET_INFO 扫描攻击方 operation、Player Receipt、durability reconciler、PendingCaravanCommand、quota/lease/heartbeat 等极端故障恢复机制。
+- `CaravanPlayerModel.rev`：目标架构中删除；前提是删除异步写者，所有玩家押镖模型修改均位于统一玩家锁内。
+- `CaravanCarModel.rev`：保留；运输实体存在多攻击者、车主领奖、到期与删号等跨玩家并发写入。
+- 详细拆分与验证要求见 `08_simplification_plan.md`。

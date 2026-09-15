@@ -15,21 +15,22 @@
 |---|---|---|---|
 | 功能解锁枚举 | `FunctionIndex.java` | 修改（纯增量） | 锁定新增 `CARAVAN_GUARD(62, "CARAVAN_GUARD", "1.7.850", "2026.1.160")`，与 `function_unlock.xlsx` id=62 严格对齐 |
 | 命令字常量 | `PlayerOptionParam.java` | 修改（纯增量） | 新增 `CARAVAN_*` 系列操作命令字（主界面、发车、刷品质、解锁槽位、匹配、掠夺、领奖、战报、回放等） |
-| 业务错误码 | `AirParam.java` | 修改（纯增量） | 新增 20920~20928 段错误码，次数不足统一复用已有的 `ERROR_CODE_4001_当日次数超限`，功能未开复用 `ERROR_CODE_30001_功能未开启`，背包满统一复用现网真实的 `ERROR_CODE_9001_背包已满` (9001) |
+| 业务错误码 | `AirParam.java` | 修改（纯增量） | 新增 20920~20927 段错误码，次数不足统一复用已有的 `ERROR_CODE_4001_当日次数超限`，功能未开复用 `ERROR_CODE_30001_功能未开启`，背包满统一复用现网真实的 `ERROR_CODE_9001_背包已满` (9001) |
 | PVP 阵容常数 | `DevelopFormationConst.java` | 修改（纯增量） | `PVPType` 枚举新增 `CARAVAN_PVP(6, 1, true, false, "商队护送")`（五参构造，防守方禁止使用当前实时编队） |
 | 锁枚举定义 | `RedisLockEnum.java` | 修改（纯增量） | 新增 `CARAVAN_CAR_LOCK`、`CARAVAN_PLAYER_COMMIT_LOCK`、`CARAVAN_GUILD_OCCUPY`、`CARAVAN_BUCKET_REBUILD_LOCK`；四把锁 `lockTime` 均为 **5000ms**（与 `TimeUnit.SECONDS.toMillis` 写入的现网枚举同一单位）。战斗计算不依赖固定租期锁覆盖 |
 | 玩家协议锁适配 | `PlayerProcessImpl.java`、`PlayerIDLockHelper.java`、`PlayerLockContext.java` | 修改/新建（旧行为不变） | 同一个 `PLAYER_LOCK:{playerId}`：Caravan 短协议租期 30 秒、`CARAVAN_ROB_OPPONENT` 90 秒、所有旧协议仍 8 秒；把 lockUUID/取得时刻放入 ThreadLocal，Player Redis 关键提交用 Lua 校验锁 token 后原子写整档 |
 | Redis Key 枚举 | `RedisKeyEnum.java` | 修改（纯增量） | 新增下表 7 个数据键；**重建锁不进 RedisKeyEnum**，只进 `RedisLockEnum.CARAVAN_BUCKET_REBUILD_LOCK`。所有 key 仅通过枚举生成 |
 | Mongo 集合定义 | `MongoDBUtils.MongoEntryType` | 修改（纯增量） | 登记 `CARAVAN_PLAYER`、`CARAVAN_CAR`、`CARAVAN_BATTLE_LOG`（同时作为掠夺操作日志）、`CARAVAN_ROB_QUOTA`、`CARAVAN_GUILD_OCCUPANCY`；终态操作日志才设置 TTL |
 | TA 操作类型 | `TAOperationType.java` | 修改（纯增量） | 现网 `GET_AB_CHANGE_NAME_REWARD` 已占用 **294**，禁止复用。商队登记 `295=CARAVAN_REFRESH_COST`, `296=CARAVAN_UNLOCK_SLOT_COST`, `297=CARAVAN_ROB_REWARD`, `298=CARAVAN_CLAIM_REWARD` |
-| 协议 Action | `CaravanGuardAction.java` | 新建 | 协议分发入口，命令权限校验与参数反序列化 |
-| 业务 Helper | `CaravanGuardHelper.java` | 新建 | 槽位状态机、可重放玩家命令、车级掠夺预占、战斗编排、离线快照、奖励回执提交、补偿及删号屏障 |
+| 协议 Action | `CaravanGuardAction.java` | 新建 | 协议分发入口，命令权限校验与参数反序列化，直接委托 `CaravanGuardHelper.production()` 单例门面，无单测后门侵入 |
+| 业务 Helper | `CaravanGuardHelper.java` | 新建 | 槽位状态机、内部在途命令恢复、车级掠夺预占、战斗编排、离线快照、奖励回执提交及删号屏障 |
 | 匹配与分桶 | `CaravanBucketPoolHelper.java` | 新建 | ZSet 随机起始 rank 有界采样、配置化借调、桶级分页重建、脏索引补样和空桶哨兵 |
-| 玩家数据持久化 | `CaravanPlayerDao.java` | 新建 | 继承 `AbsSinglePlayerModelMongoDao`；另提供功能私有 `saveCritical`：先检查 Mongo 真源写入结果，再刷新 Redis，Redis 失败立即删缓存；不得用基类恒返回 true 的 `savePlayerModel(..., true)` 判断关键提交成功 |
+| 通用 Mongo 门面 | `CommonMongoOperations.java`、`DefaultCommonMongoOperations.java` | 新建（公共沉淀） | 位于 `com.joyfort.minigame.utils`；提供原子 CAS `updateFirst`、防重 `tryInsert`、条件与主键查询、索引维护等轻量 Mongo 操作，供全服业务公共复用；生产委托 `MongoTemplate`，单测支持轻量内存 Fake 注入 |
+| 玩家数据持久化 | `CaravanPlayerDao.java` | 新建 | 继承 `AbsSinglePlayerModelMongoDao`，注入 `CommonMongoOperations`；另提供功能私有 `saveCritical`：先检查 Mongo 真源写入结果，再刷新 Redis，Redis 失败立即删缓存；不得用基类恒返回 true 的 `savePlayerModel(..., true)` 判断关键提交成功 |
 | Player 回执载体 | `AirData.java`、`CaravanReceiptData.java`、`PlayerMapper.java`、`PlayerMapperImpl.java`、`CaravanPlayerDurabilityReconciler.java` | 修改/新建 | `updateCaravanCritical` 只负责在有效 PLAYER_LOCK 下原子提交 Redis-primary 资源+Receipt；长请求不直写 MySQL。请求释放锁后，reconciler 重新取得 fresh PLAYER_LOCK、重读当时最新 Redis 整档并走既有强制落库路径，确认 Receipt 后收口 |
-| 镖车实体持久化 | `CaravanCarDao.java` | 新建 | 镖车真源、revision CAS、掠夺预占、已应用 operationId 集合和缓存失效；关键更新返回真实成功/失败 |
-| 战报/操作日志 | `CaravanBattleLogDao.java` | 新建 | `caravan_battle_log` 同时承载掠夺操作状态机（PREPARED/BATTLE_DONE/CAR_APPLIED/REWARD_DELIVERED/CLOSED/CANCELLED），所有迁移按 operationId + expectedState CAS |
-| 每日掠夺名额 | `CaravanRobQuota.java`、`CaravanRobQuotaDao.java` | 新建 | Mongo `_id=playerId:serverDay` 原子预占/提交/释放 operationId，阻止 8 秒玩家锁过期或多节点重入击穿每日上限 |
+| 镖车实体持久化 | `CaravanCarDao.java` | 新建 | 注入 `CommonMongoOperations`；镖车真源、revision CAS、掠夺预占、已应用 operationId 集合和缓存失效；关键更新返回真实成功/失败 |
+| 战报/操作日志 | `CaravanBattleLogDao.java` | 新建 | 注入 `CommonMongoOperations`；`caravan_battle_log` 同时承载掠夺操作状态机（PREPARED/BATTLE_DONE/CAR_APPLIED/REWARD_DELIVERED/CLOSED/CANCELLED），所有迁移按 operationId + expectedState CAS |
+| 每日掠夺名额 | `CaravanRobQuota.java`、`CaravanRobQuotaDao.java` | 新建 | 注入 `CommonMongoOperations`；Mongo `_id=playerId:serverDay` 原子预占/提交/释放 operationId，阻止 8 秒玩家锁过期或多节点重入击穿每日上限 |
 | 删号前置屏障/后置清理 | `PlayerHelper.java`、`CaravanGuardDeleteCoordinator.java`、`CaravanGuardDeleteListener.java` | 修改/新建 | `PlayerHelper.deletePlayer` 首个副作用前写 DELETING 栅栏；确认 Player MySQL 已删除后才清 Caravan 并转 DELETED。删除失败且 Player 仍存在时撤销栅栏，后置事件只做幂等兜底 |
 | 既有 PVP 引擎 | `PVPFightHelper.java` | 修改（微小增量适配） | `initPvpFightInfo` 与 `initPVPAtkUnits` 显式增加 `int pvpType` 入参（直接由 `calOnePVPFight` 传入）；在 `isGuard` 分支中，**仅当** `pvpType == CARAVAN_PVP` 时才走快照缓存优先与 fail-closed；非商队老玩法 100% 保持既有的 `GuardHelper.getGuard(player, mainGuardUUID)`，零改动零回归 |
 | 既有发奖/扣耗 | `ItemHelper` | 复用（零改动） | `ItemHelper.addReward/cost` 与 `CaravanReceiptData` 在同一最新 Player 实例内变更，随后仅一次 `updateCaravanCritical`；异常保持 pending，重试先读 Redis 最新态并单独对账 MySQL Receipt，绝不以滞后 MySQL 整档作为资源基线 |
@@ -70,12 +71,11 @@
   - 字段定义：
     - `playerId` (String, 主键；`@Id` → Mongo `_id`，Redis JSON 键 `pid`)
     - `todayEscortCount` (int, 今日已发车次数)
-    - `todayRobCount` (int, 今日已掠夺次数展示缓存；安全校验以 `CaravanRobQuota` 当日 reserved+committed 原子名额为准，对外次数取 committed，补偿时回填缓存)
+    - `todayRobCount` (int, 今日已掠夺次数展示缓存；安全校验以 `CaravanRobQuota` 当日 reserved+committed 原子名额为准，对外次数取 committed，内部对账时回填缓存)
     - `lastDailyResetDate` (int, 上次跨天自然日 `DateUtil.getIntDay()`)
     - `unlockedSlots` (int, 已解锁槽位数量，初始为 1)
     - `revision` (long, Mongo 乐观锁版本；每次 saveCritical 以 `_id + expected rev` CAS 并递增)
-    - `pendingCommand` (`PendingCaravanCommand`, 可空)：刷新品质、解锁槽位、发车三类跨 Player/模块写操作的单一在途命令；含 `operationId`、`requestScopeHash`、`type`、`slotId`、冻结的消耗与结果、`createdAt`。不保存原始 token；玩家锁保证同一时间最多一条，任何写入口先恢复它。
-    - `requestWindow` (`CaravanRequestWindow`)：含 `sessionScopeHash=SHA-256(playerId|loginToken)`、int `highestAcceptedSeq` 与最多 64 条 `recentCommandResults<requestSeq, CommandResult>`。所有写协议要求 `request_id`（UUID）和当前会话从 1 开始单调递增且不超过 `Integer.MAX_VALUE` 的 `request_seq`；`requestScopeHash=SHA-256(sessionScopeHash|requestId|requestSeq|command)`。窗口内重复序号必须校验 hash 后重放；小于 `highestAcceptedSeq-63` 且已淘汰的序号返回 20928，**永不按新请求执行**。序号耗尽要求重新登录；新 token 只在旧 pending 已恢复后重建窗口，不持久化原始 token。
+    - `pendingCommand` (`PendingCaravanCommand`, 可空)：刷新品质、解锁槽位、发车三类跨 Player/模块写操作的单一在途命令；含服务端 `operationId`、`type`、`slotId`、冻结的消耗与结果、`createdAt`。玩家锁保证同一时间最多一条，任何写入口先恢复它。它仅用于服务器内部故障收口，不提供客户端请求重放。
     - `slots` (Map<Integer, SlotEntry>, 槽位明细)：
       - `slotId` (1, 2, 3...)
       - `status` (LOCKED=0, IDLE=1, RUNNING=2, FINISHED=3)
@@ -95,7 +95,6 @@
     | `lastDailyResetDate` | `ldr` | int |
     | `unlockedSlots` | `us` | int |
     | `slots` | `sls` | Map&lt;Integer, CaravanSlot&gt;（键仍为槽位号整型字符串） |
-    | `requestWindow` | `rw` | CaravanRequestWindow |
     | `pendingCommand` | `pc` | PendingCaravanCommand，可空 |
     | `targetOpponentCarIds` | `toc` | List&lt;String&gt; |
     | `opponentsGenerateTime` | `ogt` | int |
@@ -108,24 +107,10 @@
     | `previewQuality` | `pqy` | int |
     | `guaranteeCount` | `gc` | int |
     | `lastAppliedOperationId` | `lao` | String |
-  - **`CaravanRequestWindow`**：
-    | Java 名 | JSON 键 | 类型 |
-    |---|---|---|
-    | `sessionScopeHash` | `ssh` | String |
-    | `highestAcceptedSeq` | `has` | int |
-    | `recentCommandResults` | `rcr` | Map&lt;Integer, CaravanCommandResult&gt; |
-  - **`CaravanCommandResult`**：
-    | Java 名 | JSON 键 | 类型 |
-    |---|---|---|
-    | `requestSeq` | `rsq` | int |
-    | `requestScopeHash` | `rsh` | String |
-    | `operationId` | `opid` | String，可空 |
-    | `settled` | `stl` | boolean |
   - **`PendingCaravanCommand`**：
     | Java 名 | JSON 键 | 类型 |
     |---|---|---|
     | `operationId` | `opid` | String |
-    | `requestScopeHash` | `rsh` | String |
     | `type` | `tp` | String；`REFRESH`/`UNLOCK`/`START_ESCORT` 字面量不变 |
     | `slotId` | `sid` | int |
     | `frozenCost` | `fc` | List&lt;BaseResInfo&gt;（元素键沿用现网 BaseResInfo） |
@@ -141,7 +126,7 @@
     | `CaravanReceipt.type` | `tp` | String；`COST`/`REWARD`/`CLAIM` 等字面量不变 |
     | `CaravanReceipt.payloadDigest` | `pdig` | String |
     | `CaravanReceipt.committedAt` | `cmat` | int，秒；不用 `cmt`（`cmt` 专指 quota 的 `committedOperationIds`） |
-  - **关键保存铁律**：`CaravanPlayerDao.saveCritical` 不调用基类恒 true 包装，而用 MongoTemplate 以 `_id + expected rev` 条件更新并 `$inc rev`，检查 `modifiedCount==1`。匹配 0、返回 false 或异常一律视为“不确定/冲突提交”，立即删除 `caravan:player:{playerId}` 旧缓存并设置本请求 `criticalRecoveryRequired`，禁止基于旧缓存创建新 pending 或覆盖全模型；在新玩家锁请求中直接读 Mongo，以 `opid`/`rsh`/`lao`/`rev`（Java：`operationId`/`requestScopeHash`/`lastAppliedOperationId`/`revision`）判定已写、未写或已应用。Mongo 明确成功后才刷新 Redis；Redis 失败仍删缓存。普通非关键展示缓存才可使用基类节流保存。
+  - **关键保存铁律**：`CaravanPlayerDao.saveCritical` 不调用基类恒 true 包装，而用 `CommonMongoOperations` 以 `_id + expected rev` 条件更新并 `$inc rev`，检查 `modifiedCount==1`。匹配 0、返回 false 或异常一律视为“不确定/冲突提交”，立即删除 `caravan:player:{playerId}` 旧缓存并设置本请求 `criticalRecoveryRequired`，禁止基于旧缓存创建新 pending 或覆盖全模型；在新玩家锁请求中直接读 Mongo，以 `opid`/`lao`/`rev`（Java：`operationId`/`lastAppliedOperationId`/`revision`）判定已写、未写或已应用。Mongo 明确成功后才刷新 Redis；Redis 失败仍删缓存。普通非关键展示缓存才可使用基类节流保存。
   - **Player 同载体回执与 Redis-primary 提交**：`AirData.caravanReceiptData` (JSON `crd`) 为 `CaravanReceiptData`；其 `receipts` (JSON `rms`) 为 `Map<String, CaravanReceipt>`，Map 键为 `operationId` 原值，value 只存 `opid/tp/pdig/cmat`。恢复时先用项目既有 Redis-first 路径取得最新 Player；持有外层 PLAYER_LOCK 后再获取 `CARAVAN_PLAYER_COMMIT_LOCK` 并确认无删号墓碑，深拷贝为 `candidatePlayer`，只在候选上执行 `ItemHelper.addReward/cost` 与写 Receipt。`PlayerMapper.updateCaravanCritical` 只做 DC-3.1 的 lock-token Lua：原子 SET/HSET 完整候选值并读回 Receipt，不在当前长请求直接写 MySQL。Redis 确认后也**不回填入口旧 Player 对象**；响应与 TA 从 candidate 构造，随后丢弃它，避免锁过期后旧内存对象被通用路径保存。operation 保持 REWARD_DELIVERED 或命令保持 pending，尚不得进入可清理终态。
   - **耐久化收口**：`PlayerProcessImpl#doHttpRequest` 在 finally 释放当前 PLAYER_LOCK 后，提交 `CaravanPlayerDurabilityReconciler(playerId, operationId)`。任务重新取得同一 `PLAYER_LOCK:{playerId}`（30 秒 fresh lease）和 commit lock，重新读取**任务执行时最新的 Redis Player 整档**，确认目标 Receipt/payloadDigest 后调用既有强制 MySQL 落库路径；绝不携带或写入原长请求的 candidate 快照。MySQL 核对同一 Receipt 成功后，才把 reward operation 置 CLOSED，或把命令结果应用到 CaravanPlayerModel 并清 pending。失败只重试任务；Redis Receipt 消失而 MySQL 也无 Receipt 时，operation/pending 仍在，可按最新可用 Player 基线重新应用。
   - Redis 写失败或读回不一致时，丢弃 candidatePlayer、不调度耐久化、不推进 operation；重试从 Redis 最新态恢复。Redis 已写但任务未完成时，Receipt 阻止重复变更资源；非终态日志/命令与 Receipt 均不得修剪。MySQL 只用于 Receipt 对账或在 Redis 整档确实不存在时按项目既有灾备语义回落，严禁用滞后 MySQL 整档覆盖仍存在的 Redis 最新态。
@@ -256,12 +241,9 @@
       1. TTL 索引：`ea`（Java `expireAt`）使用 `Date` + `expireAfterSeconds:0`。仅 `CLOSED/CANCELLED` 设置为终态时间后 30 天；所有非终态均为 null，任何可恢复操作都不会被 TTL 删除。
       2. 复合查询索引：`{ow: 1, bt: -1}`（车主查看防守战报；Java `ownerId`/`battleTime`）；
       3. 恢复/审计索引：`{atk:1, sd:1, sst:1}`（Java `attackerId`/`serverDay`/`settlementStatus`）；用于恢复与 quota 对账，限额准入真源见 DC-1.6。
-      4. 车预占索引：`{cid:1, sst:1}`；Mongo `_id`（`logId`）主键天然唯一。
-      5. 请求幂等唯一索引：`{rsh:1}` + unique；重复插入转为读取并恢复既有 operation。
+      4. 车预占索引：`{cid:1, sst:1}`；Mongo `_id`（`logId`）主键天然唯一。初始化时主动删除旧版 `request_scope_hash_uq` 索引，避免无 `rsh` 字段的新日志触发唯一空值冲突。
     - 字段：
       - `logId` / `operationId` (String, 同一个服务端生成主键)
-      - `clientRequestId` (String, 请求 `request_id`，与当前登录 token 共同形成请求幂等域)
-      - `requestScopeHash` (String, 上述 SHA-256 幂等域键，不保存原始 token；同一请求稳定、跨登录 token 隔离)
       - `carId` (String)
       - `ownerId` (String)
       - `attackerId` (String)
@@ -273,8 +255,7 @@
       - `expectedCarRevision` (long, 预占时的车版本)
       - `leaseToken` / `leaseUntil` / `ownerNodeId` (String/Date/String, 战斗期 operation 租约与 fencing；每次续租递增/替换 token)
       - `expireAt` (Date, 仅 CLOSED/CANCELLED 有值)
-      - `deductRewards` (List<BaseResInfo>, **战利品强类型资源列表**，供发奖与补偿直接消费，类型安全)
-      - `collectedItems` (JSONObject, 标准 `{item_pieces:[], items:[]}` 格式，由 `PlayerHelper.getAirItem(player, deductRewards)` 生成，供对外协议展示)
+      - `deductRewards` (List<BaseResInfo>, **战利品强类型资源列表**，供原掠夺请求发奖与战报展示，类型安全)
       - `fightId` (String, 关联回放ID)
       - `fightDetailDigest` (String, 回放帧摘要；完整 `fight_detail` 只在 Redis `CARAVAN_REPLAY`，本字段随 operation CAS 落 Mongo 供对账)
     - **JSON 存储键**：
@@ -282,8 +263,6 @@
       |---|---|---|
       | `logId` | `lid` | String；独立集合 `caravan_battle_log` 上 `@Id` → `_id`；必须等于 `operationId`；嵌入 `bls` 时仍用键 `lid`，不得抢父文档 `_id` |
       | `operationId` | `opid` | String；与 `lid` 同值；**不是**第二主键 |
-      | `clientRequestId` | `crid` | String |
-      | `requestScopeHash` | `rsh` | String |
       | `carId` | `cid` | String |
       | `ownerId` | `ow` | String |
       | `attackerId` | `atk` | String |
@@ -298,7 +277,6 @@
       | `ownerNodeId` | `nid` | String |
       | `expireAt` | `ea` | Date |
       | `deductRewards` | `drw` | List&lt;BaseResInfo&gt; |
-      | `collectedItems` | `ci` | JSONObject |
       | `fightId` | `fid` | String |
       | `fightDetailDigest` | `fdd` | String |
   - 所有状态迁移必须使用 Mongo 条件更新 `_id`（或 `lid`）+ `sst` 期望值（Java：`operationId + expected settlementStatus`）；匹配 0 条时重新读取并恢复，禁止盲写覆盖。
@@ -568,31 +546,30 @@
     - `rob_lease_heartbeat_seconds` (int, PREPARED operation 续租周期，默认 5，合法范围 2~15，且必须小于 `rob_battle_timeout_seconds / 3`)
     - `rob_recovery_grace_seconds` (int, 租约过期后的恢复宽限，默认 15，合法范围 5~60，且不得小于两倍心跳周期)
     - `refresh_guarantee_count` (int, 品质保底次数，默认 10，合法范围 1~100)
-    - `refresh_cost` (List<BaseResInfo>, 单次刷新消耗；逐项校验 type/count 与配置引用存在)
+    - `refresh_cost` (List<BaseResInfo>, 单次刷新消耗；Excel 列 `refresh_cost#[]` 按标准策划格式配置 `[{"type":1,"uid":15,"num":20}]`，由 `DropHelper.dropBaseResInfo` 转换为 `BaseResInfo`；逐项校验 type/uid/num 与 item_def 引用合法存在)
     - *校验规则*：配置加载时若超出合法范围，抛出异常拒绝启动。
   - **严格对齐 01 需求契约的保底 55% 计算**：
     - 单次理论扣除：`deductCount = (int) Math.floor(originalCount * (rob_loss_ratio_base / 10000.0));`（默认按 15% 扣除）；
     - 保底保留底线：`minReserveCount = (int) Math.ceil(originalCount * (escort_reserve_ratio / 10000.0));`（默认精准保底 55% 物资不可扣除）；
     - 实际扣减量：`actualDeduct = Math.max(0, Math.min(deductCount, remainCount - minReserveCount));`。
 
-- **DC-4.2 可重放掠夺状态机与次数真源 (BR-6, BR-7, AC-3, AC-4)**：
-  1. 所有掠夺请求使用专用消息并要求非空 `request_id` 与递增 `request_seq`；先按 DC-1.1 校验会话窗口，再以 requestScopeHash 唯一查询 operation。相同请求先返回/恢复既有 operation，淘汰窗口之外返回 20928，绝不新建第二场。
+- **DC-4.2 掠夺状态机与次数真源 (BR-6, BR-7, AC-3, AC-4)**：
+  1. 掠夺请求只接收业务参数 `car_id`。每次通过前置校验的请求由服务端生成新的 `operationId`；客户端重复发送视为新请求，不按旧请求标识查询或重放历史 operation。
   2. 在实际开战前完成容量预检：按目标车当前可扣的最大 `deductRewards` 检查所有占格资源。满包返回 9001，不创建 operation、不开始战斗、不占名额。预检只优化正常路径；战后提交仍重新检查容量，不能假设 8 秒玩家锁覆盖整场战斗。
   3. 使用 DC-1.6 的 quota 文档做每日名额原子准入；`reserved+committed` 达到 `daily_max_rob_count` 即拒绝。`todayRobCount` 只是 committed 展示缓存，不能作为防刷唯一依据。
   4. 车短锁内做完整复验：白名单、`targetType==PERSONAL`、RUNNING、未到期、未满成功次数、非本人、双方当前军团不同、双方无删号墓碑。依次插入 PREPARED operation、原子 reserve quota、以 `revision` CAS 写入 `activeRobOperationId`；任一步失败均不进入战斗，已 reserve 但未绑定车的 operation 必须 CANCELLED 后 release quota。恢复器对“operation 已存在、quota/车绑定缺一段”的中间态执行同样补齐或取消逻辑。
   5. 释放车锁后立即把攻击方当前阵容复制为只读战斗输入，再使用双方不可变输入推演，期间按 DC-3.1 续租；达到 `rob_battle_timeout_seconds` 必须中止并由持有最新 `leaseToken` 的线程取消。成功得到结果后以 `operationId + 最新 leaseToken + PREPARED` CAS 到 `BATTLE_DONE`，同时一次固化 `isWin/deductRewards/fightId/fightDetailDigest/battleTime/serverDay`，再幂等 `commit` quota。只有此迁移成功才算一次实际挑战并消耗次数；失败则重新读取 operation，禁止覆盖 CANCELLED。
   6. 重新获取车短锁并恢复：战败只清预占并把 operation 置 CLOSED；战胜则以 `revision + activeRobOperationId` CAS 扣减 `remainRewards`、增加 `robbedCount`、追加 `appliedRobOperationIds`、清预占。车写成功而 operation 尚未推进时，恢复逻辑看到 applied 集合后只推进 `BATTLE_DONE -> CAR_APPLIED`，不会二次扣车。满 N 次立即出池。
-  7. 胜利 operation 进入 REWARD_PENDING。若仍在 `playerMutationDeadline` 内，`deliverRobReward` 再次检查墓碑、Player 存在性和容量，把奖励+Receipt 原子写 Redis-primary 后只推进到 `REWARD_DELIVERED`；超过截止/容量不足/提交不确定分别保持 REWARD_PENDING 并返回 20927/9001/可重试错误。reconciler 以 fresh lock 将最新 Redis 整档耐久化并确认 Receipt 后才 CAS 到 CLOSED。相同请求看到 Receipt 不再发奖，只恢复耐久化/收口。
-  8. `CARAVAN_GET_INFO`、战报查询和相同 `request_id/request_seq` 重试扫描当前玩家非终态 operation 并恢复；这些 Caravan 命令使用 DC-3.1 的 30/90 秒玩家锁。登录前置切面只允许恢复不写 Player 的 operation/车/quota 状态并标记“有待补偿”，不得在普通 8 秒登录锁内加奖；实际 Player 补发延后到第一个 Caravan 命令。任何从 BATTLE_DONE 起的记录最终满足：挑战次数恰好 1；胜利时车扣减恰好 1且奖励回执恰好 1；失败时车与奖励均不变。
+  7. 胜利 operation 进入 REWARD_PENDING。只有原掠夺请求仍持有攻击方上下文且在 `playerMutationDeadline` 内时，`deliverRobReward` 才检查墓碑、Player 存在性和容量，把奖励+Receipt 原子写 Redis-primary 后推进到 `REWARD_DELIVERED`；reconciler 以 fresh lock 将最新 Redis 整档耐久化并确认 Receipt 后 CAS 到 CLOSED。
+  8. 登录或内部恢复只收口 quota、车扣减与 operation，不写攻击方 Player。恢复到 REWARD_PENDING 但已失去原掠夺请求上下文时直接转 CANCELLED，奖励作废；`CARAVAN_GET_INFO`、`CARAVAN_GET_OPPONENTS`、战报、刷新品质等协议均不得补发或返回该历史奖励。任何从 BATTLE_DONE 起的记录最终满足：挑战次数恰好 1、车扣减至多 1；仅原掠夺请求成功发奖时奖励回执恰好 1。
 
-- **DC-4.3 补偿资源同步规范 (proto-rules §3.5/§5)**：
-  - 请求协议触发补偿并实际新增资源时，响应追加 `collected_items`，形态固定为 `{item_pieces:[...], items:[type,count,...], ...typed lists}`，使用同一个 `AirCommonRewardsMessage` 聚合本次恢复的多笔奖励；不得把该对象放进顶层 `items`。
-  - 无补偿或因背包满仍保持 REWARD_PENDING 时省略 `collected_items`；后者返回 9001，operation 与次数保持不变，清理背包后可继续恢复。
-  - 登录阶段不直接发 Caravan 补偿，只记录 pending 提示；因此不改登录全量背包协议。补偿由 Caravan 协议触发，成功时仅在该响应追加标准 `collected_items`，不下发错误形态的 `items:Object`。
+- **DC-4.3 掠夺奖励协议边界 (proto-rules §3.5/§5)**：
+  - `collected_items` 只允许出现在本次成功的 `CARAVAN_ROB_OPPONENT` 响应或车主主动领取响应中；查询、匹配、刷新、发车和战报协议不得携带历史奖励差量。
+  - 不实现历史掠夺奖励聚合、跨协议补发或登录补发。失去原掠夺请求上下文的 REWARD_PENDING 由内部恢复转 CANCELLED。
 
 - **DC-4.4 领奖 operation 与 Player 同载体回执 (BR-8, AC-6)**：
   - 领奖 operationId 固定为 `CLAIM:{carId}`。在车主玩家锁→车短锁下校验 `targetType==PERSONAL`、`ownerId`、槽位 `carId/slotId` 双向绑定及容量。若车有 `activeRobOperationId`：PREPARED 且租约有效则返回 20922；过期则先按 fencing 取消；BATTLE_DONE 及后续必须先把扣车状态恢复到 CAR_APPLIED/清预占。只有 `activeRobOperationId` 为空后，才允许把已到期 RUNNING 持久化为 FINISHED，杜绝先领取全奖再落后应用扣车。
-  - 以 `revision` CAS 写 `FINISHED -> CLAIMING` 和 `claimOperationId`；随后释放车锁，在 Redis-first 最新 Player 内一次变更奖励与同 operationId Receipt，并调用 `updateCaravanCritical`。不确定提交时保持 CLAIMING，重试按 DC-1.1 读取最新态并对账回执。
+  - 以 `revision` CAS 写 `FINISHED -> CLAIMING` 和 `claimOperationId`；随后释放车锁，在 Redis-first 最新 Player 内一次变更奖励与同 operationId Receipt，并调用 `updateCaravanCritical`。不确定提交时保持 CLAIMING，后续按固定 `CLAIM:{carId}` 读取最新态并对账回执。
   - Redis Receipt 存在但 MySQL 尚未确认时，车保持 CLAIMING。reconciler fresh-lock 刷入最新 Redis 整档并确认 Receipt 后，才在车短锁内 CAS 设置 `appliedClaimOperationId`、SETTLED并清 claimOperationId，再用 `CaravanPlayerDao.saveCritical` 复位槽位 IDLE。任一步失败由 GET_INFO/领奖重试自愈；固定 CLAIM operationId 保证不重发。
   - 同一车只有固定 operationId；多槽车各自 carId 不同，任何交叉重试都不能共享或覆盖回执。
 
@@ -648,15 +625,15 @@
 ## 9. 品质刷新、只升不降与保底流转 (BR-3)
 
 - **DC-7.1 入参与前置校验**：
-  - 入参：`slot_id`、非空 `request_id`、递增 `request_seq`；按 DC-1.1 窗口重放或拒绝过期序号。
+  - 入参仅为 `slot_id`，不使用客户端请求 ID 或序号。
   - 校验：功能开启；槽位存在且 `status == IDLE`；当前 `previewQuality < 5`（已是最高档橙色返回 `CARAVAN_ERROR_QUALITY_MAX`）；消耗材料充足（调用 `ItemHelper.isEnough`）。
 - **DC-7.2 扣耗与权重刷新**：
-  - 消耗统一读取 `XLSCaravanEscortConfig.refresh_cost`，保底读取同表 `refresh_guarantee_count`；随机权重读取 `XLSCaravanEscortQuality`。不得再引用未定义的 `XLSEscortConfig.getGuaranteeCount()`。
+  - 消耗统一读取 `XLSCaravanEscortConfig.refresh_cost`（配置遵循标准策划 `RewardItem` 格式 `[{"type":1,"uid":15,"num":20}]`，经 `DropHelper.dropBaseResInfo` 转换为 `BaseResInfo`），保底读取同表 `refresh_guarantee_count`；随机权重与各品质基础奖励读取 `XLSCaravanEscortQuality`（`escort_rewards#[]` 同样遵循标准 `RewardItem` `[{"type":1,"uid":xxx,"num":yyy}]` 格式由 `DropHelper.dropBaseResInfo` 展开）。不得再引用未定义的 `XLSEscortConfig.getGuaranteeCount()`。
   - 在扣费前生成 `PendingCaravanCommand`，一次冻结 cost、`nextGuaranteeCount` 和随机 `targetQuality`，用 `CaravanPlayerDao.saveCritical` 落真源。恢复时复用冻结结果，禁止重抽。
-  - 若 Player 中无该 operation 的 COST Receipt，则调用一次 `ItemHelper.cost`，把 Receipt 与扣费后的 Player 一起 `updateCaravanCritical`；若已有 Receipt 则不得再次扣费。结果不确定时按 DC-1.1 先读 Redis 最新整档、仅对账 MySQL Receipt，不得在旧对象上重扣。
+  - 若 Player 中无该内部 operation 的 COST Receipt，则调用一次 `ItemHelper.cost`，把 Receipt 与扣费后的 Player 一起 `updateCaravanCritical`；若已有 Receipt 则不得再次扣费。结果不确定时先读 Redis 最新整档、仅对账 MySQL Receipt，不得在旧对象上重扣。
 - **DC-7.3 只升不降与持久化**：
   - 只升不降：`if (targetQuality > slot.previewQuality) { slot.previewQuality = targetQuality; }`。
-  - Player Redis Receipt 存在且 reconciler 已在 MySQL 核对后，才以 `pendingCommand.operationId` 应用品质、保底和 `slot.lastAppliedOperationId`；`saveCritical` 成功后将结果移入 requestWindow 并清 pending。Mongo 已应用但清 pending 前崩溃时，lastApplied 命中只做收口。
+  - Player Redis Receipt 存在且 reconciler 已在 MySQL 核对后，才以 `pendingCommand.operationId` 应用品质、保底和 `slot.lastAppliedOperationId`；`saveCritical` 成功后清 pending。Mongo 已应用但清 pending 前崩溃时，lastApplied 命中只做收口。
   - 协议回包同步：下发 `slot_id`、`new_quality = slot.previewQuality`、`guarantee_count = slot.guaranteeCount`，以及扣除明细 `consume_items`。
 
 ---
@@ -664,15 +641,15 @@
 ## 10. 槽位解锁与资源消耗 (BR-2)
 
 - **DC-8.1 槽位解锁判定**：
-  - 入参：`slot_id`、非空 `request_id`、递增 `request_seq`。
-  - 校验：功能开启；目标槽位当前为 `LOCKED`；前置槽位已解锁；满足配置表 `XLSEscortSlot` 解锁条件（等级/VIP门槛，或消耗材料充足）。
+  - 入参仅为 `slot_id`，不使用客户端请求 ID 或序号。
+  - 校验：功能开启；目标槽位当前为 `LOCKED`；前置槽位已解锁；满足配置表 `XLSEscortSlot` 解锁条件（等级/VIP门槛，或消耗材料充足；`unlock_cost#[]` 遵循标准策划 `RewardItem` 格式由 `DropHelper.dropBaseResInfo` 解析为 `BaseResInfo`）。
 - **DC-8.2 扣除与状态跃迁**：
   - 使用与 DC-7 相同的 `PendingCaravanCommand` 状态机：先冻结消耗与目标槽状态并 `saveCritical`，再把扣费+COST Receipt 原子写 Redis；reconciler fresh-lock 刷 MySQL 确认后，才幂等应用 `slot.status=IDLE`、`previewQuality=1`、`guaranteeCount=0`、`unlockedSlots+1`、`lastAppliedOperationId`。
   - 任一保存失败返回失败且保留可恢复 pending；重试有 Receipt 不重复扣费、已应用 operation 不重复增加 unlockedSlots。只有命令收口后返回成功。
   - 协议回包同步：下发 `unlocked_slots`、`slot` 详细对象，以及 `consume_items`。
 
 - **DC-8.3 发车跨文档恢复 (BR-4, AC-1)**：
-  - `CARAVAN_START_ESCORT` 同样要求 `request_id + request_seq`。先在 `pendingCommand` 冻结 carId、品质、奖励、快照、start/endTime 与 bucketId 并保存；再以 carId 唯一键幂等插入车；最后应用槽位 RUNNING、绑定 carId、今日发车数 +1 和 `lastAppliedOperationId`，保存成功后才入 ZSet 并收口命令。
+  - `CARAVAN_START_ESCORT` 只接收 `slot_id`。先在 `pendingCommand` 冻结服务端 operationId、carId、品质、奖励（取自 `XLSCaravanEscortQuality.getEscortRewardList()`，对应表内标准 `RewardItem` 格式经 `DropHelper` 解析结果）、快照、start/endTime 与 bucketId 并保存；再以 carId 唯一键幂等插入车；最后应用槽位 RUNNING、绑定 carId、今日发车数 +1 和 `lastAppliedOperationId`，保存成功后才入 ZSet 并收口命令。
   - 崩溃恢复遵循“车不存在则按冻结载荷补建；车已存在则不重复建；槽已应用则不重复计数；ZSet.zAdd 同 member 幂等”。任何阶段都不会产生双车、空槽在途车或重复发车次数。
 
 ---
@@ -683,49 +660,39 @@
 
 | 协议命令字 | 字段名 (snake_case) | 对外形态 | proto-rules 依据 | 是否复用标准关键字 / 说明 |
 |---|---|---|---|---|
-| `CARAVAN_GET_INFO` | `slots` | Array<Object> | §3.3 集合命名 | 槽位列表，每项展开为对象：`slot_id` (int), `status` (int, 0=LOCKED, 1=IDLE, 2=RUNNING, 3=FINISHED; 车在 CLAIMING 态对外映射为 3), `preview_quality` (int), `guarantee_count` (int), `car_info` (Object / null: 展开含 `car_id`, `quality`, `start_time`, `end_time`, `robbed_count`, `original_rewards`, `remain_rewards`) |
+| `CARAVAN_GET_INFO` | `slots` | Array<Object> | §3.3 集合命名 | 槽位列表，每项展开为对象：`slot_id` (int), `status` (int, 0=LOCKED, 1=IDLE, 2=RUNNING, 3=FINISHED; 车在 CLAIMING 态对外映射为 3), `preview_quality` (int), `guarantee_count` (int), `car_info` (Object / null: 展开含 `car_id`, `quality`, `start_time`, `end_time`, `robbed_count`, `original_rewards` [每项含 `type`, `uid`, `num`], `remain_rewards` [每项含 `type`, `uid`, `num`]) |
 | `CARAVAN_GET_INFO` | `today_escort_count` | Integer | §3.4 标量字段 | 今日已发车次数 |
 | `CARAVAN_GET_INFO` | `today_rob_count` | Integer | §3.4 标量字段 | 今日已掠夺次数 |
 | `CARAVAN_GET_INFO` | `unlocked_slots` | Integer | §3.4 标量字段 | 当前已解锁槽位数 |
-| `CARAVAN_GET_INFO` | `collected_items` | Object / 可选 | §3.5 + §5 | 补偿实际发奖时使用 `AirCommonRewardsMessage` 聚合；无补偿省略 |
-| `CARAVAN_UNLOCK_SLOT` | `request_id`（请求） | String | §3.4 | 新增幂等键；当前登录 token 内唯一，重试必须复用 |
-| `CARAVAN_UNLOCK_SLOT` | `request_seq`（请求） | Integer | §3.4 | 当前登录 token 内单调递增；窗口外旧序号拒绝，不重新执行 |
 | `CARAVAN_UNLOCK_SLOT` | `unlocked_slots` | Integer | §3.4 标量字段 | 解锁后槽位总数 |
 | `CARAVAN_UNLOCK_SLOT` | `slot` | Object | §3.4 对象命名 | 解锁后的槽位对象（`slot_id`, `status=1`, `preview_quality=1`） |
 | `CARAVAN_UNLOCK_SLOT` | `consume_items` | Object | §3.5 既有关键字 | 复用 `PlayerHelper.getAirItem` 标准结构 `{item_pieces:[], items:[]}` |
 | `CARAVAN_UNLOCK_SLOT` | `operation_id` | String | §3.4 | 服务端幂等操作标识，成功与重放一致 |
 | `CARAVAN_UNLOCK_SLOT` | `settlement_pending` | Boolean / 可选 | §3.4 | Redis 扣费已提交但耐久化未收口时为 true，客户端同请求重试 |
-| `CARAVAN_REFRESH_QUALITY` | `request_id`（请求） | String | §3.4 | 新增幂等键；当前登录 token 内唯一 |
-| `CARAVAN_REFRESH_QUALITY` | `request_seq`（请求） | Integer | §3.4 | 当前登录 token 内单调递增；用于 64 条有界幂等窗口 |
 | `CARAVAN_REFRESH_QUALITY` | `slot_id` | Integer | §3.4 标量字段 | 目标槽位ID |
 | `CARAVAN_REFRESH_QUALITY` | `new_quality` | Integer | §3.4 标量字段 | 刷新后的当前品质 |
 | `CARAVAN_REFRESH_QUALITY` | `guarantee_count` | Integer | §3.4 标量字段 | 最新保底累计刷新次数 |
 | `CARAVAN_REFRESH_QUALITY` | `consume_items` | Object | §3.5 既有关键字 | 刷品质扣除明细（标准 `getAirItem` 结构） |
 | `CARAVAN_REFRESH_QUALITY` | `operation_id` | String | §3.4 | 服务端幂等操作标识 |
 | `CARAVAN_REFRESH_QUALITY` | `settlement_pending` | Boolean / 可选 | §3.4 | pending 时不重抽品质、不重扣费，客户端同请求重试 |
-| `CARAVAN_START_ESCORT` | `request_id`（请求） | String | §3.4 | 新增幂等键；当前登录 token 内唯一 |
-| `CARAVAN_START_ESCORT` | `request_seq`（请求） | Integer | §3.4 | 当前登录 token 内单调递增；窗口外旧序号返回 20928 |
 | `CARAVAN_START_ESCORT` | `car_id` | String | §3.4 标量字段 | 成功发车后的雪花 ID（字符串化防长整型截断） |
 | `CARAVAN_START_ESCORT` | `today_escort_count`| Integer | §3.4 标量字段 | 发车后最新今日已发车次数 |
 | `CARAVAN_START_ESCORT` | `slot` | Object | §3.4 对象命名 | 发车后跃迁为 RUNNING 的槽位对象，含 `car_id`, `end_time` |
 | `CARAVAN_START_ESCORT` | `operation_id` | String | §3.4 | 服务端幂等操作标识 |
-| `CARAVAN_GET_OPPONENTS` | `opponents` | Array<Object> | §3.3 集合命名 | 个人镖车列表，每项展开为对象：`car_id` (String), `owner_name` (String), `legion_name` (String, 实时查军团模块，无军团给空串 `""`), `power` (Long), `quality` (Integer, 直接取自 car.quality), `remain_time` (Integer), `robbed_count` (Integer), `lootable_items` (Array<Object>, 每项含 `item_type`, `item_count`) |
+| `CARAVAN_GET_OPPONENTS` | `opponents` | Array<Object> | §3.3 集合命名 | 个人镖车列表，每项展开为对象：`car_id` (String), `owner_name` (String), `legion_name` (String, 实时查军团模块，无军团给空串 `""`), `power` (Long), `quality` (Integer, 直接取自 car.quality), `remain_time` (Integer), `robbed_count` (Integer), `lootable_items` (Array<Object>, 每项含 `type`, `uid`, `num`) |
 | `CARAVAN_GET_OPPONENTS` | `guild_train` | Object / null | §3.4 对象命名 | 公会列车占位对象（本期恒为 null） |
 | `CARAVAN_ROB_OPPONENT` | `is_win` | Boolean | §3.4 布尔命名 | 挑战胜负判定 |
-| `CARAVAN_ROB_OPPONENT` | `request_id`（请求） | String | §3.4 | 新增幂等键；相同键恢复/重放同一场战斗 |
-| `CARAVAN_ROB_OPPONENT` | `request_seq`（请求） | Integer | §3.4 | 当前登录 token 内单调递增；与 request_id 一起形成唯一 operation |
 | `CARAVAN_ROB_OPPONENT` | `today_rob_count` | Integer | §3.4 标量字段 | 挑战后最新今日已掠夺次数 |
 | `CARAVAN_ROB_OPPONENT` | `collected_items` | Object | §3.5 既有关键字 | 掠夺胜利获得的战利品（标准 `getAirItem` 结构；战败为空结构） |
 | `CARAVAN_ROB_OPPONENT` | `fight_id` | String | §3.4 标量字段 | 战斗记录与回放唯一标识雪花 ID |
 | `CARAVAN_ROB_OPPONENT` | `fight_detail` | Object | §3.4 对象命名 | 战斗回放行动帧 JSON，供客户端当场播放推演动画 |
 | `CARAVAN_ROB_OPPONENT` | `operation_id` | String | §3.4 | 与战报 log_id 相同 |
-| `CARAVAN_ROB_OPPONENT` | `settlement_pending` | Boolean / 可选 | §3.4 | 超过玩家锁安全预算时返回 true，并配合 20927；客户端以同一 request_id 重试，不得发起新战斗 |
+| `CARAVAN_ROB_OPPONENT` | `settlement_pending` | Boolean / 可选 | §3.4 | 超过玩家锁安全预算时返回 true，并配合 20927；客户端可重新刷新目标后发起新请求，不重放旧战斗 |
 | `CARAVAN_CLAIM_REWARD` | `slot_id` | Integer | §3.4 标量字段 | 领奖的目标槽位 |
 | `CARAVAN_CLAIM_REWARD` | `slot` | Object | §3.4 对象命名 | 领奖后复位为 IDLE 的槽位对象，含初始白色预览 |
 | `CARAVAN_CLAIM_REWARD` | `collected_items` | Object | §3.5 既有关键字 | 最终领到背包的剩余奖励（标准 `getAirItem` 结构） |
 | `CARAVAN_CLAIM_REWARD` | `settlement_pending` | Boolean / 可选 | §3.4 | Redis 奖励已提交但车/槽尚未耐久收口时为 true |
 | `CARAVAN_GET_BATTLE_LOGS`| `battle_logs` | Array<Object> | §3.3 集合命名 | 个人镖车战报列表，每项展开：`log_id` (String), `attacker_name` (String), `is_win` (Boolean), `collected_items` (Object, 标准 `getAirItem` 结构，表示该场被掠夺物资), `battle_time` (Integer), `fight_id` (String) |
-| `CARAVAN_GET_BATTLE_LOGS`| `collected_items` | Object / 可选 | §3.5 + §5 | 多笔补偿实际发奖的聚合差量；无补偿省略 |
 | `CARAVAN_GET_BATTLE_REPLAY`| `fight_id` | String | §3.4 标量字段 | 回放请求目标标识（仅攻防双方可查，非双方返回 20923） |
 | `CARAVAN_GET_BATTLE_REPLAY`| `fight_detail` | Object | §3.4 对象命名 | 从 Redis 读取的完整推演帧动画数据 |
 
@@ -749,8 +716,7 @@
 | 目标不在白名单 / 已到期 / 已满被抢 / 是自己 / 是当前同军团 | `CARAVAN_ERROR_TARGET_INVALID` | 20923 | 目标镖车已无法掠夺，请刷新列表 |
 | 重复领取已结算关闭的镖车 | `CARAVAN_ERROR_ALREADY_CLAIMED` | 20924 | 该镖车奖励已领取 |
 | 战斗回放数据已过期 | `CARAVAN_ERROR_REPLAY_EXPIRED` | 20926 | 该战斗回放记录已过期 |
-| 资源已写 Redis、耐久化或模块状态仍待收口 | `CARAVAN_ERROR_SETTLEMENT_PENDING` | 20927 | 结算处理中；写命令复用 request_id/request_seq，领奖复用 slot_id 重试 |
-| 请求序号已超出幂等重放窗口 | `CARAVAN_ERROR_REQUEST_EXPIRED` | 20928 | 请求已过期；不得以旧 request_id 重新执行写操作 |
+| 资源已写 Redis、耐久化或模块状态仍待收口 | `CARAVAN_ERROR_SETTLEMENT_PENDING` | 20927 | 结算处理中；领奖可按 slot_id 重试，掠夺旧奖励不跨协议补发 |
 | 玩家装备或道具背包空间已满 | `ERROR_CODE_9001_背包已满` | 9001 | 背包空间不足，请先清理背包 |
 
 ---
@@ -759,7 +725,7 @@
 
 ### DR-1 兼容性与并发安全 (BR-4, BR-6, BR-7)
 - `DR-1.1` **防守方离线属性变更不污染 (Anti-Penetration & Fail-Closed)**：防守方战力、编队及最小切片在发车时固化。合法无无人机/哨卫/机魂时仍调用对应缓存 setter 写入空对象/null并置初始化位；formation 声明存在但切片缺失才判快照损坏并在公共 PVP 前 fail-closed。CARAVAN_PVP 不查防守方 live DB/Redis、不调用 `update(defPlayer)`；非 CARAVAN 分支保持原 `GuardHelper.getGuard` 与 null→continue 容错。
-- `DR-1.2` **单向锁与防死锁**：攻击方掠夺时按「攻击方 PLAYER_LOCK $\to$ 玩家提交锁 $\to$ 目标车级锁」单向获取；领奖同序；绝不获取防守方玩家锁。掠夺使用 90 秒同 key PLAYER_LOCK、60 秒战斗硬超时、75 秒提交截止和 Lua token 校验；越过截止只由后续同 request_id/request_seq 的新锁请求补偿。
+- `DR-1.2` **单向锁与防死锁**：攻击方掠夺时按「攻击方 PLAYER_LOCK $\to$ 玩家提交锁 $\to$ 目标车级锁」单向获取；领奖同序；绝不获取防守方玩家锁。掠夺使用 90 秒同 key PLAYER_LOCK、60 秒战斗硬超时、75 秒提交截止和 Lua token 校验；越过截止后只收口车与 operation，不跨请求补发奖励。
 - `DR-1.3` **大服有界采样与桶级恢复**：每桶随机起始 rank + 有界窗口，读取预算由 `match_adjacent_bucket_layers/match_sample_per_bucket/match_refill_rounds` 相乘；过期清理受 `match_expired_cleanup_batch` 限制；重建按 bucketId + `_id` 分页且每次同步最多一批。候选读取、同步清理与重建均有明确上限。
 - `DR-1.4` **结算最终一致性与可判定恢复**：车、operation、Player 不宣称跨库 ACID；通过“先建可恢复 operation、车 revision/已应用 ID、资源与 Receipt 同 Player 提交”使每个故障断点都可判定。任何关键 DAO 返回失败均不得推进终态或返回成功。
 - `DR-1.5` **战报与回放生命周期隔离**：非终态 operation 不设 TTL；CLOSED/CANCELLED 保留 30 天；回放 Redis 3 天。历史 quota 仅承担准入日限额，日终 7 天后可清，长期 REWARD_PENDING 的次数事实仍由 operation 的 serverDay 保留，恢复不依赖旧 quota。非终态 Receipt 永不按容量修剪并纳入数量监控；删号墓碑 30 天后仍以 Player MySQL 不存在作最终拒绝依据。
@@ -776,7 +742,7 @@
 | PERSIST | 新 Caravan Mongo/Redis + Player Receipt | 不新增旧玩法存储写入，不改变旧保存顺序 | INTENTIONAL_DIFF / IDENTICAL_TO_LEGACY |
 | RESET | 自然日次数与 operation 按 serverDay 核算 | 旧玩法赛季/日重置入口与口径不变 | INTENTIONAL_DIFF / IDENTICAL_TO_LEGACY |
 | SERIALIZE | 新 Caravan 协议字段 | 旧协议字段、类型、缺哨卫容错原样 | INTENTIONAL_DIFF / IDENTICAL_TO_LEGACY |
-| COMPENSATE | 非终态 operation 登录/查询恢复 | 旧玩法既有回放/结算/补偿入口原样 | INTENTIONAL_DIFF / IDENTICAL_TO_LEGACY |
+| COMPENSATE | 非终态 operation 仅恢复车/quota；无攻击方上下文的旧奖励转 CANCELLED | 旧玩法既有回放/结算/补偿入口原样 | INTENTIONAL_DIFF / IDENTICAL_TO_LEGACY |
 
 ### TW-1 测试性挂钩与验证契约 (BR-8, BR-9, AC-1 ~ AC-10)
 - `TW-1.1` **内部协议驱动**：使用 `ServerEntrance.getPlayerProcess().doHttpRequest(message)` 驱动全量协议测试。
@@ -784,7 +750,7 @@
 - `TW-1.4` **离线推演隔离性自动化校验**：在单元测试中构建在途车后，人为大幅改动防守方 live 玩家的装备、战机、无人机与主战哨卫等级，触发掠夺推演，断言推演所采纳的防守方属性、战力与伤害依然严格等于发车时的快照值，且后台 Redis/Mongo 日志中无针对防守方 live 数据的读取。
 - `TW-1.3` **真实删号入口**：从 `PlayerHelper.deletePlayer` 驱动，断言首个副作用前已写 DELETING。覆盖奖励先拿/删号先拿 commit lock；删号完成后 Player MySQL/Redis 均不存在且 Caravan 清理幂等。另在写 DELETING 后杀进程：lease 内奖励只暂缓；过期后 MySQL 仍在则 ABORT 并继续补偿，MySQL 已删则转 DELETED 完成清理，不能把活账号拒绝 30 天。
 - `TW-1.5` **状态机逐断点冷重载**：对 PREPARED、quota 已预占但车未绑定、BATTLE_DONE、quota 未 commit、车已应用、Redis Receipt 已写但 reconciler 未跑、fresh-lock MySQL 已刷但 operation 未收口、槽位未复位逐点故障注入。构造 Redis 余额 200/MySQL 100 后加奖 10，长请求绝不直写 MySQL；reconciler 必须重读最新 Redis 并得到 210，且名额、次数、车扣减、奖励各一次。
-- `TW-1.6` **扣费命令与请求窗口故障注入**：刷新和解锁覆盖 pending 已存、Mongo 已执行但确认丢失且旧 Redis 仍在、Player 扣费+Receipt 已存、模块状态已应用四个断点；相同 request_id/request_seq 重试不重抽、不重扣。连续完成 65 条后重放第 1 条必须返回 20928，不能再次扣费/发车。
-- `TW-1.7` **锁租约与 fencing**：车锁覆盖正常心跳、停止心跳后 leaseToken 取消和旧线程 BATTLE_DONE 失败。Player 测试覆盖伪造/过期 token 的 Lua 拒绝 SET；并在 Lua 成功后暂停原长请求、让后续普通请求更新 Player，断言原请求不再有任何 MySQL 写，fresh-lock reconciler 最终读取并持久化后续请求的最新 Redis 值。另覆盖 75 秒早退和同 request_id/request_seq 补发一次。
+- `TW-1.6` **扣费命令内部故障注入**：刷新和解锁覆盖 pending 已存、Mongo 已执行但确认丢失且旧 Redis 仍在、Player 扣费+Receipt 已存、模块状态已应用四个断点；同一内部 operation 恢复不重抽、不重扣。客户端再次发起已完成命令则按新请求处理。
+- `TW-1.7` **锁租约与 fencing**：车锁覆盖正常心跳、停止心跳后 leaseToken 取消和旧线程 BATTLE_DONE 失败。Player 测试覆盖伪造/过期 token 的 Lua 拒绝 SET；并在 Lua 成功后暂停原长请求、让后续普通请求更新 Player，断言原请求不再有任何 MySQL 写，fresh-lock reconciler 最终读取并持久化后续请求的最新 Redis 值。另覆盖 75 秒早退后旧掠夺奖励不跨协议补发。
 - `TW-1.8` **旧 PVP 表征**：从 `04.entryPoints` 抽 `竞技场_4` 与 `星际争霸_2`，分别以 ARENA 正式入口及 `SC_BATTLE_MAIN_SCREEN/SC_FIGHT_INFO -> SC_BATTLE -> SC_PLAYER_BATTLE_DETAIL` 执行 QUERY→MUTATE→回放；包含 GuardHelper 返回 null 继续、冷重载、Arena 懒重置及 bypass-prior-query。CARAVAN_PVP 另有完整 FUNCTIONAL Case，管理验证使用真实 `PVPSimulationHelper#doSomeFights`。
-- `TW-1.9` **容量与补偿**：开战前满包不创建 operation/不扣次数；战后进入 REWARD_PENDING 再满包时保留已消耗次数与车扣减，清包后恢复恰好一次，并验证 `collected_items` 聚合结构。
+- `TW-1.9` **容量与奖励边界**：开战前满包不创建 operation/不扣次数；战后进入 REWARD_PENDING 但失去原请求上下文时保留已消耗次数与车扣减、operation 转 CANCELLED，后续查询与写协议均不返回 `collected_items`。
