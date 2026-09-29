@@ -1,12 +1,3 @@
-服务器架构简述，功能设计前置指引：
-
-我想开发一个押镖的功能，大概就是玩家可以押送货物，然后有一个持续时间，还没有结束的时候，别人可以对这个镖车进行挑战，如果成功后，挑战的玩家会获得奖励，押镖的玩家会损失奖励。 
-在押镖结束后，获得实际的奖励。不需要考虑地图的概念， 大概理解为玩家客户互相掠夺。 不分区/分服，相当于大服结构，希望可以整个大服的玩家互相挑战。 
-
-我们的服务器一般是无状态的，比如游戏服，玩家数据一般都缓存在redis，持久化保存在 mysql，mongodb中。 请求时从redis中获取。 
-似乎只有某个盐场玩法（SaltFieldBattleHelper），是有状态的，部署的时候也部署成为了单独的战斗服，战斗数据缓存在java进程内，而一般的玩法都是部署为普通的游戏服中运行的，数据保存在redis，进程内不缓存玩家数据。
-
-
 
 押镖功能开发：
 
@@ -21,11 +12,27 @@
 
 个人镖车规则：
 
-玩家拥有多个运镖槽位（如 2~4 个槽位），可以同时有多辆镖车在路上。槽位需要解锁，初始可能只有一个槽位，只能同时运行一辆镖车。 随着解锁更多槽位，可以同时运行多辆镖车。 
-
-每天有最大发车次数。
+玩家拥有2个运镖槽位，初始即拥有，不用解锁。 2个运镖槽位最多同时运输2个镖车。 
 
 发车后，一定时间后，获得奖励，需要手动领取。 
+
+补充规则：
+
+个人商队
+基础规则
+- 个人商队每天可以运送4次，每次同时最多运送2辆商车（因为最大槽位是2个）。
+- 个人商队的发车次数每天0点刷新
+个人商车品质
+- 商车有5个品质：绿，蓝，紫，橙，红（G,N,R,SR,SSR）
+- 初始品质随机生成（概率由策划配置，和使用道具刷新的算法是一样的）
+- 玩家可以消耗道具刷新品质，每次消耗某个道具n个（配置的）。 
+- 刷新若干次后，必然会刷出最高品质车。
+- 不同品质的商车在路上的消耗时间不同，品质越高的商车，消耗时间越长（时间由策划配置）
+商车奖励
+- 每个商车有若干个奖励格子，每个奖励格子内有奖励物品（通常设计为一个格子里只有一类奖励，可能会有多个，不过为了扩展性，可以考虑看看要不要兼容多种物品？）。
+- 品质越高的商车，奖励格子数量越高
+  - 绿，蓝，紫，橙，红商车分别有6、7、8、9、10个奖励格子（格子数量由策划配置）
+- 不同品质的商车，有对应的奖励库。奖励会从奖励库中进行随机
 
 
 
@@ -63,3 +70,136 @@
 > **【列车特权】**
 > 1. 当同盟礼物达到8级、12级、16级、17级、18级和20级的时候，每天免费的列车可以获得对应的特权。
 > 2. 购买的超级特快列车会直接拥有所有特权。
+
+
+
+抢夺商车
+基础规则
+- 每天有4次抢夺商车的机会
+- 抢夺个人商车和军团商车共享抢夺机会
+- 抢夺失败不消耗抢夺机会
+- 每辆个人商车最多被抢2次
+  - 每辆个人车可以被每个人抢失败最多3次
+- 每个军团商车最多被抢2次
+  - 军团商车被抢后，5分钟内不可再次被抢
+- 每次抢夺个人商车成功，会随机抢夺若干个格子中指定百分比的物品（抢夺格子数量与车的品质有关）
+- 每次抢夺军团商车成功，会随机抢夺3个格子中指定百分比的物品
+
+
+一些最终的配置表设计：
+
+
+使用 caravan_guard.xlsx 表重构现有的 镖车品质刷新，品质对应的随机奖励，以及掠夺的奖励损失逻辑。 如果提到奖励格子，可以认为是一个格子就固定一种奖励，对应一个 type uid num. 
+
+配置表路径：
+D:\project\aircraft\data\server-data\data\haiwai\v2026_1_16 
+
+按sheet名字读取各配置表：
+
+caravan_guard_quality_rate  
+
+"唯一标识
+(刷新次数)"	控制列	合表主键	权重
+id	!CtrlCol	!Keyword	weight
+1	Begin	1	[0,50,35,10,5]
+2		2	[0,40,35,15,10]
+3		3	[0,30,35,20,15]
+4		4	[0,20,35,25,20]
+5		5	[0,10,35,30,25]
+6		6	[0,0,0,0,100]
+
+id为镖车发车前，刷新品质的刷新次数，如果次数大于等于最大的id（6），则取最大id的配置。 
+
+按权重：[0,50,35,10,5] ，权重总和的方式 随机出来一个品质，先随机出来的是数组索引，加1表示对应的品质。
+这个表的作用是，按照刷新次数，获取对应的 品质随机配置，从而可以随机出来一个具体的镖车品质。 
+
+
+caravan_guard_quality：
+
+唯一标识	控制列	合表主键	品质 展示	品质 id	随机格子数量	随机库id	固定库id
+id	!CtrlCol	!Keyword	qualityName	quality	randomNum	storeId1	storeId2
+1	Begin	1	G	1	5	1	11
+2		2	N	2	6	2	12
+3		3	R	3	7	3	13
+4		4	SR	4	8	4	14
+5		5	SSR	5	9	5	15
+
+这个表是按照品质随机出来货物。 
+id为镖车品质， randomNum 随机格子数量 表示随机出来几个奖励，循环n次，每次从 caravan_guard_store 表中进行随机，使用随机库id storeId1 进行关联，随机n次，随机出来n个奖励。  
+固定库id storeId2，同样对应 caravan_guard_store表的配置，不过配置格式有所不同， 顾名思义，固定库，没有随机，配置几个"storeId" 就生成几个 "storeId"。 
+随机库和固定库的数据格式： 参考caravan_guard_store 表数据示例。
+
+
+caravan_guard_store 表数据示例：
+
+
+id	控制列	合表主键	奖励方式	奖励内容	备注
+id	!CtrlCol	!Keyword	Type	content#[]	!beizhu
+1	Begin	1	Weight	[{"Weight":5,"storeId":2},{"Weight":85,"storeId":3},{"Weight":10,"storeId":4},{"Weight":0,"storeId":5}]	白色车-随机出1
+2		2	Weight	[{"Weight":5,"storeId":2},{"Weight":70,"storeId":3},{"Weight":25,"storeId":4},{"Weight":0,"storeId":5}]	绿色车-随机出1
+
+
+假设 storeId1 是1，则对 caravan_guard_store 表id是1的数据，随机 Weight 字段，按照 里面的 "Weight" 进行权重随机，获取到 "storeId"， "storeId"对应着  caravan_guard_store_son 表的id。 
+
+
+11		11	Fixed	[{"storeId":109}]	白色车-固定4类
+12		12	Fixed	[{"storeId":209}]	绿色车-固定4类
+13		13	Fixed	[{"storeId":309}]	蓝色车-固定4类
+14		14	Fixed	[{"storeId":409}]	紫色车-固定4类
+15		15	Fixed	[{"storeId":509}]	橙色车-固定4类
+
+假设 storeId2 是15 ， 则直接获取到 {"storeId":509}。
+
+
+caravan_guard_store_son 表示例数据： 
+
+
+id	控制列	合表主键	奖励方式	奖励内容	备注
+id	!CtrlCol	!Keyword	Type	content#[]	!beizhu
+1	Begin	1	Weight	[{"id":1,"weight":15,"type":1,"uid":15,"num":20,"numRob":20,"quality":2},{"id":2,"weight":20,"type":1,"uid":304,"num":1,"numRob":1,"quality":2},{"weight":25,"type":1,"uid":387,"num":3,"numRob":3,"quality":2},{"weight":25,"type":1,"uid":400,"num":2,"numRob":2,"quality":2},{"weight":25,"type":1,"uid":94,"num":2,"numRob":2,"quality":2},{"weight":25,"type":1,"uid":395,"num":2,"numRob":2,"quality":2}]	白色库-随机出1
+2		2	Weight	[{"id":1,"weight":10,"type":1,"uid":610,"num":1,"numRob":1,"quality":2},{"id":2,"weight":15,"type":1,"uid":15,"num":30,"numRob":30,"quality":2},{"weight":20,"type":1,"uid":304,"num":1,"numRob":1,"quality":2},{"weight":25,"type":1,"uid":387,"num":5,"numRob":5,"quality":2},{"weight":25,"type":1,"uid":400,"num":3,"numRob":3,"quality":2},{"weight":25,"type":1,"uid":94,"num":3,"numRob":3,"quality":2},{"weight":25,"type":1,"uid":395,"num":3,"numRob":3,"quality":2}]	绿色库-随机出1
+3		3	Weight	[{"id":1,"weight":35,"type":8,"uid":3000,"num":1,"numRob":1,"quality":3},{"id":2,"weight":40,"type":1,"uid":610,"num":3,"numRob":3,"quality":3},{"weight":45,"type":1,"uid":15,"num":50,"numRob":50,"quality":3},{"weight":50,"type":1,"uid":304,"num":2,"numRob":2,"quality":3},{"weight":55,"type":1,"uid":387,"num":10,"numRob":10,"quality":3},{"weight":55,"type":1,"uid":400,"num":5,"numRob":5,"quality":3},{"weight":55,"type":1,"uid":94,"num":5,"numRob":5,"quality":3},{"weight":55,"type":1,"uid":395,"num":5,"numRob":5,"quality":2}]	蓝色库-随机出1
+4		4	Weight	[{"id":1,"weight":65,"type":8,"uid":4000,"num":1,"numRob":1,"quality":4},{"id":2,"weight":70,"type":1,"uid":610,"num":5,"numRob":5,"quality":4},{"weight":75,"type":1,"uid":15,"num":80,"numRob":80,"quality":4},{"weight":80,"type":1,"uid":304,"num":3,"numRob":3,"quality":4},{"weight":85,"type":1,"uid":333,"num":1,"numRob":1,"quality":4},{"weight":90,"type":1,"uid":334,"num":1,"numRob":1,"quality":4},{"weight":95,"type":1,"uid":130,"num":5,"numRob":5,"quality":4},{"weight":100,"type":1,"uid":400,"num":10,"numRob":10,"quality":4},{"weight":105,"type":1,"uid":94,"num":8,"numRob":8,"quality":4}]	紫色库-随机出1
+5		5	Weight	[{"id":1,"weight":125,"type":1,"uid":610,"num":10,"numRob":10,"quality":5},{"id":2,"weight":130,"type":1,"uid":611,"num":1,"numRob":1,"quality":5},{"weight":135,"type":8,"uid":5000,"num":2,"numRob":2,"quality":5},{"weight":140,"type":1,"uid":15,"num":100,"numRob":100,"quality":5},{"weight":145,"type":1,"uid":304,"num":5,"numRob":5,"quality":5},{"weight":150,"type":1,"uid":333,"num":2,"numRob":2,"quality":5},{"weight":155,"type":1,"uid":334,"num":2,"numRob":2,"quality":5},{"weight":160,"type":1,"uid":130,"num":10,"numRob":10,"quality":5},{"weight":165,"type":1,"uid":400,"num":20,"numRob":20,"quality":5},{"weight":170,"type":1,"uid":610,"num":8,"numRob":8,"quality":5},{"weight":175,"type":1,"uid":610,"num":12,"numRob":12,"quality":5}]	橙色库-随机出1
+					
+					
+					
+109		109	Fixed	[{"id":1,"type":1,"uid":2,"num":2000,"numRob":500,"quality":5},{"id":2,"type":1,"uid":332,"num":100,"numRob":25,"quality":5},{"type":1,"uid":800,"num":1,"numRob":1,"quality":5}]	白色车-固定4类
+209		209	Fixed	[{"id":1,"type":1,"uid":2,"num":4000,"numRob":1000,"quality":5},{"id":2,"type":1,"uid":332,"num":200,"numRob":50,"quality":5},{"type":1,"uid":800,"num":2,"numRob":1,"quality":5}]	绿色车-固定4类
+309		309	Fixed	[{"id":1,"type":1,"uid":2,"num":6000,"numRob":1500,"quality":5},{"id":2,"type":1,"uid":332,"num":300,"numRob":75,"quality":5},{"type":1,"uid":800,"num":3,"numRob":1,"quality":5}]	蓝色车-固定4类
+409		409	Fixed	[{"id":1,"type":1,"uid":2,"num":8000,"numRob":2000,"quality":5},{"id":2,"type":1,"uid":332,"num":400,"numRob":100,"quality":5},{"type":1,"uid":800,"num":4,"numRob":1,"quality":5}]	紫色车-固定4类
+509		509	Fixed	[{"id":1,"type":1,"uid":2,"num":10000,"numRob":2500,"quality":5},{"id":2,"type":1,"uid":332,"num":500,"numRob":125,"quality":5},{"type":1,"uid":800,"num":5,"numRob":1,"quality":5}]	橙色车-固定4类
+
+如果是随机方式，则进行随机，如果是固定方式，则进行随机，如果固定的方式，则直接获取到数据条目。 
+例如 ： {"id":1,"type":1,"uid":15,"num":20,"numRob":20,"quality":2}， 
+其中 type uid num，组成了通用的奖励配置， numRob 表示每次被抢夺时，损失的奖励数量。 quality代表这个奖励的品质（可以认为不是镖车的品质），奖励的品质和抢夺逻辑有关，暂时不深入探讨。  
+特别注意 这个结构里面有一个id字段，实际保存玩家刷新出来的物品时，可以使用这个id来保存，可以避免保存 uid type 等多个字段。 
+另外 type uid num 这3个字段可以表示出所有的镖车奖励， 对应RewardItem类中的 type uid num 字段， 可以不考虑 RewardItem类的 quality lv star 字段。 
+
+也就是玩家镖车的格子奖励，通过 caravan_guard_store_son表的id + 子id来确定具体的物品。 以及这个物品的品质，和被抢时的损失物品数量。 
+
+不要在RewardItem类中 扩展numRob。记录玩家刷新出来的奖励，通过caravan_guard_store_son表的id + 子id 来记录，实际的镖车原始奖励则从 配置表中获取。 
+
+补充被抢逻辑：
+被抢时的物品判定需要分两种：
+1、随机物品的被抢判定逻辑：
+最多被抢走两个物品，判定两次，每次都走概率。 
+第一次先判定会不会抢走物品，如果概率命中，  则先随机，看随机出来抢走哪个品质的物品， 确认被抢物品的品质后，从镖车的符合品质的物品中随机选取一个，进行物品数量的扣除。 
+第二次的判定逻辑和第一次一样，不过需要注意的是，第二次的物品判定，需要扣除掉第一次已经被抢的物品（如果物品已经在第一次被抢没了）。
+
+game_base_param 表补充配置：
+
+520	caravan_guard_rob_1_rate	float	1	抢到第1个随机道具的概率（100%）
+521	caravan_guard_rob_2_rate	float	0.7	抢到第2个随机道具的概率（70%）
+522	caravan_guard_rob_quality_weight	int[]	[0,50,35,10,5,0]	抢夺权重[白；绿；蓝；紫；橙；红]
+
+
+2、固定物品的被抢判定逻辑：
+
+当被成功掠夺时，所有的固定物品都100%损失奖励，损失的数量从配置表中获取。 
+
+
+关于品质的补充说明，游戏中的品质是1、2、3、4、5、6，完整的6个品质，而不是5个，5个只是因为实际投放可能投放5个品质，实际程序中，要按照完整的6个品质来实现。 
+例如之前可能受影响的 caravan_guard_quality_rate。 
+
+

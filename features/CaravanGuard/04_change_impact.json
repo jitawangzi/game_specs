@@ -1,27 +1,27 @@
 {
   "schemaVersion": "1.0",
   "feature": "CaravanGuard",
-  "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
-  "changeSetDigest": "77f56ea8f7a0875a0d48e214be01bd19ebd9af88527765c08d2607a3a7365a77",
+  "baseline": "57632",
+  "changeSetDigest": "ac4843e2f82f9a99cf41af443cf41d2bd2add45463e3e928010a6b47a5904c41",
   "changedSymbols": [
     "DevelopFormationConst.PVPType.CARAVAN_PVP",
     "PVPFightHelper.initPVPAtkUnits",
-    "AirData.caravanReceiptData",
     "CaravanGuardAction",
     "CaravanGuardHelper",
     "CaravanBucketPoolHelper",
-    "CaravanPlayerDao.saveCritical",
+    "CaravanPlayerDao.save",
+    "CaravanCarDao.insertCar",
     "CaravanCarDao.compareAndSet",
-    "CaravanBattleLogDao.compareAndSetStatus",
+    "CaravanCarDao.deleteCar",
+    "CaravanBattleLogDao.save",
     "PlayerHelper.deletePlayer",
     "CaravanGuardDeleteCoordinator.beforePlayerDelete",
     "CaravanGuardDeleteListener",
-    "RedisLockEnum.CARAVAN_PLAYER_COMMIT_LOCK",
-    "PlayerIDLockHelper.getPlayerIDLock",
-    "PlayerLockContext",
-    "PlayerMapperImpl.updateCaravanCritical",
-    "CaravanPlayerDurabilityReconciler",
-    "CaravanRobQuotaDao.reserve",
+    "RedisLockEnum.CARAVAN_CAR_LOCK",
+    "CaravanClaimService",
+    "CaravanRobService",
+    "CaravanCommandService",
+    "CaravanPvpAdapter",
     "RedisUtils.zRangeByScoreLimited"
   ],
   "entryPoints": [
@@ -34,7 +34,6 @@
     "CARAVAN_CLAIM_REWARD",
     "CARAVAN_GET_BATTLE_LOGS",
     "CARAVAN_GET_BATTLE_REPLAY",
-    "PlayerProcessImpl#loginPreBagSerialize:CaravanGuardHelper.recoverPendingOperations",
     "PlayerHelper#deletePlayer:CaravanGuardDeleteCoordinator.beforePlayerDelete",
     "CaravanGuardDeleteListener#onPlayerDelete",
     "PVPSimulationHelper#doSomeFights",
@@ -66,20 +65,20 @@
     {
       "effectType": "PERSISTENCE",
       "targetSystem": "Caravan Mongo truth and Redis cache",
-      "persistenceMethod": "CaravanPlayerDao.saveCritical / CaravanCarDao.compareAndSet / CaravanBattleLogDao.compareAndSetStatus / CaravanRobQuotaDao.reserve",
-      "details": "Critical writes verify Mongo, refresh or invalidate Redis, and use revisions, quota reservations plus operation states"
+      "persistenceMethod": "CaravanPlayerDao.save / CaravanCarDao.saveCar / CaravanCarDao.deleteCar / CaravanBattleLogDao.save",
+      "details": "Direct Mongo updates with Redis cache invalidation/refresh, using atomic status transitions and rollback deletion on start failure"
     },
     {
       "effectType": "REWARD",
-      "targetSystem": "Player resources and receipt",
-      "persistenceMethod": "PlayerMapperImpl.updateCaravanCritical",
-      "details": "ItemHelper reward and receipt share one Redis-primary value; a fresh-lock reconciler reloads current Redis before MySQL durability"
+      "targetSystem": "Player resources via ItemHelper",
+      "persistenceMethod": "PlayerDao.save / ItemHelper.addRewards",
+      "details": "Player reward grant persisted directly via playerDao.save; CLAIMING state fences idempotent retries without duplicate granting"
     },
     {
       "effectType": "DEDUCTION",
-      "targetSystem": "Player resources and command receipt",
-      "persistenceMethod": "PlayerMapperImpl.updateCaravanCritical",
-      "details": "Refresh/unlock cost and receipt share one Redis-primary value; pending outcome waits for fresh-lock MySQL receipt confirmation"
+      "targetSystem": "Player resources via ItemHelper",
+      "persistenceMethod": "PlayerDao.save / ItemHelper.costItem",
+      "details": "Slot unlock and quality refresh deduct costs and persist via playerDao.save directly"
     }
   ],
   "stateReadsWrites": [
@@ -102,12 +101,6 @@
       "persistenceTarget": "Mongo caravan_battle_log"
     },
     {
-      "stateKey": "AirData.caravanReceiptData",
-      "operation": "WRITE",
-      "persisted": true,
-      "persistenceTarget": "Player Redis/MySQL payload"
-    },
-    {
       "stateKey": "RedisKeyEnum.CARAVAN_BUCKET_POOL",
       "operation": "WRITE",
       "persisted": false,
@@ -120,16 +113,10 @@
       "persistenceTarget": "Redis tombstone"
     },
     {
-      "stateKey": "CaravanBattleLog.leaseToken",
+      "stateKey": "CaravanPlayerModel.todayRobCount",
       "operation": "WRITE",
       "persisted": true,
-      "persistenceTarget": "Mongo caravan_battle_log"
-    },
-    {
-      "stateKey": "CaravanRobQuota",
-      "operation": "WRITE",
-      "persisted": true,
-      "persistenceTarget": "Mongo caravan_rob_quota"
+      "persistenceTarget": "Mongo caravan_player + Redis"
     }
   ],
   "behaviorVariants": [
@@ -180,42 +167,42 @@
     {
       "facetId": "INIT",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#initPlayerModel initializes slots and AirData#getCaravanReceiptData initializes receipts"
+      "evidence": "CaravanGuardHelper#initPlayerModel initializes personal slots and daily reset counters for new caravan players"
     },
     {
       "facetId": "QUERY",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#getInfo and CaravanBattleLogService#getBattleLogs recover pending operations; ArenaAction#arenaGetOpponent remains the representative legacy query entryPoint"
+      "evidence": "CaravanGuardHelper#getInfo and CaravanRobService#getOpponents read player status and candidate cars without state mutation"
     },
     {
       "facetId": "VALIDATE",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#robOpponent validates PERSONAL type, whitelist, live legion, tombstone, capacity and operation"
+      "evidence": "CaravanRobService#robOpponent validates PERSONAL type, whitelist, live legion, tombstone, capacity and todayRobCount limit"
     },
     {
       "facetId": "MUTATE",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#robOpponent drives PREPARED through CLOSED while legacy caller mutations remain unchanged"
+      "evidence": "CaravanRobService#robOpponent drives PROCESSING through SUCCESS or FAILED settlementStatus on CaravanBattleLog"
     },
     {
       "facetId": "PERSIST",
       "coverage": "TOUCHED",
-      "evidence": "CaravanPlayerDao#saveCritical, CaravanCarDao#compareAndSet and PlayerMapperImpl#updateCaravanCritical define boundaries"
+      "evidence": "CaravanPlayerDao#save, CaravanCarDao#saveCar, CaravanCarDao#deleteCar and CaravanBattleLogDao#save define persistence boundaries"
     },
     {
       "facetId": "RESET",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#checkDailyReset uses DateUtil.getIntDay; ARENA_GET_OPPONENT reaches the representative ArenaHelper#updateArenaSeason reset path"
+      "evidence": "CaravanGuardHelper#checkDailyReset uses DateUtil.getIntDay to reset todayRobCount and todayRecoverTimes; ARENA_GET_OPPONENT reaches representative reset"
     },
     {
       "facetId": "SERIALIZE",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardAction#claimReward serializes collected_items via AirCommonRewardsMessage; ArenaAction and other legacy responses are unmodified"
+      "evidence": "CaravanGuardAction#doAction serializes collected_items and responses; ArenaAction and other legacy responses remain unmodified"
     },
     {
       "facetId": "COMPENSATE",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#recoverPendingOperations resumes nonterminal states; legacy replay entryPoints remain unchanged"
+      "evidence": "CaravanCommandService#startEscort rolls back by deleting created car when playerDao#save fails; CaravanClaimService handles CLAIMING state retry without duplicate grant"
     }
   ],
   "legacyPaths": [
@@ -243,37 +230,27 @@
     },
     {
       "invariantId": "INV-ROB-RECOVERABLE",
-      "statement": "From BATTLE_DONE one operation consumes one attempt and a win applies one car deduction and one reward receipt",
+      "statement": "CaravanRobService processes rob outcome atomically and win deducts car durability and grants rewards",
       "violationRisk": "Crash loses or duplicates loot, deduction or count"
     },
     {
-      "invariantId": "INV-ROB-LEASE-FENCED",
-      "statement": "A live PREPARED battle renews its operation lease and only the latest lease token may finish or cancel it",
-      "violationRisk": "A slow live battle is cancelled and a second attacker overlaps it"
+      "invariantId": "INV-ROB-CAR-LOCKED",
+      "statement": "CaravanRobService locks defender car with 30s Redis lock preventing concurrent rob attacks",
+      "violationRisk": "A defender car is simultaneously attacked by multiple players"
     },
     {
       "invariantId": "INV-ROB-DAILY-QUOTA",
-      "statement": "Mongo quota reserves every admitted battle before execution and reserved plus committed never exceeds the configured daily limit",
-      "violationRisk": "Expired player locks or multi-node retries exceed daily challenge limits"
-    },
-    {
-      "invariantId": "INV-PLAYER-LOCK-DEADLINE",
-      "statement": "A rob request token-fences only its Redis-primary write and never writes MySQL after the long fight; durability reloads current Redis under a fresh lock",
-      "violationRisk": "A delayed old request overwrites a newer ordinary Player mutation"
-    },
-    {
-      "invariantId": "INV-REQUEST-WINDOW",
-      "statement": "An evicted request sequence is rejected and can never execute again within the same login-token session",
-      "violationRisk": "The sixty-fifth command replays an evicted request and charges or starts a car twice"
+      "statement": "todayRobCount is verified against configured daily limit before rob and updated atomically upon battle outcome",
+      "violationRisk": "Rob count exceeds daily limit without quota check"
     },
     {
       "invariantId": "INV-COMMAND-COST-ATOMIC",
-      "statement": "Refresh/unlock cost and receipt share one Player serialization and pending outcome applies once",
+      "statement": "Slot unlock and quality refresh deduct costs and slot state is committed atomically via playerDao#save",
       "violationRisk": "Retry double-charges or grants without cost"
     },
     {
       "invariantId": "INV-CLAIM-IDEMPOTENT",
-      "statement": "CLAIM:carId receipt and car appliedClaimOperationId finish every crash point once",
+      "statement": "CLAIMING state fences subsequent retries from duplicate reward grant and advances to SETTLED",
       "violationRisk": "Claim duplicates or loses owner reward"
     },
     {
@@ -285,6 +262,16 @@
       "invariantId": "INV-MATCH-BOUNDED",
       "statement": "Candidate reads and rebuild batches are bounded by XLSCaravanEscortConfig",
       "violationRisk": "Popular buckets cause unbounded Redis or Mongo load"
+    },
+    {
+      "invariantId": "INV-START-ESCORT-ROLLBACK",
+      "statement": "CaravanCommandService deletes created car from Mongo if playerDao#save fails during start escort",
+      "violationRisk": "Orphaned car exists in database if player save fails"
+    },
+    {
+      "invariantId": "INV-CARAVAN-TEAM-EXCLUSIVE",
+      "statement": "Multiple in-transit or finished cars under the same player cannot share the same defense team; startEscort rejects occupied teams with 20928",
+      "violationRisk": "One player uses the same team formation for multiple escort cars simultaneously"
     }
   ],
   "excludedWithReason": [
@@ -307,350 +294,6 @@
     {
       "symbol": "竞技场_4: ARENA_REVENGE_OPPONENT / ARENA_PVP_INFO / ARENA_PVP_PLAY_BATTLE_DETAIL",
       "reason": "Arena representative case intentionally executes only query plus challenge; sibling Arena entry points share the declared legacy dispatch and are not falsely mapped into coverage."
-    },
-    {
-      "symbol": "LOCK_FAIL",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "LOCK_SUCCESS",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "LOCK_NO_NEED",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DEFAULT_FIGHTER_XLS_ID",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "MAX_EQUIP_SIZE",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "MAX_GEM_EQUIP_SIZE",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DRONE_FORMATION_SIZE",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DEFAULT_ENGINE",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "FORMATION_MAX",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DEFAULT_INTELLIGENCE_FORMATION",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "MAX_GUARD_EQUIP_SIZE",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_ENDLESS_1",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_BOMB_2",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_STRONG_ENEMY_3",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_CUTOFF_4",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_SKY_OCEAN_5",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_DRONE_6",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_MOTHERSHIP_7",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_CAMP_8",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_GUARD_9",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TYPE_SHIKONG_11",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CHAT_SC_FIGHT_RES_1",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CHAT_SC_FIGHT_RES_2",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CHAT_SC_FIGHT_RES_3",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CHAT_SC_SET_FIRE",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "UAV_L_5",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "UAV_R_6",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "UAV",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DRONE_UNITTYPE_10",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DRONE_UNITTYPE_11",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DRONE_UNITTYPE_12",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "UAV_L",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "UAV_R",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "PVE",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "PVP",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DAMAGE_CHEAT",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "MOD_CHEAT",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "REFRESH_CHEAT",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CHAT_SCREEN",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CHAT_CHEAT",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "GM_ACTION",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "TOOL_CHEAT",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "PLAYER_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "SECONDS",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "RANK_TYPE_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DY_ACCESS_TOKEN_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "SF_REGISTER_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CYCLE_ACTIVITY_TEAM_GENERATE_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CYCLE_ACTIVITY_ZONE_ALL_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CYCLE_ACTIVITY_ZONE",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "WORMHOLE_PLAYER",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CYCLE_ACTIVITY_PLAYER_TEAM",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CYCLE_ACTIVITY_TEAM",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CYCLE_ACTIVITY",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CYCLE_ACTIVITY_LEGION",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "WORMHOLE_TEAM_RANK_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "SERVER_COUNT_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "ACT_ACHIEVEMENT",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "MELEE_PLAYER_SCORE_UPDATE_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "REDIS_UPDATE_MONGO_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "DELAY_UNIQUE_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CARAVAN_CAR_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CARAVAN_PLAYER_COMMIT_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CARAVAN_GUILD_OCCUPY",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CARAVAN_BUCKET_REBUILD_LOCK",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "NORMAL",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "PLAYER",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "MAIL",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "LEGION",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "EXT",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "STARWAR",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "GUILDBOSS",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "STARWARACTIVITY",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "GUILDBOSSACTIVITY",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "AIRGIFTDATA",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "SCDEF",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "SCBAT",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CARAVAN_PLAYER",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CARAVAN_CAR",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CARAVAN_BATTLE_LOG",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CARAVAN_ROB_QUOTA",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "CARAVAN_GUILD_OCCUPANCY",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "LOCKED",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "IDLE",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "RUNNING",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
-    },
-    {
-      "symbol": "FINISHED",
-      "reason": "Shared enum/lock/Redis-key sibling in a touched file (RedisLockEnum/RedisKeyEnum/slot status/PVP helpers). Not a Caravan PVP typeKey; Caravan/legacy PVP keys stay in behaviorVariants. typeKey CARAVAN_PVP."
     }
   ],
   "requiredRegressionCases": [
@@ -659,9 +302,11 @@
     "TC-CARAVAN-PVP-FUNCTIONAL",
     "TC-CARAVAN-SNAPSHOT-IMMUTABLE",
     "TC-CARAVAN-ROB-RECOVERY",
-    "TC-CARAVAN-COMMAND-RECOVERY",
+    "TC-CARAVAN-REWARD-BOUNDARY",
     "TC-CARAVAN-CLAIM-RECOVERY",
     "TC-CARAVAN-DELETE-FENCE",
-    "TC-CARAVAN-MATCH-BOUNDED"
+    "TC-CARAVAN-MATCH-BOUNDED",
+    "TC-CARAVAN-PROTOCOL-JOURNEY",
+    "TC-CARAVAN-START-TEAM-EXCLUSIVE"
   ]
 }

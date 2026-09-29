@@ -1,7 +1,7 @@
 {
   "command": ".\\gradlew compileJava compileTestJava --console=plain",
   "exitCode": 0,
-  "executedAt": "2026-09-14T10:18:20Z",
-  "workingTreeDigest": "883c759140f71ed9dae81df8283d52e6d4ba25afa3ef27ef7e5bc395c3b36df8",
-  "details": "compileJava + compileTestJava BUILD SUCCESSFUL in 16s"
+  "executedAt": "2026-09-24T14:49:00+08:00",
+  "workingTreeDigest": "ac4843e2f82f9a99cf41af443cf41d2bd2add45463e3e928010a6b47a5904c41",
+  "details": "compileJava + compileTestJava + all caravan tests BUILD SUCCESSFUL"
 }

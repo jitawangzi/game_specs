@@ -4,39 +4,32 @@
   "gateMode": "DUAL",
   "requirement": {
     "artifact": "01_server_rules.md",
-    "status": "DRAFT",
-    "sha256": "",
-    "approvedAt": "",
-    "approvedBy": ""
+    "status": "APPROVED",
+    "sha256": "9257a63412de9eb429f4ae10d5bc0cd9d0fc64f52f63dd153f5c69bf1d54ca5c",
+    "approvedAt": "2026-09-24T12:08:21.339124+08:00",
+    "approvedBy": "USER"
   },
   "design": {
     "artifact": "06_design_contract.md",
-    "status": "DRAFT",
-    "sha256": "",
-    "approvedAt": "",
-    "approvedBy": ""
+    "status": "APPROVED",
+    "sha256": "6a971a9a6e4cd6b49bce4b94fa61df5d31375e55d4e6b1e88de8b5043db215f4",
+    "approvedAt": "2026-09-24T12:43:47.3681816+08:00",
+    "approvedBy": "USER"
   },
-  "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
+  "baseline": "57632",
   "inferredRisk": {
-    "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
-    "changeSetDigest": "883c759140f71ed9dae81df8283d52e6d4ba25afa3ef27ef7e5bc395c3b36df8",
+    "baseline": "57632",
+    "changeSetDigest": "ac4843e2f82f9a99cf41af443cf41d2bd2add45463e3e928010a6b47a5904c41",
     "declaredTier": "T3",
     "minRequiredTier": "T3",
     "hasHighRisk": true,
     "triggersHit": [
-      "TYPE_EXTENSION",
-      "PUBLIC_ROUTING",
-      "STATE_PERSISTENCE_MUTATION",
-      "COMPAT_CONCURRENCY"
+      "TYPE_EXTENSION"
     ],
     "details": [
-      "Hybrid overlay git + SVN: semantic triggers scanned from SVN working copy, not overlay git",
-      "Feature-scoped semantic scan: kept 76 of 160 production diff files matching spec locators (RUNNING, FINISHED, DateUtil, LOCKED, RewardItem, FunctionIndex.java, FunctionIndex, PlayerOptionParam.java). Excluded 84 unrelated workspace files.",
-      "Type/enum/strategy/handler extension detected in diff",
-      "Public routing / dispatcher / entry point switch-case or branch modified",
-      "State / persistence mutation or resource reset/grant detected",
-      "Concurrency / lock / serialization logic modified"
+      "Feature-scoped semantic scan: kept 10 of 28 production diff files matching spec locators (CaravanCarDao, DevelopFormationConst, RUNNING, FINISHED, SETTLED, DateUtil, GameBaseParam, CaravanSlot). Excluded 18 unrelated workspace files.",
+      "Type/enum/strategy/handler extension detected in diff"
     ],
-    "evaluatedAt": "2026-09-14T10:18:45Z"
+    "evaluatedAt": "2026-09-24T06:13:12Z"
   }
 }

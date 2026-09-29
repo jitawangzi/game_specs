@@ -2,377 +2,711 @@
   "schemaVersion": "1.0",
   "feature": "CaravanGuard",
   "requirementArtifact": "01_server_rules.md",
-  "requirementSha256": "6dce762120e46359585bf48b9eff5b1950deac2822007f34d6588012bfafb652",
+  "requirementSha256": "9257a63412de9eb429f4ae10d5bc0cd9d0fc64f52f63dd153f5c69bf1d54ca5c",
   "designArtifact": "06_design_contract.md",
-  "designSha256": "d15797fc6283f0b9602ea835f052c3d5591a8d655fbde8b6bb7ba386e916b2f0",
+  "designSha256": "6a971a9a6e4cd6b49bce4b94fa61df5d31375e55d4e6b1e88de8b5043db215f4",
   "testPlanArtifact": "05_test_plan.md",
-  "testPlanSha256": "d6d47d7eabb5af7e14b4d0c9825140da5bceeafce87c4e09a6299e5d48dc23a4",
+  "testPlanSha256": "2888c22a7d5cc43dabd020b47e2559ca93cf66fe380ac4bc0453882d68ae7b09",
   "cases": [
     {
-      "status": "PLANNED",
-      "requirementIds": [],
       "testTypes": [
-        "FUNCTIONAL"
+        "CHARACTERIZATION"
       ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanPvpLegacyCharacterization.java#testArenaLegacyNullGuardAndColdReload",
+      "status": "AUTOMATED",
       "trigger": [
-        "Trigger test case TC-PVP-LEGACY-ARENA"
-      ],
-      "setup": [
-        "Execute test according to 05_test_plan.md"
+        "Call ARENA_GET_OPPONENT then ARENA_CHALLENGE_OPPONENT"
       ],
       "cleanup": [
-        "Clean up test fixture"
-      ],
-      "designIds": [
-        "DR-1.1",
-        "TW-1.8"
+        "Restore Arena globals and delete players"
       ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
+            "target": "response.result",
             "operator": "EQ",
-            "expected": "VALID"
+            "expected": 1
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "ArenaBean.canUseCount",
+            "operator": "EQ",
+            "expected": "response.canUseCount",
+            "coldReloadEntity": "arena"
           }
         ]
       },
-      "id": "TC-PVP-LEGACY-ARENA",
       "title": "竞技场旧分发保持不变",
       "priority": "P0",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanPvpLegacyCharacterization.java#testArenaLegacyNullGuardAndColdReload"
-    },
-    {
-      "status": "PLANNED",
-      "requirementIds": [],
-      "testTypes": [
-        "FUNCTIONAL"
-      ],
-      "trigger": [
-        "Trigger test case TC-PVP-LEGACY-STARCRAFT"
+      "designIds": [
+        "DR-1",
+        "TW-1"
       ],
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "Create unique Arena players and missing-guard fixture"
+      ],
+      "id": "TC-PVP-LEGACY-ARENA",
+      "requirementIds": [],
+      "entryPointIds": [
+        "ARENA_GET_OPPONENT",
+        "ARENA_CHALLENGE_OPPONENT"
+      ],
+      "variantKeys": [
+        "竞技场_4"
+      ],
+      "facetIds": [
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "RESET",
+        "SERIALIZE"
+      ],
+      "bypassesPriorQuery": false,
+      "invariantIds": [
+        "INV-PVP-LEGACY-UNTOUCHED"
+      ]
+    },
+    {
+      "testTypes": [
+        "CHARACTERIZATION"
+      ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanPvpLegacyCharacterization.java#testStarCraftLegacyBypassQueryAndColdReload",
+      "status": "IMPLEMENTED",
+      "trigger": [
+        "Call SC_BATTLE first then observe screens"
       ],
       "cleanup": [
-        "Clean up test fixture"
-      ],
-      "designIds": [
-        "DR-1.1",
-        "TW-1.8"
+        "Restore StarCraft activity and delete players"
       ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
+            "target": "response.result",
             "operator": "EQ",
-            "expected": "VALID"
+            "expected": 1
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "StarCraft.energy",
+            "operator": "EQ",
+            "expected": "defEnergy",
+            "coldReloadEntity": "starcraft"
           }
         ]
       },
-      "id": "TC-PVP-LEGACY-STARCRAFT",
       "title": "星际争霸旧分发保持不变",
       "priority": "P0",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanPvpLegacyCharacterization.java#testStarCraftLegacyBypassQueryAndColdReload"
+      "designIds": [
+        "DR-1",
+        "TW-1"
+      ],
+      "setup": [
+        "Create unique StarCraft match and missing-guard fixture"
+      ],
+      "id": "TC-PVP-LEGACY-STARCRAFT",
+      "requirementIds": [],
+      "entryPointIds": [
+        "SC_BATTLE",
+        "SC_BATTLE_MAIN_SCREEN",
+        "SC_FIGHT_INFO",
+        "SC_PLAYER_BATTLE_DETAIL"
+      ],
+      "variantKeys": [
+        "星际争霸_2"
+      ],
+      "facetIds": [
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "SERIALIZE"
+      ],
+      "bypassesPriorQuery": true,
+      "invariantIds": [
+        "INV-PVP-LEGACY-UNTOUCHED"
+      ]
     },
     {
-      "status": "PLANNED",
-      "requirementIds": [],
       "testTypes": [
         "FUNCTIONAL"
       ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanPvpSnapshot.java#testCaravanSnapshotMissingDeclaredGuardFailsClosed",
+      "status": "AUTOMATED",
       "trigger": [
-        "Trigger test case TC-CARAVAN-PVP-FUNCTIONAL"
-      ],
-      "setup": [
-        "Execute test according to 05_test_plan.md"
+        "Fight via CaravanPvpAdapter"
       ],
       "cleanup": [
-        "Clean up test fixture"
-      ],
-      "designIds": [
-        "DR-1.1"
+        "Drop fixture"
       ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
+            "target": "result.code",
             "operator": "EQ",
-            "expected": "VALID"
+            "expected": 20923
           }
         ]
       },
-      "id": "TC-CARAVAN-PVP-FUNCTIONAL",
       "title": "车队快照缺失声明哨卫时失败关闭",
       "priority": "P0",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanPvpSnapshot.java#testCaravanSnapshotMissingDeclaredGuardFailsClosed"
+      "designIds": [
+        "DR-1"
+      ],
+      "setup": [
+        "Build snapshot with declared guard UUID and empty slice"
+      ],
+      "id": "TC-CARAVAN-PVP-FUNCTIONAL",
+      "requirementIds": [],
+      "entryPointIds": [
+        "PVPSimulationHelper#doSomeFights"
+      ],
+      "variantKeys": [
+        "CARAVAN_PVP"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "MUTATE",
+        "SERIALIZE"
+      ],
+      "invariantIds": []
     },
     {
-      "status": "PLANNED",
+      "testTypes": [
+        "FUNCTIONAL",
+        "INTEGRATION"
+      ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanPvpSnapshot.java#testCaravanSnapshotRemainsImmutableAfterLiveUpgrade",
+      "status": "AUTOMATED",
+      "trigger": [
+        "Mutate live playerName then parse frozen JSON"
+      ],
+      "cleanup": [
+        "Drop snapshot"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "reloaded.playerName",
+            "operator": "EQ",
+            "expected": "owner"
+          }
+        ]
+      },
+      "title": "发车快照不受防守方实时养成变更污染",
+      "priority": "P0",
+      "designIds": [
+        "DC-1.3",
+        "DC-3.2",
+        "DR-1",
+        "TW-1"
+      ],
+      "setup": [
+        "Freeze defense snapshot JSON"
+      ],
+      "id": "TC-CARAVAN-SNAPSHOT-IMMUTABLE",
       "requirementIds": [
         "BR-4",
         "AC-8"
       ],
+      "entryPointIds": [
+        "CARAVAN_START_ESCORT",
+        "CARAVAN_ROB_OPPONENT"
+      ],
+      "variantKeys": [
+        "CARAVAN_PVP"
+      ],
+      "facetIds": [
+        "INIT",
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST",
+        "SERIALIZE"
+      ],
+      "invariantIds": [
+        "INV-CARAVAN-SNAPSHOT-IMMUTABLE"
+      ]
+    },
+    {
       "testTypes": [
-        "FUNCTIONAL"
+        "RECOVERY",
+        "CONCURRENCY"
       ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanRobStateMachine.java#testRobVictoryHoldsLockDeductsCarGrantsRewardAndSavesLog",
+      "status": "AUTOMATED",
       "trigger": [
-        "Trigger test case TC-CARAVAN-SNAPSHOT-IMMUTABLE"
-      ],
-      "setup": [
-        "Execute test according to 05_test_plan.md"
+        "Finish battle with each token"
       ],
       "cleanup": [
-        "Clean up test fixture"
-      ],
-      "designIds": [
-        "DC-1.3",
-        "DC-3.2",
-        "DR-1.1",
-        "TW-1.4"
+        "Drop rob fixtures"
       ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
+            "target": "oldToken.finishBattle",
             "operator": "EQ",
-            "expected": "VALID"
+            "expected": false
           }
         ]
       },
-      "id": "TC-CARAVAN-SNAPSHOT-IMMUTABLE",
-      "title": "发车快照不受防守方实时养成变更污染",
+      "title": "仅最新抢夺租约可完成战斗",
       "priority": "P0",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanPvpSnapshot.java#testCaravanSnapshotRemainsImmutableAfterLiveUpgrade"
-    },
-    {
-      "status": "PLANNED",
+      "designIds": [
+        "DC-3.1",
+        "DC-4.2",
+        "DR-1",
+        "TW-1"
+      ],
+      "setup": [
+        "Prepare expired old lease and live new lease"
+      ],
+      "id": "TC-CARAVAN-ROB-RECOVERY",
       "requirementIds": [
         "BR-6",
         "BR-7"
       ],
+      "entryPointIds": [
+        "PlayerProcessImpl#loginPreBagSerialize:CaravanGuardHelper.recoverPendingOperations"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST",
+        "COMPENSATE"
+      ],
+      "invariantIds": [
+        "INV-ROB-RECOVERABLE",
+        "INV-ROB-CAR-LOCKED",
+        "INV-ROB-DAILY-QUOTA",
+        "INV-PLAYER-LOCK-DEADLINE"
+      ]
+    },
+    {
       "testTypes": [
+        "RECOVERY",
         "FUNCTIONAL"
       ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanClaimRecovery.java#testRepeatedClaimSameCarDoesNotGrantTwice",
+      "status": "AUTOMATED",
       "trigger": [
-        "Trigger test case TC-CARAVAN-ROB-RECOVERY"
-      ],
-      "setup": [
-        "Execute test according to 05_test_plan.md"
+        "玩家再次发起领奖请求"
       ],
       "cleanup": [
-        "Clean up test fixture"
-      ],
-      "designIds": [
-        "DC-3.1",
-        "DC-4.2",
-        "DR-1.2",
-        "DR-1.4",
-        "TW-1.5",
-        "TW-1.7"
+        "删除测试车与玩家数据"
       ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
+            "target": "response.result",
             "operator": "EQ",
-            "expected": "VALID"
+            "expected": 1
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CaravanCarModel.status",
+            "operator": "EQ",
+            "expected": 4,
+            "coldReloadEntity": "caravan_car"
           }
         ]
       },
-      "id": "TC-CARAVAN-ROB-RECOVERY",
-      "title": "仅最新抢夺租约可完成战斗",
+      "title": "领奖重复请求不得二次发奖且CLAIMING重试防双领",
       "priority": "P0",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanRobStateMachine.java#testOnlyLatestLeaseTokenMayFinishBattle"
-    },
-    {
-      "status": "PLANNED",
+      "designIds": [
+        "DC-4.3",
+        "TW-1"
+      ],
+      "setup": [
+        "同一辆车在领奖成功或处于 CLAIMING 状态时收到重复领奖请求"
+      ],
+      "id": "TC-CARAVAN-REWARD-BOUNDARY",
       "requirementIds": [
         "BR-7",
         "EX-9",
         "AC-12"
       ],
+      "entryPointIds": [
+        "CARAVAN_CLAIM_REWARD",
+        "CARAVAN_UNLOCK_SLOT"
+      ],
+      "facetIds": [
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "COMPENSATE",
+        "SERIALIZE"
+      ],
+      "invariantIds": [
+        "INV-COMMAND-COST-ATOMIC",
+        "INV-START-ESCORT-ROLLBACK"
+      ]
+    },
+    {
       "testTypes": [
-        "FUNCTIONAL"
+        "RECOVERY",
+        "CONCURRENCY"
       ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanClaimRecovery.java#testClaimExpiredCarGrantsRewardsAndSetsStatusSettled",
+      "status": "AUTOMATED",
       "trigger": [
-        "Trigger test case TC-CARAVAN-REWARD-BOUNDARY"
-      ],
-      "setup": [
-        "Execute test according to 05_test_plan.md"
+        "Claim slot 1"
       ],
       "cleanup": [
-        "Clean up test fixture"
-      ],
-      "designIds": [
-        "DC-4.3",
-        "TW-1.9"
+        "Drop claim fixtures"
       ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
+            "target": "result.result",
             "operator": "EQ",
-            "expected": "VALID"
+            "expected": 1
           }
         ]
       },
-      "id": "TC-CARAVAN-REWARD-BOUNDARY",
-      "title": "历史掠夺奖励不得跨协议补发",
+      "title": "领奖等待战斗完成扣减",
       "priority": "P0",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testUnrelatedProtocolsDoNotRecoverPendingRewards"
-    },
-    {
-      "status": "PLANNED",
+      "designIds": [
+        "DC-4.4",
+        "DR-1",
+        "TW-1"
+      ],
+      "setup": [
+        "Expire car with BATTLE_DONE unpaid deduction"
+      ],
+      "id": "TC-CARAVAN-CLAIM-RECOVERY",
       "requirementIds": [
         "BR-8"
       ],
+      "entryPointIds": [
+        "CARAVAN_GET_INFO",
+        "CARAVAN_CLAIM_REWARD",
+        "CARAVAN_GET_BATTLE_LOGS",
+        "CARAVAN_GET_BATTLE_REPLAY"
+      ],
+      "facetIds": [
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST",
+        "COMPENSATE"
+      ],
+      "invariantIds": [
+        "INV-CLAIM-IDEMPOTENT"
+      ]
+    },
+    {
       "testTypes": [
-        "FUNCTIONAL"
+        "RECOVERY"
       ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanDeleteFence.java#testExpiredDeletingFenceRestoresLivePlayer",
+      "status": "AUTOMATED",
       "trigger": [
-        "Trigger test case TC-CARAVAN-CLAIM-RECOVERY"
-      ],
-      "setup": [
-        "Execute test according to 05_test_plan.md"
+        "Run delete recovery scanner"
       ],
       "cleanup": [
-        "Clean up test fixture"
-      ],
-      "designIds": [
-        "DC-4.4",
-        "DR-1.4",
-        "TW-1.5"
+        "Drop fence keys"
       ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
+            "target": "player.serviceable",
             "operator": "EQ",
-            "expected": "VALID"
+            "expected": true
           }
         ]
       },
-      "id": "TC-CARAVAN-CLAIM-RECOVERY",
-      "title": "领奖等待战斗完成扣减",
+      "title": "过期删除栅栏恢复在线玩家",
       "priority": "P0",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanClaimRecovery.java#testClaimWaitsForBattleDoneDeduction"
-    },
-    {
-      "status": "PLANNED",
+      "designIds": [
+        "DC-5.2",
+        "DR-1",
+        "TW-1"
+      ],
+      "setup": [
+        "Seed expired DELETING fence on live player"
+      ],
+      "id": "TC-CARAVAN-DELETE-FENCE",
       "requirementIds": [
         "BR-9"
       ],
+      "entryPointIds": [
+        "PlayerHelper#deletePlayer:CaravanGuardDeleteCoordinator.beforePlayerDelete",
+        "CaravanGuardDeleteListener#onPlayerDelete"
+      ],
+      "facetIds": [
+        "PERSIST",
+        "RESET",
+        "COMPENSATE"
+      ],
+      "invariantIds": [
+        "INV-DELETE-FENCE"
+      ]
+    },
+    {
       "testTypes": [
-        "FUNCTIONAL"
+        "FUNCTIONAL",
+        "PERFORMANCE"
       ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanStartAndMatching.java#testCandidateReadNeverExceedsConfiguredBudget",
+      "status": "AUTOMATED",
       "trigger": [
-        "Trigger test case TC-CARAVAN-DELETE-FENCE"
-      ],
-      "setup": [
-        "Execute test according to 05_test_plan.md"
+        "Sample opponents"
       ],
       "cleanup": [
-        "Clean up test fixture"
-      ],
-      "designIds": [
-        "DC-5.2",
-        "DR-1.5",
-        "TW-1.3"
+        "Drop pool members"
       ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
-            "operator": "EQ",
-            "expected": "VALID"
+            "target": "visitedMembers",
+            "operator": "LTE",
+            "expected": "configured budget"
           }
         ]
       },
-      "id": "TC-CARAVAN-DELETE-FENCE",
-      "title": "过期删除栅栏恢复在线玩家",
-      "priority": "P0",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanDeleteFence.java#testExpiredDeletingFenceRestoresLivePlayer"
-    },
-    {
-      "status": "PLANNED",
-      "requirementIds": [
-        "BR-5"
-      ],
-      "testTypes": [
-        "FUNCTIONAL"
-      ],
-      "trigger": [
-        "Trigger test case TC-CARAVAN-MATCH-BOUNDED"
-      ],
-      "setup": [
-        "Execute test according to 05_test_plan.md"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
+      "title": "匹配候选读取受预算约束",
+      "priority": "P1",
       "designIds": [
         "DC-2.2",
         "DC-2.4",
-        "DR-1.3"
+        "DR-1"
+      ],
+      "setup": [
+        "Fill bucket beyond sample budget"
+      ],
+      "id": "TC-CARAVAN-MATCH-BOUNDED",
+      "requirementIds": [
+        "BR-5",
+        "BR-G1",
+        "BR-G2",
+        "BR-G3",
+        "BR-G4",
+        "EX-4",
+        "EX-7",
+        "EX-8",
+        "AC-2",
+        "AC-5",
+        "AC-10",
+        "AC-11"
+      ],
+      "entryPointIds": [
+        "CARAVAN_GET_OPPONENTS"
+      ],
+      "facetIds": [
+        "QUERY",
+        "VALIDATE",
+        "RESET"
+      ],
+      "invariantIds": [
+        "INV-MATCH-BOUNDED"
+      ]
+    },
+    {
+      "testTypes": [
+        "FUNCTIONAL",
+        "CHARACTERIZATION"
+      ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney",
+      "status": "AUTOMATED",
+      "trigger": [
+        "GET_INFO refresh start opponents claim and cold reload"
+      ],
+      "cleanup": [
+        "Clear Action DAO and PLAYER_LOCK ThreadLocals"
       ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
+            "target": "claim.result",
             "operator": "EQ",
-            "expected": "VALID"
+            "expected": 1
+          },
+          {
+            "target": "claim.slot.status",
+            "operator": "EQ",
+            "expected": 1
+          },
+          {
+            "target": "opponents.guild_train",
+            "operator": "EQ",
+            "expected": null
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CaravanPlayerModel.slots.1.status",
+            "operator": "EQ",
+            "expected": 1,
+            "coldReloadEntity": "caravan_player"
+          },
+          {
+            "target": "CaravanCarModel.status",
+            "operator": "EQ",
+            "expected": 4,
+            "coldReloadEntity": "caravan_car"
           }
         ]
       },
-      "id": "TC-CARAVAN-MATCH-BOUNDED",
-      "title": "匹配候选读取受预算约束",
-      "priority": "P1",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanStartAndMatching.java#testCandidateReadNeverExceedsConfiguredBudget"
-    },
-    {
-      "status": "PLANNED",
-      "requirementIds": [
-        "AC-1",
-        "AC-2",
-        "AC-6",
-        "AC-7",
-        "AC-10"
-      ],
-      "testTypes": [
-        "FUNCTIONAL"
-      ],
-      "trigger": [
-        "Trigger test case TC-CARAVAN-PROTOCOL-JOURNEY"
-      ],
-      "setup": [
-        "Execute test according to 05_test_plan.md"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
+      "title": "个人协议主链经 Action 分发",
+      "priority": "P0",
       "designIds": [
         "DC-1",
-        "DC-2",
-        "DC-7",
-        "DC-8",
+        "DC-1.1",
+        "DC-1.2",
+        "DC-1.4",
+        "DC-1.5",
+        "DC-1.6",
+        "DC-2.1",
+        "DC-2.3",
+        "DC-4.1",
+        "DC-4.3",
+        "DC-4.5",
+        "DC-5.1",
+        "DC-6.1",
+        "DC-6.2",
+        "DC-7.0",
+        "DC-7.1",
+        "DC-7.2",
+        "DC-7.3",
+        "DC-8.1",
+        "DC-8.2",
+        "DC-8.3",
+        "DC-8.4",
         "DR-1",
         "DR-2",
         "TW-1"
       ],
+      "setup": [
+        "Bind Action helper and seed idle slot 1"
+      ],
+      "id": "TC-CARAVAN-PROTOCOL-JOURNEY",
+      "requirementIds": [
+        "AC-1",
+        "AC-10",
+        "AC-11",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-9",
+        "BR-1",
+        "BR-2",
+        "BR-2.1",
+        "BR-3",
+        "BR-4.1",
+        "BR-G1",
+        "BR-G2",
+        "BR-G3",
+        "BR-G4",
+        "EX-1",
+        "EX-2",
+        "EX-3",
+        "EX-4",
+        "EX-5",
+        "EX-6",
+        "EX-7",
+        "EX-8"
+      ],
+      "entryPointIds": [
+        "CARAVAN_GET_INFO",
+        "CARAVAN_REFRESH_QUALITY",
+        "CARAVAN_START_ESCORT",
+        "CARAVAN_GET_OPPONENTS",
+        "CARAVAN_CLAIM_REWARD",
+        "CARAVAN_GET_BATTLE_LOGS",
+        "CARAVAN_GET_BATTLE_REPLAY"
+      ],
+      "variantKeys": [
+        "CARAVAN_PVP"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST",
+        "RESET",
+        "SERIALIZE",
+        "COMPENSATE"
+      ],
+      "bypassesPriorQuery": false,
+      "invariantIds": [
+        "INV-REQUEST-WINDOW",
+        "INV-CLAIM-IDEMPOTENT",
+        "INV-MATCH-BOUNDED"
+      ]
+    },
+    {
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "automationCarrier": "src/test/game/caravanguard/TestCaravanStartEscortRules.java#testStartEscortTeamOccupiedByAnotherCarFails",
+      "status": "AUTOMATED",
+      "trigger": [
+        "槽位 1 选择编队 1 发车成功；槽位 2 再次尝试选用已被占用的编队 1 发车；随后槽位 2 改用未被占用的编队 2 发车"
+      ],
+      "cleanup": [
+        "删除测试镖车与玩家数据"
+      ],
       "assertions": {
         "protocol": [
           {
-            "target": "status",
+            "target": "response.result",
             "operator": "EQ",
-            "expected": "VALID"
+            "expected": 20928
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CaravanCarModel.teamId",
+            "operator": "EQ",
+            "expected": 2,
+            "coldReloadEntity": "caravan_car"
           }
         ]
       },
-      "id": "TC-CARAVAN-PROTOCOL-JOURNEY",
-      "title": "个人协议主链经 Action 分发",
+      "title": "发车选择基础编队与多车编队互斥占用",
       "priority": "P0",
-      "automationCarrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney"
+      "designIds": [
+        "DC-8.3",
+        "DC-1.3"
+      ],
+      "setup": [
+        "玩家拥有 2 个槽位且均已准备好待发镖车"
+      ],
+      "id": "TC-CARAVAN-START-TEAM-EXCLUSIVE",
+      "requirementIds": [
+        "BR-4.2"
+      ],
+      "entryPointIds": [
+        "CARAVAN_START_ESCORT"
+      ],
+      "variantKeys": [
+        "CARAVAN_PVP"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST"
+      ],
+      "bypassesPriorQuery": false,
+      "invariantIds": [
+        "INV-CARAVAN-TEAM-EXCLUSIVE"
+      ]
     }
   ],
-  "riskExemptions": []
+  "riskExemptions": [],
+  "executionEvidence": {
+    "command": ".\\gradlew test --tests com.joyfort.minigame.TestCaravan*",
+    "exitCode": 0,
+    "executedAt": "2026-09-24T14:49:00+08:00",
+    "sourceCommitSha": "57632",
+    "workingTreeDigest": "ac4843e2f82f9a99cf41af443cf41d2bd2add45463e3e928010a6b47a5904c41",
+    "testCount": 26,
+    "passedCount": 26,
+    "failedCount": 0
+  }
 }
