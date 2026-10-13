@@ -42,35 +42,35 @@
 - Cleanup: 删除车队、快照、战斗日志及双方玩家测试数据。
 - 载体: `src/test/game/caravanguard/TestCaravanPvpSnapshot.java#testCaravanSnapshotRemainsImmutableAfterLiveUpgrade`
 
-## TC-CARAVAN-ROB-RECOVERY 仅最新抢夺租约可完成战斗
+## TC-CARAVAN-ROB-RECOVERY 掠夺持有车锁同步推演计次扣车发奖并写战报
 
-<!-- meta: { "id": "TC-CARAVAN-ROB-RECOVERY", "title": "仅最新抢夺租约可完成战斗", "covers": ["BR-6", "BR-7", "DC-3.1", "DC-4.2", "DR-1.2", "DR-1.4", "TW-1.5", "TW-1.7"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanRobStateMachine.java#testOnlyLatestLeaseTokenMayFinishBattle", "testTypes": ["RECOVERY", "CONCURRENCY"], "faultInjection": true, "entryPointIds": ["PlayerProcessImpl#loginPreBagSerialize:CaravanGuardHelper.recoverPendingOperations"], "facetIds": ["VALIDATE", "MUTATE", "PERSIST", "COMPENSATE"], "invariantIds": ["INV-ROB-RECOVERABLE", "INV-ROB-LEASE-FENCED", "INV-ROB-DAILY-QUOTA", "INV-PLAYER-LOCK-DEADLINE"] } -->
+<!-- meta: { "id": "TC-CARAVAN-ROB-RECOVERY", "title": "掠夺持有车锁同步推演计次扣车发奖并写战报", "covers": ["BR-6", "BR-7", "DC-3.1", "DC-4.2", "DR-1.2", "DR-1.4", "TW-1.5", "TW-1.7"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanRobStateMachine.java#testRobVictoryHoldsLockDeductsCarGrantsRewardAndSavesLog", "testTypes": ["FUNCTIONAL", "CONCURRENCY"], "faultInjection": true, "entryPointIds": ["CARAVAN_ROB_OPPONENT"], "facetIds": ["VALIDATE", "MUTATE", "PERSIST", "COMPENSATE"], "invariantIds": ["INV-ROB-RECOVERABLE", "INV-ROB-CAR-LOCKED", "INV-ROB-DAILY-QUOTA"] } -->
 
-- Given: 同一抢夺产生已过期旧租约与当前有效新租约。
-- When: 旧租约和新租约依次尝试完成战斗。
-- Then: 旧租约无权提交，新租约仅成功一次，资源与次数不重复变化。
-- Cleanup: 删除抢夺状态机与租约测试数据。
-- 载体: `src/test/game/caravanguard/TestCaravanRobStateMachine.java#testOnlyLatestLeaseTokenMayFinishBattle`
+- Given: 目标镖车处于 RUNNING 状态，攻击方今日掠夺次数未达上限。
+- When: 攻击方发起掠夺请求，全程持有 30 秒车锁，完成同步推演、计次、CAS 扣减物资、发放战利品。
+- Then: 攻击方今日掠夺次数+1，镖车物资正确扣减，战利品发放成功，战报记为 SUCCESS。
+- Cleanup: 释放车锁，删除抢夺与战报测试数据。
+- 载体: `src/test/game/caravanguard/TestCaravanRobStateMachine.java#testRobVictoryHoldsLockDeductsCarGrantsRewardAndSavesLog`
 
-## TC-CARAVAN-REWARD-BOUNDARY 历史掠夺奖励不得跨协议补发
+## TC-CARAVAN-REWARD-BOUNDARY 领奖重复请求不得二次发奖且CLAIMING重试防双领
 
-<!-- meta: { "id": "TC-CARAVAN-REWARD-BOUNDARY", "title": "历史掠夺奖励不得跨协议补发", "covers": ["BR-7", "EX-9", "AC-12", "DC-4.3", "TW-1.9"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testUnrelatedProtocolsDoNotRecoverPendingRewards", "testTypes": ["RECOVERY", "FUNCTIONAL"], "faultInjection": true, "entryPointIds": ["CARAVAN_GET_INFO", "CARAVAN_GET_OPPONENTS", "CARAVAN_REFRESH_QUALITY"], "facetIds": ["QUERY", "MUTATE", "PERSIST", "COMPENSATE", "SERIALIZE"], "invariantIds": ["INV-COMMAND-COST-ATOMIC"] } -->
+<!-- meta: { "id": "TC-CARAVAN-REWARD-BOUNDARY", "title": "领奖重复请求不得二次发奖且CLAIMING重试防双领", "covers": ["BR-7", "EX-9", "AC-12", "DC-4.3", "TW-1.9"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanClaimRecovery.java#testRepeatedClaimSameCarDoesNotGrantTwice", "testTypes": ["RECOVERY", "FUNCTIONAL"], "faultInjection": true, "entryPointIds": ["CARAVAN_CLAIM_REWARD"], "facetIds": ["QUERY", "MUTATE", "PERSIST", "COMPENSATE", "SERIALIZE"], "invariantIds": ["INV-COMMAND-COST-ATOMIC"] } -->
 
-- Given: 构造一个已到 REWARD_PENDING、但原掠夺请求上下文已经丢失的历史 operation。
-- When: 玩家依次调用主界面、查询对手和刷新品质协议。
-- Then: 所有响应均不含历史奖励的 `collected_items`，也不增加玩家资源；内部恢复可将旧 operation 收口为 CANCELLED。
-- Cleanup: 删除历史 operation 与玩家测试数据。
-- 载体: `src/test/game/caravanguard/TestCaravanGuardProtocols.java#testUnrelatedProtocolsDoNotRecoverPendingRewards`
+- Given: 同一辆车在领奖成功或处于 CLAIMING 状态时收到重复领奖请求。
+- When: 玩家再次发起领奖请求。
+- Then: 已经领奖成功的请求拒绝二次发奖；处于 CLAIMING 状态的请求跳过发奖逻辑推进终态并复位槽位，严格杜绝重复发奖。
+- Cleanup: 删除测试车与玩家数据。
+- 载体: `src/test/game/caravanguard/TestCaravanClaimRecovery.java#testRepeatedClaimSameCarDoesNotGrantTwice`
 
-## TC-CARAVAN-CLAIM-RECOVERY 领奖等待战斗完成扣减
+## TC-CARAVAN-CLAIM-RECOVERY 到期车正常领奖出池并结算剩余奖励
 
-<!-- meta: { "id": "TC-CARAVAN-CLAIM-RECOVERY", "title": "领奖等待战斗完成扣减", "covers": ["BR-8", "DC-4.4", "DR-1.4", "TW-1.5"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanClaimRecovery.java#testClaimWaitsForBattleDoneDeduction", "testTypes": ["RECOVERY", "CONCURRENCY"], "faultInjection": true, "entryPointIds": ["CARAVAN_GET_INFO", "CARAVAN_CLAIM_REWARD", "CARAVAN_GET_BATTLE_LOGS", "CARAVAN_GET_BATTLE_REPLAY"], "facetIds": ["QUERY", "VALIDATE", "MUTATE", "PERSIST", "COMPENSATE"], "invariantIds": ["INV-CLAIM-IDEMPOTENT"] } -->
+<!-- meta: { "id": "TC-CARAVAN-CLAIM-RECOVERY", "title": "到期车正常领奖出池并结算剩余奖励", "covers": ["BR-8", "DC-4.4", "DR-1.4", "TW-1.5"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanClaimRecovery.java#testClaimExpiredCarGrantsRewardsAndSetsStatusSettled", "testTypes": ["FUNCTIONAL"], "faultInjection": true, "entryPointIds": ["CARAVAN_CLAIM_REWARD"], "facetIds": ["QUERY", "VALIDATE", "MUTATE", "PERSIST", "COMPENSATE"], "invariantIds": ["INV-CLAIM-IDEMPOTENT"] } -->
 
-- Given: 抢夺战斗已开始但扣减事务尚未完成，同时发起车队领奖。
-- When: 注入延迟并恢复战斗完成流程。
-- Then: 领奖在扣减完成前不结算，恢复后只按最终货物状态结算一次。
-- Cleanup: 删除领奖与战斗事务测试数据。
-- 载体: `src/test/game/caravanguard/TestCaravanClaimRecovery.java#testClaimWaitsForBattleDoneDeduction`
+- Given: 镖车运送已到期，槽位与车处于可领奖状态。
+- When: 玩家发起领奖请求。
+- Then: 镖车移出匹配池，剩余物资发放至玩家背包，车翻为 SETTLED 终态，槽位复位为 IDLE。
+- Cleanup: 删除领奖测试数据。
+- 载体: `src/test/game/caravanguard/TestCaravanClaimRecovery.java#testClaimExpiredCarGrantsRewardsAndSetsStatusSettled`
 
 ## TC-CARAVAN-DELETE-FENCE 过期删除栅栏恢复在线玩家
 
@@ -94,10 +94,21 @@
 
 ## TC-CARAVAN-PROTOCOL-JOURNEY 个人协议主链经 Action 分发
 
-<!-- meta: { "id": "TC-CARAVAN-PROTOCOL-JOURNEY", "title": "个人协议主链经 Action 分发", "covers": ["AC-1", "AC-2", "AC-6", "AC-7", "AC-10", "DC-1", "DC-2", "DC-7", "DC-8", "DR-1", "DR-2", "TW-1"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney", "testTypes": ["FUNCTIONAL", "CHARACTERIZATION"], "entryPointIds": ["CARAVAN_GET_INFO", "CARAVAN_REFRESH_QUALITY", "CARAVAN_START_ESCORT", "CARAVAN_GET_OPPONENTS", "CARAVAN_CLAIM_REWARD", "CARAVAN_GET_BATTLE_LOGS", "CARAVAN_GET_BATTLE_REPLAY", "PlayerProcessImpl#loginPreBagSerialize:CaravanGuardHelper.recoverPendingOperations"], "variantKeys": ["CARAVAN_PVP"], "facetIds": ["INIT", "QUERY", "VALIDATE", "MUTATE", "PERSIST", "RESET", "SERIALIZE", "COMPENSATE"], "bypassesPriorQuery": false, "invariantIds": ["INV-CLAIM-IDEMPOTENT", "INV-MATCH-BOUNDED"] } -->
+<!-- meta: { "id": "TC-CARAVAN-PROTOCOL-JOURNEY", "title": "个人协议主链经 Action 分发", "covers": ["AC-1", "AC-2", "AC-6", "AC-7", "AC-10", "DC-1", "DC-2", "DC-7", "DC-8", "DR-1", "DR-2", "TW-1"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney", "testTypes": ["FUNCTIONAL", "CHARACTERIZATION"], "entryPointIds": ["CARAVAN_GET_INFO", "CARAVAN_REFRESH_QUALITY", "CARAVAN_START_ESCORT", "CARAVAN_GET_OPPONENTS", "CARAVAN_CLAIM_REWARD", "CARAVAN_GET_BATTLE_LOGS", "CARAVAN_GET_BATTLE_REPLAY"], "variantKeys": ["CARAVAN_PVP"], "facetIds": ["INIT", "QUERY", "VALIDATE", "MUTATE", "PERSIST", "RESET", "SERIALIZE", "COMPENSATE"], "bypassesPriorQuery": false, "invariantIds": ["INV-CLAIM-IDEMPOTENT", "INV-MATCH-BOUNDED"] } -->
 
 - Given: 内存 DAO 与注入的 `CaravanGuardHelper` 绑定 `CaravanGuardAction`；槽 1 可刷新并发车。
-- When: 依次调用 `CARAVAN_GET_INFO`、`CARAVAN_REFRESH_QUALITY`、`CARAVAN_START_ESCORT`、`CARAVAN_GET_OPPONENTS`，拨到期后再 `CARAVAN_CLAIM_REWARD`，并观察战报/回放与登录非 Player 写恢复。
+- When: 依次调用 `CARAVAN_GET_INFO`、`CARAVAN_REFRESH_QUALITY`、`CARAVAN_START_ESCORT`、`CARAVAN_GET_OPPONENTS`，拨到期后再 `CARAVAN_CLAIM_REWARD`，并观察战报与回放。
 - Then: 领奖 `result=1` 且 `slot.status=1`；对手回包含 `guild_train=null`；`reloadFresh("caravan_player")` 槽 IDLE，`reloadFresh("caravan_car")` 车 SETTLED。
 - Cleanup: 清理 Action/DAO ThreadLocal 与 PLAYER_LOCK。
 - 载体: `src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney`
+
+## TC-CARAVAN-START-TEAM-EXCLUSIVE 发车选择基础编队与多车编队互斥占用
+
+<!-- meta: { "id": "TC-CARAVAN-START-TEAM-EXCLUSIVE", "title": "发车选择基础编队与多车编队互斥占用", "covers": ["BR-4.2", "DC-8.3", "DC-1.3"], "priority": "P0", "carrier": "src/test/game/caravanguard/TestCaravanStartEscortRules.java#testStartEscortTeamOccupiedByAnotherCarFails", "testTypes": ["FUNCTIONAL"], "entryPointIds": ["CARAVAN_START_ESCORT"], "variantKeys": ["CARAVAN_PVP"], "facetIds": ["VALIDATE", "MUTATE", "PERSIST"], "bypassesPriorQuery": false, "invariantIds": ["INV-CARAVAN-TEAM-EXCLUSIVE"] } -->
+
+- Given: 玩家拥有 2 个槽位且均已准备好待发镖车。
+- When: 槽位 1 选择编队 1 发车成功；槽位 2 再次尝试选用已被占用的编队 1 发车；随后槽位 2 改用未被占用的编队 2 发车。
+- Then: 槽位 2 选用已占用编队 1 时被拦截并返回错误码 20928 (CARAVAN_ERROR_TEAM_OCCUPIED)；改用编队 2 后发车成功，回包下发 `team_id=2`，Mongo 中车辆实体 `tid` 正确记录为 2。
+- Cleanup: 删除测试镖车与玩家数据。
+- 载体: `src/test/game/caravanguard/TestCaravanStartEscortRules.java#testStartEscortTeamOccupiedByAnotherCarFails`
+

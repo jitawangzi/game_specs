@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ModuleListShow",
+  "tier": "T2",
+  "phase": "CLAIMED",
+  "ownerSession": {
+    "agent": "CODEX",
+    "ownerId": "6f025bff-540b-42f3-9f84-6ca9f2fae5ae"
+  },
+  "completedSteps": [
+    "CLAIM"
+  ],
+  "nextAction": "implementation",
+  "updatedAt": "2026-09-21T07:32:18.1609066+00:00",
+  "baseline": "adaadcd4fea365d0a16dfe0adeeecfc7a695c08b"
+}

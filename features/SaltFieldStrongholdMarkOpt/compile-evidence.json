@@ -1,0 +1,7 @@
+{
+  "command": ".\\gradlew compileJava compileTestJava",
+  "exitCode": 0,
+  "executedAt": "2026-09-22T02:58:00+00:00",
+  "workingTreeDigest": "f746c0cdd99aa3b45fe0b8d6b14d2966bb28484d64ddcbf300bc87841733a617",
+  "details": "compileJava + compileTestJava BUILD SUCCESSFUL"
+}

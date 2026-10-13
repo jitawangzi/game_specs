@@ -4,39 +4,33 @@
   "gateMode": "DUAL",
   "requirement": {
     "artifact": "01_server_rules.md",
-    "status": "DRAFT",
-    "sha256": "",
-    "approvedAt": "",
-    "approvedBy": ""
+    "status": "APPROVED",
+    "sha256": "e79724fd333299bf808f057676c56ef5ee953469573351eb3a68543ad660663d",
+    "approvedAt": "2026-09-20T10:37:54.7071101+08:00",
+    "approvedBy": "human"
   },
   "design": {
     "artifact": "06_design_contract.md",
-    "status": "DRAFT",
-    "sha256": "",
-    "approvedAt": "",
-    "approvedBy": ""
+    "status": "APPROVED",
+    "sha256": "52a89b09e7c5feb628990df04988fa744ba4da9470cc42604a6f34dcd9ebed7e",
+    "approvedAt": "2026-10-10T19:04:20.8893704+08:00",
+    "approvedBy": "USER"
   },
   "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
   "inferredRisk": {
     "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
-    "changeSetDigest": "883c759140f71ed9dae81df8283d52e6d4ba25afa3ef27ef7e5bc395c3b36df8",
+    "changeSetDigest": "683287b5f42f7d707ab1a9baff5af83ae5b02d2ffa1640ca433d5bc599f79c67",
     "declaredTier": "T3",
     "minRequiredTier": "T3",
     "hasHighRisk": true,
     "triggersHit": [
-      "TYPE_EXTENSION",
-      "PUBLIC_ROUTING",
-      "STATE_PERSISTENCE_MUTATION",
-      "COMPAT_CONCURRENCY"
+      "PUBLIC_ROUTING"
     ],
     "details": [
       "Hybrid overlay git + SVN: semantic triggers scanned from SVN working copy, not overlay git",
-      "Feature-scoped semantic scan: kept 76 of 160 production diff files matching spec locators (RUNNING, FINISHED, DateUtil, LOCKED, RewardItem, FunctionIndex.java, FunctionIndex, PlayerOptionParam.java). Excluded 84 unrelated workspace files.",
-      "Type/enum/strategy/handler extension detected in diff",
-      "Public routing / dispatcher / entry point switch-case or branch modified",
-      "State / persistence mutation or resource reset/grant detected",
-      "Concurrency / lock / serialization logic modified"
+      "Feature-scoped semantic scan: kept 8 of 25 production diff files matching spec locators (CaravanCarDao, DevelopFormationConst, DevelopFormationNewHelper, RUNNING, FINISHED, SETTLED, DateUtil, GameBaseParam). Excluded 17 unrelated workspace files.",
+      "Public routing / dispatcher / entry point switch-case or branch modified"
     ],
-    "evaluatedAt": "2026-09-14T10:18:45Z"
+    "evaluatedAt": "2026-10-10T11:30:04Z"
   }
 }

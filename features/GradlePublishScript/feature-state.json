@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "GradlePublishScript",
+  "tier": "T2",
+  "phase": "QA_VERIFIED",
+  "ownerSession": {
+    "agent": "CODEX",
+    "ownerId": "codex-gradle-publish-20261009"
+  },
+  "completedSteps": [
+    "CLAIM",
+    "Added Gradle publisher and usage guide; target dry run passed",
+    "Compile and staged publish passed; SHA256 and preservation checks passed",
+    "sqlmap omission reproduced and fixed; all 13 mapper hashes verified"
+  ],
+  "nextAction": "Complete workflow and deliver",
+  "updatedAt": "2026-10-13T02:15:14.1449995+00:00",
+  "baseline": "adaadcd4fea365d0a16dfe0adeeecfc7a695c08b",
+  "lastVerification": {
+    "command": "gradlew classes; processResources --rerun-tasks; staged publish and mapper SHA256 check",
+    "result": "PASS",
+    "at": "2026-10-13T02:15:14.1423922+00:00"
+  },
+  "notes": "Complete includes pre-existing CaravanGuard changes; owner retained, no bypass"
+}

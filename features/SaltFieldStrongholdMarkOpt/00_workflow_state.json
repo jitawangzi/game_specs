@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "SaltFieldStrongholdMarkOpt",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "af6c14e40d65c4860f9d57dc1060ac96a7f3e01c0175e0451c9e4ae988f1f445",
+    "approvedAt": "2026-09-22T09:45:21.6519791+08:00",
+    "approvedBy": "shuyongqiang"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "962ca4b5950226fc476978363ee49c638ad4d451e01aa3fa6eacf7980620918f",
+    "approvedAt": "2026-09-22T10:18:40.8867311+08:00",
+    "approvedBy": "shuyongqiang"
+  },
+  "baseline": "adaadcd4fea365d0a16dfe0adeeecfc7a695c08b",
+  "inferredRisk": {
+    "baseline": "adaadcd4fea365d0a16dfe0adeeecfc7a695c08b",
+    "changeSetDigest": "35d5df584c009deba168a0780ec5d87b630f532935cdce47d2556ad1f8837832",
+    "declaredTier": "T3",
+    "minRequiredTier": "T3",
+    "hasHighRisk": true,
+    "triggersHit": [
+      "PUBLIC_ROUTING",
+      "STATE_PERSISTENCE_MUTATION"
+    ],
+    "details": [
+      "Hybrid overlay git + SVN: semantic triggers scanned from SVN working copy, not overlay git",
+      "Feature-scoped semantic scan: kept 3 of 16 production diff files matching spec locators (LegionHelper, SaltFieldBattleHelper, SaltFieldBattleDao, BattleStrongholdMarkProcess.java, BattleStrongholdMarkProcess, BattleStrongholdCancelMarkProcess.java, BattleStrongholdCancelMarkProcess, TestSaltFieldStrongholdMark.java). Excluded 13 unrelated workspace files.",
+      "Public routing / dispatcher / entry point switch-case or branch modified",
+      "State / persistence mutation or resource reset/grant detected"
+    ],
+    "evaluatedAt": "2026-09-22T02:59:10Z"
+  }
+}
