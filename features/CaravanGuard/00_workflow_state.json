@@ -5,16 +5,16 @@
   "requirement": {
     "artifact": "01_server_rules.md",
     "status": "APPROVED",
-    "sha256": "e79724fd333299bf808f057676c56ef5ee953469573351eb3a68543ad660663d",
-    "approvedAt": "2026-09-20T10:37:54.7071101+08:00",
-    "approvedBy": "human"
+    "sha256": "2b9fb4a8bb0f4c14481b3f8415895177fbcef3d3441309ba39223063d828e8f2",
+    "approvedAt": "2026-10-13T13:11:58.7636719+08:00",
+    "approvedBy": "用户本轮明确回复确认（新刷新规则需求）"
   },
   "design": {
     "artifact": "06_design_contract.md",
     "status": "APPROVED",
-    "sha256": "52a89b09e7c5feb628990df04988fa744ba4da9470cc42604a6f34dcd9ebed7e",
-    "approvedAt": "2026-10-10T19:04:20.8893704+08:00",
-    "approvedBy": "USER"
+    "sha256": "61fe1b59923d96d786d6996804645ec7ccd8621774af84030deba77b298f6210",
+    "approvedAt": "2026-10-13T06:04:55.8890089+00:00",
+    "approvedBy": "用户明确授权按推荐修正，独立复审通过后批准整份设计并继续实现；07指定复核PASS_WITH_WARNINGS"
   },
   "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
   "inferredRisk": {

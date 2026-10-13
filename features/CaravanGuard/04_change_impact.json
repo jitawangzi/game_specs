@@ -22,7 +22,27 @@
     "CaravanRobService",
     "CaravanCommandService",
     "CaravanPvpAdapter",
-    "RedisUtils.zRangeByScoreLimited"
+    "RedisUtils.zRangeByScoreLimited",
+    "CaravanGuardHelper.getOpponents",
+    "CaravanBucketPoolHelper.IndexStore",
+    "CaravanMatchIndexRebuildTask",
+    "CaravanCarDao.pageRunningCars",
+    "CaravanCommandService.startEscort",
+    "CaravanRobService.robOpponent",
+    "CaravanClaimService.finishExpiredCar",
+    "CaravanGuardDeleteCoordinator.cancelCars",
+    "XLSCaravanGuardMatch",
+    "XLSCaravanGuardPowerBucket",
+    "XLSDataManager",
+    "ExcelData",
+    "RedisKeyEnum.CARAVAN_MATCH_INDEX",
+    "RedisKeyEnum.CARAVAN_MATCH_CANDIDATE",
+    "RedisKeyEnum.CARAVAN_MATCH_WITNESS",
+    "CaravanPlayerDao.savePlayerModel(String,CaravanPlayerModel,boolean)",
+    "CaravanMatchIndexRebuildTask.prepareRelease",
+    "CaravanMatchIndexRebuildTask.getReleaseStatus",
+    "WebRoot/air/air_server_manager.jsp:caravanMatchIndexPrepare",
+    "WebRoot/air/air_server_manager.jsp:caravanMatchIndexStatus"
   ],
   "entryPoints": [
     "CARAVAN_GET_INFO",
@@ -45,7 +65,12 @@
     "SC_BATTLE_MAIN_SCREEN",
     "SC_FIGHT_INFO",
     "SC_BATTLE",
-    "SC_PLAYER_BATTLE_DETAIL"
+    "SC_PLAYER_BATTLE_DETAIL",
+    "CaravanMatchIndexRebuildTask#run",
+    "XLSDataManager#loadCaravanXLSData",
+    "CaravanClaimService#finishExpiredCar",
+    "air_server_manager.jsp#caravanMatchIndexPrepare",
+    "air_server_manager.jsp#caravanMatchIndexStatus"
   ],
   "upstreamCallers": [
     "CaravanGuardAction#doAction",
@@ -56,7 +81,14 @@
     "MeleeBattleHelper#fight",
     "PlayerProcessImpl#robStar",
     "PVPSimulationHelper#doSomeFights",
-    "PlayerHelper#deletePlayer"
+    "PlayerHelper#deletePlayer",
+    "CaravanGuardHelper#getOpponents",
+    "CaravanCommandService#startEscort",
+    "CaravanClaimService#finishExpiredCar",
+    "ScheduleManager#schedule",
+    "AbsSinglePlayerModelMongoDao#savePlayerModel(String,T)",
+    "air_server_manager.jsp#caravanMatchIndexPrepare",
+    "air_server_manager.jsp#caravanMatchIndexStatus"
   ],
   "downstreamEffects": [
     {
@@ -82,58 +114,358 @@
       "targetSystem": "Player resources via ItemHelper",
       "persistenceMethod": "PlayerDao.save / ItemHelper.costItem",
       "details": "Slot unlock and quality refresh deduct costs and persist via playerDao.save directly"
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "Caravan matching derived Redis data",
+      "persistenceMethod": "CaravanBucketPoolHelper / inherited CaravanPlayerDao.savePlayerModel(pid,model) -> Caravan three-argument override / CaravanMatchIndexRebuildTask.run",
+      "details": "Final display whitelist uses genuine inherited 120-second throttle with checked Redis/Mongo results and lastToDB retry sentinel; matching never triggers delete recovery; release_epoch must equal token-fenced gn/rg READY before activation; successful Redis and Mongo business writes remain success if only lastToDB metadata refresh fails; witness failure independently prevents successful display"
     }
   ],
   "stateReadsWrites": [
-    { "stateKey": "CaravanPlayerModel", "operation": "WRITE", "persisted": true, "persistenceTarget": "Mongo caravan_player + Redis" },
-    { "stateKey": "CaravanCarModel", "operation": "WRITE", "persisted": true, "persistenceTarget": "Mongo caravan_car + Redis" },
-    { "stateKey": "CaravanBattleLog.settlementStatus", "operation": "WRITE", "persisted": true, "persistenceTarget": "Mongo caravan_battle_log" },
-    { "stateKey": "RedisKeyEnum.CARAVAN_BUCKET_POOL", "operation": "WRITE", "persisted": false, "persistenceTarget": "Redis ZSet" },
-    { "stateKey": "RedisKeyEnum.CARAVAN_DELETED_PLAYER", "operation": "WRITE", "persisted": false, "persistenceTarget": "Redis tombstone" },
-    { "stateKey": "CaravanPlayerModel.todayRobCount", "operation": "WRITE", "persisted": true, "persistenceTarget": "Mongo caravan_player + Redis" }
+    {
+      "stateKey": "CaravanPlayerModel",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Mongo caravan_player + Redis"
+    },
+    {
+      "stateKey": "CaravanCarModel",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Mongo caravan_car + Redis"
+    },
+    {
+      "stateKey": "CaravanBattleLog.settlementStatus",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Mongo caravan_battle_log"
+    },
+    {
+      "stateKey": "RedisKeyEnum.CARAVAN_BUCKET_POOL",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "Redis ZSet"
+    },
+    {
+      "stateKey": "RedisKeyEnum.CARAVAN_DELETED_PLAYER",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "Redis tombstone"
+    },
+    {
+      "stateKey": "CaravanPlayerModel.todayRobCount",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Mongo caravan_player + Redis"
+    },
+    {
+      "stateKey": "RedisKeyEnum.CARAVAN_MATCH_INDEX",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "Redis quality by power ZSet; derived from CaravanCarModel.sp/q/et"
+    },
+    {
+      "stateKey": "RedisKeyEnum.CARAVAN_MATCH_CANDIDATE",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "Redis bounded candidate JSON with fixed expiry and refill timestamp"
+    },
+    {
+      "stateKey": "RedisKeyEnum.CARAVAN_MATCH_WITNESS",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "Redis freshness witness; fail closed on absence or mismatch"
+    },
+    {
+      "stateKey": "RedisKeyEnum.CARAVAN_MATCH_REBUILD",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "Redis token-fenced bounded rebuild cursor"
+    },
+    {
+      "stateKey": "CaravanPlayerModel.targetOpponentCarIds",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Existing CaravanPlayerDao Redis/Mongo channel; only final displayed IDs"
+    }
   ],
   "behaviorVariants": [
-    { "typeKey": "CARAVAN_PVP", "relationToLegacy": "INTENTIONAL_DIFF", "description": "Snapshot-only caravan defense", "reason": "DevelopFormationConst.PVPType.CARAVAN_PVP is the only new PVPFightHelper branch" },
-    { "typeKey": "PVE_0", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "Legacy PVE behavior is unchanged", "reason": "PVPFightHelper does not route PVE_0 through Caravan snapshot logic" },
-    { "typeKey": "星战_1", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "Legacy Star War behavior is unchanged", "reason": "ROB_STAR dispatches PlayerProcessImpl#robStar and keeps PVP type 1" },
-    { "typeKey": "星际争霸_2", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "Legacy StarCraft behavior is unchanged", "reason": "SC_BATTLE dispatches StarCraftFightHelper#processSCBattle and keeps PVP type 2" },
-    { "typeKey": "盐场_3", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "Legacy Salt Field behavior is unchanged", "reason": "SaltFieldBattleHelper#challengeStart keeps PVP type 3" },
-    { "typeKey": "竞技场_4", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "Legacy Arena including missing-guard tolerance is unchanged", "reason": "ArenaHelper#challengeOpponent keeps GuardHelper.getGuard and null-to-continue" },
-    { "typeKey": "军团乱斗_5", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "Legacy Melee behavior is unchanged", "reason": "MeleeBattleHelper#fight keeps PVP type 5" }
+    {
+      "typeKey": "CARAVAN_PVP",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "Snapshot-only caravan defense",
+      "reason": "DevelopFormationConst.PVPType.CARAVAN_PVP is the only new PVPFightHelper branch"
+    },
+    {
+      "typeKey": "PVE_0",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Legacy PVE behavior is unchanged",
+      "reason": "PVPFightHelper does not route PVE_0 through Caravan snapshot logic"
+    },
+    {
+      "typeKey": "星战_1",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Legacy Star War behavior is unchanged",
+      "reason": "ROB_STAR dispatches PlayerProcessImpl#robStar and keeps PVP type 1"
+    },
+    {
+      "typeKey": "星际争霸_2",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Legacy StarCraft behavior is unchanged",
+      "reason": "SC_BATTLE dispatches StarCraftFightHelper#processSCBattle and keeps PVP type 2"
+    },
+    {
+      "typeKey": "盐场_3",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Legacy Salt Field behavior is unchanged",
+      "reason": "SaltFieldBattleHelper#challengeStart keeps PVP type 3"
+    },
+    {
+      "typeKey": "竞技场_4",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Legacy Arena including missing-guard tolerance is unchanged",
+      "reason": "ArenaHelper#challengeOpponent keeps GuardHelper.getGuard and null-to-continue"
+    },
+    {
+      "typeKey": "军团乱斗_5",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Legacy Melee behavior is unchanged",
+      "reason": "MeleeBattleHelper#fight keeps PVP type 5"
+    },
+    {
+      "typeKey": "CARAVAN_MATCH_QUALITY_2",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "G participates in bounded quality by power candidate sampling",
+      "reason": "CaravanBucketPoolHelper#sampleOpponents changes matching only; quality generation and frozen snapshot remain unchanged under BR-5 and DC-2.4/DC-2.6"
+    },
+    {
+      "typeKey": "CARAVAN_MATCH_QUALITY_3",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "N participates in bounded quality by power candidate sampling",
+      "reason": "CaravanBucketPoolHelper#sampleOpponents changes matching only; quality generation and frozen snapshot remain unchanged under BR-5 and DC-2.4/DC-2.6"
+    },
+    {
+      "typeKey": "CARAVAN_MATCH_QUALITY_4",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "R participates in bounded quality by power candidate sampling",
+      "reason": "CaravanBucketPoolHelper#sampleOpponents changes matching only; quality generation and frozen snapshot remain unchanged under BR-5 and DC-2.4/DC-2.6"
+    },
+    {
+      "typeKey": "CARAVAN_MATCH_QUALITY_5",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "SR participates in bounded quality by power candidate sampling",
+      "reason": "CaravanBucketPoolHelper#sampleOpponents changes matching only; quality generation and frozen snapshot remain unchanged under BR-5 and DC-2.4/DC-2.6"
+    },
+    {
+      "typeKey": "CARAVAN_MATCH_QUALITY_6",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "SSR participates in bounded quality by power candidate sampling",
+      "reason": "CaravanBucketPoolHelper#sampleOpponents changes matching only; quality generation and frozen snapshot remain unchanged under BR-5 and DC-2.4/DC-2.6"
+    },
+    {
+      "typeKey": "TARGET_GUILD",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Guild target remains excluded from personal sampling and guild_train remains null",
+      "reason": "CaravanBucketPoolHelper#putGuildTrainPlaceholder and CaravanGuardHelper#getOpponents retain P1 guild exclusion"
+    }
   ],
   "lifecycleFacets": [
-    { "facetId": "INIT", "coverage": "TOUCHED", "evidence": "CaravanGuardHelper#initPlayerModel initializes personal slots and daily reset counters for new caravan players" },
-    { "facetId": "QUERY", "coverage": "TOUCHED", "evidence": "CaravanGuardHelper#getInfo and CaravanRobService#getOpponents read player status and candidate cars without state mutation" },
-    { "facetId": "VALIDATE", "coverage": "TOUCHED", "evidence": "CaravanRobService#robOpponent validates PERSONAL type, whitelist, live legion, tombstone, capacity and todayRobCount limit" },
-    { "facetId": "MUTATE", "coverage": "TOUCHED", "evidence": "CaravanRobService#robOpponent drives PROCESSING through SUCCESS or FAILED settlementStatus on CaravanBattleLog" },
-    { "facetId": "PERSIST", "coverage": "TOUCHED", "evidence": "CaravanPlayerDao#save, CaravanCarDao#saveCar, CaravanCarDao#deleteCar and CaravanBattleLogDao#save define persistence boundaries" },
-    { "facetId": "RESET", "coverage": "TOUCHED", "evidence": "CaravanGuardHelper#checkDailyReset uses DateUtil.getIntDay to reset todayRobCount and todayRecoverTimes; ARENA_GET_OPPONENT reaches representative reset" },
-    { "facetId": "SERIALIZE", "coverage": "TOUCHED", "evidence": "CaravanGuardAction#doAction serializes collected_items and responses; ArenaAction and other legacy responses remain unmodified" },
-    { "facetId": "COMPENSATE", "coverage": "TOUCHED", "evidence": "CaravanCommandService#startEscort rolls back by deleting created car when playerDao#save fails; CaravanClaimService handles CLAIMING state retry without duplicate grant" }
+    {
+      "facetId": "INIT",
+      "coverage": "TOUCHED",
+      "evidence": "CaravanCommandService#startEscort retains owner snapshotPower/sp and routes successful insertion through both configured quality-power indexes; existing player initialization remains intact"
+    },
+    {
+      "facetId": "QUERY",
+      "coverage": "TOUCHED",
+      "evidence": "CaravanGuardHelper#getOpponents reads at most 30 cached candidates plus the configured new index ID budget (default 120), filters and composes final display before replacing the saved whitelist"
+    },
+    {
+      "facetId": "VALIDATE",
+      "coverage": "TOUCHED",
+      "evidence": "CaravanRobService#robOpponent retains car-lock and witness checks; CaravanBucketPoolHelper filters one current Legion set and batch tombstones, never invoking recoverExpiredDeleting or owner-history scans inside matching"
+    },
+    {
+      "facetId": "MUTATE",
+      "coverage": "TOUCHED",
+      "evidence": "CaravanRobService#robOpponent and CaravanClaimService#finishExpiredCar route full-rob and arrival removal through CaravanBucketPoolHelper while preserving reward and combat transitions"
+    },
+    {
+      "facetId": "PERSIST",
+      "coverage": "TOUCHED",
+      "evidence": "CaravanGuardHelper#getOpponents calls inherited two-argument savePlayerModel for the 120-second decision; CaravanPlayerDao three-argument override checks Redis/Mongo results and stores lastToDB=0 before a due Mongo attempt so failed writes remain retryable; witness is written only on success; after both required business writes succeed, only the final lastToDB cache metadata failure warns and returns true, never triggering legacy startEscort rollback"
+    },
+    {
+      "facetId": "RESET",
+      "coverage": "TOUCHED",
+      "evidence": "CaravanGuardHelper#checkDailyReset remains defensive on all write entries; CaravanBucketPoolHelper resets candidate lifecycle on 600-second expiry, layer, guild or rule/index/content version changes"
+    },
+    {
+      "facetId": "SERIALIZE",
+      "coverage": "TOUCHED",
+      "evidence": "CaravanGuardHelper#getOpponents preserves opponents list, guild_train=null and today_rob_count; new Redis candidate and witness DTOs use abbreviated JSON keys without client fields"
+    },
+    {
+      "facetId": "COMPENSATE",
+      "coverage": "TOUCHED",
+      "evidence": "CaravanMatchIndexRebuildTask#run restores frozen-sp indexes with et>scanStart and an (et,_id) cursor; prepareRelease starts a token-and-generation-fenced full scan and getReleaseStatus exposes exact gn/rg READY for release_epoch activation"
+    }
   ],
   "legacyPaths": [
-    { "pathName": "ARENA_QUERY_MUTATE", "protectedBehavior": "ARENA_GET_OPPONENT to ARENA_CHALLENGE_OPPONENT preserves output, persistence and null-to-continue", "regressionCaseId": "TC-PVP-LEGACY-ARENA" },
-    { "pathName": "STARCRAFT_MUTATE_QUERY_REPLAY", "protectedBehavior": "SC_BATTLE may run before SC_BATTLE_MAIN_SCREEN or SC_FIGHT_INFO and then SC_PLAYER_BATTLE_DETAIL preserves type 2 behavior", "regressionCaseId": "TC-PVP-LEGACY-STARCRAFT" }
+    {
+      "pathName": "ARENA_QUERY_MUTATE",
+      "protectedBehavior": "ARENA_GET_OPPONENT to ARENA_CHALLENGE_OPPONENT preserves output, persistence and null-to-continue",
+      "regressionCaseId": "TC-PVP-LEGACY-ARENA"
+    },
+    {
+      "pathName": "STARCRAFT_MUTATE_QUERY_REPLAY",
+      "protectedBehavior": "SC_BATTLE may run before SC_BATTLE_MAIN_SCREEN or SC_FIGHT_INFO and then SC_PLAYER_BATTLE_DETAIL preserves type 2 behavior",
+      "regressionCaseId": "TC-PVP-LEGACY-STARCRAFT"
+    },
+    {
+      "pathName": "CARAVAN_CURRENT_COMBAT_REWARD_RESET",
+      "protectedBehavior": "START_ESCORT through ROB and CLAIM preserves frozen combat, generation probability, costs, daily defensive reset and rewards while only matching/index routing changes",
+      "regressionCaseId": "TC-CARAVAN-MATCH-LEGACY-STATE"
+    },
+    {
+      "pathName": "CARAVAN_GUILD_PLACEHOLDER",
+      "protectedBehavior": "TARGET_GUILD never enters personal quality quotas; CARAVAN_GET_OPPONENTS returns guild_train null",
+      "regressionCaseId": "TC-CARAVAN-MATCH-GUILD-UNCHANGED"
+    },
+    {
+      "pathName": "CARAVAN_START_ESCORT_METADATA_FAILURE",
+      "protectedBehavior": "CARAVAN_START_ESCORT remains successful and RUNNING after confirmed Redis/Mongo business saves even if only final lastToDB metadata cache refresh fails; Redis/Mongo count rises once without rollback",
+      "regressionCaseId": "TC-CARAVAN-START-METADATA-FAILURE"
+    }
   ],
   "invariants": [
-    { "invariantId": "INV-PVP-LEGACY-UNTOUCHED", "statement": "Every non-Caravan PVP type preserves loading, null tolerance, output and persistence", "violationRisk": "Existing PVP protocols regress" },
-    { "invariantId": "INV-CARAVAN-SNAPSHOT-IMMUTABLE", "statement": "CARAVAN_PVP reads only a validated frozen defense snapshot", "violationRisk": "Defender upgrades alter an in-transit fight" },
-    { "invariantId": "INV-ROB-RECOVERABLE", "statement": "CaravanRobService processes rob outcome atomically and win deducts car durability and grants rewards", "violationRisk": "Crash loses or duplicates loot, deduction or count" },
-    { "invariantId": "INV-ROB-CAR-LOCKED", "statement": "CaravanRobService locks defender car with 30s Redis lock preventing concurrent rob attacks", "violationRisk": "A defender car is simultaneously attacked by multiple players" },
-    { "invariantId": "INV-ROB-DAILY-QUOTA", "statement": "todayRobCount is verified against configured daily limit before rob and updated atomically upon battle outcome", "violationRisk": "Rob count exceeds daily limit without quota check" },
-    { "invariantId": "INV-COMMAND-COST-ATOMIC", "statement": "Slot unlock and quality refresh deduct costs and slot state is committed atomically via playerDao#save", "violationRisk": "Retry double-charges or grants without cost" },
-    { "invariantId": "INV-CLAIM-IDEMPOTENT", "statement": "CLAIMING state fences subsequent retries from duplicate reward grant and advances to SETTLED", "violationRisk": "Claim duplicates or loses owner reward" },
-    { "invariantId": "INV-DELETE-FENCE", "statement": "DELETING temporarily defers rewards; an expired fence checks MySQL and either aborts for a live player or finalizes DELETED cleanup", "violationRisk": "Deleted accounts receive rewards or a crashed deletion blocks a live account for thirty days" },
-    { "invariantId": "INV-MATCH-BOUNDED", "statement": "Candidate reads and rebuild batches are bounded by XLSCaravanEscortConfig", "violationRisk": "Popular buckets cause unbounded Redis or Mongo load" },
-    { "invariantId": "INV-START-ESCORT-ROLLBACK", "statement": "CaravanCommandService deletes created car from Mongo if playerDao#save fails during start escort", "violationRisk": "Orphaned car exists in database if player save fails" },
-    { "invariantId": "INV-CARAVAN-TEAM-EXCLUSIVE", "statement": "Multiple in-transit or finished cars under the same player cannot share the same defense team; startEscort rejects occupied teams with 20928", "violationRisk": "One player uses the same team formation for multiple escort cars simultaneously" }
+    {
+      "invariantId": "INV-PVP-LEGACY-UNTOUCHED",
+      "statement": "Every non-Caravan PVP type preserves loading, null tolerance, output and persistence",
+      "violationRisk": "Existing PVP protocols regress"
+    },
+    {
+      "invariantId": "INV-CARAVAN-SNAPSHOT-IMMUTABLE",
+      "statement": "CARAVAN_PVP reads only a validated frozen defense snapshot",
+      "violationRisk": "Defender upgrades alter an in-transit fight"
+    },
+    {
+      "invariantId": "INV-ROB-RECOVERABLE",
+      "statement": "CaravanRobService processes rob outcome atomically and win deducts car durability and grants rewards",
+      "violationRisk": "Crash loses or duplicates loot, deduction or count"
+    },
+    {
+      "invariantId": "INV-ROB-CAR-LOCKED",
+      "statement": "CaravanRobService locks defender car with 30s Redis lock preventing concurrent rob attacks",
+      "violationRisk": "A defender car is simultaneously attacked by multiple players"
+    },
+    {
+      "invariantId": "INV-ROB-DAILY-QUOTA",
+      "statement": "todayRobCount is verified against configured daily limit before rob and updated atomically upon battle outcome",
+      "violationRisk": "Rob count exceeds daily limit without quota check"
+    },
+    {
+      "invariantId": "INV-COMMAND-COST-ATOMIC",
+      "statement": "Slot unlock and quality refresh deduct costs and slot state is committed atomically via playerDao#save",
+      "violationRisk": "Retry double-charges or grants without cost"
+    },
+    {
+      "invariantId": "INV-CLAIM-IDEMPOTENT",
+      "statement": "CLAIMING state fences subsequent retries from duplicate reward grant and advances to SETTLED",
+      "violationRisk": "Claim duplicates or loses owner reward"
+    },
+    {
+      "invariantId": "INV-DELETE-FENCE",
+      "statement": "DELETING temporarily defers rewards; an expired fence checks MySQL and either aborts for a live player or finalizes DELETED cleanup",
+      "violationRisk": "Deleted accounts receive rewards or a crashed deletion blocks a live account for thirty days"
+    },
+    {
+      "invariantId": "INV-MATCH-BOUNDED",
+      "statement": "CaravanBucketPoolHelper applies one configured ID budget (default 120) across stages including duplicate reads; at most 30 existing candidate validations are additional; pipeline width <=50, power layers <=64; stage s reserves (3-s) times remaining SR/SSR minimum deficits before lower-quality windows",
+      "violationRisk": "Popular buckets cause unbounded Redis or Mongo load"
+    },
+    {
+      "invariantId": "INV-START-ESCORT-ROLLBACK",
+      "statement": "CaravanCommandService deletes created car from Mongo if playerDao#save fails during start escort",
+      "violationRisk": "Orphaned car exists in database if player save fails"
+    },
+    {
+      "invariantId": "INV-CARAVAN-TEAM-EXCLUSIVE",
+      "statement": "Multiple in-transit or finished cars under the same player cannot share the same defense team; startEscort rejects occupied teams with 20928",
+      "violationRisk": "One player uses the same team formation for multiple escort cars simultaneously"
+    },
+    {
+      "invariantId": "INV-MATCH-DISPLAY-ONLY",
+      "statement": "Successful refresh authorizes exactly its final unique display IDs; cached-but-undisplayed IDs and stale Mongo whitelist without matching witness never authorize attacks",
+      "violationRisk": "Hidden candidates or cold-reloaded previous lists become attackable"
+    },
+    {
+      "invariantId": "INV-MATCH-QUALITY-CAPS",
+      "statement": "Quality 5 and 6 each display at most two, with low-quality fallback and fewer or zero results accepted",
+      "violationRisk": "High quality overflows quota or missing quality creates fake targets"
+    },
+    {
+      "invariantId": "INV-MATCH-FIXED-TTL",
+      "statement": "Candidate refill is rate-limited to 30 seconds and never extends original 600-second expiry; layer/guild/content/rule/index changes invalidate",
+      "violationRisk": "Per-refresh sliding expiry or empty cache blocks new cars for ten minutes"
+    },
+    {
+      "invariantId": "INV-MATCH-PERSONAL-FILTER",
+      "statement": "Self, current guild, attacker cooldown and temporary identity uncertainty never delete shared index members; DELETING even when expired is filtered without synchronous or queued delete recovery, MySQL owner loops or unbounded owner-car scans",
+      "violationRisk": "One attacker hides valid targets from all other players"
+    },
+    {
+      "invariantId": "INV-MATCH-FROZEN-POWER",
+      "statement": "All index versions derive bucket from owner sp without changing sp/ds or using guard power or historical bid",
+      "violationRisk": "Power boundary changes reclassify by stale layer or alter combat snapshot"
+    },
+    {
+      "invariantId": "INV-MATCH-NO-SYNC-REBUILD",
+      "statement": "Request performs zero rebuild queries; background runs token-fenced 200-car pages at most one page per second per realm for at most two versions",
+      "violationRisk": "Cold empty index triggers per-player database scans or stale worker cursor overwrite"
+    },
+    {
+      "invariantId": "INV-MATCH-SAVE-RETRY",
+      "statement": "Refresh uses inherited two-argument throttling; required Redis/Mongo business write failures return false and Mongo-failed cache retains lastToDB=0. After both business writes succeed, only final lastToDB cache metadata failure warns, keeps retryable time and returns true; a failed witness still cannot authorize successful display",
+      "violationRisk": "Ignored write results cause false success or lastToDB hides failed persistence"
+    },
+    {
+      "invariantId": "INV-MATCH-RELEASE-EPOCH",
+      "statement": "Only an explicit prepareRelease round started after all nodes deploy can provide gn=rg=release_epoch READY; token plus generation fencing prevents old workers or prebuilt READY enabling new matching; missing release progress or incomplete READY returns 30401, while partial index repair with valid formal READY may return fewer cars",
+      "violationRisk": "Same iv old READY hides cars written by old nodes after prebuild cursor passed"
+    },
+    {
+      "invariantId": "INV-CARAVAN-SAVE-METADATA-NO-ROLLBACK",
+      "statement": "When Redis and Mongo business saves succeeded, failure of final lastToDB cache metadata refresh must not return false to START_ESCORT: success response, RUNNING car and one escort-count increment remain consistent in Redis and Mongo",
+      "violationRisk": "A metadata-only failure rolls an already committed car back to PREP while persisted daily count remains consumed"
+    }
   ],
   "excludedWithReason": [
-    { "symbol": "PVE_0", "reason": "No standalone old protocol is sampled; behavior remains declared in behaviorVariants and the approved TW-1.8 representative sample is Arena plus StarCraft." },
-    { "symbol": "星战_1: GET_STAR_WAR_INFO / ROB_STAR", "reason": "Homogeneous legacy PVP dispatch excluded from protocol sampling by approved TW-1.8; production behavior remains explicitly declared in behaviorVariants." },
-    { "symbol": "盐场_3: SF_BATTLE_GET_PLAYER_DETAIL_INFO / SF_BATTLE_CHALLENGE_START / SF_BATTLE_PLAY_REPORT", "reason": "Homogeneous legacy PVP dispatch excluded from protocol sampling by approved TW-1.8; production behavior remains explicitly declared in behaviorVariants." },
-    { "symbol": "军团乱斗_5: MELEE_ACTIVITY_MATCH / MELEE_FIGHT / MELEE_PVP_INFO / MELEE_BATTLE_REPORT", "reason": "Homogeneous legacy PVP dispatch excluded from protocol sampling by approved TW-1.8; production behavior remains explicitly declared in behaviorVariants." },
-    { "symbol": "竞技场_4: ARENA_REVENGE_OPPONENT / ARENA_PVP_INFO / ARENA_PVP_PLAY_BATTLE_DETAIL", "reason": "Arena representative case intentionally executes only query plus challenge; sibling Arena entry points share the declared legacy dispatch and are not falsely mapped into coverage." }
+    {
+      "symbol": "PVE_0",
+      "reason": "No standalone old protocol is sampled; behavior remains declared in behaviorVariants and the approved TW-1.8 representative sample is Arena plus StarCraft."
+    },
+    {
+      "symbol": "星战_1: GET_STAR_WAR_INFO / ROB_STAR",
+      "reason": "Homogeneous legacy PVP dispatch excluded from protocol sampling by approved TW-1.8; production behavior remains explicitly declared in behaviorVariants."
+    },
+    {
+      "symbol": "盐场_3: SF_BATTLE_GET_PLAYER_DETAIL_INFO / SF_BATTLE_CHALLENGE_START / SF_BATTLE_PLAY_REPORT",
+      "reason": "Homogeneous legacy PVP dispatch excluded from protocol sampling by approved TW-1.8; production behavior remains explicitly declared in behaviorVariants."
+    },
+    {
+      "symbol": "军团乱斗_5: MELEE_ACTIVITY_MATCH / MELEE_FIGHT / MELEE_PVP_INFO / MELEE_BATTLE_REPORT",
+      "reason": "Homogeneous legacy PVP dispatch excluded from protocol sampling by approved TW-1.8; production behavior remains explicitly declared in behaviorVariants."
+    },
+    {
+      "symbol": "竞技场_4: ARENA_REVENGE_OPPONENT / ARENA_PVP_INFO / ARENA_PVP_PLAY_BATTLE_DETAIL",
+      "reason": "Arena representative case intentionally executes only query plus challenge; sibling Arena entry points share the declared legacy dispatch and are not falsely mapped into coverage."
+    },
+    {
+      "symbol": "CARAVAN_MATCH_QUALITY_1",
+      "reason": "CaravanBucketPoolHelper#sampleOpponents excludes quality=1 because caravan_guard_quality_rate has zero weight and approved BR-5 maps active qualities to IDs 2 through 6; no robot or implicit conversion is introduced."
+    }
   ],
   "requiredRegressionCases": [
     "TC-PVP-LEGACY-ARENA",
@@ -146,6 +478,20 @@
     "TC-CARAVAN-DELETE-FENCE",
     "TC-CARAVAN-MATCH-BOUNDED",
     "TC-CARAVAN-PROTOCOL-JOURNEY",
-    "TC-CARAVAN-START-TEAM-EXCLUSIVE"
+    "TC-CARAVAN-START-TEAM-EXCLUSIVE",
+    "TC-CARAVAN-MATCH-QUOTAS",
+    "TC-CARAVAN-MATCH-TTL-REFILL",
+    "TC-CARAVAN-MATCH-WITNESS",
+    "TC-CARAVAN-MATCH-GLOBAL-PERSONAL",
+    "TC-CARAVAN-MATCH-REBUILD-VERSION",
+    "TC-CARAVAN-MATCH-LEGACY-STATE",
+    "TC-CARAVAN-MATCH-GUILD-UNCHANGED",
+    "TC-CARAVAN-MATCH-LARGE-SNAPSHOT",
+    "TC-CARAVAN-MATCH-SAVE-RETRY",
+    "TC-CARAVAN-MATCH-DELETING-BOUNDS",
+    "TC-CARAVAN-MATCH-RELEASE-EPOCH",
+    "TC-CARAVAN-MATCH-HIGH-RESERVE",
+    "TC-CARAVAN-START-METADATA-FAILURE",
+    "TC-CARAVAN-MATCH-READY-RECOVERY-BOUNDARY"
   ]
 }

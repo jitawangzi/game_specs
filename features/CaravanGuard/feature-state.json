@@ -2,9 +2,9 @@
   "schemaVersion": "1.0",
   "feature": "CaravanGuard",
   "tier": "T3",
-  "phase": "READY_TO_DELIVER",
+  "phase": "PLANNING",
   "ownerSession": {
-    "agent": "ANTIGRAVITY",
+    "agent": "CODEX",
     "ownerId": "antigravity-caravan-t3"
   },
   "completedSteps": [
@@ -20,12 +20,17 @@
     "task1-repair-loop3-e33ac1f",
     "task1-dual-audit-pass-with-warnings",
     "design-reattach-ta-redis-locks-approved",
-    "task12-verifycompletion-pass"
+    "task12-verifycompletion-pass",
+    "Codex 已授权接管；新刷新规则已落文；旧 requirement/design 批准已重置",
+    "用户明确确认新刷新需求，requirement APPROVED 与 SHA 已写入",
+    "设计独立审查2/2为NEEDS_FIX：M1/M2/M3已修，剩M4提交后时间戳缓存失败错误返回与N2文本消歧；按两轮上限暂停机器修正，生产未改",
+    "人工裁决后06/04指定修正已完成；等待独立复核",
+    "人工指定修正复核PASS_WITH_WARNINGS，design批准SHA已记录"
   ],
-  "nextAction": "human svn commit of production; do not git push",
-  "updatedAt": "2026-10-10T11:30:04Z",
+  "nextAction": "writing-plans与QA PLAN，旧协议基线21/21通过后实施新匹配",
+  "updatedAt": "2026-10-13T06:04:56.5098512+00:00",
   "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
-  "notes": "Design re-approved sha256=7031a98771404794713ea433499ee37c8241fa01833db5fe6a14a3b0f835d382. Continue Task 2.",
+  "notes": "本轮新刷新设计已批准，按08_refresh_implementation_plan继续，不沿用旧槽位重构计划",
   "inferredRisk": {
     "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
     "changeSetDigest": "683287b5f42f7d707ab1a9baff5af83ae5b02d2ffa1640ca433d5bc599f79c67",

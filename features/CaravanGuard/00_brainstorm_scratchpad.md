@@ -50,3 +50,36 @@
 - `CaravanPlayerModel.rev`：目标架构中删除；前提是删除异步写者，所有玩家押镖模型修改均位于统一玩家锁内。
 - `CaravanCarModel.rev`：保留；运输实体存在多攻击者、车主领奖、到期与删号等跨玩家并发写入。
 - 详细拆分与验证要求见 `08_simplification_plan.md`。
+
+## 2026-10-13 匹配刷新改造共识与接管
+
+- 用户已确认整体讨论方向，并要求继续实现；另明确授权从 Antigravity 接管，当前 CODEX 沿用不可变 ownerId `antigravity-caravan-t3`。
+- 需求已整理到 BR-5、EX-10/11、AC-13～19：30 车/600 秒候选、12 车展示、品质 2～6、SR/SSR 恰好各 2、缺失以低品质补位且可不足/空。
+- 战力分层不改原理，以车主冻结战力而非护卫战力匹配；距离按层名额偏近，品质优先。
+- ±2 → ±4 → ±6 → 全部层只补缺口；全层索引统计不等于全车扫描。候选 ID 读取统一有预算（建议 120），缺车补查限频（建议 30 秒），不延长原始缓存到期时间。
+- 公共索引按匹配范围/战力版本/层/品质组织，失效车全局清理；个人冷却、自己/同军团只过滤。索引恢复须分页、限流，与请求内无限重建分离。
+- 仅本次实际展示 ID 是攻击白名单。战斗、奖励、跨天、公会占位协议沿用原行为。
+- 原始品质概率表的 SSR 权重全为 0，本次不擅自调整发车品质产出；战力表当前 40 层，后续按线上数据调边界，切换需版本重建。
+- 因本轮改变已批准业务语义，已按规则 ResetApproval(requirement)，同步作废旧 design 批准；新规范文档门禁仍为 DRAFT，未把接管授权冒记为文档批准。
+- 改造前基线：2026-10-13 执行 `gradlew compileJava test --tests test.game.caravanguard.TestCaravanStartAndMatching --tests test.game.caravanguard.TestCaravanGuardProtocols --tests test.game.caravanguard.TestCaravanRefreshAndClaimReset`，exitCode=0，BUILD SUCCESSFUL（2m6s）；JUnit XML 共 30 项（11/10/9），失败/错误/跳过均为 0。日志 `refresh-baseline-test.log`；这是改造前证据，不得替代实现后的验证。
+- 代码考古：`CaravanBucketPoolHelper#handleEmptyBucket` 在刷新请求中同步循环重建页；`CaravanGuardHelper#getOpponents` 先保存抽样白名单、再二次过滤组包，改造需白名单严格等于最终展示；`CaravanBucketPoolHelper#isMatchable` 用发车军团快照，而 `CaravanRobService` 用当前军团，匹配需对齐后者。生产代码尚未修改。
+
+### 本轮需求批准与设计审查进度
+
+- 用户已正式回复“确认”，controller 已执行 Approve(requirement)：SHA `2b9fb4a8bb0f4c14481b3f8415895177fbcef3d3441309ba39223063d828e8f2`；设计仍 DRAFT。
+- 独立架构师 `/root/refresh_design` 更新了 06/04；独立审查者 `/root/refresh_design_review` 第1轮结论 NEEDS_FIX，见07。三项 MAJOR：两参DAO节流与三参保存结果必须区分；请求不得调用会扫车主全部历史车的DELETING恢复；滚更后同iv重建须有明确触发与新轮READY识别。
+- controller 已回派同一架构师统一修正，随后进行最多第2轮独立审查；未进入写实施计划或生产代码阶段，未将旧审查/基线测试冒作新实现验证。
+- 执行中出现本会话生命周期过期，已使用官方 RebindSession 恢复，ownerId不变；没有绕过归属保护或伪造审批。
+- 第2轮设计审查已完成：M1/M2/M3与N1关闭，但修正引入M4（末次仅lastToDB缓存回写失败仍返回false，会让旧发车路径回滚已成功提交的业务并残留次数），报告仍NEEDS_FIX；另N2为恢复期间少显示/维护失败措辞消歧。已到2轮上限，停止自动修正并交人工。
+- 提请人工的具体最小修正：DC-2.6首次Redis保存和Mongo保存均成功后，末次仅lastToDB元数据回写失败仅告警、保留可重试时间，业务返回true；必要存档失败仍false。补正式发车入口、刷新白名单及冷读故障断言。N2明确整份进度丢失返回维护30401，发布资格仍有效而部分索引恢复允许少显示。该建议尚未修改06、未复审，不得标PASS。
+- 若用户选择“按推荐修正，复审通过后继续实现”，其含义为人工裁决退回修正并有条件批准本次已呈递设计；先更新06/04并重新独立复审，PASS/PASS_WITH_WARNINGS后才由controller记录design批准与新SHA并进入writing-plans。复审未通过或发生其他实质设计变更则再次呈递，不自动假定批准。
+
+### 人工裁决后的指定修正
+- 用户明确答复：按推荐修正，复审通过后继续实现。该授权覆盖已呈递06整体设计及M4/N2指定修正，须独立复核通过后才记录design批准。
+- 架构师已修正06/04，增加TW-2.5正式发车故障与witness边界；当前由独立reviewer复核，尚未记录design批准或修改生产代码。
+
+- 人工指定复核PASS_WITH_WARNINGS，M4/N2关闭；design已APPROVED SHA61fe1b59923d96d786d6996804645ec7ccd8621774af84030deba77b298f6210；当前Status两门均MATCH。
+- 改生产前再次回归21/21通过（PVP旧代表2、押镖Action协议10、品质/领奖重置9）；日志refresh-preimplementation-regression.log与-evidence.json。完整Tomcat业务验证仍待实现后执行。
+- 本轮工作区Git安全基线为9b997b617b034a01c7b87842d02862e22f89964b，ref refs/codex/caravan-refresh-01a13336-baseline；使用临时私有index和commit-tree保存当前已跟踪文件，不改变HEAD和用户真实暂存区。后续Task同法创建明确文件范围检查点和diff，不打包无关暂存。
+- QA确认历史计次漂移：01 AC-4/06 DC-4.2写胜败均计次，但CaravanRobService现有if(atkWin)才递增，旧testRobDefeatDoesNotConsumeCountAndRecordsFailCount也锁战败不扣。本轮按DR3.1保护实际计次行为，不改PVP/奖励，记录PRE_EXISTING_LEGACY；不得虚报旧矛盾条款已验证。
+- 08_refresh_implementation_plan由架构师编写，controller将自审；QA已只读梳理，待计划就绪写05/SyncCoverage。

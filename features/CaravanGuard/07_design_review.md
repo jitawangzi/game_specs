@@ -1,88 +1,121 @@
 # 设计方案审查结论
 
-审查对象：D:\svn\server_new\.ai-workspace\specs\features\CaravanGuard\06_design_contract.md
-审查对象 sha256：e66c6cdcb416dbeaba00446cfe5277140fcbcdf56a7f0e334eb1236a69414445
+审查对象：D:/svn/server_new/.ai-workspace/specs/features/CaravanGuard/06_design_contract.md
+审查对象 sha256：61fe1b59923d96d786d6996804645ec7ccd8621774af84030deba77b298f6210
 审查状态：PASS_WITH_WARNINGS
+审查轮次：原机器闭环2 / 2已熔断；本次为人工裁决后指定修正复核，不是自动续开的第三轮。
 
-### 发现（按级别）
+## 审查历史与本次授权
 
-BLOCKER:
-- 无
+- 第1轮（06 SHA `2d43fbe07c3970c0ab04e4f7544e9d536df5bde2bac0e5a60b550a32b5205962`）：NEEDS_FIX，M1保存接口与失败语义、M2匹配内删号恢复成本、M3同iv正式重建入口；N1跨阶段高品质预算建议。
+- 第2轮（06 SHA `dadeed46a8017760265d6761e29983f18b35306c674031a2f80e94eb4e7c8b84`）：M1原问题及M2/M3/N1关闭，但M1修正引入M4“业务已提交后元数据缓存失败触发旧发车回滚”；另有N2恢复期回包口径残留。结论NEEDS_FIX，已按2轮上限停止机器闭环并交人工。
+- 用户随后明确裁决：“按推荐修正，复审通过后继续实现”。本次仅核对该指定修正（M4、N2）及直接耦合影响，不将人工裁决伪装成未发生熔断的自动机器轮次。
+- 本次只写07；不修改设计/需求/04/生产/测试，不写审批，不替代controller执行门禁。
 
-MAJOR:
-- 无
+哈希使用 workflow-state.ps1 / Get-AiSopArtifactHash 同算法：去BOM、CRLF/CR转LF、去行尾空格/Tab、TrimEnd后补一个LF、UTF-8无BOM SHA-256。
 
-MINOR:
-- [第 11 节协议核对表 / 第 752 行] `CARAVAN_START_ESCORT` 的 `team_id` 说明中残留历史文本 `（请求传参 1~3，默认 1；回包同步下发）` | 修复要求：DC-8.3 与本轮审查重点已确立严格去兜底原则（客户端必须显式传入 1~3，未传或非法直接拦截并返回 `AirParam.ERROR_CODE_2006_参数错误`，严禁服务端默认回退为编队 1）。建议将第 752 行协议说明调整为“出战基础编队 ID（请求必传 1~3，非法或未传返回 2006；回包同步下发）”，消除与 DC-8.3 的描述冲突。
-- [DC-7.2 / 第 668 行 与 DC-8.3 / 第 696 行] 局部配置来源引用残留旧表类名（`XLSCaravanEscortConfig.refresh_cost` 与 `XLSCaravanEscortConfig.daily_max_escort_count`） | 修复要求：第 2 节影响面分析表与 DC-4.1 已明确将全局参数收敛至 `game_base_param.xlsx`（由 `GameBaseParam` 解析，ID 505 为 `CARAVAN_GUARD_PERSON_REFRESH_COST`，ID 504 为 `CARAVAN_GUARD_PERSON_MAX_NUM`）。建议润色将 DC-7.2 与 DC-8.3 中的旧表引用统一更新为 `GameBaseParam` 对应枚举常量。
-- [DC-4.4 / 第 574 行] 领奖步骤 5 局部残留槽位解耦前的旧描述（提到 `resetSlotIdle`、生成 `previewRewardSlots` 与 `preview_quality`） | 修复要求：DC-8.4、DC-1.1、DC-7.0 与第 11 节协议核对表已确立最新规范：`CaravanSlot` 为纯容器（`slotId`, `status=EMPTY`, `carId=null`），领奖后槽位直接复位为 `STATUS_EMPTY = 1`，不自动 roll 新品质与奖励格子（新车由客户端后续主动调用 `CARAVAN_PREPARE_CAR` 准备）。建议后续纯文本润色时，将 DC-4.4 步骤 5 调整为严格引用 DC-8.4 的槽位重置机制，消除双重描述歧义。
-- [TW-1.10 / 第 864 行] 测试断言第 1 项描述沿用旧术语 `IDLE（各持独立随机品质与奖励格子）` | 修复要求：DC-1.1 与 DC-5.1 明确新玩家与老玩家自愈后槽位 1、2 状态均为 `STATUS_EMPTY = 1`（`carId = null`），槽位本身不持有品质与奖励格子；建议后续润色将测试断言表述更新为：断言槽位 1、2 初始状态为 `STATUS_EMPTY = 1` 且 `carId == null`，测试准备镖车协议时断言生成的 `CaravanCarModel` 持有独立随机品质与奖励格子。
+## 发现处置与关闭证据
 
-INFO:
-- [第 9 节标题 / 第 643 与 645 行] 存在连续两个“第 9 节”二级标题（`## 9. 品质刷新、只升不降与保底流转 (BR-3)` 与 `## 9. 准备镖车与品质刷新 (BR-2.1, BR-3)`） | 修复要求：后续排版润色可清理第 643 行冗余旧标题，保留第 645 行涵盖准备镖车与品质刷新的完整标题。
-- [术语统一建议 / DC-2.3 第 342 行] 槽位自愈描述偶有使用 `IDLE` 替代 `EMPTY`（如“系统自动将该槽位重置为 IDLE”） | 修复要求：后续润色统一术语为 `STATUS_EMPTY`。
+| 编号 | 状态 | 独立复核证据 |
+|---|---|---|
+| M1 保存接口与假成功 | CLOSED | DC-2.6保留继承的两参节流入口→Caravan三参override，不再把三参false当120秒节流；必要Redis/Mongo结果均检查，Mongo失败lastToDB=0可重试，不修改通用父类/Entry/Mapper。 |
+| M2 匹配内删号恢复无界 | CLOSED | DC-2.3禁止同步或投递删号恢复、逐owner MySQL及历史车辆扫描；DELETING仅暂时过滤，原删号职责及单playerId维护保留，TW-2.3有无调用断言。 |
+| M3 同iv旧READY误启用 | CLOSED | DC-2.9明确管理JSP Prepare/Status、md锁、token+gn提交、保留nx、正式rg、release_epoch精确匹配；发布全节点检查、同iv从头重建、观察本轮READY再启用均可执行。 |
+| N1 高品质跨阶段预算 | CLOSED | DC-2.4明确R=(3-s)×H与M=min(品质缺口,remainingBudget-R)，按SR/SSR优先、再低品质最低/总量分配；TW-2.1有近层全过滤、远层高品质仍获机会的断言。 |
+| M4 已提交业务被元数据失败误回滚 | CLOSED（本次指定复核） | DC-2.6、DC-2.7、DR-3.3已精确区分必要业务写与末次lastToDB缓存更新；后者仅在首次Redis和Mongo均已明确成功后才容许告警返回true，同请求对象恢复lastToDB=0，不触发业务回滚。TW-2.5增加正式START_ESCORT故障与Redis/Mongo/车辆冷读。04登记CARAVAN_START_ESCORT_METADATA_FAILURE、INV-CARAVAN-SAVE-METADATA-NO-ROLLBACK和相应用例。 |
+| N2 恢复期回包歧义 | CLOSED（本次指定复核） | DC-2.7/2.8/2.9、DR-3.1、TW-2.3和04统一：资格/进度丢失、轮次不匹配或未正式READY→30401；正式gn=rg=release_epoch且READY仍有效、仅部分索引键缺失→可成功少显示并后台修复。 |
 
----
+### M4按真实调用者复核
 
-### 专项检查覆盖
+读取并核对：
 
-#### 1. 本轮重点审查（去兜底与门禁逻辑）
-- **DC-4.1 个人商车刷新消耗去兜底与开服强门禁**：通过。
-  - 彻底移除了硬编码道具 411 兜底，明确 `CARAVAN_GUARD_PERSON_REFRESH_COST(505, null)` 严格由静态配置驱动；
-  - `XLSDataManager.checkCaravanConfig()` 启动加载时执行硬门禁校验：参数 505 必须配置且能解析出有效消耗道具，严禁缺失或空列表；参数 504、511、512、516、520、521、522 必须合法，若任一失败记录 FATAL 并直接拦截阻止开服（返回 false），杜绝运行时假数据或暗中兜底。
-- **DC-4.5 废除 buildFallbackSlots 伪造货物兜底**：通过。
-  - 彻底废除 `buildFallbackSlots`；
-  - 若遇到配置缺失或异常，直接记录 ERROR/FATAL 告警日志并返回空列表，由调用方拦截并返回 `ERROR_CODE_30009_配置表不存在`，严禁在内存与 Mongo 中伪造虚假货物（如 storeSonId 109 / 数量 2000 等）。
-- **DC-8.3 startEscort 编队参数去兜底**：通过。
-  - 彻底移除 `teamId <= 0` 兜底为 1 的后门逻辑；
-  - 显式校验 `team_id` 必须在合法基础编队（1~3）范围内，若缺失、<=0 或非法直接返回 `AirParam.ERROR_CODE_2006_参数错误`，严禁服务端默认回退。
+- `src/com/joyfort/minigame/persist/mongo/dao/AbsSinglePlayerModelMongoDao.java:156`：两参入口先检查lastToDB==0或严格大于120秒，再虚调用三参。
+- `src/com/joyfort/minigame/game/caravanguard/dao/CaravanPlayerDao.java:90`：当前待改的三参override；约110行 `save(pid,model)` 明确委托三参true；约154行 `findFresh` 可供冷读验证。
+- `src/com/joyfort/minigame/game/caravanguard/service/CaravanCommandService.java:796`：增加发车次数并调用save；false分支在约798～807行减回内存次数且把车回PREP，成功分支继续入索引。
 
-#### 2. 宏观规范守门 (A1-A8)
-- **A1 架构分层**：通过。严格遵循 `CaravanGuardAction`（协议入口与参数轻量检查） $\to$ `CaravanGuardHelper` / `CaravanBucketPoolHelper` / `CaravanQualityRewardGenerator`（业务编排、领域能力、推演防卫） $\to$ `CaravanPlayerDao` / `CaravanCarDao` / `CaravanBattleLogDao`（MongoDB 真源与 Redis 缓存维护），分层清晰，无越层调用。
-- **A2 存储选型**：通过。MongoDB 为持久化真源（`caravan_player` 遵循老项目原生 `AbsSinglePlayerModelMongoDao` 架构，`caravan_car`、`caravan_battle_log`、`caravan_guild_occupancy`）；Redis 承载热缓存、分布式锁（30s 车锁等）、分桶 ZSet 派生索引、回放帧缓存与删号墓碑；MyBatis 零侵入，资源变更通过标准 `ItemHelper` 联动。
-- **A3 静态数据**：通过。`game_base_param.xlsx`、`caravan_escort_quality.xlsx`、`caravan_escort_reward_pool.xlsx` 统一通过 `XLSDataManager` 规范加载并执行开服硬门禁校验。
-- **A4 时间逻辑**：通过。全链路使用 `DateUtil.getIntDay()`、`DateUtil.getSecond()`、`DateUtil.SECOND_1_WEEK`、`DateUtil.SECOND_1_MONTH`，严禁直接调用系统时钟。
-- **A5 Redis key 与前缀**：通过。7 个数据键全量在 `RedisKeyEnum` 中登记，3 个分布式锁全量在 `RedisLockEnum` 中登记；前缀与 TTL 严格契约化。
-- **A6 协议规范**：通过。第 11 节对外协议字段设计表逐字段核对 `proto-rules.md`：
-  - §3.2：仅下发业务标量与快照，无静态配置表下发；
-  - §3.4：对外形态为 Array/Object，无裸 Map（如 `slots`、`opponents` 均为 Array<Object>）；标量字段命名规范；
-  - §3.5：严格复用既有标准关键字命名（`consume_items`、`collected_items`、`items`），无自造同义名；
-  - §5：资源变化显式同步（解锁/刷新下发 `consume_items`，掠夺/领奖下发 `collected_items`）；
-  - 覆盖了本期全部对外协议命令字。
-- **A7 跨模块边界**：通过。删号走 `CaravanGuardDeleteCoordinator`、`CaravanGuardDeleteListener` 与 `PlayerDeleteEvent`；PVP 推演通过入参 `int pvpType` 隔离；道具与背包交互走标准 `ItemHelper` 接口，无旁路入侵。
-- **A8 无损扩展 (OCP)**：通过。既有 `PVPFightHelper.java:1415` 仅在 `pvpType == CARAVAN_PVP` 分支下执行快照防穿透与 fail-closed，非商队老玩法 100% 保持既有链路与容错，做到绝对零回归。
+新契约下，首次Redis与Mongo业务保存已成功且末次元数据更新失败时，DAO返回true，因此上述false分支不会执行。车辆保持RUNNING、已保存的次数增加1、继续入索引，消除了M4的“失败发车仍消耗次数”轨迹。lastToDB恢复0作用于同一请求模型，后续两参保存必进入Mongo重试判断；这只是幂等保存，不再次增加业务次数。Mongo中成功时间与Redis中的0可不同，但业务字段一致。
 
-#### 3. 设计完整性自检 (B1-B6)
-- **B1 契约条款完整性**：通过。`DC-1.1`~`DC-8.4`、`DR-1.1`~`DR-2`、`TW-1.1`~`TW-1.10` 条款齐全，位于 Markdown 顶层列表项/标题开头，具有独立可验证性与对应业务依据（BR-*/EX-*/AC-*）。
-- **B2 状态清理覆盖**：通过。发车与掠夺次数在跨天时防卫性懒重置；战报 30 天 TTL；回放 3 天 TTL；终态车 30 天 TTL；未领奖 FINISHED 车无限期保留不误删；删号触发名下在途车取消与玩家数据全清理；网络异常残留卡槽具备自愈机制。
-- **B3 边界与异常处理**：通过。空桶哨兵防穿透、车锁 30s 互斥排队、CAS 乐观锁版本冲突防护、背包满前置预检（9001）、PVP 推演失败拦截（不扣车不计次）、领奖 CLAIMING 态重试防双领、发车落库失败删车回滚、出战编队非法拦截（2006）、多车编队互斥占用拦截（20928 `CARAVAN_ERROR_TEAM_OCCUPIED`）、配置表缺失与空池 Fail-Closed 均完备契约化。
-- **B4 受影响范围明确性**：通过。第 2 节影响面分析表全面登记了修改与新增的组件、配置及存储枚举。
-- **B5 测试性**：通过。TW-1 契约覆盖协议入口驱动、时间推进挂钩、删号屏障、离线推演快照不可变自动化校验、并发锁与版本 CAS、旧 PVP 表征及 TW-1.10 增量规则专项断言（含编队选择与互斥验证）。
-- **B6 类型/策略扩展完成度**：通过。DR-2 包含 8 维新旧行为差分矩阵，`04_change_impact.json` 完备登记了 8 个 lifecycleFacets、全部兄弟键与 entryPoints。
+### 必要失败与元数据失败分支核对
 
-#### 4. 已知设计期缺陷模式防范 (C1-C8)
-- **C1 快照不自包含**：通过。防守快照自包含指定编队的战机、装备、无人机、哨卫、机魂与版本号；组装内存离线 Player 壳并显式置位初始化标志，推演底层零回查防守方 live 库。
-- **C2 状态清理遗漏**：通过。跨天懒重置与 TTL 覆盖完整，未领车辆终态前不加 TTL 保障不丢奖；领奖结算释放编队占用。
-- **C3 锁内重操作**：通过。车级分布式锁 30s 内仅包含纯内存离线推演与单文档 CAS 更新，无外部重型 I/O 与网络调用。
-- **C4 集群逻辑未隔离**：通过。分桶重建加分布式锁 `CARAVAN_BUCKET_REBUILD_LOCK`，无全局未隔离定时任务。
-- **C5 异步时序假设**：通过。无脆弱跨调度时序，状态跃迁、发车与领奖均在原子单向锁序下同步完成。
-- **C6 缓存一致性窗口**：通过。严格遵循 Mongo 先落盘、成功后再刷新 Redis 缓存原则；失败时清理可疑缓存。
-- **C7 旧数据兼容缺失**：通过。新老玩家初次开启功能通过初始构造与懒重置补齐 2 槽位。
-- **C8 补偿不幂等**：通过。CLAIMING 领奖重试状态机严格跳过二次发奖，杜绝双领。
+| 分支 | 新契约结果 | 复核结论 |
+|---|---|---|
+| 未到Mongo节流点，Redis业务写失败 | false | 不以元数据告警豁免必要业务保存。 |
+| 到点/强制保存，首次Redis业务写失败 | false；不写Mongo；内存lastToDB=0 | 明确停止，不误称Mongo成功。 |
+| 首次Redis成功，Mongo返回false/抛错 | false；内存恢复0，首次Redis已存0 | 下次两参可重试，不能沿用父类提前设置的成功时间。 |
+| Redis与Mongo成功，末次时间回写成功 | true；Redis/Mongo记录成功时间 | 成功时间更新闭环。 |
+| Redis与Mongo成功，仅末次lastToDB回写失败 | 告警带pid；内存恢复0；保留可重试时间；true | 不再触发已有发车/其他业务的失败回滚。 |
+| 上一分支后刷新witness写失败 | 刷新失败；不得成功下发，无witness不能授权 | DAO业务成功与攻击授权成功分开，未将必要授权失败也豁免。 |
 
----
+TW-2.2覆盖刷新witness组合；TW-2.5通过正式START_ESCORT验证成功回包、RUNNING、槽位绑定、计数只加1、Redis与Mongo冷读，并验证后续幂等保存。设计没有声称这些测试已经编写或通过。
 
-### 结论
+## 当前发现（按级别）
 
-- **PASS_WITH_WARNINGS**：
-  方案整体宏观规范（A1~A8）、设计完整性（B1~B6）、已知缺陷防范（C1~C8）以及本轮重点核查的去兜底项（DC-4.1 彻底移除道具 411 兜底与开服强门禁、DC-4.5 彻底废除 buildFallbackSlots 伪造货物并 Fast-Fail 30009、DC-8.3 彻底移除 teamId 默认回退 1 并 Fast-Fail 2006）均已严密对齐且契约完备。
-  经审查，方案中不存在任何 `BLOCKER` 或 `MAJOR` 级别的架构违背或功能性缺陷。发现的 4 项 MINOR 与 2 项 INFO 均属于文档局部的表述对齐与排版润色建议，不阻断设计成立，方案具备充分的完备性与可实施性，**可正式呈递人工确认**。
+### BLOCKER
 
----
+- 无。
 
-### 独立派发证据
+### MAJOR
 
-- subagent_type: design-reviewer
-- subagent session/run id: baacaa76-5f9d-45fa-8cf2-462ef0c82040
-- parent caller id: 55a69724-605c-4d66-9fe6-36c56dbb8555
-- transcript 路径或证据引用: C:\Users\Administrator\.gemini\antigravity-cli\brain\baacaa76-5f9d-45fa-8cf2-462ef0c82040（由父调度器 55a69724-605c-4d66-9fe6-36c56dbb8555 独立派发执行）
+- 无未关闭项。
+
+### MINOR
+
+- 无新增项。
+
+### INFO
+
+- **I1 — 验证责任仍在实现阶段。** `06_design_contract.md` TW-2.2/TW-2.5及04的新增用例和不变量必须实际落地；当前源码仍是待修改基线，本次设计通过不等于DAO/算法已实现或新测试已运行。30/30旧基线也不证明本轮新故障路径通过。
+- **I2 — 异常响应未知结果与确定未写入应在实施测试中分开记录。** DC-2.6末次元数据回写失败时，即使网络结果不确定、Redis实际已写成功时间，业务仍已成功、不能回滚；同请求模型恢复0确保本次后续调用可重试。TW-2.5“Redis保留0”应以确定未写入的false故障夹具验证，不应把它解释成网络异常能证明服务器绝未落写。无需增加补偿系统，也不改变已确认的成功语义。
+- **I3 — 正式发布全节点双写检查仍属人工运维步骤。** DC-2.9的prepare/status提供轮次证据，不自动证明拓扑升级完成；按原设计保留人工检查，未额外要求通用协调平台。
+
+以上仅为实施/证据提示，不阻断设计通过。
+
+## 专项检查覆盖
+
+### A：宏观规范守门
+
+- **A1架构**：Action→功能Helper/服务→功能DAO保持，管理JSP只作索引Arrange/Observe，原业务链不重写。
+- **A2存储与配置**：新字段简写、Mongo真源/Redis派生、XLSDataManager统一加载保持；保存仍走AbsSinglePlayerModelMongoDao与Entry/Mapper/MongoDBUtils。本次仅精确处理已提交业务后的lastToDB元数据，不用“成功”掩盖必要业务写失败，符合coding-style B3.1.4与A1的局部扩展约束。
+- **A4时间/A5 Key**：DateUtil、既定TTL、GameParam/RedisKeyEnum与md锁不变，没有新增硬编码key或跨模块时间源。
+- **A6协议**：opponents列表及字段、guild_train=null、today_rob_count形态不变；不新增配置下发/裸Map/资源字段；维护30401与既有5001语义分支明确。
+- **A7边界/A8无损扩展**：匹配不触发删号重操作，PVP/奖励/配置主加载框架不重构；M4修正保护已有强制保存调用者，scope未扩大。
+
+### B：设计完整性
+
+- **B1条款**：DC-2.6/2.7/2.9、DR-3.3、TW-2.2/2.3/新增TW-2.5与04对应，保存真假失败和恢复期条件明确，无待定占位。
+- **B2生命周期**：发车/掠满/运抵/领奖/删号索引收口、候选/witness清理、个人过滤不删共享索引不变。
+- **B3故障**：必要写false、纯元数据告警true、witness独立失败、同对象lastToDB重试已闭环；N2成功少显示与维护分支已消歧。
+- **B4影响面/B5可测性**：新增测试覆盖真实START_ESCORT调用者，冷读车和玩家业务字段；04补旧路径/invariant/case，未只测DAO返回值或刷新回包。
+- **B6旧系统扩展覆盖**：保持原8切面、品质2～6/品质1排除、公会占位及旧PVP兄弟声明；正式查询/写入/重置/补偿与管理入口不漏，代表旧PVP表征仍保留。
+
+### C：已知设计缺陷模式
+
+- 快照自包含：仍从冻结sp派生新层，不改ds/sp/rev，不引入实时防守查询。
+- 状态清理：候选/witness与索引全部生命周期保持，gn/rg/nx轮次管理无新增清理漏洞。
+- 锁内重操作：请求无Mongo重建/删号恢复；后台页200、maxTimeMS3000、5秒锁token+gn提交仍有效。
+- 集群隔离：md锁和nx限制同大服所有版本总页速率，最多2iv；正式发布代次检查保持。
+- 异步时序：prepare→本轮READY→启用顺序不变；资格丢失从头恢复维护与局部索引修复分离。
+- 缓存一致性：业务已提交后元数据失败不误触发旧回滚；必要失败不生成授权witness，同秒名单/冷读保护保持。
+- 旧数据兼容：历史bid、滚更enabled0、同iv正式再建、新名单witness边界保持。
+- 补偿幂等：修正避免新增错误补偿，后续lastToDB=0只引起同模型幂等保存，不重复推进计数。
+
+### 算法/性能与语义范围复核
+
+与上一轮已审内容对照，本次指定修正未改变30候选/600秒、12展示、SR/SSR各最多2、品质2～6、冻结车主战力、120默认ID预算（含重复）/已有候选30另计、R预算预留、近多远少按层抽样、30秒补查、软储备、无机器人/SSR全0产出或40层边界。后台索引、发布轮次与Mongo分页参数保持。新增实质语义仅为用户裁决的M4失败结果分类；N2为已有恢复门禁的明确分支，其他增量为对应测试/04追溯，不引入额外业务或通用基础设施改造。
+
+N/A：本次无新增资源奖励、活动赛季、TA字段、客户端业务协议、核心Player字段或存储迁移。不要求为指定修正新增这些产物，不扩大无关旧系统审计。
+
+## 结论
+
+**PASS_WITH_WARNINGS**：M1～M4、N1/N2均关闭，无BLOCKER/MAJOR/MINOR未决；仅保留实施与证据INFO。用户指定修正已在06/04闭环，可由controller按用户授权和现有门禁推进后续实现；本报告本身不写Approve，也不宣称已实现或新测试通过。
+
+原2/2熔断历史保持真实。本次为用户明确裁决后的独立指定复核，没有隐瞒追加自动机器审查。
+
+## 独立派发证据
+
+- subagent_type：design-reviewer，独立于controller。
+- subagent session/run id：canonical task `/root/refresh_design_review`。
+- 证据引用：原 `collaboration.spawn_agent(task_name="refresh_design_review")`；本次独立 NEW_TASK 明确用户裁决“按推荐修正，复审通过后继续实现”并授权M4/N2指定复核。
+- 本次重新打开 `.ai-sop/skills/design-reviewer/SKILL.md`、`.ai-workspace/context/coding-style.md` 原文，读取最新06/04并核对真实DAO/父类/startEscort；其余proto/config/project-summary/business-pattern上下文已在前两轮完整读取，未靠技能摘要替代。未读取Superpowers上游全文，未接管编排。
+- 写报告前owner校验：SUPERPOWERS / CODEX / antigravity-caravan-t3 / T3；`workflow-owner.ps1 -Operation Validate` 返回 `VALID`。
+- 只更新本07；无生产/测试/01/06/04、owner、审批修改，无回滚/提交。未伪造transcript路径或测试运行证据。
