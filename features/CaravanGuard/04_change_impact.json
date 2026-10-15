@@ -2,7 +2,6 @@
   "schemaVersion": "1.0",
   "feature": "CaravanGuard",
   "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
-  "changeSetDigest": "d4e800cfc198d7206d1ca6d35ac220c16fc1aae4cce24b6e53771c0f2618964d",
   "changedSymbols": [
     "DevelopFormationConst.PVPType.CARAVAN_PVP",
     "PVPFightHelper.initPVPAtkUnits",
@@ -25,8 +24,6 @@
     "RedisUtils.zRangeByScoreLimited",
     "CaravanGuardHelper.getOpponents",
     "CaravanBucketPoolHelper.IndexStore",
-    "CaravanMatchIndexRebuildTask",
-    "CaravanCarDao.pageRunningCars",
     "CaravanCommandService.startEscort",
     "CaravanRobService.robOpponent",
     "CaravanClaimService.finishExpiredCar",
@@ -39,10 +36,38 @@
     "RedisKeyEnum.CARAVAN_MATCH_CANDIDATE",
     "RedisKeyEnum.CARAVAN_MATCH_WITNESS",
     "CaravanPlayerDao.savePlayerModel(String,CaravanPlayerModel,boolean)",
-    "CaravanMatchIndexRebuildTask.prepareRelease",
-    "CaravanMatchIndexRebuildTask.getReleaseStatus",
-    "WebRoot/air/air_server_manager.jsp:caravanMatchIndexPrepare",
-    "WebRoot/air/air_server_manager.jsp:caravanMatchIndexStatus"
+    "CaravanPlayerModel.getLastToDB",
+    "CaravanPlayerModel.setLastToDB",
+    "StrictExcelRecord",
+    "ExcelX2Bean.loadRecords",
+    "ExcelX2Bean.loadStrictRecords",
+    "ExcelInfo.loadExcelData",
+    "ExcelInfo.loadCaravanMatchWorkbook",
+    "ExcelInfo.checkExcelDataDependent",
+    "XLSDataManager.checkCaravanMatchConfig",
+    "XLSDataManager.resolveCaravanMatchConfig",
+    "CaravanMatchConfig.fromLoaded",
+    "ExcelInfo.initCaravanMatchPresence",
+    "ExcelInfo.initOneExcelData",
+    "ExcelData.caravanMatchQualityMap",
+    "CaravanMatchConfig.loaded",
+    "CaravanMatchCandidate",
+    "CaravanMatchWitness",
+    "CaravanMatchPolicy",
+    "CaravanMatchService.refresh",
+    "CaravanMatchService.commit",
+    "CaravanMatchService.authorizes",
+    "CaravanCarDao.getCarModelsByIdsForMatch",
+    "CaravanGuardDeleteCoordinator.onPlayerDelete",
+    "XLSDataManager.loadStaticData",
+    "XLSDataManager.initializeCaravanLegacyGlobal",
+    "XLSDataManager.checkCaravanLegacyTables",
+    "XLSDataManager.loadCaravanXLSData",
+    "ExcelInfo.readCaravanLegacyCandidate",
+    "XLSDataManager.getXLSCaravanGuardQualityRateMap",
+    "XLSDataManager.getXLSCaravanGuardQualityMap",
+    "XLSDataManager.getXLSCaravanGuardStoreMap",
+    "XLSDataManager.getXLSCaravanGuardStoreSonMap"
   ],
   "entryPoints": [
     "CARAVAN_GET_INFO",
@@ -66,11 +91,30 @@
     "SC_FIGHT_INFO",
     "SC_BATTLE",
     "SC_PLAYER_BATTLE_DETAIL",
-    "CaravanMatchIndexRebuildTask#run",
     "XLSDataManager#loadCaravanXLSData",
     "CaravanClaimService#finishExpiredCar",
-    "air_server_manager.jsp#caravanMatchIndexPrepare",
-    "air_server_manager.jsp#caravanMatchIndexStatus"
+    "XLSDataManager#loadStaticData",
+    "MultipleDataManager#loadFileByVersion",
+    "ExcelInfo#loadExcelData",
+    "XLSDataManager#getCaravanGuardMatch",
+    "XLSDataManager#getCaravanGuardPowerBuckets",
+    "CaravanMatchConfig#resolve",
+    "CaravanMatchConfig#loaded",
+    "CaravanPlayerModel#getLastToDB",
+    "CaravanPlayerModel#setLastToDB",
+    "ExcelInfo#initOneExcelData",
+    "ExcelInfo#checkExcelDataDependent",
+    "CaravanMatchService#refresh",
+    "CaravanMatchService#commit",
+    "CaravanMatchService#authorizes",
+    "CaravanCarDao#getCarModelsByIdsForMatch",
+    "CaravanGuardDeleteCoordinator#beforePlayerDelete",
+    "CaravanGuardDeleteCoordinator#onPlayerDelete",
+    "ExcelInfo#readCaravanLegacyCandidate",
+    "XLSDataManager#getXLSCaravanGuardQualityRateMap",
+    "XLSDataManager#getXLSCaravanGuardQualityMap",
+    "XLSDataManager#getXLSCaravanGuardStoreMap",
+    "XLSDataManager#getXLSCaravanGuardStoreSonMap"
   ],
   "upstreamCallers": [
     "CaravanGuardAction#doAction",
@@ -85,10 +129,11 @@
     "CaravanGuardHelper#getOpponents",
     "CaravanCommandService#startEscort",
     "CaravanClaimService#finishExpiredCar",
-    "ScheduleManager#schedule",
     "AbsSinglePlayerModelMongoDao#savePlayerModel(String,T)",
-    "air_server_manager.jsp#caravanMatchIndexPrepare",
-    "air_server_manager.jsp#caravanMatchIndexStatus"
+    "air_hotUpdate.jsp#excelSubmit",
+    "ExcelInfo#initOneExcelData",
+    "ExcelInfo#initExcelDataByThreadPool",
+    "GameXLSDataUtil#loadExcelRecords"
   ],
   "downstreamEffects": [
     {
@@ -118,8 +163,8 @@
     {
       "effectType": "PERSISTENCE",
       "targetSystem": "Caravan matching derived Redis data",
-      "persistenceMethod": "CaravanBucketPoolHelper / inherited CaravanPlayerDao.savePlayerModel(pid,model) -> Caravan three-argument override / CaravanMatchIndexRebuildTask.run",
-      "details": "Final display whitelist uses genuine inherited 120-second throttle with checked Redis/Mongo results and lastToDB retry sentinel; matching never triggers delete recovery; release_epoch must equal token-fenced gn/rg READY before activation; successful Redis and Mongo business writes remain success if only lastToDB metadata refresh fails; witness failure independently prevents successful display"
+      "persistenceMethod": "CaravanBucketPoolHelper.addCar/removeCar/maintainLoadedCar / CaravanMatchService.refresh/commit / inherited CaravanPlayerDao.savePlayerModel(pid,model) -> Caravan three-argument override",
+      "details": "Existing successful business transitions synchronously maintain the legacy bucket and at most two loaded iv indexes; derived add/remove failures log contextual errors without rolling back committed truth or triggering a scan. Refresh excludes confirmed globally invalid cars even when their derived removal fails. Valid enabled configuration requires no publication progress; missing index keys return real fewer/empty results. Genuine reads and necessary candidate/player/witness writes still fail closed. The inherited 120-second throttle, lastToDB retry sentinel and metadata-only warning semantics remain unchanged."
     }
   ],
   "stateReadsWrites": [
@@ -128,6 +173,12 @@
       "operation": "WRITE",
       "persisted": true,
       "persistenceTarget": "Mongo caravan_player + Redis"
+    },
+    {
+      "stateKey": "CaravanPlayerModel inherited PlayerMongoModel.lastToDB",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Approved DC-2.6 exact AUDIT-EXEMPT: sole inherited int field; Redis caravan:player:{pid} JSON lastToDB and unchanged Mongo caravan_player Entry.model.lastToDB; no ltdb, shadow member, new Mongo Field or nullObject change; old missing field defaults0"
     },
     {
       "stateKey": "CaravanCarModel",
@@ -178,16 +229,16 @@
       "persistenceTarget": "Redis freshness witness; fail closed on absence or mismatch"
     },
     {
-      "stateKey": "RedisKeyEnum.CARAVAN_MATCH_REBUILD",
-      "operation": "WRITE",
-      "persisted": false,
-      "persistenceTarget": "Redis token-fenced bounded rebuild cursor"
-    },
-    {
       "stateKey": "CaravanPlayerModel.targetOpponentCarIds",
       "operation": "WRITE",
       "persisted": true,
       "persistenceTarget": "Existing CaravanPlayerDao Redis/Mongo channel; only final displayed IDs"
+    },
+    {
+      "stateKey": "ExcelData caravan rule/power Maps and default XLSDataManager containers",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "Existing in-process XLS version containers; no new Redis or Mongo state"
     }
   ],
   "behaviorVariants": [
@@ -268,48 +319,102 @@
       "relationToLegacy": "IDENTICAL_TO_LEGACY",
       "description": "Guild target remains excluded from personal sampling and guild_train remains null",
       "reason": "CaravanBucketPoolHelper#putGuildTrainPlaceholder and CaravanGuardHelper#getOpponents retain P1 guild exclusion"
+    },
+    {
+      "typeKey": "XLS_STRICT_CARAVAN_MATCH",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "Only XLSCaravanGuardMatch opts into original-cell integer validation and candidate publication",
+      "reason": "ExcelX2Bean#loadRecords selects @StrictExcelRecord; the original source cell is validated before any narrowing and before new rule/quality publication; default loading also validates before original-sheet writes"
+    },
+    {
+      "typeKey": "XLS_STRICT_CARAVAN_POWER",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "Only XLSCaravanGuardPowerBucket uses exact long parsing and control-row preflight",
+      "reason": "ExcelX2Bean#loadStrictRecords allows blank CtrlCol/Keyword metadata, identifies Over before business conversion and parses exact long values; ExcelInfo#initOneExcelData skips new VO loading when no match sheet declares the feature."
+    },
+    {
+      "typeKey": "XLS_LEGACY_CARAVAN_SHEETS",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Original four VO conversions and all legacy business values remain unchanged; approved online cold initialization restores their global availability",
+      "reason": "No ExcelBeanInfo or old ExcelData setter is added. XLSDataManager#loadStaticData restores only all-empty global from unambiguous validated managed candidates; existing valid global stays untouched. Original nonblank Getter getMap/fallback/cache remains and null/blank returns the same global; new matching still uses separate ExcelData.caravanMatchQualityMap."
+    },
+    {
+      "typeKey": "XLS_LEGACY_ESCORT_BUCKET",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Old five-layer escort bucket keeps the historical loader",
+      "reason": "XLSEscortPowerBucket has no StrictExcelRecord annotation; ExcelX2Bean#loadRecords keeps the previous conversion and it is never used as a fallback for the new forty-layer table"
+    },
+    {
+      "typeKey": "XLS_OTHER_UNANNOTATED",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "All other unannotated VO classes remain on existing parser behavior",
+      "reason": "ExcelX2Bean#loadRecords adds only explicit annotation dispatch; getCellFormatValue and setValue retain legacy numeric and formula conversion"
+    },
+    {
+      "typeKey": "XLS_CARAVAN_SAME_VERSION_QUALITY_VIEW",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "New matching uses a same-version dependency container without registering original classes for legacy getMap",
+      "reason": "ExcelData.caravanMatchQualityMap has no ExcelBeanInfo; ExcelInfo match loading fills it from the same workbook and only XLSDataManager#resolveCaravanMatchConfig consumes it"
+    },
+    {
+      "typeKey": "XLS_CARAVAN_UNCONFIGURED_DIRECTORY",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Directories without a new match sheet remain loadable even when a historical power asset exists",
+      "reason": "ExcelInfo#initCaravanMatchPresence identifies absent sheetIndex4 before reflection; initOneExcelData skips both new VO fields and CaravanMatchConfig#loaded skips the explicit unavailable configuration without synthesizing a rule"
+    },
+    {
+      "typeKey": "CARAVAN_CAR_LOCK",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Car-level rob/claim mutual exclusion retains the existing 30-second key and lease",
+      "reason": "RedisLockEnum.CARAVAN_CAR_LOCK at RedisLockEnum.java:34; CaravanRobService#tryCarLock and CaravanClaimService#tryCarLock keep the same existing lock path; the enum file is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256"
+    },
+    {
+      "typeKey": "CARAVAN_PLAYER",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "The single-player Caravan Mongo type retains its existing registered entry and mapper",
+      "reason": "MongoDBUtils.MongoEntryType.CARAVAN_PLAYER at MongoDBUtils.java:160 and CaravanPlayerDao#getMongoEntryType retain CaravanPlayerModelEntry/CaravanPlayerMapper; source registration is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256, not a new state schema"
     }
   ],
   "lifecycleFacets": [
     {
       "facetId": "INIT",
       "coverage": "TOUCHED",
-      "evidence": "CaravanCommandService#startEscort retains owner snapshotPower/sp and routes successful insertion through both configured quality-power indexes; existing player initialization remains intact"
+      "evidence": "CaravanCommandService#startEscort initializes frozen sp/ds and maintains existing loaded indexes only; CaravanMatchConfig#resolve admits a valid enabled configuration without a prior query or release progress. ExcelInfo#initCaravanMatchPresence and XLSDataManager#loadStaticData retain staged configuration loading and atomic legacy-global initialization; no match-index scheduler or scan is registered."
     },
     {
       "facetId": "QUERY",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#getOpponents reads at most 30 cached candidates plus the configured new index ID budget (default 120), filters and composes final display before replacing the saved whitelist"
+      "evidence": "CaravanGuardHelper#getOpponents and CaravanMatchService#refresh retain at most 30 cached candidates plus configured index-ID budget, request-local full-object reuse and final display composition. Missing index keys are legitimate empty sets and never invoke a Mongo scan. Original XLSDataManager four Getters retain frozen global/null/blank and nonblank fallback/cache selection."
     },
     {
       "facetId": "VALIDATE",
       "coverage": "TOUCHED",
-      "evidence": "CaravanRobService#robOpponent retains car-lock and witness checks; CaravanBucketPoolHelper filters one current Legion set and batch tombstones, never invoking recoverExpiredDeleting or owner-history scans inside matching"
+      "evidence": "CaravanMatchService.Request#accept applies true car status, expiry, robbed count, owner tombstone and personal filters before display, excluding globally invalid cars even if removal fails. CaravanRobService#robOpponent retains car-lock and ordered ids/gt witness validation. CaravanMatchConfig#loaded retains valid declaration checking, iv deduplication and the two-iv limit; ExcelX2Bean#loadStrictRecords retains original-cell validation without a release column."
     },
     {
       "facetId": "MUTATE",
       "coverage": "TOUCHED",
-      "evidence": "CaravanRobService#robOpponent and CaravanClaimService#finishExpiredCar route full-rob and arrival removal through CaravanBucketPoolHelper while preserving reward and combat transitions"
+      "evidence": "CaravanCommandService#startEscort, CaravanRobService#robOpponent, CaravanClaimService#finishExpiredCar and CaravanGuardDeleteCoordinator#onPlayerDelete keep existing business transitions and synchronously call CaravanBucketPoolHelper for loaded-car add/remove. Each derived-version failure is logged independently; successful business truth is never reverted. ExcelInfo#loadCaravanMatchWorkbook validates before active reference publication and does not rewrite online legacy globals."
     },
     {
       "facetId": "PERSIST",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#getOpponents calls inherited two-argument savePlayerModel for the 120-second decision; CaravanPlayerDao three-argument override checks Redis/Mongo results and stores lastToDB=0 before a due Mongo attempt so failed writes remain retryable; witness is written only on success; after both required business writes succeed, only the final lastToDB cache metadata failure warns and returns true, never triggering legacy startEscort rollback"
+      "evidence": "CaravanPlayerDao#savePlayerModel retains inherited two-argument strict >120-second decision, required Redis/Mongo failure checks and lastToDB=0 retry sentinel; final metadata-only failure remains successful after business persistence. CaravanMatchService#commit persists candidate, deletes old witness, saves final whitelist and writes fresh witness; necessary failures still prevent a successful response. Derived indexes are maintained only by existing loaded-car business calls, not by background or request scans."
     },
     {
       "facetId": "RESET",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#checkDailyReset remains defensive on all write entries; CaravanBucketPoolHelper resets candidate lifecycle on 600-second expiry, layer, guild or rule/index/content version changes"
+      "evidence": "CaravanCommandService#checkDailyReset remains defensive on all write entries. CaravanMatchService#refresh invalidates candidate context for 600-second expiry and layer/guild/content/iv/rv changes, retaining 30-second refill admission and fixed expiry. No progress, generation or patrol reset exists; rejected configuration reload keeps the active references."
     },
     {
       "facetId": "SERIALIZE",
       "coverage": "TOUCHED",
-      "evidence": "CaravanGuardHelper#getOpponents preserves opponents list, guild_train=null and today_rob_count; new Redis candidate and witness DTOs use abbreviated JSON keys without client fields"
+      "evidence": "CaravanGuardHelper#getOpponents preserves opponents/guild placeholder/today_rob_count protocol shape; CaravanMatchCandidate and CaravanMatchWitness retain abbreviated Redis keys. CaravanPlayerModel#getLastToDB/setLastToDB preserve the sole inherited lastToDB key under approved DC-2.6 exception, without any client timestamp fields. XLSCaravanGuardMatch removes only release_epoch and retains all business/control columns; no derived scan-progress payload is read or written."
     },
     {
       "facetId": "COMPENSATE",
       "coverage": "TOUCHED",
-      "evidence": "CaravanMatchIndexRebuildTask#run restores frozen-sp indexes with et>scanStart and an (et,_id) cursor; prepareRelease starts a token-and-generation-fenced full scan and getReleaseStatus exposes exact gn/rg READY for release_epoch activation"
+      "evidence": "CaravanCommandService#startEscort preserves required-save rollback to PREP, while derived-index failure after business success logs and leaves truth committed. CaravanMatchService.Request#accept continues filtering after removal errors; absent/lost indexes remain fewer/empty and are not compensated by scanning. CaravanPlayerDao required-save retry, CaravanClaimService claim idempotence, CaravanGuardDeleteCoordinator exact single-owner recovery and ExcelInfo rejected-reload zero-publication protections remain intact."
     }
   ],
   "legacyPaths": [
@@ -337,6 +442,36 @@
       "pathName": "CARAVAN_START_ESCORT_METADATA_FAILURE",
       "protectedBehavior": "CARAVAN_START_ESCORT remains successful and RUNNING after confirmed Redis/Mongo business saves even if only final lastToDB metadata cache refresh fails; Redis/Mongo count rises once without rollback",
       "regressionCaseId": "TC-CARAVAN-START-METADATA-FAILURE"
+    },
+    {
+      "pathName": "EXCEL_UNANNOTATED_PARSE",
+      "protectedBehavior": "Original caravan four-sheet and escort five-bucket cell conversion stays on the unannotated ExcelX2Bean path",
+      "regressionCaseId": "TC-EXCEL-LEGACY-PARSING"
+    },
+    {
+      "pathName": "EXCEL_CARAVAN_WORKBOOK_REJECTION",
+      "protectedBehavior": "Invalid new rule or dependencies publish no active rule/bucket/quality changes; default loading preserves original four-page containers, and multi-version loading adds no original four-page setters",
+      "regressionCaseId": "TC-CARAVAN-CONFIG-HOT-REJECT"
+    },
+    {
+      "pathName": "EXCEL_CARAVAN_LEGACY_SOURCE",
+      "protectedBehavior": "Original four XLSDataManager Getters keep previous fallback and cache behavior before/after cache warmup with deliberately different default/version values; PREPARE_CAR, REFRESH_QUALITY and START_ESCORT keep their old configuration source; approved DC-2.14~16 also restores an empty online global through unique semantic source before admission, keeps it frozen across online reloads and preserves the complete PREP/REFRESH/START/ROB/CLAIM reward interpretation",
+      "regressionCaseId": "TC-CARAVAN-CONFIG-LEGACY-SOURCE"
+    },
+    {
+      "pathName": "EXCEL_CARAVAN_UNCONFIGURED_STARTUP",
+      "protectedBehavior": "Absent match sheet in default or legacy directories never attempts sheetIndex4 reflection, requires no new dependencies and creates no implicit rule",
+      "regressionCaseId": "TC-CARAVAN-CONFIG-STARTUP-STATES"
+    },
+    {
+      "pathName": "CARAVAN_CAR_LOCK_PROTECTED",
+      "protectedBehavior": "Car-level rob/claim mutual exclusion retains the existing 30-second key and lease",
+      "regressionCaseId": "TC-CARAVAN-ROB-RECOVERY"
+    },
+    {
+      "pathName": "CARAVAN_PLAYER_STORAGE_CHANNEL",
+      "protectedBehavior": "The single-player Caravan Mongo type retains its existing registered entry and mapper",
+      "regressionCaseId": "TC-CARAVAN-MATCH-LEGACY-STATE"
     }
   ],
   "invariants": [
@@ -362,7 +497,7 @@
     },
     {
       "invariantId": "INV-ROB-DAILY-QUOTA",
-      "statement": "todayRobCount is verified against configured daily limit before rob and updated atomically upon battle outcome",
+      "statement": "todayRobCount is verified against configured daily limit before rob and incremented atomically only when the attacker wins; attacker defeat does not consume the daily quota",
       "violationRisk": "Rob count exceeds daily limit without quota check"
     },
     {
@@ -387,8 +522,8 @@
     },
     {
       "invariantId": "INV-START-ESCORT-ROLLBACK",
-      "statement": "CaravanCommandService deletes created car from Mongo if playerDao#save fails during start escort",
-      "violationRisk": "Orphaned car exists in database if player save fails"
+      "statement": "CaravanCommandService#startEscort preserves the pre-existing prepared car when a required playerDao#save fails: restore STATUS_PREP, clear start/end/team, undo the escort-count increment and remove derived index membership; deletion of a freshly inserted car belongs to prepareCar bind-save failure only",
+      "violationRisk": "A failed start consumes an escort count, leaves the car RUNNING or indexed, or incorrectly deletes the player's existing prepared car"
     },
     {
       "invariantId": "INV-CARAVAN-TEAM-EXCLUSIVE",
@@ -422,8 +557,8 @@
     },
     {
       "invariantId": "INV-MATCH-NO-SYNC-REBUILD",
-      "statement": "Request performs zero rebuild queries; background runs token-fenced 200-car pages at most one page per second per realm for at most two versions",
-      "violationRisk": "Cold empty index triggers per-player database scans or stale worker cursor overwrite"
+      "statement": "CaravanGuard request, startup, background and management paths perform zero Mongo match-index scans; empty legacy buckets skip and missing quality indexes return fewer/empty results without restoration.",
+      "violationRisk": "A surviving old-bucket fallback or scheduler silently reintroduces scanning and invalidates the accepted missing-index visibility tradeoff."
     },
     {
       "invariantId": "INV-MATCH-SAVE-RETRY",
@@ -431,14 +566,64 @@
       "violationRisk": "Ignored write results cause false success or lastToDB hides failed persistence"
     },
     {
-      "invariantId": "INV-MATCH-RELEASE-EPOCH",
-      "statement": "Only an explicit prepareRelease round started after all nodes deploy can provide gn=rg=release_epoch READY; token plus generation fencing prevents old workers or prebuilt READY enabling new matching; missing release progress or incomplete READY returns 30401, while partial index repair with valid formal READY may return fewer cars",
-      "violationRisk": "Same iv old READY hides cars written by old nodes after prebuild cursor passed"
-    },
-    {
       "invariantId": "INV-CARAVAN-SAVE-METADATA-NO-ROLLBACK",
       "statement": "When Redis and Mongo business saves succeeded, failure of final lastToDB cache metadata refresh must not return false to START_ESCORT: success response, RUNNING car and one escort-count increment remain consistent in Redis and Mongo",
       "violationRisk": "A metadata-only failure rolls an already committed car back to PREP while persisted daily count remains consumed"
+    },
+    {
+      "invariantId": "INV-XLS-EXACT-SOURCE",
+      "statement": "New business integer values are validated from original cells; required metadata headers may have blank CtrlCol/Keyword row values, and Over is recognized before business conversion",
+      "violationRisk": "Rounding, overflow and missing values silently become legal configuration"
+    },
+    {
+      "invariantId": "INV-XLS-INVALID-KEEPS-ACTIVE",
+      "statement": "Invalid new-table reload publishes no active new references or default original-sheet changes; multi-version new loading never changes old Getter registration or source",
+      "violationRisk": "New validation runs after old-page setters and poisons the existing configuration"
+    },
+    {
+      "invariantId": "INV-XLS-VERSION-REFERENCE",
+      "statement": "A new matching context captures one resolved ExcelData set of references without cached-map or escort/default fallback and remains stable through later reload",
+      "violationRisk": "Mixed versions or stale cache create incorrect index and rule fingerprints"
+    },
+    {
+      "invariantId": "INV-XLS-LEGACY-SOURCE",
+      "statement": "No old caravan VO receives ExcelBeanInfo registration and no ExcelData legacy-four setter is added; existing global values and nonblank Getter fallback/cache sources remain unchanged. DC-2.14 restores a fresh online global only from validated semantically identical managed candidates; DC-2.15 null/blank short-circuit returns the same global. New same-version match quality never changes legacy probability, duration or reward selection.",
+      "violationRisk": "Adding a registration silently changes live source even while enabled is zero"
+    },
+    {
+      "invariantId": "INV-XLS-UNCONFIGURED-STARTUP",
+      "statement": "No match declaration means unavailable new matching without startup failure or implicit enabled zero; declared invalid configurations fail explicitly after appropriate initialization stages",
+      "violationRisk": "Legitimate default directories cannot start or bad declared configuration is silently hidden"
+    },
+    {
+      "invariantId": "INV-XLS-LEGACY-GLOBAL-ATOMIC",
+      "statement": "XLSDataManager#loadStaticData online initializes legacy global four tables only after MultipleDataManager.init completes; a fresh all-empty state collects and validates every managed guard candidate before one pre-service commit; no-source stays unavailable and any malformed, conflicting or partial existing state preserves all pre-call tables and source.",
+      "violationRisk": "Startup silently chooses a version, skips malformed candidates or commits partial reward configuration"
+    },
+    {
+      "invariantId": "INV-XLS-LEGACY-GLOBAL-FROZEN",
+      "statement": "After online startup XLSDataManager original four maps keep identity, values and source across player versions, null/blank getters, enabled states, cache warmup and formal match/power reload; loadCaravanXLSData explicitly rejects an online attempt to rewrite the frozen global.",
+      "violationRisk": "Hot reload or an old public loader changes in-flight reward interpretation without a restart"
+    },
+    {
+      "invariantId": "INV-MATCH-BUSINESS-INDEX-FAULTS",
+      "statement": "CaravanBucketPoolHelper synchronously maintains legacy and at most two loaded iv indexes after existing business transitions; each derived add/remove failure logs context independently without reverting committed car, player, reward or count state.",
+      "violationRisk": "Derived maintenance error turns a committed START/arrival/ROB/CLAIM/delete into business rollback or retries rewards."
+    },
+    {
+      "invariantId": "INV-MATCH-INVALID-REMOVE-FILTER",
+      "statement": "CaravanMatchService.Request#accept excludes confirmed global invalidity before removal and preserves filtering for hitKey null/non-null even if removal fails; ProductionMatchStore attempts later loaded-version removal after a hit-key error.",
+      "violationRisk": "A stale invalid member is displayed, authorized or converts a legitimate fewer-result refresh into an error."
+    },
+    {
+      "invariantId": "INV-MATCH-DIRECT-ENABLE",
+      "statement": "CaravanMatchConfig valid enabled=1 and existing display/516 constraints suffice for refresh; no READY, epoch or derived progress is read or written as an activation gate.",
+      "violationRisk": "Removing the worker leaves the request permanently blocked on retired qualification state."
+    },
+    {
+      "invariantId": "INV-MATCH-INDEX-LOSS-DEGRADES",
+      "statement": "Partial/whole index loss or iv-boundary change may hide existing RUNNING cars; successful refresh commits real fewer/empty display and witness, and only later normal business maintenance adds cars to the index.",
+      "violationRisk": "A hidden scan promises recovery or an empty index rejects business despite the accepted prelaunch degradation."
     }
   ],
   "excludedWithReason": [
@@ -465,6 +650,326 @@
     {
       "symbol": "CARAVAN_MATCH_QUALITY_1",
       "reason": "CaravanBucketPoolHelper#sampleOpponents excludes quality=1 because caravan_guard_quality_rate has zero weight and approved BR-5 maps active qualities to IDs 2 through 6; no robot or implicit conversion is introduced."
+    },
+    {
+      "symbol": "LOCK_FAIL",
+      "reason": "src/com/joyfort/minigame/game/helper/PlayerIDLockHelper.java:85 PlayerIDLockHelper.LockResultEnum / LOCK_FAIL: existing failure return -1 in PlayerIDLockHelper#getPlayerIDLock is not changed by strict XLS loading or quality-index maintenance; Task2 changes no common player-lock policy. This file is byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; existing protocol goldens exercise the inherited wrapper, not a new strategy."
+    },
+    {
+      "symbol": "LOCK_SUCCESS",
+      "reason": "src/com/joyfort/minigame/game/helper/PlayerIDLockHelper.java:86 PlayerIDLockHelper.LockResultEnum / LOCK_SUCCESS: existing acquired-lock return 1 in PlayerIDLockHelper#getPlayerIDLock is not changed by strict XLS loading or quality-index maintenance; Task2 changes no common player-lock policy. This file is byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; existing protocol goldens exercise the inherited wrapper, not a new strategy."
+    },
+    {
+      "symbol": "LOCK_NO_NEED",
+      "reason": "src/com/joyfort/minigame/game/helper/PlayerIDLockHelper.java:87 PlayerIDLockHelper.LockResultEnum / LOCK_NO_NEED: existing exempt/no-player-ID return 101 in PlayerIDLockHelper#getPlayerIDLock is not changed by strict XLS loading or quality-index maintenance; Task2 changes no common player-lock policy. This file is byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; existing protocol goldens exercise the inherited wrapper, not a new strategy."
+    },
+    {
+      "symbol": "DEFAULT_FIGHTER_XLS_ID",
+      "reason": "src/com/joyfort/minigame/game/helper/air/develop/DevelopFormationConst.java:186 DevelopFormationConst.DevelopFormationType / DEFAULT_FIGHTER_XLS_ID: this uppercase token is an existing formation-capacity/default argument inside DevelopFormationType, not a newly added dispatcher type. The owning formation declaration is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; frozen snapshots continue using the same equipment/drone/guard sizes and defaults."
+    },
+    {
+      "symbol": "MAX_EQUIP_SIZE",
+      "reason": "src/com/joyfort/minigame/game/helper/air/develop/DevelopFormationConst.java:187 DevelopFormationConst.DevelopFormationType / MAX_EQUIP_SIZE: this uppercase token is an existing formation-capacity/default argument inside DevelopFormationType, not a newly added dispatcher type. The owning formation declaration is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; frozen snapshots continue using the same equipment/drone/guard sizes and defaults."
+    },
+    {
+      "symbol": "MAX_GEM_EQUIP_SIZE",
+      "reason": "src/com/joyfort/minigame/game/helper/air/develop/DevelopFormationConst.java:188 DevelopFormationConst.DevelopFormationType / MAX_GEM_EQUIP_SIZE: this uppercase token is an existing formation-capacity/default argument inside DevelopFormationType, not a newly added dispatcher type. The owning formation declaration is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; frozen snapshots continue using the same equipment/drone/guard sizes and defaults."
+    },
+    {
+      "symbol": "DRONE_FORMATION_SIZE",
+      "reason": "src/com/joyfort/minigame/game/helper/air/develop/DevelopFormationConst.java:189 DevelopFormationConst.DevelopFormationType / DRONE_FORMATION_SIZE: this uppercase token is an existing formation-capacity/default argument inside DevelopFormationType, not a newly added dispatcher type. The owning formation declaration is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; frozen snapshots continue using the same equipment/drone/guard sizes and defaults."
+    },
+    {
+      "symbol": "DEFAULT_ENGINE",
+      "reason": "src/com/joyfort/minigame/game/helper/air/develop/DevelopFormationConst.java:193 DevelopFormationConst.DevelopFormationType / DEFAULT_ENGINE: this uppercase token is an existing formation-capacity/default argument inside DevelopFormationType, not a newly added dispatcher type. The owning formation declaration is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; frozen snapshots continue using the same equipment/drone/guard sizes and defaults."
+    },
+    {
+      "symbol": "FORMATION_MAX",
+      "reason": "src/com/joyfort/minigame/game/helper/air/develop/DevelopFormationConst.java:194 DevelopFormationConst.DevelopFormationType / FORMATION_MAX: this uppercase token is an existing formation-capacity/default argument inside DevelopFormationType, not a newly added dispatcher type. The owning formation declaration is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; frozen snapshots continue using the same equipment/drone/guard sizes and defaults."
+    },
+    {
+      "symbol": "DEFAULT_INTELLIGENCE_FORMATION",
+      "reason": "src/com/joyfort/minigame/game/helper/air/develop/DevelopFormationConst.java:194 DevelopFormationConst.DevelopFormationType / DEFAULT_INTELLIGENCE_FORMATION: this uppercase token is an existing formation-capacity/default argument inside DevelopFormationType, not a newly added dispatcher type. The owning formation declaration is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; frozen snapshots continue using the same equipment/drone/guard sizes and defaults."
+    },
+    {
+      "symbol": "MAX_GUARD_EQUIP_SIZE",
+      "reason": "src/com/joyfort/minigame/game/helper/air/develop/DevelopFormationConst.java:195 DevelopFormationConst.DevelopFormationType / MAX_GUARD_EQUIP_SIZE: this uppercase token is an existing formation-capacity/default argument inside DevelopFormationType, not a newly added dispatcher type. The owning formation declaration is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; frozen snapshots continue using the same equipment/drone/guard sizes and defaults."
+    },
+    {
+      "symbol": "TYPE_ENDLESS_1",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1485 AirParam.ActivityType / TYPE_ENDLESS_1: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TYPE_BOMB_2",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1486 AirParam.ActivityType / TYPE_BOMB_2: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TYPE_STRONG_ENEMY_3",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1487 AirParam.ActivityType / TYPE_STRONG_ENEMY_3: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TYPE_CUTOFF_4",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1488 AirParam.ActivityType / TYPE_CUTOFF_4: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TYPE_SKY_OCEAN_5",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1489 AirParam.ActivityType / TYPE_SKY_OCEAN_5: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TYPE_DRONE_6",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1490 AirParam.ActivityType / TYPE_DRONE_6: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TYPE_MOTHERSHIP_7",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1491 AirParam.ActivityType / TYPE_MOTHERSHIP_7: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TYPE_CAMP_8",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1492 AirParam.ActivityType / TYPE_CAMP_8: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TYPE_GUARD_9",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1493 AirParam.ActivityType / TYPE_GUARD_9: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TYPE_SHIKONG_11",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1494 AirParam.ActivityType / TYPE_SHIKONG_11: existing activity-dungeon type and its current numeric ID; no activity routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "CHAT_SC_FIGHT_RES_1",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1882 AirParam.LegionChatKeyEnum / CHAT_SC_FIGHT_RES_1: existing enum argument/constant outside caravan rule loading and quality-index routing. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "CHAT_SC_FIGHT_RES_2",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1883 AirParam.LegionChatKeyEnum / CHAT_SC_FIGHT_RES_2: existing enum argument/constant outside caravan rule loading and quality-index routing. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "CHAT_SC_FIGHT_RES_3",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1884 AirParam.LegionChatKeyEnum / CHAT_SC_FIGHT_RES_3: existing enum argument/constant outside caravan rule loading and quality-index routing. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "CHAT_SC_SET_FIRE",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1885 AirParam.LegionChatKeyEnum / CHAT_SC_SET_FIRE: existing enum argument/constant outside caravan rule loading and quality-index routing. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "UAV_L_5",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1961 AirParam.XLSExtraSkillEsPartType / UAV_L_5: existing extra-skill aircraft-part selector; no part/special-skill dispatch changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "UAV_R_6",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:1962 AirParam.XLSExtraSkillEsPartType / UAV_R_6: existing extra-skill aircraft-part selector; no part/special-skill dispatch changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "UAV",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2010 AirParam.AttrEffectUnit / UAV: existing unit attribute selector or referenced PvpFightDroneManager unit constant; no attribute dispatch changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "DRONE_UNITTYPE_10",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2013 AirParam.AttrEffectUnit / DRONE_UNITTYPE_10: existing unit attribute selector or referenced PvpFightDroneManager unit constant; no attribute dispatch changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "DRONE_UNITTYPE_11",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2014 AirParam.AttrEffectUnit / DRONE_UNITTYPE_11: existing unit attribute selector or referenced PvpFightDroneManager unit constant; no attribute dispatch changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "DRONE_UNITTYPE_12",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2015 AirParam.AttrEffectUnit / DRONE_UNITTYPE_12: existing unit attribute selector or referenced PvpFightDroneManager unit constant; no attribute dispatch changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "UAV_L",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2153 AirParam.EmittingPartType / UAV_L: existing left/right UAV emitter part selector; no emitting-part mapping changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "UAV_R",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2154 AirParam.EmittingPartType / UAV_R: existing left/right UAV emitter part selector; no emitting-part mapping changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "PVE",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2202 AirParam.AviatorAttrsEffectTarget / PVE: existing PVE/PVP aviator attribute target; no talent-target semantics change. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "PVP",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2203 AirParam.AviatorAttrsEffectTarget / PVP: existing PVE/PVP aviator attribute target; no talent-target semantics change. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "DAMAGE_CHEAT",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2407 AirParam.BanTypeEnum / DAMAGE_CHEAT: existing anti-cheat or GM/chat ban category; no ban/GM moderation routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "MOD_CHEAT",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2408 AirParam.BanTypeEnum / MOD_CHEAT: existing anti-cheat or GM/chat ban category; no ban/GM moderation routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "REFRESH_CHEAT",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2409 AirParam.BanTypeEnum / REFRESH_CHEAT: existing anti-cheat or GM/chat ban category; no ban/GM moderation routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "CHAT_SCREEN",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2410 AirParam.BanTypeEnum / CHAT_SCREEN: existing anti-cheat or GM/chat ban category; no ban/GM moderation routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "CHAT_CHEAT",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2411 AirParam.BanTypeEnum / CHAT_CHEAT: existing anti-cheat or GM/chat ban category; no ban/GM moderation routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "GM_ACTION",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2412 AirParam.BanTypeEnum / GM_ACTION: existing anti-cheat or GM/chat ban category; no ban/GM moderation routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "TOOL_CHEAT",
+      "reason": "src/com/joyfort/minigame/param/AirParam.java:2413 AirParam.BanTypeEnum / TOOL_CHEAT: existing anti-cheat or GM/chat ban category; no ban/GM moderation routing changes. The exact declaration and whole AirParam file match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no new value, handler or storage shape is introduced for this key."
+    },
+    {
+      "symbol": "PLAYER_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:16 RedisLockEnum.RedisLockEnum / PLAYER_LOCK: existing PLAYER_LOCK lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "SECONDS",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:16 RedisLockEnum.RedisLockEnum / SECONDS: TimeUnit.SECONDS is a constructor argument for converting existing leases to milliseconds, not a RedisLockEnum entry or new strategy. The unit and all lease expressions match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; no global lock duration is adjusted."
+    },
+    {
+      "symbol": "RANK_TYPE_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:17 RedisLockEnum.RedisLockEnum / RANK_TYPE_LOCK: existing RANK_TYPE_LOCK lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "DY_ACCESS_TOKEN_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:18 RedisLockEnum.RedisLockEnum / DY_ACCESS_TOKEN_LOCK: existing DY_ACCESS_TOKEN_LOCK lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "SF_REGISTER_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:19 RedisLockEnum.RedisLockEnum / SF_REGISTER_LOCK: existing SF_REGISTER_LOCK lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "CYCLE_ACTIVITY_TEAM_GENERATE_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:20 RedisLockEnum.RedisLockEnum / CYCLE_ACTIVITY_TEAM_GENERATE_LOCK: existing CYCLE_ACTIVITY_TEAM_GENERATE_LOCK lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "CYCLE_ACTIVITY_ZONE_ALL_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:21 RedisLockEnum.RedisLockEnum / CYCLE_ACTIVITY_ZONE_ALL_LOCK: the candidate occurs only in an already commented-out lock declaration, so no active enum member or runtime lock exists for it. Comment text and enum source match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reactivate the dormant subsystem."
+    },
+    {
+      "symbol": "CYCLE_ACTIVITY_ZONE",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:22 RedisLockEnum.RedisLockEnum / CYCLE_ACTIVITY_ZONE: existing CYCLE_ACTIVITY_ZONE lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "WORMHOLE_PLAYER",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:23 RedisLockEnum.RedisLockEnum / WORMHOLE_PLAYER: the candidate occurs only in an already commented-out lock declaration, so no active enum member or runtime lock exists for it. Comment text and enum source match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reactivate the dormant subsystem."
+    },
+    {
+      "symbol": "CYCLE_ACTIVITY_PLAYER_TEAM",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:24 RedisLockEnum.RedisLockEnum / CYCLE_ACTIVITY_PLAYER_TEAM: existing CYCLE_ACTIVITY_PLAYER_TEAM lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "CYCLE_ACTIVITY_TEAM",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:25 RedisLockEnum.RedisLockEnum / CYCLE_ACTIVITY_TEAM: existing CYCLE_ACTIVITY_TEAM lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "CYCLE_ACTIVITY",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:26 RedisLockEnum.RedisLockEnum / CYCLE_ACTIVITY: existing CYCLE_ACTIVITY lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "CYCLE_ACTIVITY_LEGION",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:27 RedisLockEnum.RedisLockEnum / CYCLE_ACTIVITY_LEGION: existing CYCLE_ACTIVITY_LEGION lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "WORMHOLE_TEAM_RANK_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:28 RedisLockEnum.RedisLockEnum / WORMHOLE_TEAM_RANK_LOCK: the candidate occurs only in an already commented-out lock declaration, so no active enum member or runtime lock exists for it. Comment text and enum source match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reactivate the dormant subsystem."
+    },
+    {
+      "symbol": "SERVER_COUNT_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:29 RedisLockEnum.RedisLockEnum / SERVER_COUNT_LOCK: existing SERVER_COUNT_LOCK lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "ACT_ACHIEVEMENT",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:30 RedisLockEnum.RedisLockEnum / ACT_ACHIEVEMENT: existing ACT_ACHIEVEMENT lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "MELEE_PLAYER_SCORE_UPDATE_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:31 RedisLockEnum.RedisLockEnum / MELEE_PLAYER_SCORE_UPDATE_LOCK: existing MELEE_PLAYER_SCORE_UPDATE_LOCK lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "REDIS_UPDATE_MONGO_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:32 RedisLockEnum.RedisLockEnum / REDIS_UPDATE_MONGO_LOCK: the candidate occurs only in an already commented-out lock declaration, so no active enum member or runtime lock exists for it. Comment text and enum source match Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reactivate the dormant subsystem."
+    },
+    {
+      "symbol": "DELAY_UNIQUE_LOCK",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:33 RedisLockEnum.RedisLockEnum / DELAY_UNIQUE_LOCK: existing DELAY_UNIQUE_LOCK lease belongs to its declared player/rank/activity/token/registration/delay subsystem; strict XLS load/capture and personal derived-index maintenance do not change this lock key, timeout or acquisition route. RedisLockEnum is identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; relevant caravan car and bucket locks are declared separately as protected variants."
+    },
+    {
+      "symbol": "CARAVAN_GUILD_OCCUPY",
+      "reason": "src/com/joyfort/minigame/param/RedisLockEnum.java:35 RedisLockEnum.RedisLockEnum / CARAVAN_GUILD_OCCUPY: rg over src finds only this declaration and TestCaravanContractConstants lease assertion; no production caller takes this reserved P2 guild lock. Task2 keeps guild business protocols closed and this enum file matches 5c16502794de69af526e1aa895064c6cecf94256; it is not an active personal match/claim lock."
+    },
+    {
+      "symbol": "NORMAL",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:119 MongoDBUtils.MongoEntryType / NORMAL: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "PLAYER",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:119 MongoDBUtils.MongoEntryType / PLAYER: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "MAIL",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:119 MongoDBUtils.MongoEntryType / MAIL: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "LEGION",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:119 MongoDBUtils.MongoEntryType / LEGION: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "EXT",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:119 MongoDBUtils.MongoEntryType / EXT: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "STARWAR",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:120 MongoDBUtils.MongoEntryType / STARWAR: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "GUILDBOSS",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:120 MongoDBUtils.MongoEntryType / GUILDBOSS: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "STARWARACTIVITY",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:120 MongoDBUtils.MongoEntryType / STARWARACTIVITY: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "GUILDBOSSACTIVITY",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:120 MongoDBUtils.MongoEntryType / GUILDBOSSACTIVITY: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "AIRGIFTDATA",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:121 MongoDBUtils.MongoEntryType / AIRGIFTDATA: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "SCDEF",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:122 MongoDBUtils.MongoEntryType / SCDEF: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "SCBAT",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:122 MongoDBUtils.MongoEntryType / SCBAT: this uppercase token is the existing stored type-name string attached to a legacy MongoEntryType entry, not a new enum identifier or a caravan collection change. Legacy MongoDBUtils save/find/remove dispatch remains byte-identical to Task2 start 5c16502794de69af526e1aa895064c6cecf94256; this task does not reroute that collection through the new configuration loader."
+    },
+    {
+      "symbol": "CARAVAN_CAR",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:161 MongoDBUtils.MongoEntryType / CARAVAN_CAR: rg over src finds no MongoEntryType.CARAVAN_CAR production reference; the shared car/log/guild DAO uses its existing own collection/operations path rather than dispatching by this reserved enum label. Task2 does not register or activate this dormant label, and MongoDBUtils is identical to 5c16502794de69af526e1aa895064c6cecf94256; CARAVAN_PLAYER is separately protected as the active single-player channel."
+    },
+    {
+      "symbol": "CARAVAN_BATTLE_LOG",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:162 MongoDBUtils.MongoEntryType / CARAVAN_BATTLE_LOG: rg over src finds no MongoEntryType.CARAVAN_BATTLE_LOG production reference; the shared car/log/guild DAO uses its existing own collection/operations path rather than dispatching by this reserved enum label. Task2 does not register or activate this dormant label, and MongoDBUtils is identical to 5c16502794de69af526e1aa895064c6cecf94256; CARAVAN_PLAYER is separately protected as the active single-player channel."
+    },
+    {
+      "symbol": "CARAVAN_GUILD_OCCUPANCY",
+      "reason": "src/com/joyfort/minigame/utils/MongoDBUtils.java:163 MongoDBUtils.MongoEntryType / CARAVAN_GUILD_OCCUPANCY: rg over src finds no MongoEntryType.CARAVAN_GUILD_OCCUPANCY production reference; the shared car/log/guild DAO uses its existing own collection/operations path rather than dispatching by this reserved enum label. Task2 does not register or activate this dormant label, and MongoDBUtils is identical to 5c16502794de69af526e1aa895064c6cecf94256; CARAVAN_PLAYER is separately protected as the active single-player channel."
+    },
+    {
+      "symbol": "LOCKED",
+      "reason": "src/test/game/caravanguard/TestCaravanClaimRecovery.java:712 TestCaravanClaimRecovery.NamedStatus / LOCKED: this is TestCaravanClaimRecovery.NamedStatus only, returned by its SlotView#getStatus fixture adapter to name existing CaravanSlot integer states; it is not a production enum or protocol extension. The test file is identical to 5c16502794de69af526e1aa895064c6cecf94256, so claim-state expectations and fixture mapping are unchanged."
+    },
+    {
+      "symbol": "EMPTY",
+      "reason": "src/test/game/caravanguard/TestCaravanClaimRecovery.java:713 TestCaravanClaimRecovery.NamedStatus / EMPTY: this is TestCaravanClaimRecovery.NamedStatus only, returned by its SlotView#getStatus fixture adapter to name existing CaravanSlot integer states; it is not a production enum or protocol extension. The test file is identical to 5c16502794de69af526e1aa895064c6cecf94256, so claim-state expectations and fixture mapping are unchanged."
+    },
+    {
+      "symbol": "OCCUPIED",
+      "reason": "src/test/game/caravanguard/TestCaravanClaimRecovery.java:714 TestCaravanClaimRecovery.NamedStatus / OCCUPIED: this is TestCaravanClaimRecovery.NamedStatus only, returned by its SlotView#getStatus fixture adapter to name existing CaravanSlot integer states; it is not a production enum or protocol extension. The test file is identical to 5c16502794de69af526e1aa895064c6cecf94256, so claim-state expectations and fixture mapping are unchanged."
     }
   ],
   "requiredRegressionCases": [
@@ -483,15 +988,31 @@
     "TC-CARAVAN-MATCH-TTL-REFILL",
     "TC-CARAVAN-MATCH-WITNESS",
     "TC-CARAVAN-MATCH-GLOBAL-PERSONAL",
-    "TC-CARAVAN-MATCH-REBUILD-VERSION",
     "TC-CARAVAN-MATCH-LEGACY-STATE",
     "TC-CARAVAN-MATCH-GUILD-UNCHANGED",
     "TC-CARAVAN-MATCH-LARGE-SNAPSHOT",
     "TC-CARAVAN-MATCH-SAVE-RETRY",
     "TC-CARAVAN-MATCH-DELETING-BOUNDS",
-    "TC-CARAVAN-MATCH-RELEASE-EPOCH",
     "TC-CARAVAN-MATCH-HIGH-RESERVE",
     "TC-CARAVAN-START-METADATA-FAILURE",
-    "TC-CARAVAN-MATCH-READY-RECOVERY-BOUNDARY"
-  ]
+    "TC-CARAVAN-CONFIG-RAW",
+    "TC-CARAVAN-CONFIG-CONTROL",
+    "TC-CARAVAN-CONFIG-HOT-REJECT",
+    "TC-CARAVAN-CONFIG-HOT-ACCEPT",
+    "TC-CARAVAN-CONFIG-VERSIONS",
+    "TC-CARAVAN-CONFIG-CONCURRENT",
+    "TC-EXCEL-LEGACY-PARSING",
+    "TC-CARAVAN-CONFIG-LEGACY-SOURCE",
+    "TC-CARAVAN-CONFIG-STARTUP-STATES",
+    "TC-CARAVAN-ONLINE-FRESH",
+    "TC-CARAVAN-ONLINE-SOURCE-COMPARE",
+    "TC-CARAVAN-ONLINE-UNAVAILABLE-INVALID",
+    "TC-CARAVAN-ONLINE-EXISTING-GLOBAL",
+    "TC-CARAVAN-ONLINE-FROZEN-RELOAD",
+    "TC-CARAVAN-MATCH-BUSINESS-INDEX-FAULTS",
+    "TC-CARAVAN-MATCH-INVALID-REMOVE-FAULTS",
+    "TC-CARAVAN-MATCH-DIRECT-ENABLE",
+    "TC-CARAVAN-MATCH-INDEX-LOSS-DEGRADES"
+  ],
+  "changeSetDigest": "fbe858292b1e3c7b82088a69fa94f7cde95a274cf39733586f97e164d5cc46c9"
 }

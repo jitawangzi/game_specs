@@ -1,7 +1,7 @@
 {
-  "command": ".\\gradlew compileJava compileTestJava --console=plain",
+  "workingTreeDigest": "fbe858292b1e3c7b82088a69fa94f7cde95a274cf39733586f97e164d5cc46c9",
+  "details": "compileJava compileTestJava exit 0 on the current working tree after opponent protocol and GM bench changes.",
   "exitCode": 0,
-  "executedAt": "2026-10-12T16:34:14+08:00",
-  "workingTreeDigest": "068153ff2457dc8e266d793df36099eb7431645b43cb80d7c07730abd6fbe84e",
-  "details": "compileJava + compileTestJava BUILD SUCCESSFUL UP-TO-DATE"
+  "command": ".\\gradlew.bat compileJava compileTestJava --offline -q",
+  "executedAt": "2026-10-15T01:52:30Z"
 }

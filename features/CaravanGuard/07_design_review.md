@@ -1,121 +1,78 @@
-# 设计方案审查结论
+# CaravanGuard 设计方案审查结论（历史最高战力冻结分桶差量）
 
-审查对象：D:/svn/server_new/.ai-workspace/specs/features/CaravanGuard/06_design_contract.md
-审查对象 sha256：61fe1b59923d96d786d6996804645ec7ccd8621774af84030deba77b298f6210
+## 设计方案审查结论
+
+审查对象：d:\svn\server_new\.ai-workspace\specs\features\CaravanGuard\06_design_contract.md
+（需求对照：d:\svn\server_new\.ai-workspace\specs\features\CaravanGuard\01_server_rules.md，status=APPROVED，sha256=f3158242c1d01e12b96eca5535af9ec6f08d3f4ce68a4e4f8f52f3f25f0dd876）
+
+审查对象 sha256：11a65b151b8cacb75b08658764efbb28e2d7c6c7344facb847cb8afdf774fa8d
+
 审查状态：PASS_WITH_WARNINGS
-审查轮次：原机器闭环2 / 2已熔断；本次为人工裁决后指定修正复核，不是自动续开的第三轮。
 
-## 审查历史与本次授权
+循环轮次：第 1 轮 / 最多 2 轮。无 BLOCKER/MAJOR，不触发 design-architect 修正循环。
 
-- 第1轮（06 SHA `2d43fbe07c3970c0ab04e4f7544e9d536df5bde2bac0e5a60b550a32b5205962`）：NEEDS_FIX，M1保存接口与失败语义、M2匹配内删号恢复成本、M3同iv正式重建入口；N1跨阶段高品质预算建议。
-- 第2轮（06 SHA `dadeed46a8017760265d6761e29983f18b35306c674031a2f80e94eb4e7c8b84`）：M1原问题及M2/M3/N1关闭，但M1修正引入M4“业务已提交后元数据缓存失败触发旧发车回滚”；另有N2恢复期回包口径残留。结论NEEDS_FIX，已按2轮上限停止机器闭环并交人工。
-- 用户随后明确裁决：“按推荐修正，复审通过后继续实现”。本次仅核对该指定修正（M4、N2）及直接耦合影响，不将人工裁决伪装成未发生熔断的自动机器轮次。
-- 本次只写07；不修改设计/需求/04/生产/测试，不写审批，不替代controller执行门禁。
+SHA 计算方式：与 `workflow-state.ps1` 的 `Get-AiSopArtifactHash` 相同规范化（去 UTF-8 BOM、CRLF/CR→LF、去行尾空白、结尾恰好一个 LF、UTF-8 无 BOM 字节 SHA-256）。现场重算结果与 `00_workflow_state.json` 中 design 门禁已批准值 **一致**（APPROVED，approvedAt 2026-10-14T12:27:16Z）。
 
-哈希使用 workflow-state.ps1 / Get-AiSopArtifactHash 同算法：去BOM、CRLF/CR转LF、去行尾空格/Tab、TrimEnd后补一个LF、UTF-8无BOM SHA-256。
+本轮审查范围：仅审本轮差量——玩家镖车发车与攻击方匹配分桶的战力源改为历史最高战力 `AirRankInfo.maxPower`，发车瞬间冻结进既有 `snapshotPower/sp`；旧桶 `bucketId` 与新品质×层索引均由该冻结值派生；所选编队 `teamId` 只写入 `defenseSnapshot`；攻击方刷新读当前历史最高战力；缺失或 0 落最低层；已在途车不回溯；协议 `power` 下发冻结值。未重审整份旧契约。
 
-## 发现处置与关闭证据
+## 对照结论（差量逐点）
 
-| 编号 | 状态 | 独立复核证据 |
-|---|---|---|
-| M1 保存接口与假成功 | CLOSED | DC-2.6保留继承的两参节流入口→Caravan三参override，不再把三参false当120秒节流；必要Redis/Mongo结果均检查，Mongo失败lastToDB=0可重试，不修改通用父类/Entry/Mapper。 |
-| M2 匹配内删号恢复无界 | CLOSED | DC-2.3禁止同步或投递删号恢复、逐owner MySQL及历史车辆扫描；DELETING仅暂时过滤，原删号职责及单playerId维护保留，TW-2.3有无调用断言。 |
-| M3 同iv旧READY误启用 | CLOSED | DC-2.9明确管理JSP Prepare/Status、md锁、token+gn提交、保留nx、正式rg、release_epoch精确匹配；发布全节点检查、同iv从头重建、观察本轮READY再启用均可执行。 |
-| N1 高品质跨阶段预算 | CLOSED | DC-2.4明确R=(3-s)×H与M=min(品质缺口,remainingBudget-R)，按SR/SSR优先、再低品质最低/总量分配；TW-2.1有近层全过滤、远层高品质仍获机会的断言。 |
-| M4 已提交业务被元数据失败误回滚 | CLOSED（本次指定复核） | DC-2.6、DC-2.7、DR-3.3已精确区分必要业务写与末次lastToDB缓存更新；后者仅在首次Redis和Mongo均已明确成功后才容许告警返回true，同请求对象恢复lastToDB=0，不触发业务回滚。TW-2.5增加正式START_ESCORT故障与Redis/Mongo/车辆冷读。04登记CARAVAN_START_ESCORT_METADATA_FAILURE、INV-CARAVAN-SAVE-METADATA-NO-ROLLBACK和相应用例。 |
-| N2 恢复期回包歧义 | CLOSED（本次指定复核） | DC-2.7/2.8/2.9、DR-3.1、TW-2.3和04统一：资格/进度丢失、轮次不匹配或未正式READY→30401；正式gn=rg=release_epoch且READY仍有效、仅部分索引键缺失→可成功少显示并后台修复。 |
+| 差量点 | 01 依据 | 06 依据 | 结论 |
+|---|---|---|---|
+| 发车冻结历史最高战力到 sp | BR-4 第 3 点（`AirRankInfo.maxPower`）、BR-4 入池第 5 点 | DC-1.2 `snapshotPower`/`sp`（"发车时历史最高战力"）、DC-2.1 第 1 句、DC-8.3"冻结车主历史最高战力到sp" | 一致 |
+| 编队只决定防守快照，不参与分桶 | BR-4.2 第 1 点 | DC-2.1"所选编队只写入 defenseSnapshot/ds，不替换匹配战力"、DC-8.3"护卫与所选编队战力不改变匹配战力" | 一致 |
+| 旧 bid 与新品质×层索引同源于 sp | BR-4 第 5 点"可根据该冻结战力重建派生索引，不改战斗快照" | DC-2.1"各版本层号从sp重新计算"、DC-2.2 addCar/removeCar 统一收口、DC-8.3 CAS 写 `bid`+`sp` | 一致 |
+| 攻击方刷新用当前历史最高战力 | BR-5 第 1 点 | DC-2.1"攻击方复用 CaravanCommandService.snapshotPower(player)，读取攻击方当前历史最高战力" | 一致 |
+| 已在途车不回溯 | BR-5 第 12 点"不自动搬迁既有车辆" | DC-2.1"sp/ds/rev不迁移"、DC-2.9"sp/ds/bid/rev不改" | 一致 |
+| 协议 power 下发冻结值 | BR-5.1 第 4 点、BR-5.2 第 4/5 点 | 第 11 节 `CARAVAN_GET_TARGET_DETAIL.power` / `CARAVAN_GET_TARGET_FORMATION.power`（Long，"发车时冻结的历史最高战力"） | 一致 |
+| 缺失或 0 落最低层 | 01 未显式写 | DC-2.1"边界左闭右开，首层从0开始，末层power_max=0"（仅新索引）；旧 bid 路径未写 | 见 MINOR-1 |
 
-### M4按真实调用者复核
+## 发现（按级别）
 
-读取并核对：
+BLOCKER：无。
 
-- `src/com/joyfort/minigame/persist/mongo/dao/AbsSinglePlayerModelMongoDao.java:156`：两参入口先检查lastToDB==0或严格大于120秒，再虚调用三参。
-- `src/com/joyfort/minigame/game/caravanguard/dao/CaravanPlayerDao.java:90`：当前待改的三参override；约110行 `save(pid,model)` 明确委托三参true；约154行 `findFresh` 可供冷读验证。
-- `src/com/joyfort/minigame/game/caravanguard/service/CaravanCommandService.java:796`：增加发车次数并调用save；false分支在约798～807行减回内存次数且把车回PREP，成功分支继续入索引。
+MAJOR：无。
 
-新契约下，首次Redis与Mongo业务保存已成功且末次元数据更新失败时，DAO返回true，因此上述false分支不会执行。车辆保持RUNNING、已保存的次数增加1、继续入索引，消除了M4的“失败发车仍消耗次数”轨迹。lastToDB恢复0作用于同一请求模型，后续两参保存必进入Mongo重试判断；这只是幂等保存，不再次增加业务次数。Mongo中成功时间与Redis中的0可不同，但业务字段一致。
+MINOR：
 
-### 必要失败与元数据失败分支核对
+- [06 DC-2.1 / DC-8.3；对照 01 BR-4 第 3 点] **`AirRankInfo` 缺失或 `maxPower==0` 的旧桶（`bid`）落层语义未在契约中显式写出。** 新索引通过"首层从0开始"（DC-2.8 checkDependentData 强制新 power 表 `首min=0`）已隐含 0 落最低层；但旧兼容桶 `bucketId` 由旧 `XLSEscortPowerBucket` 表派生，06 没有要求旧表首行 `power_min=0`，也没有写明 0/缺失时的处理。可实施性参照：`ProductionCommandRuntime.snapshotPower` 缺失时返回 0L；`bucketIdForPower` 在旧表无行包含 0 时返回 0；`startEscort` 对 `bucketId<=0` 直接返回 30009 拒绝发车。若旧表首行 `power_min>0`，新号/未产生 `maxPower` 的玩家将无法发车，与本轮"缺失或 0 落入最低桶"的意图不符。| 修复要求（下次修订 06 时随 ResetApproval/UpdateHash 一并补，不阻断本轮）：在 DC-8.3"冻结车主历史最高战力到sp"句后补一句：`AirRankInfo` 缺失或 `maxPower<=0` 时 `sp=0`，旧桶与新索引均落首层；并在 DC-2.8/旧表约束处写明旧 `XLSEscortPowerBucket` 首行 `power_min` 必须为 0（或要求 `bucketIdForPower(0)` 必须命中一层）。该项属契约语义补全，建议作为 ResetApproval 范围而非纯润色。
 
-| 分支 | 新契约结果 | 复核结论 |
-|---|---|---|
-| 未到Mongo节流点，Redis业务写失败 | false | 不以元数据告警豁免必要业务保存。 |
-| 到点/强制保存，首次Redis业务写失败 | false；不写Mongo；内存lastToDB=0 | 明确停止，不误称Mongo成功。 |
-| 首次Redis成功，Mongo返回false/抛错 | false；内存恢复0，首次Redis已存0 | 下次两参可重试，不能沿用父类提前设置的成功时间。 |
-| Redis与Mongo成功，末次时间回写成功 | true；Redis/Mongo记录成功时间 | 成功时间更新闭环。 |
-| Redis与Mongo成功，仅末次lastToDB回写失败 | 告警带pid；内存恢复0；保留可重试时间；true | 不再触发已有发车/其他业务的失败回滚。 |
-| 上一分支后刷新witness写失败 | 刷新失败；不得成功下发，无witness不能授权 | DAO业务成功与攻击授权成功分开，未将必要授权失败也豁免。 |
+INFO：
 
-TW-2.2覆盖刷新witness组合；TW-2.5通过正式START_ESCORT验证成功回包、RUNNING、槽位绑定、计数只加1、Redis与Mongo冷读，并验证后续幂等保存。设计没有声称这些测试已经编写或通过。
-
-## 当前发现（按级别）
-
-### BLOCKER
-
-- 无。
-
-### MAJOR
-
-- 无未关闭项。
-
-### MINOR
-
-- 无新增项。
-
-### INFO
-
-- **I1 — 验证责任仍在实现阶段。** `06_design_contract.md` TW-2.2/TW-2.5及04的新增用例和不变量必须实际落地；当前源码仍是待修改基线，本次设计通过不等于DAO/算法已实现或新测试已运行。30/30旧基线也不证明本轮新故障路径通过。
-- **I2 — 异常响应未知结果与确定未写入应在实施测试中分开记录。** DC-2.6末次元数据回写失败时，即使网络结果不确定、Redis实际已写成功时间，业务仍已成功、不能回滚；同请求模型恢复0确保本次后续调用可重试。TW-2.5“Redis保留0”应以确定未写入的false故障夹具验证，不应把它解释成网络异常能证明服务器绝未落写。无需增加补偿系统，也不改变已确认的成功语义。
-- **I3 — 正式发布全节点双写检查仍属人工运维步骤。** DC-2.9的prepare/status提供轮次证据，不自动证明拓扑升级完成；按原设计保留人工检查，未额外要求通用协调平台。
-
-以上仅为实施/证据提示，不阻断设计通过。
+- [06 DC-1.2 JSON 表 `quality` 行、DC-8.3 时长括注、TW-1.10.1] 存在与本轮差量无关的历史措辞残留："1=绿…5=红"与 2~6=G/N/R/SR/SSR 不一致；"绿 600s/蓝 900s…"颜色命名与品质体系不一致；TW-1.10.1 的"IDLE/老玩家自愈升至 2"与 DC-1.1"无需自愈"矛盾。均为既有文本，不在本轮差量，不构成阻断；建议下次修订一并清理（纯文本可走 UpdateHash，TW-1.10.1 的自愈断言属语义差异，建议随 MINOR-1 一起 ResetApproval 处理）。
+- [06 DC-1.2 `snapshotPower` long / 协议 `power` Long] 真源 `AirRankInfo.maxPower` 为 `int`，存储与协议为 `long`，int→long 为无损拓宽，类型安全；契约可在 DC-2.1 注明来源类型为 int 以便审计对账，非必须。
+- [06 第 11 节协议表 `power` 字段；proto-rules §3.3/§7] 本轮将 `power` 语义从（历史上可能的）编队/快照战力统一为"发车时冻结的历史最高战力"，字段名与类型（Long）不变。01 第 B 节/06 DC-2.8 明确玩法尚未上线，不存在旧客户端依赖，§7.4 兼容五问不适用；需与客户端同步该语义以免 UI 把它当编队战力展示。
+- [04_change_impact.json；05 覆盖] 04 已含 `INV-MATCH-FROZEN-POWER`（"All index versions derive bucket from owner sp without changing sp/ds or using guard power or historical bid"）及 `startEscort initializes frozen sp/ds` 证据，本轮差量已被不变量覆盖。controller/QA 在 SyncCoverage 时应把现有载体 `src/test/com/joyfort/minigame/game/caravanguard/service/TestCaravanHistoricalMaxPower.java`（`snapshotPowerReadsHistoricalMaxPower` / `snapshotPowerIsZeroWhenMaxPowerMissing`）与一条 TC 绑定到该不变量，并补一条"maxPower=0 发车能落首层并入池"的正式协议 Case（对应 MINOR-1）。
 
 ## 专项检查覆盖
 
-### A：宏观规范守门
+| 专项 | 结论与定位证据 |
+|---|---|
+| A1 架构分层 | PASS。战力读取在 `CaravanCommandService.ProductionCommandRuntime.snapshotPower`（Help/Service 层），Action 不触战力；匹配层 `CaravanMatchService.IndexStore.currentPower` 复用同一实现。无越层。 |
+| A2 存储选型 / 存储键 | PASS。本轮**未新增**持久化字段，复用既有 `snapshotPower`→`sp`（long）、`bucketId`→`bid`、`teamId`→`tid`，简写已在 DC-1.2 登记并与 `startEscort` CAS 写键一致（`sp`/`bid`/`tid`/`ds`）。Mongo 真源 + Redis 派生索引职责不变。 |
+| A4 时间逻辑 | N/A（本轮差量不涉及时间源变化；DC-8.3 仍用 `runtime.nowSeconds()`→`DateUtil`）。 |
+| A5 Redis key | PASS。未新增 key；索引键仍为 DC-2.1 登记的 `caravan:mi:` 等 `GameParam`/`RedisKeyEnum` 前缀。 |
+| A6 协议规范 | PASS。受影响字段仅 `CARAVAN_GET_TARGET_DETAIL.power`、`CARAVAN_GET_TARGET_FORMATION.power`，第 11 节核对表均有行，snake_case 标量 Long，§3.2 只下发数值非配置，§3.4 非 Map，§3.5 无既有同义关键字需复用。`CARAVAN_GET_OPPONENTS.opponents` 元素不含 power，无新增。§7 见 INFO（未上线，无兼容窗口）。 |
+| A7 跨模块边界 | PASS。读取 `AirRankInfo.maxPower` 为对 Player 主档只读 getter（`PlayerProcessImpl` 维护 `maxPower=max(power)`），不写回、不调用其他模块写方法。 |
+| A8 无损扩展 | PASS。改动收敛在 `snapshotPower` 单一取数点，`homeBucketId`/`startEscort`/`currentPower`/`maintainCar` 均经该点或 `car.getSnapshotPower()` 派生，未改公共 PVP/排行链路；`maintainCar` 按 `car.snapshotPower` 重算各版本层号符合 DC-2.1"各版本层号从sp重新计算"。 |
+| B1 契约条款完整性 | PASS。DC-2.1/DC-8.3/第 11 节条款 ID 位于顶层列表项，引用 BR-4/BR-4.2/BR-5/AC-19。 |
+| B2 状态清理覆盖 | N/A（无新增字段；`sp` 随车实体终态 TTL/删号取消一并清理，DC-1.2/DC-5.2 既有）。 |
+| B3 边界与异常 | PASS_WITH_WARNINGS。`player==null`/`AirRankInfo==null`→0 已在实现与 DC-2.1 新索引层面覆盖；旧 bid 路径 0 值落层未显式写（MINOR-1）。 |
+| B4 受影响范围 | PASS。第 2 节影响面表 `CaravanBucketPoolHelper`/`CaravanMatchService` 已列；受影响类与字段与实现一致。 |
+| B5 测试性 | PASS。TW-2.3/TW-2.4 覆盖发车快照与索引生命周期；已有 `TestCaravanHistoricalMaxPower` 单测可直接绑定（见 INFO）。 |
+| B6 类型/策略扩展完成度 | PASS。`04_change_impact.json` 存在，含 8 切面、`entryPoints`、`behaviorVariants`、`INV-MATCH-FROZEN-POWER`；本轮差量未新增类型/枚举/公共分发，仅改战力源，由该不变量覆盖。 |
+| C 快照不自包含 | PASS。防守战斗属性仍全取 `ds` 快照（DC-3.2/DR-1.1）；匹配战力取 `sp` 冻结值；攻击方读自身当前值属正常"攻击方当前态"，非回查防守方。 |
+| C 旧数据兼容 | PASS。玩法未上线，无历史 `sp` 语义迁移；DC-2.1/2.9 明确在途车 `sp/ds/bid/rev` 不改，接受旧车按原值匹配。 |
+| C 其余（锁内重操作/集群隔离/异步时序/缓存一致性/补偿幂等/状态清理） | N/A（本轮差量不触及这些面，既有条款不变）。 |
 
-- **A1架构**：Action→功能Helper/服务→功能DAO保持，管理JSP只作索引Arrange/Observe，原业务链不重写。
-- **A2存储与配置**：新字段简写、Mongo真源/Redis派生、XLSDataManager统一加载保持；保存仍走AbsSinglePlayerModelMongoDao与Entry/Mapper/MongoDBUtils。本次仅精确处理已提交业务后的lastToDB元数据，不用“成功”掩盖必要业务写失败，符合coding-style B3.1.4与A1的局部扩展约束。
-- **A4时间/A5 Key**：DateUtil、既定TTL、GameParam/RedisKeyEnum与md锁不变，没有新增硬编码key或跨模块时间源。
-- **A6协议**：opponents列表及字段、guild_train=null、today_rob_count形态不变；不新增配置下发/裸Map/资源字段；维护30401与既有5001语义分支明确。
-- **A7边界/A8无损扩展**：匹配不触发删号重操作，PVP/奖励/配置主加载框架不重构；M4修正保护已有强制保存调用者，scope未扩大。
-
-### B：设计完整性
-
-- **B1条款**：DC-2.6/2.7/2.9、DR-3.3、TW-2.2/2.3/新增TW-2.5与04对应，保存真假失败和恢复期条件明确，无待定占位。
-- **B2生命周期**：发车/掠满/运抵/领奖/删号索引收口、候选/witness清理、个人过滤不删共享索引不变。
-- **B3故障**：必要写false、纯元数据告警true、witness独立失败、同对象lastToDB重试已闭环；N2成功少显示与维护分支已消歧。
-- **B4影响面/B5可测性**：新增测试覆盖真实START_ESCORT调用者，冷读车和玩家业务字段；04补旧路径/invariant/case，未只测DAO返回值或刷新回包。
-- **B6旧系统扩展覆盖**：保持原8切面、品质2～6/品质1排除、公会占位及旧PVP兄弟声明；正式查询/写入/重置/补偿与管理入口不漏，代表旧PVP表征仍保留。
-
-### C：已知设计缺陷模式
-
-- 快照自包含：仍从冻结sp派生新层，不改ds/sp/rev，不引入实时防守查询。
-- 状态清理：候选/witness与索引全部生命周期保持，gn/rg/nx轮次管理无新增清理漏洞。
-- 锁内重操作：请求无Mongo重建/删号恢复；后台页200、maxTimeMS3000、5秒锁token+gn提交仍有效。
-- 集群隔离：md锁和nx限制同大服所有版本总页速率，最多2iv；正式发布代次检查保持。
-- 异步时序：prepare→本轮READY→启用顺序不变；资格丢失从头恢复维护与局部索引修复分离。
-- 缓存一致性：业务已提交后元数据失败不误触发旧回滚；必要失败不生成授权witness，同秒名单/冷读保护保持。
-- 旧数据兼容：历史bid、滚更enabled0、同iv正式再建、新名单witness边界保持。
-- 补偿幂等：修正避免新增错误补偿，后续lastToDB=0只引起同模型幂等保存，不重复推进计数。
-
-### 算法/性能与语义范围复核
-
-与上一轮已审内容对照，本次指定修正未改变30候选/600秒、12展示、SR/SSR各最多2、品质2～6、冻结车主战力、120默认ID预算（含重复）/已有候选30另计、R预算预留、近多远少按层抽样、30秒补查、软储备、无机器人/SSR全0产出或40层边界。后台索引、发布轮次与Mongo分页参数保持。新增实质语义仅为用户裁决的M4失败结果分类；N2为已有恢复门禁的明确分支，其他增量为对应测试/04追溯，不引入额外业务或通用基础设施改造。
-
-N/A：本次无新增资源奖励、活动赛季、TA字段、客户端业务协议、核心Player字段或存储迁移。不要求为指定修正新增这些产物，不扩大无关旧系统审计。
+Context 加载：已用 Read 打开 `coding-style.md`、`project-summary.md`、`business-logic-pattern.md`、`proto-rules.md`、`config-rules.md`（有效期均至 2026-11，未过期），以及 01/06/旧 07。
 
 ## 结论
 
-**PASS_WITH_WARNINGS**：M1～M4、N1/N2均关闭，无BLOCKER/MAJOR/MINOR未决；仅保留实施与证据INFO。用户指定修正已在06/04闭环，可由controller按用户授权和现有门禁推进后续实现；本报告本身不写Approve，也不宣称已实现或新测试通过。
-
-原2/2熔断历史保持真实。本次为用户明确裁决后的独立指定复核，没有隐瞒追加自动机器审查。
+PASS_WITH_WARNINGS：无 BLOCKER/MAJOR。本轮差量（历史最高战力冻结进 `sp`、编队只决定防守快照、攻击方读当前历史最高、旧桶与新索引同源派生、在途车不回溯、协议 `power` 下发冻结值）在 01 与 06 之间逐点一致，且与现有实现取数点（`snapshotPower`/`homeBucketId`/`startEscort`/`currentPower`/`maintainCar`）可实施对应。仅 1 条 MINOR（旧桶路径 0/缺失战力落层语义未显式写）与 4 条 INFO，可交人工确认 / 继续实现；MINOR-1 建议在下次 06 修订时补全并走 ResetApproval。本次仅审设计，未修改 01/06、生产代码或测试，未运行编译。
 
 ## 独立派发证据
 
-- subagent_type：design-reviewer，独立于controller。
-- subagent session/run id：canonical task `/root/refresh_design_review`。
-- 证据引用：原 `collaboration.spawn_agent(task_name="refresh_design_review")`；本次独立 NEW_TASK 明确用户裁决“按推荐修正，复审通过后继续实现”并授权M4/N2指定复核。
-- 本次重新打开 `.ai-sop/skills/design-reviewer/SKILL.md`、`.ai-workspace/context/coding-style.md` 原文，读取最新06/04并核对真实DAO/父类/startEscort；其余proto/config/project-summary/business-pattern上下文已在前两轮完整读取，未靠技能摘要替代。未读取Superpowers上游全文，未接管编排。
-- 写报告前owner校验：SUPERPOWERS / CODEX / antigravity-caravan-t3 / T3；`workflow-owner.ps1 -Operation Validate` 返回 `VALID`。
-- 只更新本07；无生产/测试/01/06/04、owner、审批修改，无回滚/提交。未伪造transcript路径或测试运行证据。
+- subagent_type：design-reviewer（Cursor Task 独立 subagent，非 controller 会话上下文）。
+- subagent session/run id：由 Cursor Task 工具分配的 design-reviewer 子代理会话；本子代理上下文内未暴露数字 run id，以本报告写入时间（2026-10-14 20:3x +08:00）与 controller 派发消息中冻结的 sha256（11a65b15…fa8d）作为绑定标识。
+- transcript 路径或证据引用：controller 派发 prompt 指定本轮差量、对照点与 sha256；本子代理独立 Read 01/06/context、独立 rg 实现取数点、独立用 workflow-state 同款规范化重算 sha256 并生成本报告。transcript 保存在 Cursor 项目 agent-transcripts 目录下本子代理会话的 jsonl 文件。

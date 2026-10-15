@@ -5,32 +5,38 @@
   "requirement": {
     "artifact": "01_server_rules.md",
     "status": "APPROVED",
-    "sha256": "2b9fb4a8bb0f4c14481b3f8415895177fbcef3d3441309ba39223063d828e8f2",
-    "approvedAt": "2026-10-13T13:11:58.7636719+08:00",
-    "approvedBy": "用户本轮明确回复确认（新刷新规则需求）"
+    "sha256": "f3158242c1d01e12b96eca5535af9ec6f08d3f4ce68a4e4f8f52f3f25f0dd876",
+    "approvedAt": "2026-10-14T20:25:05.5762371+08:00",
+    "approvedBy": "user: 确认"
   },
   "design": {
     "artifact": "06_design_contract.md",
     "status": "APPROVED",
-    "sha256": "61fe1b59923d96d786d6996804645ec7ccd8621774af84030deba77b298f6210",
-    "approvedAt": "2026-10-13T06:04:55.8890089+00:00",
-    "approvedBy": "用户明确授权按推荐修正，独立复审通过后批准整份设计并继续实现；07指定复核PASS_WITH_WARNINGS"
+    "sha256": "11a65b151b8cacb75b08658764efbb28e2d7c6c7344facb847cb8afdf774fa8d",
+    "approvedAt": "2026-10-14T20:27:16.3311375+08:00",
+    "approvedBy": "user: 确认"
   },
   "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
   "inferredRisk": {
     "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
-    "changeSetDigest": "683287b5f42f7d707ab1a9baff5af83ae5b02d2ffa1640ca433d5bc599f79c67",
+    "changeSetDigest": "fbe858292b1e3c7b82088a69fa94f7cde95a274cf39733586f97e164d5cc46c9",
     "declaredTier": "T3",
     "minRequiredTier": "T3",
     "hasHighRisk": true,
     "triggersHit": [
-      "PUBLIC_ROUTING"
+      "TYPE_EXTENSION",
+      "PUBLIC_ROUTING",
+      "STATE_PERSISTENCE_MUTATION",
+      "COMPAT_CONCURRENCY"
     ],
     "details": [
       "Hybrid overlay git + SVN: semantic triggers scanned from SVN working copy, not overlay git",
-      "Feature-scoped semantic scan: kept 8 of 25 production diff files matching spec locators (CaravanCarDao, DevelopFormationConst, DevelopFormationNewHelper, RUNNING, FINISHED, SETTLED, DateUtil, GameBaseParam). Excluded 17 unrelated workspace files.",
-      "Public routing / dispatcher / entry point switch-case or branch modified"
+      "Feature-scoped semantic scan: kept 45 of 70 production diff files matching spec locators (CaravanCarDao, AirRankInfo, DevelopFormationConst, DevelopFormationNewHelper, RUNNING, FINISHED, SETTLED, DateUtil). Excluded 25 unrelated workspace files.",
+      "Type/enum/strategy/handler extension detected in diff",
+      "Public routing / dispatcher / entry point switch-case or branch modified",
+      "State / persistence mutation or resource reset/grant detected",
+      "Concurrency / lock / serialization logic modified"
     ],
-    "evaluatedAt": "2026-10-10T11:30:04Z"
+    "evaluatedAt": "2026-10-15T01:52:11Z"
   }
 }

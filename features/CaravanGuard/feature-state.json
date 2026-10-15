@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "feature": "CaravanGuard",
   "tier": "T3",
-  "phase": "PLANNING",
+  "phase": "AUDITED",
   "ownerSession": {
     "agent": "CODEX",
     "ownerId": "antigravity-caravan-t3"
@@ -25,32 +25,58 @@
     "用户明确确认新刷新需求，requirement APPROVED 与 SHA 已写入",
     "设计独立审查2/2为NEEDS_FIX：M1/M2/M3已修，剩M4提交后时间戳缓存失败错误返回与N2文本消歧；按两轮上限暂停机器修正，生产未改",
     "人工裁决后06/04指定修正已完成；等待独立复核",
-    "人工指定修正复核PASS_WITH_WARNINGS，design批准SHA已记录"
+    "人工指定修正复核PASS_WITH_WARNINGS，design批准SHA已记录",
+    "用户pull引起12个specs冲突；已备份并保留本轮已批内容，两门MATCH，新08计划保留",
+    "新刷新Task1旧行为金样23/23，R1实现复审与logic独立双审PASS",
+    "用户明确合并确认五行计次纠错；01/06分别Approve+SHA MATCH；04/05同步且测试计划局部复审PASS",
+    "用户确认加载补充；独立R2通过；design APPROVED SHA9396c9344004e4a8ada1a4887f8f0fd8aad8c369439117a0687670af5bb39df2",
+    "新刷新Task2已完成：65项回归+2项并发通过、独立双审及Mode D门禁VALID",
+    "新刷新Task3完成：90项回归、真实Redis Lua/Mongo explain/Jasper，独立双审及Mode D通过",
+    "新刷新Task4完成：60项回归、真实时间戳JSON/Redis/Mongo验证，独立双审及Mode D通过",
+    "新刷新Task5完成：230项回归、R1独立双审通过、44TC载体齐全；真实运行QA待执行",
+    "最终整体代码审查PASS_WITH_WARNINGS；后台I-01及QA入口四项阻断已修复且独立复审通过",
+    "外部实际配置四表验证通过；DC2.14-2.16/TW2.7已批准且SHA匹配；完整实施计划冻结，engine执行中",
+    "旧四表在线加载修复完成：原232+新增10，最新逐类242通过；双审PASS_WITH_RISKS；首聚合失败由13类92项复测闭合",
+    "正式AssessRisk与ValidateChangeImpact通过；冻结源码compileJava/compileTestJava通过；完整隔离路径B进行中",
+    "QA真实默认战机/空机魂容器Arrange已修：双审PASS、Jasper同源通过；START/详情/编队/运抵正式接口通过",
+    "源奖励跨表检查确认610/611/800无item_def定义，56项中12条缺引用；实际FINISHED车含610/800，未执行CLAIM，已询问正确来源",
+    "用户手动补齐item_def610/611/800；新源637唯一ID、56奖励缺项0，镖车表未变；B600及后台已实测通过",
+    "用户补齐道具配置后，实际CLAIM/ROB/授权/预算/后台共12阶段通过；精确清理完成，私有runtime RELEASED",
+    "最新逐类32类243项通过（复合执行非单次）；最终独立审查PASS_WITH_WARNINGS，无新增实现阻断",
+    "最终ValidateApproval exit0；LintSpecs/ValidateTestCoverage/VerifyCompletion exit1，官方工作区摘要不稳定，未执行owner Complete",
+    "09仅业务维护索引：01/06分别批准；27路径实现、Excel仅删epoch列、最终编译/Jasper通过、双审及最终代码审查PASS；50TC PLAN校验VALID，执行尚未完成",
+    "09最终交付：仅业务维护索引实现/配置/双审/最终审查通过；225项最新逐类组合通过，50TC VERIFIED；Bdf589五阶段实际exit0及精确CLEANED/RELEASED。官方最终门禁因缺顶层复合执行凭证及摘要stale失败，未Complete/未SVN提交。"
   ],
-  "nextAction": "writing-plans与QA PLAN，旧协议基线21/21通过后实施新匹配",
-  "updatedAt": "2026-10-13T06:04:56.5098512+00:00",
+  "nextAction": "09实现及验收已完成，环境已清理；流程仍停留AUDITED。官方VerifyCompletion失败项仅为顶层executionEvidence缺失及行为影响/编译摘要stale；真实逐类225项和B五阶段证据已交付，未伪造单次结果或修改SOP强行完成，未提交SVN。",
+  "updatedAt": "2026-10-15T01:52:11Z",
   "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
-  "notes": "本轮新刷新设计已批准，按08_refresh_implementation_plan继续，不沿用旧槽位重构计划",
+  "notes": "Pull冲突恢复备份与批准前纠错备份均在C:/Users/Administrator/AppData/Local/CodexRecovery/CaravanGuard-20261013-142720。Task1检查点5c16502794de69af526e1aa895064c6cecf94256，当前按新08和SDD ledger执行Task2；specs merge解决未提交；用户HEAD/index保留。",
   "inferredRisk": {
     "baseline": "191e6b48a66e832b67868b1849fd4158ee9e4705",
-    "changeSetDigest": "683287b5f42f7d707ab1a9baff5af83ae5b02d2ffa1640ca433d5bc599f79c67",
+    "changeSetDigest": "fbe858292b1e3c7b82088a69fa94f7cde95a274cf39733586f97e164d5cc46c9",
     "declaredTier": "T3",
     "minRequiredTier": "T3",
     "hasHighRisk": true,
     "triggersHit": [
-      "PUBLIC_ROUTING"
+      "TYPE_EXTENSION",
+      "PUBLIC_ROUTING",
+      "STATE_PERSISTENCE_MUTATION",
+      "COMPAT_CONCURRENCY"
     ],
     "details": [
       "Hybrid overlay git + SVN: semantic triggers scanned from SVN working copy, not overlay git",
-      "Feature-scoped semantic scan: kept 8 of 25 production diff files matching spec locators (CaravanCarDao, DevelopFormationConst, DevelopFormationNewHelper, RUNNING, FINISHED, SETTLED, DateUtil, GameBaseParam). Excluded 17 unrelated workspace files.",
-      "Public routing / dispatcher / entry point switch-case or branch modified"
+      "Feature-scoped semantic scan: kept 45 of 70 production diff files matching spec locators (CaravanCarDao, AirRankInfo, DevelopFormationConst, DevelopFormationNewHelper, RUNNING, FINISHED, SETTLED, DateUtil). Excluded 25 unrelated workspace files.",
+      "Type/enum/strategy/handler extension detected in diff",
+      "Public routing / dispatcher / entry point switch-case or branch modified",
+      "State / persistence mutation or resource reset/grant detected",
+      "Concurrency / lock / serialization logic modified"
     ],
-    "evaluatedAt": "2026-10-10T11:30:04Z"
+    "evaluatedAt": "2026-10-15T01:52:11Z"
   },
   "gateMode": "DUAL",
   "lastVerification": {
-    "result": "PASS",
-    "at": "2026-09-13T16:55:00+08:00",
-    "command": "Task1 dual audit PASS_WITH_WARNINGS; characterization 2/2 x2"
+    "at": "2026-10-14T18:39:23.6807558+08:00",
+    "command": "Actual compile exit0; 225 combined latest-per-class tests pass; B five phases exit0; ValidateTestCoverage/LintSpecs/VerifyCompletion exit1",
+    "result": "FAIL"
   }
 }

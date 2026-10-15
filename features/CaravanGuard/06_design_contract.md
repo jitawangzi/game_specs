@@ -3,6 +3,8 @@
 ## 1. 文档目的与架构定位
 
 本文档依据已批准的 `01_server_rules.md` 需求契约，沉淀"商队护送（CaravanGuard）"功能的技术实现契约。
+
+本轮以用户已确认的“业务同步维护索引＋刷新有效性校验＋索引异常日志，取消后台扫描恢复”为准。玩法尚未上线，接受单车漏索引、整批索引丢失以及边界切换后未迁移旧车不可见，由新发车自然补充；不撤销已成功业务，不改变30候选/600秒/12展示、品质配额、战力规则、授权与存档。本稿保留既有条款ID，并在对应有效条款内直接替换旧恢复要求，不以附录覆盖矛盾正文。
 系统依托现有的 **Spring + MyBatis + Redis + MongoDB** 架构，运行于普通无状态游戏服节点；以 **Mongo 为持久化真源**、**Redis 为热缓存/分布式锁/派生索引/回放缓存**，基于 `PVPFightHelper.calOnePVPFight` 实现毫秒级离线推演。
 
 本期（P1）实现个人押镖全量业务；公会列车在数据层建立包含完整生命周期的实体模型与占用位约束（P2 协议无缝接入，不修改个人分桶与扣奖逻辑）。
@@ -17,14 +19,14 @@
 | 命令字常量 | `PlayerOptionParam.java` | 修改（纯增量） | 新增 `CARAVAN_*` 系列操作命令字（主界面、发车、刷品质、解锁槽位、匹配、掠夺、领奖、战报、回放等） |
 | 业务错误码 | `AirParam.java` | 修改（纯增量） | 新增 20920~20928 段错误码（含 20928 CARAVAN_ERROR_TEAM_OCCUPIED 编队已被其他镖车使用），次数不足统一复用已有的 `ERROR_CODE_4001_当日次数超限`，功能未开复用 `ERROR_CODE_30001_功能未开启`，背包满统一复用现网真实的 `ERROR_CODE_9001_背包已满` (9001) |
 | PVP 阵容常数 | `DevelopFormationConst.java` | 修改（纯增量） | `PVPType` 枚举新增 `CARAVAN_PVP(6, 1, true, false, "商队护送")`（五参构造，防守方禁止使用当前实时编队） |
-| 锁枚举定义 | `RedisLockEnum.java` | 修改（纯增量） | 新增 `CARAVAN_CAR_LOCK` (30000ms)、`CARAVAN_GUILD_OCCUPY` (5000ms)、`CARAVAN_BUCKET_REBUILD_LOCK` (5000ms)。车锁在掠夺/领奖全程持有 30 秒，覆盖同步推演与持久化结算 |
+| 锁枚举定义 | `RedisLockEnum.java` | 功能局部修改 | 保留 `CARAVAN_CAR_LOCK` (30000ms)、`CARAVAN_GUILD_OCCUPY` (5000ms)，删除仅服务匹配扫描的 `CARAVAN_BUCKET_REBUILD_LOCK`；共享锁框架不变 |
 | 玩家协议锁适配 | `PlayerProcessImpl.java`、`PlayerIDLockHelper.java` | 保持默认（零改动） | 玩家通用锁使用默认租期（8 秒），无需对 `CARAVAN_ROB_OPPONENT` 做特殊扩大处理 |
-| Redis Key 枚举 | `RedisKeyEnum.java` | 修改（纯增量） | 保留原7个键并新增DC-2.1的4个匹配派生键；**重建锁不进 RedisKeyEnum**，只进 `RedisLockEnum.CARAVAN_BUCKET_REBUILD_LOCK`。所有 key 仅通过枚举生成 |
+| Redis Key 枚举 | `RedisKeyEnum.java`、`GameParam.java` | 功能局部修改 | 保留车辆/玩家/旧桶/回放/删号/公会与三个匹配派生键（INDEX/CANDIDATE/WITNESS）；删除 MATCH_REBUILD 与 BUCKET_EMPTY 注册，禁止新增恢复键 |
 | Mongo 集合定义 | `MongoDBUtils.MongoEntryType` | 修改（纯增量） | 登记 `CARAVAN_PLAYER`、`CARAVAN_CAR`、`CARAVAN_BATTLE_LOG`、`CARAVAN_GUILD_OCCUPANCY`；战报统一 30 天 TTL |
 | TA 操作类型 | `TAOperationType.java` | 修改（纯增量） | 现网 `GET_AB_CHANGE_NAME_REWARD` 已占用 **294**，禁止复用。商队登记 `295=CARAVAN_REFRESH_COST`, `296=CARAVAN_UNLOCK_SLOT_COST`, `297=CARAVAN_ROB_REWARD`, `298=CARAVAN_CLAIM_REWARD` |
 | 协议 Action 与消息类 | `CaravanGuardAction.java`、`Caravan*Message.java` | 新建 | 协议分发入口与 12 个独立请求消息类（每个协议一个专用 Message 类，无冗余参数）。Action 采用标准 `@Command(PlayerOptionParam.CARAVAN_*)`，方法内显式校验功能开启并直接委托 `CaravanGuardHelper.production()` 单例门面，无单测后门侵入 |
 | 业务 Helper | `CaravanGuardHelper.java` | 新建 | 槽位状态机、车级掠夺互斥、战斗编排、离线快照及删号屏障；不包含跨请求历史恢复状态机 |
-| 匹配与分桶 | `CaravanBucketPoolHelper.java` | 新建 | 品质×层有界抽样、候选与白名单分离、后台限流分页恢复（DC-2） |
+| 匹配与分桶 | `CaravanBucketPoolHelper.java`、`CaravanMatchService.java` | 功能局部修改 | 业务同步入退池、品质×层有界抽样、真实有效性复核与候选/授权分离；不扫描补漏 |
 | 业务 Mongo 门面 | `CommonMongoOperations.java`、`DefaultCommonMongoOperations.java` | 新建（项目通用沉淀） | 位于 `com.joyfort.minigame.utils`；提供原子 CAS `updateFirst`、防重 `tryInsert`、条件与主键查询、删除、索引维护等轻量 Mongo 操作；生产委托 `MongoTemplate`，单测支持轻量内存 Fake 注入；由多文档/CAS 实体（车辆/战报/公会占用）使用，单玩家 DAO 严禁依赖 |
 | 玩家数据持久化 | `CaravanPlayerDao.java` | 新建 | 继承 `AbsSinglePlayerModelMongoDao<CaravanPlayerModel, CaravanPlayerModelEntry>`，遵循老项目原生体系，由 `MongoDBUtils.MongoEntryType.CARAVAN_PLAYER` 与 `CaravanPlayerMapper` 统一落库，严禁注入 `CommonMongoOperations`；提供 `save(playerId, model)` 在玩家锁内读写并刷新 Redis 缓存 |
 | 镖车实体持久化 | `CaravanCarDao.java` | 新建 | 注入 `CommonMongoOperations`；镖车真源、revision CAS、缓存失效、删除回滚；关键更新严格返回真实成功/失败 |
@@ -42,13 +44,13 @@
 | `RedisKeyEnum.CARAVAN_PLAYER` | `caravan:player:` | `DateUtil.SECOND_1_WEEK` |
 | `RedisKeyEnum.CARAVAN_CAR` | `caravan:car:` | `DateUtil.SECOND_1_WEEK` |
 | `RedisKeyEnum.CARAVAN_BUCKET_POOL` | `caravan:bucket:` | `-1`（ZSet 索引不设 TTL，成员靠 score/`zRem` 清理） |
-| `RedisKeyEnum.CARAVAN_BUCKET_EMPTY` | `caravan:bucket-empty:` | `300` 秒 |
+
 | `RedisKeyEnum.CARAVAN_REPLAY` | `caravan:replay:` | `259200` 秒（3 天） |
 | `RedisKeyEnum.CARAVAN_DELETED_PLAYER` | `caravan:deleted-player:` | `DateUtil.SECOND_1_MONTH` |
 | `RedisKeyEnum.CARAVAN_GUILD_POOL` | `caravan:guild:` | `-1` |
 | `RedisLockEnum.CARAVAN_CAR_LOCK` | `CARAVAN_CAR_LOCK` | `30000` ms (30秒) |
 | `RedisLockEnum.CARAVAN_GUILD_OCCUPY` | `CARAVAN_GUILD_OCCUPY` | `5000` ms |
-| `RedisLockEnum.CARAVAN_BUCKET_REBUILD_LOCK` | `CARAVAN_BUCKET_REBUILD_LOCK` | `5000` ms；完整 Redis 键为 `CARAVAN_BUCKET_REBUILD_LOCK:{bucketId}` |
+
 
 ---
 
@@ -56,7 +58,7 @@
 
 ### DC-1 数据模型与存储真源规范 (BR-1, BR-2, BR-8, BR-9)
 
-- **存储键简写总则（coding-style B1，无 AUDIT-EXEMPT）**：
+- **存储键简写总则（coding-style B1；仅 DC-2.6 的继承 lastToDB 元数据有明确 AUDIT-EXEMPT，其余无豁免）**：
   - **落盘形态**：Mongo 文档字段与 Redis 缓存 JSON **共用同一套简写键**。Java 成员保持全称可读；实现必须同时标注 `com.alibaba.fastjson.annotation.JSONField(name="<键>")` 与 `org.springframework.data.mongodb.core.mapping.Field("<键>")`，禁止只改 Java 字段名为简写、禁止 Redis 与 Mongo 各用一套键。
   - **主键**：`CaravanPlayerModel.playerId`、`CaravanCarModel.carId`、`CaravanBattleLog.logId` 必须 `@Id` 映射 Mongo `_id`。`CaravanGuildOccupancy.guildId` 已有 `@Id`，保持。`@Id` 在 Mongo 中只表现为 `_id`；Redis FastJSON 仍写出下表简写键（与 `_id` 同值），供缓存反序列化。
   - **协议隔离**：第 11 节对外协议仍为 snake_case 全称（`start_time`/`status`/`player_id` 等）。**禁止**因存储简写改协议字段名。组包时从 Java 全称 getter 取值，不得把 `st`/`ss` 直接当下发键。
@@ -123,7 +125,7 @@
     - `expireAt` (Date, 仅 SETTLED/CANCELLED 设置为终态时间后 30 天；非终态为 null)
     - `startTime` / `endTime` (int, 发车与到期秒时间戳，发车时按当前品质读品质表 `escort_duration` 计算)
     - `bucketId` (int, 旧分桶号，发车后不可变；新索引按sp与版本边界派生，见DC-2.1)
-    - `snapshotPower` (long, 发车瞬时战力快照)
+    - `snapshotPower` (long, 发车时历史最高战力快照)
     - `rewardSlots` (List<CaravanRewardSlot>, 发车固化的全部奖励格子，JSON 键 `rws`)
     - `originalRewards` (List<BaseResInfo>, 发车原始全部物品汇总，用于计算扣除比例与保底)
     - `remainRewards` (List<BaseResInfo>, 当前剩余物资列表)
@@ -148,7 +150,7 @@
     | `startTime` | `st` | int | 发车秒级时间戳 |
     | `endTime` | `et` | int | 到期秒级时间戳（按品质时长计算） |
     | `bucketId` | `bid` | int | 战力分桶号 |
-    | `snapshotPower` | `sp` | long | 发车瞬时战力 |
+    | `snapshotPower` | `sp` | long | 发车时历史最高战力 |
     | `rewardSlots` | `rws` | List&lt;CaravanRewardSlot&gt; | 发车固化全部奖励格子列表（8~12格） |
     | `originalRewards` | `orw` | List&lt;BaseResInfo&gt; | 发车原始全部物品汇总（用于保底计算） |
     | `remainRewards` | `rrw` | List&lt;BaseResInfo&gt; | 当前剩余物资列表 |
@@ -305,27 +307,28 @@
 - **DC-1.6 每日掠夺限额轻量化管理 (替代已废弃的分布式 Quota 机制)**：
   - 彻底废弃独立的 `caravan_rob_quota` 集合与预留/提交两阶段机制。
   - 每日掠夺上限直接由 `CaravanPlayerModel.todayRobCount` 作为唯一真源；在玩家锁内执行 `< daily_max_rob_count` 校验。
-  - 推演完成后，在持有车锁与玩家锁的原子链路内递增 `todayRobCount` 并通过 `CaravanPlayerDao.save` 持久化，无需维护分布式 Quota、TTL 租约或对账。
+  - 推演完成且攻击方胜利时，在持有车锁与玩家锁的原子链路内递增 `todayRobCount` 并通过 `CaravanPlayerDao.save` 持久化；战败不递增该计数，无需维护分布式 Quota、TTL 租约或对账。
 
 ---
 
-## 4. 个人匹配索引、候选缓存与有界恢复 (BR-4, BR-5, EX-10, EX-11, AC-13 ~ AC-19)
+## 4. 个人匹配索引、候选缓存与业务维护 (BR-4, BR-5, EX-10, EX-11, AC-13 ~ AC-19)
 
-本节为本轮 INCREMENTAL/REVALIDATE 的匹配唯一契约，替换原本桶优先、采样直接成为白名单与请求内重建方案。保留原条款ID，新增DC-2.5起；公共PVP、奖励、每日重置、公会占用不变。
+本节是个人匹配的现行完整契约。匹配仅从业务维护的派生索引有界取车；候选补查是读取现有索引，不是扫描业务库补建索引。旧兼容路径继续按原规则匹配，但其空桶直接跳过，不再触发Mongo扫描。公共PVP、奖励、每日重置、公会占用不变。
 
 - **DC-2.1 索引与冻结战力 (BR-4, BR-5, AC-19)**：
-  - 车主发车时所选编队战力保存在既有 snapshotPower/sp，护卫只影响 defenseSnapshot/ds，不替换匹配战力。攻击方复用 CaravanCommandService.snapshotPower(player) 的当前编队实时战力。边界左闭右开，首层从0开始，末层power_max=0。
+  - 车主发车时的历史最高战力（AirRankInfo.maxPower）保存在既有 snapshotPower/sp。所选编队只写入 defenseSnapshot/ds，不替换匹配战力。攻击方复用 CaravanCommandService.snapshotPower(player)，读取攻击方当前历史最高战力。边界左闭右开，首层从0开始，末层power_max=0。
   - 新索引为品质×层ZSet：caravan:mi:{md}:{iv}:{bi}:{q}，member=carId、score=endTime秒。md固定为同一大服Redis空间中的个人域p，不用逻辑节点ID；不同大服沿用Redis部署隔离。iv为排序后的战力边界+有效品质ID集的SHA-256指纹；不同contentVersion仅在指纹一致时共享索引。规则指纹rv额外包括DC-2.8匹配参数，改TTL/名额只使候选失效，不重建索引。
   - 各版本层号从sp重新计算，不能用车身旧bid套新边界。bid保留发车时历史含义以兼容旧索引/节点，sp/ds/rev不迁移。
-  - 新键均在GameParam定义前缀并注册RedisKeyEnum：CARAVAN_MATCH_INDEX=caravan:mi:、CARAVAN_MATCH_CANDIDATE=caravan:mc:、CARAVAN_MATCH_REBUILD=caravan:mr:、CARAVAN_MATCH_WITNESS=caravan:mw:。禁止业务硬编码前缀。既有重建锁枚举复用，锁后缀改为md，覆盖大服全部匹配版本，每次持锁使用唯一token。
+  - 三个匹配键继续在GameParam定义前缀并注册RedisKeyEnum：CARAVAN_MATCH_INDEX=caravan:mi:、CARAVAN_MATCH_CANDIDATE=caravan:mc:、CARAVAN_MATCH_WITNESS=caravan:mw:。删除CARAVAN_MATCH_REBUILD及重建专属锁/空桶哨兵，不再读写扫描进度或发布资格；不删除车辆锁、玩家锁、删号墓碑或witness。
 
 - **DC-2.2 索引生命周期收口 (BR-4, BR-5, BR-8, AC-18)**：
   - CaravanBucketPoolHelper.addCar/removeCar接收已加载车及配置引用，统一维护旧兼容索引和最多2个新索引版本（当前+待发布/兼容）。Command发车成功后入池，失败删车时撤销索引；Rob掠满、Claim运抵/领取、GET_INFO惰性运抵、DeleteCoordinator取消/删车全部调用同一收口，不再各自只按旧bid直接zRem。
-  - 删号清理该玩家候选与witness键；公会车不入个人索引。业务真源已成功保存后，派生索引写失败记录carId/md/iv并由后台恢复，不撤销已完成奖励或重复扣费。
-  - 请求不扫描过期列表，以有效score段抽样；抽到全局无效项才删除。后台轮转每tick只清理1个已知层品质键、最多100个到期ID，禁用KEYS和无界ZREMRANGEBYSCORE。
+  - 删号清理该玩家候选与witness键；公会车不入个人索引。业务真源已成功保存后，派生索引写入/删除失败仅记录已有logger错误，至少含操作、pid/carId、md=p、iv（旧桶用bid）及异常，不撤销成功发车/状态推进/结算、不重复扣费、不补偿重试。配置解析导致无法维护新索引同样记录carId及操作，仍保留现有旧桶维护尝试；各iv写入失败独立记录。允许该车遗漏至运输结束，普通刷新不会按owner或全库找回它。
+  - 新匹配继续按有效score段抽样并对候选做真实校验；命中全局失效项作精确删除，删除异常记日志，已判无效项绝不能重新进入候选或展示。删除后台轮转过期清理；不另增定时器、维护游标、请求末尾批清理或额外读取预算。旧兼容桶已有cleanupExpired有界业务清理保留。禁止KEYS及无界ZREMRANGEBYSCORE；无业务触达的旧成员可能残留，但过期score与实体状态校验保证不可用。
 
 - **DC-2.3 全局失效与个人过滤 (BR-5, EX-10, AC-18)**：
   - 明确查无车、非PERSONAL/RUNNING、now>=endTime、掠满N、车主明确DELETED为全局失效，可从命中索引及最多2版本删除。数据库读取异常不能当查无记录；必要时扩展本功能批量DAO结果类型区分missing/error，不改通用DAO框架。
+  - Request.accept确认全局无效后必须排除该车并立即结束该车接纳；仅对随后store.removeInvalid派生删除包局部异常收口，记录carId/md/iv/操作及异常，然后继续处理其他候选。无论hitKey为抽样命中键还是候选缓存来源的null，删除失败均不得冒泡为刷新失败、不得把车加入valid；不能把外层count/sample/loadCars/owner读取异常吞掉。生产removeInvalid中命中键ZREM失败应独立记错，之后仍尝试已加载车的既有多版本removeCar，不能让第一个键异常阻断后续版本尝试；无车且hitKey=null时只过滤并保持原无定位能力，不扫描键或业务库猜测位置。此容错仅适用于派生索引删除，不适用于候选缓存、witness删除/写入与玩家存档。
   - 自己、当前同军团、该攻击方失败冷却仅删除个人候选，不删共享索引。临时DELETING或身份读取失败只暂不可选，不当永久删号。军团不使用car.legionId快照：一次读取LegionHelper.getLegionInfo(attacker)及Legion.members，以ownerId集合过滤；joinLegion/exitLegion维护该成员表。攻击仍沿用车锁内实时军团复核，处理刷新后的进退团竞争。
   - 每次刷新最多加载1个攻击方军团对象，无军团则0；禁止对120候选逐个findPlayerByPlayerID加载整份Player。墓碑按唯一ownerId以每批<=50的pipeline读取，最多30+read_budget个（默认150）；DELETING无论是否过期，在匹配/候选复核/组包中都仅临时过滤：禁止同步或由本请求投递recoverExpiredDeleting、onPlayerDelete、cancelOwnerCars、findPersonalCarsByOwner，禁止逐owner查MySQL。既有PlayerHelper.deletePlayer异常收口的abortDeleteIfMysqlExists及PlayerDeleteEvent删除职责不变；遗留过期墓碑由管理员在受控维护中按单个明确playerId调用CaravanGuardDeleteCoordinator.production().recoverExpiredDeleting(playerId)，本轮不增加自动扫描/恢复队列、不重构旧删号系统。最终<=12个展示车若需要车主基本展示信息，复用请求内已取对象且总完整Player加载<=12；明确不存在则不展示；没有已确证DELETED墓碑时也不得在组包中触发删号恢复或全局清索引，读失败同样不全局清索引。
   - 同请求车/owner信息复用，组包不再次批量加载车。原GET_INFO/领奖的SETTLED槽位自愈、运抵车锁与rev CAS、玩家DAO保存保持。
@@ -344,31 +347,31 @@
   - 过期、格式损坏、cv/iv/rv/层/军团变化丢弃后重新构建。相同层内战力变化不重建。正常miss可建池，Redis异常不能伪装miss无限补查。沿用既有GameBaseParam518刷新入口语义；30秒仅限制共享索引补查，缓存内随机展示不受它限制。所有时间用DateUtil，测试复用IndexStore注入。
   - 合并后按展示最低配额、软储备、低品质余量优先保留<=30，不让低品质占满阻止缺失高品质进入。候选TTL/失效不自动清除既有攻击白名单。
 
-- **DC-2.6 最终展示与白名单冷读保护 (BR-5, AC-13, AC-14, AC-15)**：
+- **DC-2.6 最终展示与白名单冷读保护 (BR-5, AC-13, AC-14, AC-15)** [AUDIT-EXEMPT: 仅 CaravanPlayerModel 继承的框架时间元数据 lastToDB 沿用同名 Redis/Mongo 长键；保留历史 Mongo 字段和父类唯一存储，避免为字段简写修改公共基类、迁移旧档或引入同语义影子字段。不豁免其他字段简写及双介质同键要求。]：
   - 对有效候选每品质均匀无放回抽取：SR/SSR各min(2,数量)，G/N/R存在时先各1，再由剩余G/N/R补到12，最后shuffle。缺高品质只能低品质补，只有高品质时最多4；单次唯一，不同刷新允许重复。
   - 先形成最终可组包opponents，再将其ID整表替换targetOpponentCarIds并更新opponentsGenerateTime；空展示也清空。必要展示字段缺失可从已加载候选再补一次，不重开索引预算。禁止原“先存sampled再过滤”的顺序。
-  - 刷新必须调用继承的两参CaravanPlayerDao.savePlayerModel(pid,model)，由AbsSinglePlayerModelMongoDao两参实现判断lastToDB==0或距上次严格大于120秒，再虚调用本功能三参override；禁止调用三参false或super三参false冒充节流。仅修CaravanPlayerDao三参override，检查savePlayerModel2Redis/savePlayerModel2Mongo布尔结果，不改通用基类、Entry/Mapper和MongoDBUtils通道，不逐刷新强制Mongo。为防Redis丢失后旧Mongo白名单复活，新模式额外要求独立派生witness：caravan:mw:{md}:{pid}，JSON字段 ids(最终展示ID有序列表)、gt(生成秒)、et(本批车最大endTime)。witness只证明当前名单新鲜性，不替代玩家Mongo真源。
+  - 刷新必须调用继承的两参CaravanPlayerDao.savePlayerModel(pid,model)，由AbsSinglePlayerModelMongoDao两参实现判断lastToDB==0或距上次严格大于120秒，再虚调用本功能三参override；禁止调用三参false或super三参false冒充节流。仅修CaravanPlayerDao三参override并开放CaravanPlayerModel现有lastToDB访问器的JSON读写，检查savePlayerModel2Redis/savePlayerModel2Mongo布尔结果，不改通用基类、Entry/Mapper和MongoDBUtils通道，不逐刷新强制Mongo。为防Redis丢失后旧Mongo白名单复活，新模式额外要求独立派生witness：caravan:mw:{md}:{pid}，JSON字段 ids(最终展示ID有序列表)、gt(生成秒)、et(本批车最大endTime)。witness只证明当前名单新鲜性，不替代玩家Mongo真源。
+  - 时间元数据精确合同：唯一值仍为PlayerMongoModel继承的int lastToDB（DateUtil秒；0表示未知/应重试）。仅在CaravanPlayerModel现有getLastToDB/setLastToDB覆写方法上用@JSONField(name="lastToDB", serialize=true, deserialize=true)替换禁读写注解，方法仍委托super；不声明任何同名或同语义成员，不加Mongo @Field，不修改nullObject访问器。Redis caravan:player:{pid} JSON只写lastToDB一个时间键；Mongo仍经原Entry映射到model.lastToDB一个时间键，原父类字段映射及物理结构不变；禁止另写ltdb、双字段或影子Map。该长键只按本条显式例外适用，不是框架元数据普遍豁免。旧Redis缺字段反序列化默认0；旧Mongo有字段按原值读取，缺字段默认0；随后按原两参判断补一次必要Mongo写并将成功时间经实际JSON写回Redis。首次必要Redis、必要Mongo及末次元数据写的成功/失败处理仍按下项，不用测试手工复制时间代替真实JSON。旧节点读新增JSON键不会改变业务字段，但其旧禁序列化访问器再次保存会丢时间；新节点随后以0保守重试，可能额外落Mongo而不会跳过必要保存或重复业务计次。混跑期间不承诺跨旧节点写入后的120秒节流；沿用DR-3.1全量部署后启新模式，非强制保存时距上次<=120秒只写Redis、>120秒或0写Mongo。该元数据不得进入任何客户端响应或影响次数/奖励/状态迁移。
   - 三参override的失败可重试策略：isUpdateDB=false仅返回现有savePlayerModel2Redis的真实结果；isUpdateDB=true时先将model.lastToDB置0并写Redis，失败立即返回false且不写Mongo；Redis成功后将内存lastToDB置本次DateUtil秒并通过savePlayerModel2Mongo落原Entry。Mongo返回false/抛错时恢复内存lastToDB=0、返回false，Redis已保存0，下一次两参调用必重试Mongo，不需要失败时再覆盖Redis；不能保留父类提前设置的成功时间。仅在首次Redis业务模型写和Mongo业务模型写均已明确成功后，再把带成功时间的model回写Redis；这最后一次仅刷新lastToDB缓存元数据，失败时记录含pid的告警、将内存lastToDB恢复0，保留此前已写Redis中的可重试0时间，向所有业务调用者返回true。成功提交的业务模型不回滚、不立即再补一次缓存写；后续两参保存可幂等重试落库。不得将这类纯元数据刷新失败传成false而触发既有发车回PREP/次数内存回退或其他业务回滚。首次Redis必要业务写失败、应执行的Mongo必要业务写失败仍返回false，不能套用此成功分支。此额外Redis写仅发生到点落Mongo或既有显式强制保存时，不引入跨存储事务。
   - 顺序：候选缓存写成功→删除旧witness（失败即终止）→修改并保存玩家白名单→写新witness→返回成功；必要业务保存返回false或新witness写失败返回既有服务器错误，绝不成功下发、不得重新写入witness；仅末次lastToDB元数据写告警的DAO返回true允许继续写witness，但仍须witness写成功才能下发刷新成功；已有缓存模型可能含本次未成功展示名单，但无witness不能授权，重刷可恢复。新模式掠夺在既有锁内校验：witness存在、ids/gt与玩家模型完全一致、目标同时在名单中；缺失/不一致沿用不在当前匹配列表拒绝并要求重新刷新，不从Mongo名单重建witness。
   - 非空witness TTL=max(1,maxDisplayedEndTime-now+60)，覆盖全部仍可攻击车辆的在途时间，不绑定600秒候选TTL；空名单witness TTL=600。自然过期后所有该批车均已不可打。下一次刷新删除旧witness后替换，能防同秒刷新和部分缓存丢失复活旧ID；极端基础设施失败可要求重刷，不改变正常“直到下次刷新”的授权语义。
   - 首次切新模式前旧白名单没有witness，需正常刷新后才可攻击；上线阶段明确此边界。锁内车有效性、当前军团、次数、冷却、PVP与奖励不变。
 
 - **DC-2.7 正常降级与依赖故障 (BR-5, EX-10, AC-15)**：
-  - 已满足gn=rg=release_epoch且正式READY仍有效时，零车/品质缺失/预算耗尽或部分索引键缺失的后台修复/巡检允许成功返回实际少量列表并提交白名单；首次发布未READY、进度/发布资格丢失或轮次不匹配时统一返回30401，不进入少显示成功分支；无机器人、重复车、高品质越限或修改产出概率。
+  - 配置有效且enabled=1时直接执行新匹配，不依赖任何发布进度、轮次或READY。零车、品质缺失、预算耗尽、部分或整批索引键不存在均可成功返回实际少量/空列表并按DC-2.6替换白名单；不因缺索引返回30401，也不触发后台、请求内或运维扫描恢复。索引不存在是正常空，Redis命令失败仍是依赖异常，不能伪装空池；无机器人、重复车、高品质越限或修改产出概率。
   - 配置缺失/校验不通过用既有配置错误30009；缓存/索引/车批量读取失败、白名单必要业务写或witness写失败用既有服务器错误5001（DC-2.6已确认业务成功后的lastToDB元数据告警不属于业务写失败），日志按阶段区分；禁止把故障当正常空车清共享索引。当前军团非空但军团对象读取失败，本次刷新失败，不能假装无军团。
   - 同玩家刷新由统一玩家锁串行；候选可先写入但不授予攻击权。白名单/witness失败后允许重新刷新恢复；不新增跨Redis/Mongo事务、奖励补偿状态机。计数与状态并发导致少取可接受，攻击最终由车锁内复核。
 
 - **DC-2.8 配置真源、字段与强校验 (BR-5, AC-13 ~ AC-19)**：
   - 正式源为D:/project/aircraft/data/server-data/data/haiwai/v2026_1_16/caravan_guard.xlsx，保留原4页顺序，末尾追加sheetIndex=4、页签caravan_guard_match，单行id=1。战力源为同目录caravan_guard_power_bucket.xlsx，sheetIndex=0、页签同名，id/power_min/power_max，当前40层；本轮不调整边界和SSR全0的品质生成概率。
-  - 新增XLSCaravanGuardMatch、XLSCaravanGuardPowerBucket继承XLSAbstractEntry，在ExcelData的ExcelBeanInfo及XLSDataManager的容器/默认加载/Getter/check完整注册，Getter传player.contentVersion，复用MultipleDataManager。旧XLSEscortPowerBucket保留旧模式含义，不改通用Excel加载主链路，不维护业务配置影子Map。
+  - 新增XLSCaravanGuardMatch、XLSCaravanGuardPowerBucket继承XLSAbstractEntry，在ExcelData的ExcelBeanInfo及XLSDataManager的容器/默认加载/Getter/check完整注册，Getter传player.contentVersion，复用MultipleDataManager。旧XLSEscortPowerBucket保留旧模式含义；为修复已经证实的原始数值丢失与控制行转换缺陷，仅允许DC-2.11至DC-2.13列明的显式opt-in解析和新表发布前检查，其余通用Excel解析行为不改，不维护业务配置影子Map。
   - 运行时classPath/data/<resolved-version>；GameXLSDataUtil.XLS_FILE默认default_version。外部策划源不是程序直接读路径：实施时按既有配表发布同步正式文件，本地resource/data/default_version添加同结构matching页与正式名power fixture。原caravan_escort_power_bucket.xlsx实测5层，只保留旧模式/旧测试；新模式缺正式表必须拒绝启用，不回退5层。
   - 列/类型/本次发布默认值（数组使用既有#[]列JSON数组规范，保留id/!CtrlCol/!Keyword控制列）：
 
     | 列 | 类型/默认 | 用途 |
     |---|---|---|
     | id | int/1 | 唯一行 |
-    | enabled | int/0，切换时1 | 新规则启用；0仍可后台准备 |
-    | release_epoch | String/空，发布时填运维返回值 | 本次全节点部署后重建轮次；不参与iv/rv |
+    | enabled | int/0，切换时1 | 0保留旧匹配分流，1在合法配置下启用新匹配；无预建或发布批次 |
     | candidate_count | int/30 | 候选上限 |
     | candidate_ttl | int/600 | 固定寿命秒 |
     | display_count | int/12 | 个人展示数 |
@@ -383,27 +386,22 @@
     | sample_window | int/12 | 单窗口ID |
     | sample_rounds | int/2 | 每键最多窗口 |
 
-  - checkInitData：拒绝缺值/非整数/溢出；enabled只0/1；release_epoch在enabled=0时允许空，enabled=1必须为prepareRelease返回的32位小写十六进制轮次；quality_ids恰好[2..6]无重复；各配额数组长度5、非负；min<=max<=display_count，reserve>=min，sum(min)<=display_count<=candidate_count，sum(reserve)<=candidate_count；低品质min>=1且max=display_count，高品质min=max=2；candidate_count<=60、display_count<=30、candidate_ttl在[60,3600]、0<refill_interval<=ttl、read_budget在[candidate_count,600]、sample_window在[1,min(12,read_budget)]、sample_rounds在[1,2]。
+  - checkInitData：拒绝缺值/非整数/溢出；enabled只0/1；不再有release_epoch字段或轮次校验；quality_ids恰好[2..6]无重复；各配额数组长度5、非负；min<=max<=display_count，reserve>=min，sum(min)<=display_count<=candidate_count，sum(reserve)<=candidate_count；低品质min>=1且max=display_count，高品质min=max=2；candidate_count<=60、display_count<=30、candidate_ttl在[60,3600]、0<refill_interval<=ttl、read_budget在[candidate_count,600]、sample_window在[1,min(12,read_budget)]、sample_rounds在[1,2]。
   - 距离权重5个正数且<=10000、左右对称、中心>=近邻>=远邻；长整型累计防溢出。expand_radius必须[2,4,6,-1]，不接受其他阶段编排。默认值是本次正式配表值，不是程序缺配置回退值。
-  - checkDependentData：同resolved版本品质2..6存在（不要求SSR产出>0）；power层数1..64、id从1连续、首min=0、min非负、相邻max=下一min、非终段max>min、仅末段max=0，不能有洞/重叠。新增模式enabled=1时516必须=display_count=12，candidate_count=30、ttl=600与批准需求一致；enabled=0滚更期间允许旧516=15。实施同时将新模式GameBaseParam516默认及正式/fixture配置切12；新算法读display_count，516绝不当30候选数。
-  - iv仅含边界及有效品质ID；rv为iv+全部匹配业务参数（排除enabled/release_epoch）按固定字段序列化的SHA-256。cv仍存候选使接收方版本变化失效；XLS引用由XLSDataManager管理，不另复制长驻Map。发布切换须检查完整配置及进度gn=rg=配置release_epoch且st=READY；不能只检查iv。节点加载enabled=1而本轮尚未READY/轮次不匹配时，配置保留待启用，请求返回既有功能维护30401，不回退旧规则或复用预建READY。已启用版本运行中Redis进度丢失不判配置非法，任务按配置release_epoch从头恢复；READY前同样维护失败、READY后自动恢复服务，witness仍按既有规则校验。非法热更不覆盖有效配置。check返回false必须在本功能启用点实际阻断，不能仅打印FATAL。
+  - checkDependentData：同resolved版本品质2..6存在（不要求SSR产出>0）；power层数1..64、id从1连续、首min=0、min非负、相邻max=下一min、非终段max>min、仅末段max=0，不能有洞/重叠。新增模式enabled=1时516必须=display_count=12，candidate_count=30、ttl=600与批准需求一致；enabled=0允许旧516=15。本轮仅删除发布批次列，不擅自启用新模式，正式源与fixture既有enabled、516数值保持；后续正式启用enabled=1时须按已有发布约束同步516=12。新算法读display_count，516绝不当30候选数。
+  - iv仅含边界及有效品质ID；rv为iv+全部匹配业务参数（排除enabled）按原固定字段序列化的SHA-256，删除epoch不会改变相同业务配置的iv/rv。cv仍存候选使接收方版本变化失效；XLS引用由XLSDataManager管理，不另复制长驻Map。合法enabled=1即可使用新匹配；启用点不访问Redis进度，不维护“待READY”状态。非法热更不覆盖有效配置，check返回false仍实际阻断；配置启用、缺配置与非法配置分流保持原边界。
 
-- **DC-2.9 后台分页恢复与受控发布 (BR-5, AC-16, AC-18, AC-19)**：
-  - 新增功能内CaravanMatchIndexRebuildTask，复用ScheduleManager.schedule(Runnable,delaySec)，XLS与DAO就绪后注册。每次只查1页，最多200车，续页至少1秒；md锁及md级共享节流键caravan:mr:{md}中的nx共同保证同一大服全部版本每秒最多1页；获取锁后，查询Mongo之前以核对token的Lua检查now>=nx并原子写nx=now+1（失败查询也占本次名额），再选择一个版本的续页。每页一次Mongo读取，再向最多2版本写入（最多400个ZADD）。
-  - CaravanCarDao新增按tt=PERSONAL、ss=RUNNING、et>本轮开始秒bs查询，按(et,_id)升序keyset分页，复合索引{tt:1,ss:1,et:1,_id:1}；续页条件为et>ce或(et=ce且_id>ci)，并保留et>bs。进度ce/ci取原始查询最后一行，即使该行过滤也推进。et为发车冻结值，遍历中新增且落在已过游标前的车由双写补入。投影_id/ow/tt/ss/et/rc/sp/q，逐页按当前now过滤新到期/满次数/已删号及q不在2..6的车。禁止将长期未查询的过期RUNNING文档纳入每300秒重扫；查询maxTimeMS设3000给5秒锁留提交余量，超时不提交游标。禁止沿用findRunningByBucket的旧bid条件；按每版sp边界派生，新旧车一并重建，不改sp/ds。
-  - caravan:mr:{md}:{iv}保存st(BUILDING/READY)、gn(当前扫描轮次)、rg(最近完成的发布轮次，自动预建为空)、bs(本轮起始秒)、ce/ci(结束秒/ID联合游标)、hb(批次秒)、fp(iv)，Redis派生、可丢失。锁沿用5000ms，每批唯一token；提交索引批次与游标/READY时用功能内有界Lua同时核对锁token和本批读取的gn，失锁、轮次变动或分页超5秒则丢弃本批结果、不能覆盖新worker游标。只有完整末页提交成功才READY；正式发布扫描在该原子提交中写rg=gn，自动预建不得写发布rg。页失败保留原游标、下tick重试，ZADD幂等；无需自动续租或额外通用协调器。
-  - 启动已有进度则续当前gn，不能因单节点重启自动覆盖gn或清空已完成rg。进度丢失时从头分页，即使无人刷新也执行：enabled=0以自动轮次预建，enabled=1使用配置release_epoch恢复，未完整READY前不启用。请求只检查恢复状态/非阻塞保证任务存在，不调用重建DAO、不等READY；进度/发布资格丢失的从头恢复在正式READY前返回30401；仅正式READY资格仍有效的部分索引缺失修复可少显示。正式READY后的每300秒巡检保留已完成的gn/rg/READY，仅复位该轮bs/ce/ci推进校验页，不撤销发布资格；周期巡检不能给未正式完成的发布轮次补写rg。巡检修复单个ZSet丢失与索引写失败，正常空品质不各自扫库。清过期另按DC-2.2每tick1键100ID轮转。
-  - 滚更阶段enabled=0继续旧匹配/旧516/旧桶；新代码为已加载待发布索引双写，旧节点不知新索引，故不能直接用滚更期间预建READY切换。全部节点升级后必须执行以下功能内发布操作，从头重建本次唯一轮次，禁止仅等待某次周期巡检：
-    1. 保持enabled=0/旧516，运维确认所有逻辑节点已部署新二进制、加载相同iv并执行双写（这是发布人工检查，不自动推断节点拓扑）。
-    2. 通过既有WebRoot/air/air_server_manager.jsp增加POST提交caravanMatchIndexPrepare（参数md/iv，仅Arrange，不执行掠夺），复用其服务端IPCheckHelper.isPublicIPIllegal(request)检查及既有运维访问限制，调用新增CaravanMatchIndexRebuildTask.prepareRelease(md,iv)。不要使用仅DEBUG可访问的air_caravan_gm.jsp作为正式发布唯一入口，也不修改该DEBUG限制。prepareRelease仅允许目标配置enabled=0且iv与已加载配置一致，否则拒绝；方法取得同一md锁，Java生成32位UUID去连字符轮次gn，再以核对token的Lua原子写入gn，清空rg，置BUILDING、bs=now、ce/ci为空；保留md级nx，不能绕过每秒配额。返回{md,iv,epoch,bs}，其中epoch=gn。不要删除整个md进度键，也不要靠手工DEL绕过旧worker保护。
-    3. 同管理JSP的只读POST提交caravanMatchIndexStatus（同md/iv与服务端IP检查）调用CaravanMatchIndexRebuildTask.getReleaseStatus(md,iv)，返回gn/rg/st/bs/ce/ci/hb。后台按该gn正常分页，运维必须观察gn=rg=本次返回epoch且st=READY；滚更期旧READY、旧bs或仅相同iv均不满足。
-    4. 将本次epoch填入正式匹配配置release_epoch，再发布enabled=1及516=12；每个节点运行请求均执行该精确轮次检查。部分节点先收到enabled=1时，只有已匹配本轮READY才走新规则，否则返回30401；仍enabled=0的节点暂走旧模式，全部配置发布完毕后统一进入新模式。已有节点重启保留本轮gn，不得把旧自动预建READY当发布依据。此时旧白名单需刷新生成witness再攻击，协议外形不变。
-  - 后续边界调整先把待发布版本交现有XLS版本管理加载，全部节点具备新配置且双写后后台重建READY，再切玩家contentVersion/配表发布。后续新iv切换也必须prepareRelease→查询本轮rg READY→发布release_epoch，不能省略正式轮次。最多2个不同iv；第三版须先结束最旧兼容窗口。只改权重/TTL等rv不变更iv、不重建全库。
-  - 撤回只允许切至仍被XLS管理、持续双写且其配置release_epoch与rg READY一致的前一版；旧版停写则先后台恢复。回滚到不认识新规则的旧二进制前，先关闭新模式并恢复旧516/旧桶；不承诺旧新二进制同期开新规则。旧索引停止双写后按已知键和最大在途时长受控清理，不改历史bid。
-  - 进度、失败、批量计数日志含md/iv/cur；触发入口为上述既有管理JSP的索引Arrange/Observe动作和内部任务，不新增客户端业务协议或自动拓扑协调系统。重建读后遇到掠满/删号可能短暂重入脏索引，由展示/攻击复核及后续清理兜底，索引不是事务快照。
+- **DC-2.9 取消扫描与直接启用 (BR-5, AC-16, AC-18, AC-19)**：
+  - 删除CaravanMatchIndexRebuildTask及其Spring启动注册；不再调用ScheduleManager注册任何匹配重建/巡检/过期清理工作。共享ScheduleManager、Spring全局lazy策略及其他任务保持不变。删除prepareRelease/getReleaseStatus、管理JSP对应表单与分支，不建立替代运维入口。
+  - 删除CaravanCarDao.findRunningForMatch、findRunningByBucket及仅为这两种扫描创建的caravan_car_match/caravan_car_bucket索引声明；保留ttl_ea、按明确ID批量读取、findFresh、findPersonalCarsByOwner删号查询、CAS与所有真实存档路径。已有Mongo索引不执行在线drop，无数据迁移。
+  - 删除CaravanBucketPoolHelper.rebuildBucketFromMongo/handleEmptyBucket/RebuildPage及IndexStore的扫描、哨兵、重建锁方法和专用常量；旧matchOpponents遇空桶直接访问下一桶。删除XLSCaravanEscortConfig孤立rebuild_batch_size字段、Getter和范围检查，不改该历史VO其他配置。旧桶读写及原有有界cleanupExpired保留，不借本轮删除旧匹配/旧配置目录加载兼容。
+  - 删除MatchStore.releaseReady及生产实现，refresh不再检查发布资格；删除CaravanMatchConfig.loadedForRelease的同iv epoch聚合，保留loaded按已加载合法配置去重并最多维护2个iv、loadedContexts对明确无match目录的兼容分流。两个不同iv按各自边界从冻结sp推导写入；相同iv只写一次，绝不把旧bid套入新边界。
+  - 配表删除正式源与本地fixture的caravan_guard_match页release_epoch列，同时删除XLSCaravanGuardMatch字段、StrictExcelRecord requiredColumns/allowBlankCells中该项及checkInitData校验。其余列、值、页序、控制行、原四页及40层边界保持。enabled、30/600/12、516约束、strict精确数值与非法热更保护不变；不修改通用Excel解析器。
+  - 发布仍按现有流程让全部逻辑节点装载本实现和合法配置后开启新匹配，但不再准备、等待或发布epoch。后续边界切换形成新iv，新发车按已加载版本正常同步索引；已存在但未写入新iv的车允许不可见，不扫描迁移、不阻断启用。候选因cv/iv/rv变化按DC-2.5失效，sp/ds/bid/rev不改。
+  - 关闭新模式继续旧分流；切回仍加载的既有iv时仅使用当时实际存在的索引。任何缺失都接受不足，不建立恢复前置条件。玩法尚未上线，本轮不设计旧重建二进制与新实现同时对外开启的兼容协调；不改其他玩法滚更规则。不主动遍历/删除遗留Redis进度或索引键，未再引用的旧派生键不影响当前资格。
 
 - **DC-2.10 改动边界与协议核对 (BR-5, AC-13 ~ AC-19)**：
-  - 修改BucketPoolHelper/IndexStore、GuardHelper#getOpponents、Command/Rob/Claim/DeleteCoordinator索引生命周期、CarDao分页；XLSDataManager/ExcelData/GameParam/RedisKeyEnum只加功能注册；CaravanPlayerDao仅修本功能保存结果与lastToDB；air_server_manager.jsp仅增受控索引Arrange/Observe入口；新增配置VO、候选DTO、后台任务。旧PVP与奖励链不重构。
+  - 本轮修改BucketPoolHelper/IndexStore、MatchService发布资格检查、MatchConfig发布专属聚合、CarDao扫描方法与专用索引声明、XLSCaravanGuardMatch发布字段、XLSCaravanEscortConfig孤立扫描字段、GuardHelper重建常量、GameParam/RedisKeyEnum/RedisLockEnum对应专用注册；删除后台类、Spring bean及air_server_manager.jsp对应索引操作。Command/Rob/Claim/DeleteCoordinator既有正常索引调用点必须回归，非必要不改。候选DTO、witness、CaravanPlayerDao/Model时间与保存语义保留，通用XLSDataManager/ExcelData/ExcelInfo/ExcelX2Bean和多版本旧目录兼容不重构，旧PVP与奖励链不重构。
   - 原opponents保持list of既有车对象、guild_train保持null、today_rob_count保持scalar；依据proto-rules §3.1/3.3/3.4/7，全部复用GuardHelper既有字段。匹配不新增consume_items/collected_items，不下发配置、内部候选或Map。
 
 ---
@@ -424,7 +422,7 @@
     }
     ```
   - **单向锁序原则**：攻击方流程只改攻击方 Player 与该车实体，**绝对不尝试获取防守方玩家锁**，杜绝锁争用死锁。
-  - 战斗结果得出后，攻击方 `todayRobCount + 1` 并保存 `CaravanPlayerModel`；战胜时使用 `_id + rev + RUNNING` CAS 条件更新镖车奖励与被掠次数，胜利发奖直接使用 `ItemHelper.addReward` 与 `PlayerMapper.updateNow` 立即同步落库。
+  - 战斗结果得出且攻击方胜利时，攻击方 `todayRobCount + 1` 并保存 `CaravanPlayerModel`；战败不递增该计数；战胜时使用 `_id + rev + RUNNING` CAS 条件更新镖车奖励与被掠次数，胜利发奖直接使用 `ItemHelper.addReward` 与 `PlayerMapper.updateNow` 立即同步落库。
   - 不维护分布式 Quota、业务租约或心跳；战报记为审计三态（`PROCESSING`/`SUCCESS`/`FAILED`），任何失败阶段记录结构化日志。
 
 - **DC-3.2 离线推演、防守壳组装与机魂/版本深度对齐 (防 live 穿透与零 IO 保证)**：
@@ -565,7 +563,7 @@
     非匹配业务常量保留在 `CaravanGuardHelper`；原MATCH_*仅供切换前旧模式，新模式由DC-2.8配置驱动：
     - `ROB_LOSS_RATIO_BASE = 1500`: 基础被抢比例（15%）
     - `ESCORT_RESERVE_RATIO = 5500`: 护送保底保留比例（55%）
-    - 新模式匹配参数见DC-2.8；后台页大小200、过期清理100为DC-2.9功能内上限，请求不重建。
+    - 新模式匹配参数见DC-2.8；没有后台页大小或扫描批次参数。请求只按既有索引预算抽样与真实校验，不查库补建索引。
     - `ROB_BATTLE_TIMEOUT_SECONDS = 60`: 战斗超时秒
     - `REFRESH_GUARANTEE_COUNT = 10`: 刷新保底次数
     - `DEFAULT_ESCORT_DURATION = 1800`: 默认运送时长秒（优先按品质表读取）
@@ -611,7 +609,7 @@
   5. 记录 `ROB_START` 审计日志（`sst=PROCESSING`）。
   6. 同步 PVP 推演：调用 `CaravanPvpAdapter.fightFromSnapshot`。
      - **PVP 推演失败拦截**：底层推演结果为 null 或 `STATE=fail` 时，记日志 `sst=FAILED`、`stage=ERROR`、`errorCode=5001`，返回 5001/fail。**严禁自增今日掠夺次数**，严禁扣车！
-  7. 计次：`attackerModel.todayRobCount + 1`，严格校验 `playerDao.save` 结果，若保存失败记录 FAILED 日志并返回 5001。
+  7. 计次：仅攻击方胜利时执行 `attackerModel.todayRobCount + 1`，严格校验 `playerDao.save` 结果，若保存失败记录 FAILED 日志并返回 5001；战败不递增该计数，不执行本步骤的计次保存。
   8. 战胜时：以 `_id + rev + RUNNING` CAS 条件更新镖车（`remainRewards` 扣减、`robbedCount + 1`）。
      - CAS 失败时返回 20922（TARGET_BUSY），记 FAILED 日志；
      - CAS 成功后通过 `runtime.deliverReward(attacker, log)` 发放战利品并保存 Player。发奖失败严格校验，写 FAILED 日志并返回 5001；
@@ -765,13 +763,13 @@
     - 运送时长读取品质表 `XLSCaravanGuardQuality.transport_time`（绿 600s, 蓝 900s, 紫 1200s, 橙 1500s, 红 1800s），计算 `startTime = now`，`endTime = now + duration`；
     - 奖励固化：从 `car.getRewardSlots()` 获取发车固化的全部奖励格子，并调用 `CaravanQualityRewardGenerator.flattenRewards` 汇总生成 `originalRewards` 与 `remainRewards`；
     - 冻结选定出战编队的防守镜像：调用 `CaravanDefenseSnapshotFactory.createSnapshot(player, teamId)` 冻结选定编队的战力、战机、装备、无人机、主战哨卫与主战机魂为 `CaravanDefenseSnapshot`；
-    - 冻结车主所选编队战力到sp，并计算兼容旧索引的bucketId；新品质索引按DC-2.1派生，护卫不改变匹配战力；
+    - 冻结车主历史最高战力到sp，并计算兼容旧索引的bucketId；新品质索引按DC-2.1派生，护卫与所选编队战力不改变匹配战力；
   - **车辆状态跃迁与 CAS 更新**：
     - 调用 `CaravanCarDao.compareAndSet` 更新车辆：`status = STATUS_RUNNING`、`teamId = teamId`、`startTime = startTime`、`endTime = endTime`、`bucketId = bucketId`、`snapshotPower = power`、`defenseSnapshot = snapshot`、`originalRewards = originalRewards`、`remainRewards = remainRewards`；CAS 失败返回 5001；
   - **玩家计数跃迁**：
     - 今日发车次数自增：`playerModel.setTodayEscortCount(playerModel.getTodayEscortCount() + 1)`；
     - 调用 `CaravanPlayerDao.save(playerId, playerModel)` 保存玩家模型；
-    - 最后通过DC-2.2索引收口按冻结战力与品质投放（score=endTime）；真源保存后派生索引失败记录并后台恢复。
+    - 最后通过DC-2.2索引收口按冻结战力与品质投放（score=endTime）；真源保存后派生索引失败只记录错误，接受漏索引，不撤销成功业务。
     - **【精简协议】**：成功回包采用精简字段集（`result=1`, `today_escort_count`, `slot_id`, `team_id`, `status=STATUS_RUNNING(1)`, `start_time`, `end_time`），不冗余返回 `code: 0` 与 `car_id`，不返回多余的 `slot` 对象。
 
 - **DC-8.4 领奖与槽位重置机制 (BR-8, AC-6)**：
@@ -827,7 +825,7 @@
 | `CARAVAN_GET_TARGET_DETAIL` | `avatar` | Integer | §3.4 标量字段 | 车主头像 ID（无则 -1） |
 | `CARAVAN_GET_TARGET_DETAIL` | `frame` | Integer | §3.4 标量字段 | 车主头像框 ID（无则 -1） |
 | `CARAVAN_GET_TARGET_DETAIL` | `level` | Integer | §3.4 标量字段 | 车主等级 |
-| `CARAVAN_GET_TARGET_DETAIL` | `power` | Long | §3.4 标量字段 | 车主/镖车防守战力 |
+| `CARAVAN_GET_TARGET_DETAIL` | `power` | Long | §3.4 标量字段 | 发车时冻结的历史最高战力 |
 | `CARAVAN_GET_TARGET_DETAIL` | `robbed_count` | Integer | §3.4 标量字段 | 被抢次数 |
 | `CARAVAN_GET_TARGET_DETAIL` | `original_rewards` | Array<Object> | §3.3 集合命名 | 发车时初始总货物列表（每项含 `type`, `uid`, `num`） |
 | `CARAVAN_GET_TARGET_DETAIL` | `remain_rewards` | Array<Object> | §3.3 集合命名 | 当前剩余物资列表（每项含 `type`, `uid`, `num`） |
@@ -837,7 +835,7 @@
 | `CARAVAN_GET_TARGET_FORMATION` | `owner_name` | String | §3.4 标量字段 | 车主名字 |
 | `CARAVAN_GET_TARGET_FORMATION` | `team_id` | Integer | §3.4 标量字段 | 发车选中的出战基础编队 ID（1~3） |
 | `CARAVAN_GET_TARGET_FORMATION` | `guildName` | String | §3.4 标量字段 | 车主所在公会名（对齐现网 PVP 编队协议键名） |
-| `CARAVAN_GET_TARGET_FORMATION` | `power` | Long | §3.4 标量字段 | 车主/镖车防守战力（强制覆盖为发车快照战力以消除养成感知偏差） |
+| `CARAVAN_GET_TARGET_FORMATION` | `power` | Long | §3.4 标量字段 | 发车时冻结的历史最高战力（强制覆盖为 snapshotPower，避免发车后养成变化） |
 | `CARAVAN_GET_TARGET_FORMATION` | `fightId` / `fightLv` / `fightStar` | Integer | §3.4 标量字段 | 战机配置ID、等级、星级 |
 | `CARAVAN_GET_TARGET_FORMATION` | `equipData` | Array<Object> | §3.3 集合命名 | 装备列表与部件强化数据（对齐现网通用编队格式） |
 | `CARAVAN_GET_TARGET_FORMATION` | `gems` | Array<Object> | §3.3 集合命名 | 宝石列表数据 |
@@ -894,7 +892,7 @@
 ### DR-1 兼容性与并发安全 (BR-4, BR-6, BR-7)
 - `DR-1.1` **防守方离线属性变更不污染 (Anti-Penetration & Fail-Closed)**：防守方战力、编队及最小切片在发车时固化。合法无无人机/哨卫/机魂时仍调用对应缓存 setter 写入空对象/null并置初始化位；formation 声明存在但切片缺失才判快照损坏并在公共 PVP 前 fail-closed。CARAVAN_PVP 不查防守方 live DB/Redis、不调用 `update(defPlayer)`；非 CARAVAN 分支保持原 `GuardHelper.getGuard` 与 null→continue 容错。
 - `DR-1.2` **单向锁与防死锁**：攻击方掠夺时按「攻击方 PLAYER_LOCK $\to$ 目标车锁 CARAVAN_CAR_LOCK（30秒）」单向获取；领奖同序；绝不获取防守方玩家锁。推演与结算均在 30 秒车锁内同步完成，推演失败显式返回 5001/fail，不扣减掠夺次数与车辆耐久。
-- `DR-1.3` **大服有界采样与后台恢复**：DC-2.4总预算默认120含重复，已有候选复核30另计；40层最多400计数命令，pipeline每批50；请求Mongo重建为0。后台按et>本轮开始秒与(et,_id)游标单页200、每大服每秒最多1页、最多2版，从sp派生新层。
+- `DR-1.3` **大服有界采样且不扫描恢复**：DC-2.4总预算默认120含重复，已有候选复核30另计；40层最多400计数命令，pipeline每批50；请求、启动与后台均无匹配索引Mongo扫描。业务同步维护最多2个iv，缺失索引接受空/少展示，不作为已成功业务回滚原因。
 - `DR-1.4` **状态原子性与落库校验**：不使用跨存储复杂补偿状态机；通过 Mongo 条件更新（车 revision CAS）与玩家数据保存原子性保证一致性。任何关键 DAO 或落库保存失败（发车、扣费、计次、领奖复位、白名单）均显式向客户端返回 5001 并执行回滚（如发车失败删除车辆）。
 - `DR-1.5` **战报与回放生命周期**：战报集合写入 30 天 TTL（`ea` 字段）；回放数据 Redis 缓存 3 天；删号墓碑保留 30 天。今日掠夺次数 `todayRobCount` 为唯一真源计数。
 - `DR-1.6` **发布兼容屏障**：服务端新增商队模块与协议，旧客户端自动忽略；核心实体（AirData、PlayerMapper）保持干净未被业务侵入。
@@ -931,7 +929,7 @@
 
 ## 14. 本轮匹配差分与验证输入 (BR-5, EX-10, EX-11, AC-13 ~ AC-19)
 
-- **DR-3.1 发布兼容边界 (BR-5, AC-19)**：个人匹配组成、缓存和配额为有意差异；公会占位、品质生成概率、费用、奖励、PVP和每日计次不变。先全量部署，经prepareRelease获得新epoch并完成该轮gn/rg READY，最后以release_epoch启新配置；Redis进度丢失期间先维护、后台完成对应轮次后恢复；不把旧节点覆盖新派生数据的问题留给运行时猜测。
+- **DR-3.1 发布兼容边界 (BR-5, AC-19)**：保留30候选/600秒/12展示及所有品质/战力规则，公会占位、品质生成概率、费用、奖励、PVP和每日计次不变。全部节点部署本实现并加载合法配置后按enabled启用；不设发布进度门槛。索引漏写、整批丢失及新iv缺少历史车只影响可发现性，接受受影响车直到运输结束不可见，新发车自然补充。恢复Redis访问后不自动回扫，已有合法候选仍按真实状态复核，不人为撤销有效授权。
 - **DR-3.2 有限预算与大快照成本 (EX-10, EX-11, AC-16)**：120是初始可调工程默认，含重复索引ID；旧候选30复核另计。有效read_budget记B，所有ID/对象/删除上限分别按B、30+B、2×(30+B)计算，窗口命令上限2B，非固定承诺120/150；pipeline50、层数64、索引版本2为硬上限。统计键和ID数有界不代表线上延迟/流量已验证：CaravanCarModel含大ds，真实最大快照下须测批量读取字节、反序列化耗时和刷新耗时。复用已有批量对象，不新增轻量影子实体同步系统；预算内可能找不全实际合法车，允许不足。
 - **DR-3.3 白名单真源与新鲜性 (BR-5, AC-13, AC-15)**：候选可丢、白名单调用原两参节流DAO，Caravan三参override检查必要业务保存结果并以lastToDB=0保证Mongo失败可重试；仅Redis与Mongo业务写均成功后的最后一次lastToDB元数据回写失败为告警且返回true，避免旧发车误回滚。witness写入是独立的刷新授权步骤，失败仍不得成功下发，witness只用于拒绝陈旧冷读。Redis整体或局部丢失、witness与玩家数据不一致时要求刷新，不从候选或旧Mongo授权；正常有效witness覆盖所有该批车可攻击时间，600秒候选到期不撤销攻击权。
 
@@ -944,14 +942,132 @@
 | 发奖掉落 | 匹配无奖励、无机器人 | 品质概率、掠夺/领奖 | IDENTICAL_TO_LEGACY |
 | 持久化 | 最终展示白名单、候选与witness | sp/ds/rev及DAO节流 | INTENTIONAL_DIFF / IDENTICAL_TO_LEGACY |
 | 跨天 | 候选按寿命/上下文失效 | 写入口防卫重置，车不跨天消失 | IDENTICAL_TO_LEGACY |
-| 幂等 | 限频补查与受控重建 | 攻击/领奖防重复结算 | INTENTIONAL_DIFF / IDENTICAL_TO_LEGACY |
+| 幂等 | 仅从现有索引限频补查，业务入退池幂等 | 攻击/领奖防重复结算 | INTENTIONAL_DIFF / IDENTICAL_TO_LEGACY |
 
 - **TW-2.1 算法与性能观测 (AC-13, AC-14, AC-16, AC-17)**：扩展已有IndexStore fake注入固定随机种子和now，断言各阶段读取总量（含重复）、每层名额、pipeline批宽和零请求重建；覆盖品质齐全、SSR全0、仅高品质、缺低品质、全空、远层海量车、首末层、脏索引；近层高品质为空且低品质全部被过滤时，逐阶段断言R=(3-s)×H保留量，确保远阶段非空SR/SSR键仍获得读取名额。另以真实大ds样本记录读取字节/反序列化/耗时，不用内存fake宣称线上压测通过。
-- **TW-2.2 缓存与授权协议验证 (AC-13, AC-15)**：CARAVAN_GET_OPPONENTS→CARAVAN_ROB_OPPONENT，覆盖未展示候选不能攻击、再次刷新替换、空刷新清空、600秒与30秒边界、补查不延期、层/军团/配置变化。冷读玩家Mongo与Redis witness组合验证旧白名单不可复活，同秒刷新也拒绝旧列表；候选过期但车仍在途时展示白名单仍可攻击。候选缓存、DAO必要业务写、witness故障不得成功下发；真实DAO门面注入首次Redis返回false、节流未到点（不写Mongo）、严格大于120秒到点的Mongo返回false、失败后lastToDB=0及下次重试成功。另注入仅末次lastToDB缓存元数据写失败：DAO应告警返回true，witness成功则刷新成功且名单一致；witness随后写失败则刷新失败、无有效witness不能攻击，不撤销已保存白名单业务模型。冷读/witness组合仍不得错误授权。
-- **TW-2.3 索引生命周期与恢复 (AC-18, AC-19)**：正式START_ESCORT、ROB、GET_INFO、CLAIM_REWARD及删号验证双版本入/出池；同军团/个人冷却不影响另一玩家；候选多个过期DELETING且每车主有大量历史车时，断言刷新/组包不调用recoverExpiredDeleting/findPersonalCarsByOwner/逐owner MySQL，不投递删除恢复任务、不删共享索引。另构造滚更预建READY后旧节点发遗漏车、同iv调用prepareRelease、旧worker持旧gn提交被拒、正式轮次完成且gn=rg=epoch后才启用；覆盖部分节点提前enabled=1、单节点重启、整Redis进度丢失重建期间30401；另保留正式gn/rg/READY，仅删除一个层品质索引键，断言后台修复期间可成功少显示，不能与资格丢失路径混用。后台任务逐页驱动200/201车、超时失锁、写失败、Redis丢失、无请求启动、READY切换和撤回；断言请求零Mongo重建、sp/ds不变、旧bid不误用、最多2版本。配置加载以正式40层fixture与旧5层并存证明新模式没有误读旧表；构造大量已过期但仍RUNNING历史车，用explain验证命中(tt,ss,et,_id)索引和无阻塞排序，记录keys/docs examined，不能以limit200宣称底层只扫描200条；覆盖et相同的分页、分页时新增车双写及3000ms查询超时。
+- **TW-2.2 缓存与授权协议验证 (AC-13, AC-15)**：CARAVAN_GET_OPPONENTS→CARAVAN_ROB_OPPONENT，覆盖未展示候选不能攻击、再次刷新替换、空刷新清空、600秒与30秒边界、补查不延期、层/军团/配置变化。冷读玩家Mongo与Redis witness组合验证旧白名单不可复活，同秒刷新也拒绝旧列表；候选过期但车仍在途时展示白名单仍可攻击。候选缓存、DAO必要业务写、witness故障不得成功下发；真实DAO门面注入首次Redis返回false、节流未到点（不写Mongo）、严格大于120秒到点的Mongo返回false、失败后lastToDB=0及下次重试成功。另注入仅末次lastToDB缓存元数据写失败：DAO应告警返回true，witness成功则刷新成功且名单一致；witness随后写失败则刷新失败、无有效witness不能攻击，不撤销已保存白名单业务模型。冷读/witness组合仍不得错误授权。另以ObjectUtils.toJSONString及JSONObject.parseObject实走Redis序列化，成功写后丢弃原对象并经DAO从真实Redis重新加载，lastToDB必须非0且同值，JSON仅有lastToDB、无ltdb；覆盖旧JSON缺字段默认0、成功后反复冷读Redis并两参保存不逐次写Mongo，以及时间差119/120/121秒（严格>120才写Mongo）。Mongo必须使用项目实际Spring MappingMongoConverter验证Entry.model.lastToDB唯一键、有字段/缺字段往返，并使用真实Mapper保存及findFresh读回至少一例；FakeCaravanPlayerMapper或Probe中的FastJSON复制仅能证明测试快照，不能作为Mongo字段映射证据。禁止测试在JSON反序列化后手工setLastToDB补值。保留失败0可重试、末次元数据失败true与TW-2.5正式START成功只计一次的全链验证，并断言相关正式协议响应不新增lastToDB/ltdb。
+- **TW-2.3 业务索引生命周期与丢失取舍 (AC-18, AC-19)**：正式START_ESCORT、ROB、GET_INFO、CLAIM_REWARD及删号验证旧桶与最多2个iv入退池；同军团/个人冷却不影响另一玩家。注入成功业务后的add/remove异常，断言正常业务成功、次数只计一次、存档与快照不回退并有操作/carId/iv错误日志；删除失败留下的过期/掠满/关闭/删号车仍不展示，攻击在既有车锁内拒绝。无发布进度的合法enabled=1直接可刷；空索引/局部及整批丢失可少/空展示，保持白名单/witness提交规则且没有任何扫描调用。新发车自然进入实际索引，漏写旧车不会凭刷新补入。新iv启用不迁移旧车，旧候选失效且sp/ds/bid/rev不变。保留配置正式40层与旧5层不混用、最多2iv及同iv只写一次测试。候选含多个过期DELETING时仍不调用recoverExpiredDeleting/findPersonalCarsByOwner/逐owner MySQL、不投递任务、不删共享索引。删除后台分页/轮次/READY/巡检间隔用例，以无任务注册、无扫描接口、无维护门槛及真实协议丢失场景覆盖替代；读取Redis/Mongo失败仍5001，不得混同正常空索引。
 - **TW-2.4 表征保护 (BR-5, AC-18)**：保留TW-1.8竞技场/星际争霸旧PVP金样及既有押镖发车快照、品质生成、领奖重置、跨天不先查询直接掠夺。refresh-baseline-test.log的30/30是本轮改造前证据，实施后须重跑并增加本轮测试。此节只提供验证输入，不代替完整05计划。
 
 - **TW-2.5 既有发车保存语义保护 (BR-4, AC-1)**：通过正式CARAVAN_START_ESCORT，从可发车槽位与已知todayEscortCount发车；仅令CaravanPlayerDao中首次Redis业务写及Mongo业务写均成功后的最后一次lastToDB缓存元数据回写返回false。断言协议成功、车辆保持RUNNING、槽位仍绑定该车、todayEscortCount只增加1，分别读取Redis玩家模型与CaravanPlayerDao.findFresh的Mongo模型确认业务计数一致，车未回退PREP且未触发失败删除/回滚。内存及已成功首次写入的Redis保留可重试lastToDB=0，允许Mongo记录成功时间，时间元数据差异不视为业务不一致；后续两参保存只做幂等持久化、不重复增加次数。另保留必要Redis/Mongo业务写失败仍false的既有保护测试，不扩大其他奖励/状态补偿范围。
 
 本轮技术选择均基于已批准需求，暂无新增业务待裁决项；不调整品质生成率与40层边界，不引入通用迁移系统。
+
+
+---
+
+## 配置加载设计补充（2026-10-13 用户批准，审查修订R2）
+
+本节收拢现行配置加载语义；刷新算法、每日计次、lastToDB业务成功保护及既有条款ID保留。不改变30候选/600秒/12展示或旧目录兼容；启用与取消扫描按DC-2.9，无发布批次。
+
+- **DC-2.11 原始业务值与控制元数据分离 (BR-5, AC-18, AC-19)**：新增StrictExcelRecord注解，仅XLSCaravanGuardMatch/PowerBucket启用。必需表头与单元格必填是两套检查：CtrlCol/Keyword列必须存在但普通行值可空，Begin不是终止，Over必须在任何业务转换前结束sheet；现行匹配业务字段全部必填；仅CtrlCol/Keyword控制单元格允许空。int/long以XSSF原始十进制或文本通过BigDecimal精确转换，拒小数非整数、溢出及公式等非法类型，不经旧double/intValue；ID先判重复再入Map。strict分支异常不System.exit，启动外层维持原失败政策，热更拒绝并继续服务。下文列明两VO完整requiredColumns/allowBlankCells及算法。其余VO继续原转换规则，不改源40层Over或旧页内容规避。
+
+- **DC-2.12 阶段化候选检查与发布 (BR-5, AC-18, AC-19)**：新match页存在才声明本目录配置新匹配。缺match页（包括guard只有旧四页、目录无guard或历史power单独存在）为LEGACY_UNAVAILABLE，启动先识别并跳过两新VO，不能因sheet4越界或缺新依赖而退出，也不生成enabled=0。match页存在但配置不全或非法不得降级未配置。串行加载全部结束/线程池join后才检查本次同版本依赖；默认首次先收齐本次rule/bucket/quality及可用516候选再检查，不要求另一新表已先发布。新表热更全部候选校验先于任何本次既有容器发布，非法新表保留有效rule/bucket/quality及默认路径原四页。无rule时允许显式power热更独立校验后存为未启用引用，供随后guard热更首次建立完整规则；有rule时power也必须验完整同版依赖。已有有效rule后的缺页/坏页热更不得隐式关闭。ExcelData monitor串行同版热更与新上下文capture，default使用功能私有monitor；不做跨文件事务，不重构旧页自身失败政策。完整状态表与初始化顺序见下文。
+
+- **DC-2.13 旧选源保护与新依赖隔离 (BR-5, AC-18, AC-19)**：禁止给XLSCaravanGuardQualityRate/Quality/Store/StoreSon新增ExcelBeanInfo注册，四个旧Getter及其原getMap/fallback/cache路径原文保持，enabled与新增配置均不得改变原概率、时长、奖励库来源。ExcelData仅新增无ExcelBeanInfo的caravanMatchQualityMap，作为同版本新匹配品质依赖的唯一加载容器；由match路径从同一workbook sheet1用原XLSCaravanGuardQuality解析填充，不复制已注册Map、不供旧Getter查询。多版本不新增四旧页setter；default保留其原容器。新Getter和resolve直接捕获同resolved ExcelData的rule/bucket/专用品质/516原引用，避开旧getMap和系统参数二级cache，不改全局cache。明确目录名用getExcelInfo，客户端版本用getExcelData既有选版，不跨版或escort/default补洞。loaded只跳过明确无rule的未配置/仅桶预加载目录，不能吞已声明而非法配置。旧调用保留原上下文，新调用取新引用，已发布新Map只读且生产不得回写VO。具体接口见下文。
+
+- **DR-3.4 opt-in修复和旧业务保护边界 (BR-5, AC-18, AC-19)**：仅修已证实的原值丢失、Over先后顺序、候选发布缺口；旧数值转换与旧配置选源分别受保护。没有三文件事务、全局snapshot/cache重写、请求读xlsx、影子业务配置Map或新运维入口。LEGACY_UNAVAILABLE不等于有效enabled=0，更不授予新模式使用权限。新match存在时非法依赖必须失败；enabled/516跨文件中间状态沿用原启用点拒绝规则，不新增业务批准门禁。
+
+- **TW-2.6 真实配置、选源和启动状态证据 (AC-18, AC-19)**：新增真实xlsx测试TC-CARAVAN-CONFIG-RAW/CONTROL/HOT-REJECT/HOT-ACCEPT/VERSIONS/CONCURRENT/STARTUP-STATES、TC-EXCEL-LEGACY-PARSING、TC-CARAVAN-CONFIG-LEGACY-SOURCE。覆盖普通空CtrlCol/Keyword及Begin/Over与缺业务字段的正反对照；真实40层末Over、合法long和越界；正式loadFileByVersion非法零发布、合法新旧引用与双版本；无三文件default、历史四页+power、声明match但缺power或非法、首次完整候选及串/并行不同顺序。旧选源表征故意让default与版本概率/奖励/时长不同，在enabled=0和cache预热前后核对旧Getter，并绑定正式PREPARE_CAR/REFRESH_QUALITY/START_ESCORT及Mongo冷读，不能以解析单测替代旧业务表征。以下提供完整测试输入，具体载体与05元数据由QA/controller同步，不依赖临时proposal才能执行；保留并重跑原PVP/刷新/M4金样和Task2生命周期。
+
+### 加载器八维差分与保护
+
+| 维度/切面 | 新严格配置 | 旧行为保护 |
+|---|---|---|
+| 前置条件/INIT | match声明后才进入完整新配置检查；末尾join后验依赖 | 无match的旧/default目录不因新增检查退出，sheet4反射加载被前置跳过 |
+| 查询展示/QUERY | 新上下文直接同版ExcelData原引用 | 四旧Getter选源/fallback/cache原文不改，不改变概率奖励 |
+| 通用校验/VALIDATE | 表头、业务值、控制元数据分开检查 | 未标注VO保留原转换，CtrlCol/Keyword原可空语义保留 |
+| 业务变更/MUTATE | 候选通过后才发布新引用 | 新表非法时旧来源/默认旧四页不被改写 |
+| 发奖与持久化/PERSIST | 新加载无Redis/Mongo写入 | 正式旧业务表征冷读确认费用/计数/奖励配置选择未漂移 |
+| 周期与生命周期/RESET | 仅新rv/iv变化沿用现有候选失效 | 无新增跨天、概率或奖励规则，旧VO不被清空复用 |
+| 转换与输出/SERIALIZE | 原始整数精确保留，无客户端新增字段 | 旧数值/公式规则、原协议外形不变 |
+| 失败补偿/COMPENSATE | 新非法候选零发布，已有上下文稳定 | 不新增回滚状态机或追溯重构旧Excel错误策略 |
+## 拟新增或修改接口
+
+| 接口/文件 | 准确职责 |
+|---|---|
+| common/extend/StrictExcelRecord.java | 新运行期TYPE注解requiredColumns/allowBlankCells，只有两新VO标注，无插件发现框架。 |
+| ExcelX2Bean#loadRecords / loadStrictRecords(Class,String,int) | 注解命中进入严格分支，返回临时候选Map；未标注继续原转换。重复同workbook解析页签前清实例headerMap，不改旧getCellFormatValue/setValue。 |
+| 两新VO | int/long/String/JSONArray字段不变，业务checkInitData保持；标注精确表头与可空字段。 |
+| ExcelData.caravanMatchQualityMap | 新的无ExcelBeanInfo同版品质依赖Map，类型Map<Integer,XLSCaravanGuardQuality>，仅新配置检查/resolve访问。不注册旧四页、不复制已有容器、不绕旧Getter改变选源。 |
+| ExcelInfo#initCaravanMatchPresence() | 启动字段加载前只读本目录guard workbook是否有sheetIndex4；无文件或无第5页为LEGACY_UNAVAILABLE，存在第5页则必须按严格规则检查，不以空页/坏表头降级。 |
+| ExcelInfo#initOneExcelData | 若两新注解VO且无match页则直接跳过，避免旧四页文件访问sheet4越界；若声明新功能，rule分支同workbook加载rule和依赖quality，power按原注解索引严格加载。此阶段只作单表检查，不要求另一新表已加载。 |
+| ExcelInfo#checkExcelDataDependent | 串行init全部结束或线程池join后，按状态表进行本版本完整检查；default同样分类而非一律完整检查。 |
+| ExcelInfo#loadExcelData / loadCaravanMatchWorkbook(String) | 同版本以excelData monitor串行加载/发布。受控两文件先候选校验再setter；新规则热更从同一workbook读rule+quality，power使用同版已发布依赖；原旧页解析自身失败政策不重构。 |
+| XLSDataManager#checkCaravanMatchConfig | 纯方法，明确传rule/bucket/quality/516及版本，不按别的Getter补依赖，不读Redis。无match时不调用完整检查；独立power预加载只作桶表检查。 |
+| 新两个XLSDataManager Getter | 实际目录名default_version/v...用getExcelInfo精确取ExcelData；客户端内容版本用getExcelData的现有选择。新字段直读，拒绝escort/default补洞，不经过getMap cache。 |
+| XLSDataManager#resolveCaravanMatchConfig(String) | 在实际ExcelData monitor内捕获rule/buckets/caravanMatchQualityMap/516原引用，调用CaravanMatchConfig.fromLoaded纯检查/构造；默认模式用功能私有monitor捕获既有默认容器。 |
+| CaravanMatchConfig#resolve / fromLoaded / loaded | resolve委托上项；fromLoaded无文件I/O。loaded跳过明确无match规则的LEGACY_UNAVAILABLE目录和仅显式预加载power的目录，其他已声明而非法配置不得静默跳过；已有最多2iv检查不变。 |
+| XLSDataManager#loadCaravanXLSData | 默认首次加载先识别match存在性，收集本次完整rule/bucket/quality以及若存在的game_base_param候选后校验，再发布。缺match时跳过两新表和新完整检查，原旧表加载逻辑保持现状；重复加载不得把已有有效新配置删除为“未配置”。 |
+
+## 严格表头和数值规则
+
+Match requiredColumns（规范化名称）：id, CtrlCol, Keyword, enabled, candidate_count, candidate_ttl, display_count, quality_ids, display_min, display_max, reserve_count, distance_weight, expand_radius, read_budget, refill_interval, sample_window, sample_rounds。allowBlankCells为CtrlCol, Keyword。
+
+Power requiredColumns：id, CtrlCol, Keyword, power_min, power_max。allowBlankCells为CtrlCol, Keyword。
+
+表头按原#与!规则规范化；数组仍由#[]列接入。CtrlCol/Keyword是控制元数据，Keyword不参与VO业务赋值，也不用于免除业务字段校验。CtrlCol为Over（现有忽略大小写语义）时立即结束sheet，不创建VO/解析id、long或数组；Begin/空CtrlCol/空Keyword的普通行继续业务检查。
+
+业务必填单元格缺失/BLANK/空白拒绝。不再声明或读取发布轮次列。numeric读取XSSF原始十进制，文本读取原字符串，用BigDecimal.intValueExact/longValueExact；拒绝小数非整数、溢出、NaN/Infinity、布尔、错误、公式，允许数学整数1.0。数组必须是完整JSON数组，不补括号，元素使用VO精确整数检查。正int ID先拒重复再入Map；checkInitData=false抛带源文件、sheet、行、列、原值的异常，不在严格解析器System.exit。全空尾行可结束，中间空行后仍有业务行则拒绝。未标注VO规则不变。
+
+## 启动与热更状态表
+
+| 状态 | 启动处理 | 热更/新模式 |
+|---|---|---|
+| 无match页，无power | LEGACY_UNAVAILABLE：跳过两新VO和新依赖检查，允许目录继续旧加载；不要求新规则的quality/516 | 新Getter无rule；resolve新模式失败，loaded跳过；不生成enabled=0，不跨版补洞。 |
+| 无match页，存在历史power文件 | 同上；启动不主动消费/校验这个历史文件作为新模式配置 | 显式power热更可严格验证桶独立范围/连续性后保存为未启用桶引用，不制造rule；随后显式guard热更才可建立完整规则。 |
+| match页存在，power缺失/空/非法 | 已声明但不完整/非法，完成字段阶段后（单表原始错误可更早）拒绝新配置并沿用启动外层失败政策 | 新rule热更若无同版已发布power则拒绝，旧引用不变；可先显式加载power再加载rule。 |
+| match与power完整，enabled=0 | 完整候选校验，允许旧516=15；516要求仅按原DC-2.8条件应用，不添加新业务前置；新索引只随正常业务同步维护 | 严格检查通过后发布，旧匹配仍使用原旧Getter来源。 |
+| 完整enabled=1 | 除强校验外，同版516必须12；不访问Redis进度 | 合法配置直接启用，索引缺失按实际少/空展示；非法依赖不发布。 |
+| 存在match页但表头/行坏，或已有有效rule后文件删除match页 | 不得把坏页解释成LEGACY_UNAVAILABLE；初次启动声明配置错误 | 热更拒绝并保留旧rule/bucket/quality；不降级或隐式关闭。 |
+
+串/并行初始化顺序：存在性判断在init字段循环之前完成；没有match时新VO直接跳过；有match时每个字段独立填候选/新启动容器，rule路径同时填专用quality；跨表检查必须在整个串行循环后或线程池join后，不在每个initOneExcelData里拿尚未加载的兄弟表做完整检查。新启动实例尚未对请求发布，因此其临时填充不等于热更发布。默认首次加载先收齐本次候选，不能依赖上次静态容器或要求另一个新表先发布。
+
+热更不增加多文件事务：本次guard只发布新rule+专用品质依赖，多版本不新增任何旧四页setter；默认loader本来会加载旧四页，必须在任何旧容器写入之前验证本次新候选。power独立预加载在没有rule时只允许桶表自洽，明确不可启用；有rule后要验证完整当前依赖。两个文件的并发热更由同版monitor串行。重读已打开workbook内的数据，不先预检磁盘再重开另一份文件。若解析移到锁外，必须发布前在锁内重新验证当前依赖。
+
+新Map只读发布，生产不修改其中VO；一个调用保留旧引用，下次capture取新引用，无clear旧新表Map。捕获短锁内无文件/Redis/Mongo I/O；配置管理加载本身持锁解析会短暂阻塞同版本capture，需记录耗时。旧四Getter、旧Map缓存与默认fallback完全不改；新resolve直接取专用品质和516字段，避开旧二级cache。没有全局cache清理。
+
+## 文件边界与新增测试
+
+新增StrictExcelRecord.java；修改ExcelX2Bean、ExcelInfo、ExcelData、XLSDataManager、两新VO、CaravanMatchConfig。无需修改MultipleDataManager/GameXLSDataUtil/JSP。正式原四页数据顺序/40层边界/旧5层/Over行不改。
+
+| TC | 必须走的入口和断言 |
+|---|---|
+| TC-CARAVAN-CONFIG-RAW | 真实临时xlsx经loadRecords：首列小数、空业务字段/缺列、重复ID、int/long越界、数组非法拒绝；普通空CtrlCol/Keyword与Begin合法。 |
+| TC-CARAVAN-CONFIG-CONTROL | 真实40层Over空long成功且count40，普通空控制列合法；旧5层仍5；合法超过int的long/文本Long.MAX_VALUE精确保留。 |
+| TC-CARAVAN-CONFIG-HOT-REJECT | 正式loadFileByVersion；非法rule/依赖不改旧rule/quality/bucket identity和iv/rv；默认同workbook旧四页内容也不变。多版本旧四Getter值始终来自原fallback。 |
+| TC-CARAVAN-CONFIG-HOT-ACCEPT | 缓存预热前后合法热更取新Map/新rv，旧context维持旧值；边界变化产生新iv；没有clear旧引用。 |
+| TC-CARAVAN-CONFIG-VERSIONS | 两真实版本+default，目录名/客户端选版按现行规则，new resolve同版，无跨版本/escort回退；品质与516直接取实际容器。 |
+| TC-CARAVAN-CONFIG-CONCURRENT | latch控制同版rule/power/capture，发布串行、旧新上下文稳定，异版本不串static版本。 |
+| TC-EXCEL-LEGACY-PARSING | 旧四页/escort未标注VO的数值与公式规则不被接管；同workbook多页解析无header残留。 |
+| TC-CARAVAN-CONFIG-LEGACY-SOURCE | default与版本文件故意不同概率/奖励/时长；enabled=0且cache预热前后，四旧Getter仍原来源。绑定正式PREPARE_CAR/REFRESH_QUALITY/START_ESCORT表征，核对返回品质/费用、实际奖励配置选择与Mongo冷读状态。不能用纯解析测试代替业务表征。 |
+| TC-CARAVAN-CONFIG-STARTUP-STATES | 无三文件default、只有旧四页guard、有历史power但无match、完整disabled/enabled、声明match而缺power/非法；串行/线程池和不同字段顺序结果相同。默认首次同时候选后检查。无match页不读sheet4、不退出、不制造rule；loaded跳过明确未配置目录而不吞非法已声明配置。 |
+
+以上用例新增到05元数据后由controller/QA SyncCoverage，绑定新入口、variantKeys、8切面及不变量；重跑Task1金样和Task2生命周期。原PVP/刷新/M4正式表征和冷读断言保留。
+
+
+---
+
+## 旧四页在线冷启动现行契约
+
+本节保留既有旧四页冷启动实现契约。依据quality-version-triage.md的真实PREP30009及独立JVM复现形成，范围仅是已批准BR-3/BR-4的旧配置可访问性，不调整概率、保底、奖励、时长、协议或存储；本轮不继续清理该兼容逻辑。
+
+**精确覆盖范围**：DC-2.13的“四旧Getter原文保持”仅允许下文空版本短路；“旧来源不变”补充为已有global原源保持、真冷启动按下文无歧义规则建立global。四VO仍不新增ExcelBeanInfo，ExcelData仍不新增旧四页setter/长驻副本，新匹配专用quality不供奖励查询。DC-2.10的生产边界仅新增XLSDataManager在线启动挂接与ExcelInfo功能专用启动读取方法；旧业务奖励链不重构。原“无需修改MultipleDataManager”、新match/power选版与非法热更零发布等约束继续成立。本节明确替代原文对应的绝对限制，其余旧条款、状态表和测试输入不变。
+
+- **DC-2.14 在线旧四页唯一global源建立 (BR-3, BR-4, BR-4.1, AC-1)**：仅在`XLSDataManager#loadStaticData` online分支、`MultipleDataManager.init`全部完成之后、对外服务可用之前，调用功能私有`initializeCaravanLegacyGlobal(MultipleDataManager)`。若原四静态Map已经全部非空且通过四表自身/关联检查，保持原Map identity、值与来源，不用版本目录替换；任一非空但组合不完整/非法则初始化失败，不能清空后换源。真正四Map全空时，只遍历此manager的`getVersions()`与对应`getExcelInfo(directory)`，由该ExcelInfo的`readCaravanLegacyCandidate()`从自己已管理目录的`caravan_guard.xlsx`一次打开workbook读取sheet0..3。不存在guard文件的目录不是候选；存在但少于四页、空页、VO解析或跨表关联失败是配置错误，不能跳过后选另一目录。候选收齐校验前不写任何原静态Map；本次不调用完整`loadXLSData/loadCaravanXLSData`，不重写params/item/escort/match，不读取部署树之外的classpath资源或另拼selected版本作为备用。
+  - 全部已管理目录无guard时保留`LEGACY_UNAVAILABLE`，允许与本玩法无关的服务启动；旧入口继续原30009，不伪造enabled=0或默认奖励。至少一个合法候选时，**所有存在guard的候选四表业务语义必须完全相同**；不同则抛配置冲突异常，列明目录和差异表/行ID，沿用`loadStaticData`既有启动失败政策，不能仅告警后选最高/最低/玩家版本。若同源集合中含default_version，用其候选作为来源标识；否则按目录名String字典序最小者标识。此排序仅在已经证明语义相同时选择审计标签，不决定数值。单一selected目录是合法无歧义来源，不把其目录名写死进代码。
+  - 四表语义比较按行ID排序，比较rate的id/weight数组、quality的id/qualityName/randomNum/storeId1/storeId2、store与storeSon的id/Type/content；content的JSON对象键排序但数组顺序保留，JSON数值按数学值规范化。忽略CtrlCol/Keyword、注释、xlsx样式、transient解析cache；不忽略奖励type/uid/num/numRob/quality、子库条目id/权重或固定条目顺序。采用确定性规范化值直接相等比较，SHA只作日志摘要，不以文件二进制SHA或Map迭代顺序判断业务相等。比较用的临时候选处理完成即释放，不保留每版本业务影子Map。
+  - 在功能私有monitor内一次性提交四Map，且必须在任何玩法请求/后台任务获准执行之前完成；复用原静态Map容器，在首次启动提交阶段填充，服务开放后禁止clear/putAll。失败时四Map内容与来源标记均保持调用前状态。`checkCaravanLegacyTables`仅提取复用现行`checkCaravanConfig(四Map)`中四表存在/品质行/库引用/子条目ID等校验，完整check仍委托它再执行原GameBaseParam检查；不得在在线初始化期间借用尚未切online模式的全局GameBaseParam缓存来替代四表校验。该方法不读Redis/Mongo、不补数值、不修改旧解析器规则。
+
+- **DC-2.15 旧全局读取与热更边界 (BR-3, BR-4, BR-6, BR-8, AC-1, AC-6)**：四个`getXLSCaravanGuard{QualityRate,Quality,Store,StoreSon}Map`仅对null/空白contentVersion直接返回原global Map，避免`getTransVersion`空版本越界后再fallback；这是已证实结果等价的局部短路。非空版本保留原getMap/fallback/cache路径，不注册四VO、不改MultipleDataManager容错/选版/全局cache；单版本读取仍返回相同原Map。generator全部既有签名及ProductionCommandRuntime、ROB、CLAIM、展示调用不改，不能把攻击者/查看者版本当目标货物来源。
+  - 在线global四表按进程启动冻结，`enabled=0/1`、不同player.contentVersion、新match/quality专用依赖及任何正式guard/power热更均不得改变它。合法match/power热更继续原同版本候选校验与发布；非法新匹配仍零发布。在线guard热更仅发布原已批准的match+专用品质依赖，旧四页不会因同文件热更同步生效；加载返回/日志须明确“旧四页为启动快照，变更需重启”，不能宣称已动态更新旧奖励。不为识别未应用旧页变更增加旧解析器热更路径。
+  - `loadCaravanXLSData()`在已有在线global初始化完成后不得重写四表（现有正式在线热更不经过该方法；误调用应明确拒绝），避免公开静态入口破坏冻结。单版本原加载/热更逻辑保留；不得以反射或测试预加载作为正式在线初始化。旧四页有意改值属于后续配置发布，不包含本次交付；若未来需生效，须统一可共存目录的四表语义并重启。由于车辆仅保存库ID/子条目ID且没有PREP配置版本，**现有在途/待领取/旧货物尚需动态解引用时，不承诺跨重启改变这些ID含义或数量安全**；此类改值需另行评审维护窗口/兼容策略，不借本修复实现版本迁移。本次部署四页数值必须与既有策划源一致，并在滚动部署节点间使用同语义配置。
+
+- **DC-2.16 旧业务链零数值差异与交付范围 (BR-3, BR-4.1, BR-6, BR-7, BR-8, AC-1, AC-6)**：只恢复四表来源，保留`rollQuality`刷新次数映射/轮盘算法、随机与固定库展开、`getStoreSonEntry`及`flattenRewards`的type/uid/quality/numRob解引用，保留原品质保底与奖励发放网关。`ProductionCommandRuntime#hasQualityWeights`的旧escort兼容、`escortDurationSeconds(int)`的escort表/默认时长、费用/槽位/旧桶/每日次数等均不顺手改源。本轮新匹配quality仍独立按resolved版本读取，不因global源补齐取消它的版本隔离。公会当前为既有占位/共享模型，未发现另一个生产品质抽取入口，不新增公会发车；未来调用共享generator仍取同global。车身ds/orw/rrw/rws及协议字段不变，无新增配置字段、运维入口、持久化字段或迁移。
+
+- **TW-2.7 真实冷启动与全链同源回归 (BR-3, BR-4, BR-6, BR-8, AC-1, AC-6, AC-18, AC-19)**：必须增加独立fresh JVM的正式`loadStaticData` online路径测试，初始四Map为空且不得先调用旧loader或setXlsDataManagerForTest/反射注入。使用真实临时部署树，经MultipleDataManager真实目录加载，覆盖selected-only/default无guard、全部无guard、default+两版本语义一致、概率/奖励/数组顺序任一不同、缺旧页/空页/坏引用、已有global保源与部分global拒绝；断言源目录/四Map值与identity、成功旧入口可用，失败启动非0且未提交四表。已有global保源测试可独立用single正式loader作Arrange，但不得与fresh online成功证据混为一谈。单版本对照保持原表征。
+  - 源比较测试必须将xlsx样式/JSON对象键顺序差异与业务字段/数组顺序差异分开；前者通过，后者拒绝。正式合法match热更前后、enabled0/1及cache冷/热核对旧四Map identity和值不变；非法match热更保留新旧有效引用。另以只改旧四页的guard热更证明不会应用，日志说明需重启；fresh重启后才执行新候选一致性判定，不能在当前进程手工清空全局Map模拟重启。
+  - 正式PREPARE_CAR→REFRESH_QUALITY→START_ESCORT→ROB→CLAIM，加GET_TARGET_DETAIL/旧originalRewards缺失兼容，按原协议驱动并真实Mongo冷重载，断言生成与扣除/结算的库ID、subId、type/uid/quality/numRob对应同源，费用/保底/次数/时长不变，含不先查询直接写。源身份从加载证据核对，不能以某次随机刚好相同证明概率一致。保留原232用例、旧PVP/刷新/M4、四资格场景与隔离路径B的完整journey；JVM诊断探针不是QA通过证据。controller/QA将本节投影到05元数据并SyncCoverage，同时更新04的INIT/QUERY/VALIDATE/MUTATE/COMPENSATE加载切面与已有入口追踪，不另建协议。
+
+本轮不新增待裁决业务决策；设计机器审查与正式门禁由controller处理。本草稿仅供本轮审查，未编辑正式01/06或生产/测试文件。
 

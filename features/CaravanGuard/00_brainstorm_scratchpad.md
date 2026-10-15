@@ -83,3 +83,7 @@
 - 本轮工作区Git安全基线为9b997b617b034a01c7b87842d02862e22f89964b，ref refs/codex/caravan-refresh-01a13336-baseline；使用临时私有index和commit-tree保存当前已跟踪文件，不改变HEAD和用户真实暂存区。后续Task同法创建明确文件范围检查点和diff，不打包无关暂存。
 - QA确认历史计次漂移：01 AC-4/06 DC-4.2写胜败均计次，但CaravanRobService现有if(atkWin)才递增，旧testRobDefeatDoesNotConsumeCountAndRecordsFailCount也锁战败不扣。本轮按DR3.1保护实际计次行为，不改PVP/奖励，记录PRE_EXISTING_LEGACY；不得虚报旧矛盾条款已验证。
 - 08_refresh_implementation_plan由架构师编写，controller将自审；QA已只读梳理，待计划就绪写05/SyncCoverage。
+
+## 仅业务维护索引（用户已确认）
+用户明确玩法未上线，接受漏写索引使单车/受影响在途车不可见，选择业务同步维护＋刷新有效性校验＋异常日志，取消自动重建/巡检、READY/epoch门槛、对应Spring及运维入口。30/600/12、配额、距离权重、掠夺授权不变。用户原话：按推荐的最终方案来修改。此为本轮变更授权；不据此扩展成通用兼容清理或自动恢复系统。
+
