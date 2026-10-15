@@ -141,7 +141,7 @@
 
 - Given: 内存 DAO 与注入的 `CaravanGuardHelper` 绑定 `CaravanGuardAction`；槽 1 可刷新并发车。
 - When: 依次调用 `CARAVAN_GET_INFO`、`CARAVAN_REFRESH_QUALITY`、`CARAVAN_START_ESCORT`、`CARAVAN_GET_OPPONENTS`，拨到期后再 `CARAVAN_CLAIM_REWARD`，并观察战报与回放。
-- Then: 领奖 `result=1` 且回包仅 `slot_id` 与非空奖励字段、不含顶层 slot；正式对手 wire 读取 `guild_train` 为 null，键可因 null 序列化省略；`reloadFresh("caravan_player")` 槽 EMPTY，`reloadFresh("caravan_car")` 车 SETTLED。旧方法已经覆盖主链，但本轮新增匹配配额/候选/发布不由它单独证明。
+- Then: `CARAVAN_GET_INFO` 含 `legion_name` 与 `free_refresh=1`；第一次 `CARAVAN_REFRESH_QUALITY` 不扣道具且回包 `free_refresh=0`；`CARAVAN_START_ESCORT` 不含 `legion_name`。领奖 `result=1` 且回包仅 `slot_id` 与非空奖励字段、不含顶层 slot。正式对手 wire 含 `avatar`（`avatar`/`frame`）、`fighter_id`、`skin_id`、`engine_id`、`legion_name`；品质低于 `CARAVAN_GUARD_SHOW_LEGION_QUALITY` 时 `legion_name` 为空串。`guild_train` 读取为 null，键可因 null 序列化省略。`reloadFresh("caravan_player")` 槽 EMPTY，`reloadFresh("caravan_car")` 车 SETTLED。旧方法已经覆盖主链，但本轮新增匹配配额/候选/发布不由它单独证明。
 - Cleanup: 清理 Action/DAO ThreadLocal 与 PLAYER_LOCK。
 - 载体: `src/test/game/caravanguard/TestCaravanGuardProtocols.java#testPersonalCaravanProtocolJourney`
 

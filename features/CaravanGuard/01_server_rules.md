@@ -44,8 +44,9 @@
 
 1. 玩家等级达到配置值（默认 ≥ 60）且内容版本满足配置后，开启个人押镖。
 2. **每日发车次数上限配置为 4 次**（个人商队每天运送 4 次，配置表 `game_base_param.xlsx` ID 504 `caravan_guard_person_max_num = 4`），每日掠夺次数上限配置为 4 次（ID 511 `caravan_guard_rob_max_time = 4`），均以 `GameBaseParam` 配置为准。
-3. 次数按服务器自然日计数。**发车次数每天 0 点刷新**。跨天后，下一次查询或写操作须把今日发车/掠夺次数重置为 0（懒重置）；**在途镖车、待领奖镖车、品质、保底计数不因跨天清空**。
+3. 次数按服务器自然日计数。**发车次数每天 0 点刷新**。跨天后，下一次查询或写操作须把今日发车次数、今日掠夺次数、今日免费刷新已用标记重置为 0（懒重置）；**在途镖车、待领奖镖车、品质、保底计数不因跨天清空**。
 4. 写操作（发车、刷新品质、掠夺、领奖）不得假设客户端已经先调过查询；入口必须自行按当前自然日做防卫性重置。
+5. **主界面公会名**：`CARAVAN_GET_INFO` 成功回包增加 `legion_name`（当前玩家自己的公会名，未加入为空串 `""`）和 `free_refresh`（1=今日第一次个人刷新仍免费，0=已用过）。发车协议 `CARAVAN_START_ESCORT` 不返回 `legion_name`。
 
 ### BR-2 个人槽位与解耦
 
@@ -69,10 +70,10 @@
 ### BR-3 商车品质与道具刷新
 
 1. **商车品质体系**：配置表 `caravan_guard_quality` 共有 1~6 六个品质档位，品质 1 在概率表 `caravan_guard_quality_rate` 中权重恒为 0（未启用），实际生效与使用的品质为 2~6 五个品质档位：2=G、3=N、4=R、5=SR、6=SSR。
-2. **消耗道具刷新品质**：仅当槽位为 `OCCUPIED` 且绑定的镖车处于 `STATUS_PREP` 准备期时可刷新品质。每次刷新消耗指定道具 n 个（由配置表 `GameBaseParam.CARAVAN_GUARD_PERSON_REFRESH_COST` 505 配置），按品质权重表 `caravan_guard_quality_rate` 读取对应刷新次数（1~6）的权重数组执行轮盘赌自由抽取，品质自由波动（可升可降）。
+2. **消耗道具刷新品质**：仅当槽位为 `OCCUPIED` 且绑定的镖车处于 `STATUS_PREP` 准备期时可刷新品质。每个自然日第一次个人刷新不扣道具；用过后每次刷新消耗指定道具 n 个（由配置表 `GameBaseParam.CARAVAN_GUARD_PERSON_REFRESH_COST` 505 配置）。按品质权重表 `caravan_guard_quality_rate` 读取对应刷新次数（1~6）的权重数组执行轮盘赌自由抽取，品质自由波动（可升可降）。免费已用标记记在玩家档案 `todayFreeRefreshUsed`（JSON `tfr`，0=未用，1=已用），并随 BR-1 跨天重置。
 3. **保底与持续刷新机制**：第 6 次及以上刷新读取 id=6 配置（权重 `[0,0,0,0,100,0]`），保底必定抽中品质 5 (SR)；抽中高品质后不设封顶拦截，玩家仍可继续消耗道具刷新以重新洗牌奖励格子。累计刷新次数记录在 `CaravanCarModel` 上。
 4. **即时联动更新奖励格子**：每次刷新成功后（无论品质是否改变），均重新调用生成算法为该车生成一套全新的随机与固定奖励格子覆盖该车 `rewardSlots`。
-5. **存储与一致性**：品质刷新成功后，调用 `CaravanCarDao.compareAndSet` 进行 Mongo CAS 更新并驱逐 Redis 缓存，保证扣除道具与车辆数据强一致。发车成功后刷新计数不清除，随该车固化；下次准备新车时新车保底计数初始为 0。回包返回 `result=1`, `slot_id`, `new_quality`, `guarantee_count`, `original_rewards`, `consume_items`。
+5. **存储与一致性**：品质刷新成功后，调用 `CaravanCarDao.compareAndSet` 进行 Mongo CAS 更新并驱逐 Redis 缓存。免费刷新先落玩家档案的已用标记，付费刷新才扣道具；车辆 CAS 失败时撤回已用标记或退还道具。发车成功后刷新计数不清除，随该车固化；下次准备新车时新车保底计数初始为 0。回包返回 `result=1`, `slot_id`, `new_quality`, `guarantee_count`, `original_rewards`, `consume_items`, `free_refresh`（本次成功后若今日免费已用则为 0）。免费刷新的 `consume_items` 为空。
 6. **刷新失败**：道具不足、槽位非 OCCUPIED、绑定的车非 PREP 状态、功能未开时不改变品质与刷新计数。
 
 ### BR-4 发车与时长分级
@@ -122,6 +123,7 @@
 10. **攻击资格**：只有本次实际展示的车 ID 写入当前匹配列表并可发起掠夺；30 辆候选不等于攻击白名单。再次刷新替换整表，空展示也须清空旧列表。掠夺入口继续在锁内复核实际有效性。
 11. 个人展示之外继续预留 **1 个公会车位**，本期恒为空；二期从公会索引另取，不混入个人品质配额。现有协议字段形态、次数重置、战斗与奖励规则保持既有约定。
 12. **配置与上线**：品质配额、缓存规模/时长、距离权重、扩展阶段及读取预算由服务端配置并校验一致性。玩法尚未上线，不迁移或补齐历史索引；新模式仅由有效配置及启用开关控制，不依赖 READY 状态或发布批次。战力边界调整形成新的索引版本，候选缓存随版本失效；不把旧层号套入新边界，也不自动搬迁既有车辆，接受未写入新版本索引的在途车辆无法被新版本搜索到。
+13. **对手列表展示字段**：`CARAVAN_GET_OPPONENTS` 的每个对手除 `car_id`、`player_id`、`owner_name`、`quality`、`end_time` 外，增加 `avatar`（对象，含 `avatar` 头像 ID 与 `frame` 头像框 ID，缺失为 -1）、`fighter_id`、`skin_id`、`engine_id`、`legion_name`。`player_id` 始终是车主。品质大于等于 `GameBaseParam.CARAVAN_GUARD_SHOW_LEGION_QUALITY`（ID 523，默认 5）时，`legion_name` 为车主当前公会名（未加入为空串）；低于该品质时 `legion_name` 固定为空串。达到该品质且发车快照中的防守玩家不是车主时，`owner_name` 与战机/皮肤/引擎/头像改展示该护卫，公会名仍取车主。战机和引擎优先用发车快照，皮肤按查看方资源版本过滤。
 
 ### BR-5.1 获取目标镖车详细数据 (CARAVAN_GET_TARGET_DETAIL)
 

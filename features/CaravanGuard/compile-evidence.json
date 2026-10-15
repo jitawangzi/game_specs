@@ -1,7 +1,7 @@
 {
-  "workingTreeDigest": "fbe858292b1e3c7b82088a69fa94f7cde95a274cf39733586f97e164d5cc46c9",
-  "details": "compileJava compileTestJava exit 0 on the current working tree after opponent protocol and GM bench changes.",
+  "workingTreeDigest": "e4581288e6dcaf12c580c04c618978590829cb14f994ab579e199b612d2d917f",
+  "details": "compileJava compileTestJava exit 0 after persisting the daily free-refresh flag on the caravan player model.",
   "exitCode": 0,
   "command": ".\\gradlew.bat compileJava compileTestJava --offline -q",
-  "executedAt": "2026-10-15T01:52:30Z"
+  "executedAt": "2026-10-15T02:35:30Z"
 }

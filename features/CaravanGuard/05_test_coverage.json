@@ -2,11 +2,11 @@
   "schemaVersion": "1.0",
   "feature": "CaravanGuard",
   "requirementArtifact": "01_server_rules.md",
-  "requirementSha256": "f3158242c1d01e12b96eca5535af9ec6f08d3f4ce68a4e4f8f52f3f25f0dd876",
+  "requirementSha256": "e107be451394af81ad72c7e598a78bf640a698810cfbb352c42d7df5fb7ac29f",
   "designArtifact": "06_design_contract.md",
-  "designSha256": "11a65b151b8cacb75b08658764efbb28e2d7c6c7344facb847cb8afdf774fa8d",
+  "designSha256": "4d8ee584854d7523da786aca7b0e3e075a8d89dbbc2f5412ff6d87d3c19b0b01",
   "testPlanArtifact": "05_test_plan.md",
-  "testPlanSha256": "dd70d3249d0ccdedfe9921ca1b00034c89390b0b2a82fec215d66866ab44c420",
+  "testPlanSha256": "ef4eba998978eb017f86e1931604bbced97f6dde84d44aac777e10b755966719",
   "cases": [
     {
       "priority": "P0",

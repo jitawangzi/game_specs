@@ -73,6 +73,7 @@
     - `playerId` (String, 主键；`@Id` → Mongo `_id`，Redis JSON 键 `pid`)
     - `todayEscortCount` (int, 今日已发车次数，上限 4 次)
     - `todayRobCount` (int, 今日已掠夺次数；在玩家锁内校验上限并自增，作为唯一业务计数)
+    - `todayFreeRefreshUsed` (int, 今日个人免费刷新是否已用，0=未用，1=已用；JSON 键 `tfr`；跨天与发车/掠夺次数一起清零)
     - `lastDailyResetDate` (int, 上次跨天自然日 `DateUtil.getIntDay()`)
     - `unlockedSlots` (int, 已解锁槽位数量，**初始为 2**，槽 1 与槽 2 初始均为 EMPTY)
     - `slots` (Map<Integer, SlotEntry>, 槽位明细)：
@@ -89,6 +90,7 @@
     | `playerId` | `pid` | String；`@Id` → Mongo `_id` |
     | `todayEscortCount` | `tec` | int |
     | `todayRobCount` | `trc` | int |
+    | `todayFreeRefreshUsed` | `tfr` | int（0=今日免费刷新未用，1=已用） |
     | `lastDailyResetDate` | `ldr` | int |
     | `unlockedSlots` | `us` | int（初始=2） |
     | `slots` | `sls` | Map&lt;Integer, CaravanSlot&gt;（键仍为槽位号整型字符串） |
@@ -723,17 +725,17 @@
 
 - **DC-7.1 刷新品质入参与前置校验**：
   - 入参仅为 `slot_id`，不使用客户端请求 ID 或序号。
-  - 校验：功能开启；槽位存在且 `status == STATUS_OCCUPIED`；槽位绑定的车辆存在且 `car.status == STATUS_PREP`；消耗材料充足（调用 `ItemHelper.isEnough`）。抽中高品质 5 (SR) 或 6 (SSR) 时不设封顶拦截，玩家仍可继续消耗材料刷新洗格子。
+  - 校验：功能开启；槽位存在且 `status == STATUS_OCCUPIED`；槽位绑定的车辆存在且 `car.status == STATUS_PREP`。每个自然日第一次个人刷新不校验、不扣除 `CARAVAN_GUARD_PERSON_REFRESH_COST`；用过后才校验材料充足（调用 `ItemHelper.isEnough`）。抽中高品质 5 (SR) 或 6 (SSR) 时不设封顶拦截，玩家仍可继续刷新洗格子。
 - **DC-7.2 扣耗与权重刷新**：
-  - 消耗统一读取 `GameBaseParam.CARAVAN_GUARD_PERSON_REFRESH_COST`，概率与保底读取 `caravan_guard_quality_rate`（刷新次数 >= 6 时保底品质 5 SR）；品质与格子参数读取 `XLSCaravanGuardQuality`。
+  - 消耗统一读取 `GameBaseParam.CARAVAN_GUARD_PERSON_REFRESH_COST`，但 `todayFreeRefreshUsed == 0` 时本次不扣该消耗，成功后把标记写成 1 并 `CaravanPlayerDao.save`。概率与保底读取 `caravan_guard_quality_rate`（刷新次数 >= 6 时保底品质 5 SR）；品质与格子参数读取 `XLSCaravanGuardQuality`。
   - 在玩家锁内执行刷新流转：
-    - 调用 `ItemHelper.cost` 扣除材料并同步保存 Player；
-    - 扣费成功后，累计刷新次数递增（`car.guaranteeCount++`）；
+    - 免费刷新只保存玩家商队档案；付费刷新调用 `ItemHelper.cost` 扣除材料并同步保存 Player；
+    - 保存成功后，累计刷新次数递增（`car.guaranteeCount++`）；
     - 调用 `CaravanQualityRewardGenerator.rollQuality(car.guaranteeCount)` 抽取新品质（自由波动，第 6 次及以上保底品质 5 SR）；
     - 无论抽取品质是否改变，更新 `car.quality = newQuality`，并强制重新调用 `CaravanQualityRewardGenerator.generateRewardSlots(newQuality)` 重新生成一套全新的 8~12 个 `rewardSlots`；
-    - 车辆落盘：调用 `CaravanCarDao.compareAndSet` 进行 Mongo CAS 更新并驱逐 Redis 缓存，保证扣道具与车辆数据强一致。更新失败回滚道具并返回 5001。
+    - 车辆落盘：调用 `CaravanCarDao.compareAndSet` 进行 Mongo CAS 更新并驱逐 Redis 缓存。更新失败时免费刷新撤回 `todayFreeRefreshUsed`，付费刷新退还道具，并返回 5001。
 - **DC-7.3 协议回包同步**：
-  - 下发 `result=1`、`slot_id`、`new_quality = car.quality`、`guarantee_count = car.guaranteeCount`、`original_rewards = car.originalRewards`，以及扣除明细 `consume_items`（不冗余下发 `car_id`、`reward_slots`、`operation_id`）。
+  - 下发 `result=1`、`slot_id`、`new_quality = car.quality`、`guarantee_count = car.guaranteeCount`、`original_rewards = car.originalRewards`、`free_refresh`（已用为 0，未用为 1），以及扣除明细 `consume_items`（免费刷新为空；不冗余下发 `car_id`、`reward_slots`、`operation_id`）。
 
 ---
 
@@ -791,6 +793,8 @@
 | `CARAVAN_GET_INFO` | `slots` | Array<Object> | §3.3 集合命名 | 【最终精简协议】：槽位无车时不下发；仅下发当前停靠有车的槽位列表，每项仅含展开对象：`slot_id` (int), `car_info` (Object: 展开含 `car_id` [String], `team_id` [int 出战编队 1~3], `status` [0=准备期, 1=运输中, 2=结束待领奖], `quality` [品质等级，实际使用 2~6: 2=G, 3=N, 4=R, 5=SR, 6=SSR], `start_time`, `end_time`, `robbed_count`, `original_rewards` [Array<Object> 初始总货物], `remain_rewards` [Array<Object> 剩余货物])；无外层 `status`/`car_id`，`car_info` 内不包含 `guarantee_count` |
 | `CARAVAN_GET_INFO` | `today_escort_count` | Integer | §3.4 标量字段 | 今日已发车次数（上限为 4） |
 | `CARAVAN_GET_INFO` | `today_rob_count` | Integer | §3.4 标量字段 | 今日已掠夺次数 |
+| `CARAVAN_GET_INFO` | `free_refresh` | Integer | §3.4 标量字段 | 今日第一次个人刷新是否仍免费：1=未用，0=已用 |
+| `CARAVAN_GET_INFO` | `legion_name` | String | §3.4 标量字段 | 当前玩家自己的公会名；未加入为空串 `""`。发车协议不下发 |
 | `CARAVAN_GET_INFO` | `unlocked_slots` | Integer | §3.4 标量字段 | 【功能保留暂不下发】：当前默认 2 槽免解锁，服务端代码注释保留该字段，暂不向客户端下发 |
 | `CARAVAN_UNLOCK_SLOT` | `unlocked_slots` | Integer | §3.4 标量字段 | 解锁后槽位总数（保留扩展备用） |
 | `CARAVAN_UNLOCK_SLOT` | `slot` | Object | §3.4 对象命名 | 解锁后的槽位对象（`slot_id`, `status=1`, `car_id=null`, `car_info=null`） |
@@ -805,7 +809,8 @@
 | `CARAVAN_REFRESH_QUALITY` | `new_quality` | Integer | §3.4 标量字段 | 刷新后的当前品质（实际使用 2~6 档：2=G, 3=N, 4=R, 5=SR, 6=SSR） |
 | `CARAVAN_REFRESH_QUALITY` | `guarantee_count` | Integer | §3.4 标量字段 | 累计刷新次数（第 6 次及以上保底 5 档 SR） |
 | `CARAVAN_REFRESH_QUALITY` | `original_rewards` | Array<Object> | §3.3 集合命名 | 刷新后的初始总货物列表（每项含 `type`, `uid`, `num`） |
-| `CARAVAN_REFRESH_QUALITY` | `consume_items` | Object | §3.5 既有关键字 | 刷品质扣除消耗道具（标准 `getAirItem` 结构） |
+| `CARAVAN_REFRESH_QUALITY` | `consume_items` | Object | §3.5 既有关键字 | 刷品质扣除消耗道具（标准 `getAirItem` 结构）；当日免费刷新为空 |
+| `CARAVAN_REFRESH_QUALITY` | `free_refresh` | Integer | §3.4 标量字段 | 本次成功后的免费状态：已用为 0 |
 | `CARAVAN_REFRESH_QUALITY` | 协议说明 | - | 协议精简 | 【最终精简协议】：成功回包仅含 `result=1` 与上述字段，不冗余下发 `car_id`、`reward_slots`、`operation_id` |
 | `CARAVAN_START_ESCORT` | `today_escort_count` | Integer | §3.4 标量字段 | 今日已发车次数 |
 | `CARAVAN_START_ESCORT` | `slot_id` | Integer | §3.4 标量字段 | 目标槽位 ID (1~2) |
@@ -813,9 +818,9 @@
 | `CARAVAN_START_ESCORT` | `status` | Integer | §3.4 标量字段 | 镖车最新状态（1=运输中） |
 | `CARAVAN_START_ESCORT` | `start_time` | Integer | §3.4 标量字段 | 发车开始时间戳（秒） |
 | `CARAVAN_START_ESCORT` | `end_time` | Integer | §3.4 标量字段 | 预计到达时间戳（秒） |
-| `CARAVAN_START_ESCORT` | 协议说明 | - | 协议精简 | 【最终精简协议】：成功回包仅含 `result=1` 与上述关键字段，不冗余下发 `code: 0`、`car_id` 或 `slot` 对象 |
+| `CARAVAN_START_ESCORT` | 协议说明 | - | 协议精简 | 【最终精简协议】：成功回包仅含 `result=1` 与上述关键字段，不冗余下发 `code: 0`、`car_id`、`slot` 或 `legion_name` |
 | `CARAVAN_GET_OPPONENTS` | `today_rob_count` | Integer | §3.4 标量字段 | 今日已掠夺次数 |
-| `CARAVAN_GET_OPPONENTS` | `opponents` | Array<Object> | §3.3 集合命名 | 个人镖车简略列表，每项展开为对象：`car_id` (String), `player_id` (String), `owner_name` (String), `quality` (Integer, 实际使用 2~6 档), `end_time` (Integer, 预计到达时间戳秒) |
+| `CARAVAN_GET_OPPONENTS` | `opponents` | Array<Object> | §3.3 集合命名 | 个人镖车简略列表。每项含 `car_id`、`player_id`（车主）、`owner_name`、`quality`、`end_time`、`legion_name`、`avatar`（对象 `{avatar, frame}`，缺失为 -1）、`fighter_id`、`skin_id`、`engine_id`。品质 ≥ `CARAVAN_GUARD_SHOW_LEGION_QUALITY`（523，默认 5）时 `legion_name` 为车主当前公会名，否则为空串。达到该品质且快照防守玩家不是车主时，名字与形象改展示护卫，公会名仍是车主 |
 | `CARAVAN_GET_OPPONENTS` | `guild_train` | Object / null | §3.4 对象命名 | 公会列车占位对象（本期恒为 null） |
 | `CARAVAN_GET_TARGET_DETAIL` | `car_id` | String | §3.4 标量字段 | 目标镖车ID |
 | `CARAVAN_GET_TARGET_DETAIL` | `player_id` | String | §3.4 标量字段 | 车主 playerID |

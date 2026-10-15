@@ -3,9 +3,9 @@
 ## 设计方案审查结论
 
 审查对象：d:\svn\server_new\.ai-workspace\specs\features\CaravanGuard\06_design_contract.md
-（需求对照：d:\svn\server_new\.ai-workspace\specs\features\CaravanGuard\01_server_rules.md，status=APPROVED，sha256=f3158242c1d01e12b96eca5535af9ec6f08d3f4ce68a4e4f8f52f3f25f0dd876）
+（需求对照：d:\svn\server_new\.ai-workspace\specs\features\CaravanGuard\01_server_rules.md。2026-10-15 协议差量经人工确认后已回写 01/06，本审查正文仍只覆盖历史最高战力差量，不覆盖免费刷新、对手展示字段与 GET_INFO 公会名。）
 
-审查对象 sha256：11a65b151b8cacb75b08658764efbb28e2d7c6c7344facb847cb8afdf774fa8d
+审查对象 sha256：4d8ee584854d7523da786aca7b0e3e075a8d89dbbc2f5412ff6d87d3c19b0b01
 
 审查状态：PASS_WITH_WARNINGS
 
