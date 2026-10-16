@@ -407,6 +407,8 @@
 
 测试 fixture 只写临时目录中的真实 xlsx，复制正式 workbook 的控制行/原页作为输入；不得改正式40层/旧5层或现行来源规避缺陷。每个非法子场景从全新合法基线只变一个维度；断言文件/sheet/行/列/原值的异常证据，不仅断言抛了异常。可能 System.exit 的**启动外层**失败政策用子 JVM 和 exit/log 捕获，严格解析器及热更必须在服务进程中拒绝且进程存活。并发用 latch 明确 happens-before、保存引用 identity 与内容快照，不靠 sleep 猜顺序；记录 capture/加载耗时，禁止加入未经契约批准的固定性能阈值。纯加载 Case 没有玩家协议、业务落库、奖励或邮件，以下 N_A 均说明原因；旧来源 Case 则必须协议/资源/冷读三层具备。
 
+**配表输入定位**：`TestCaravanConfigLoading` 通过 `ConfiguredExcelTestSource` 从当前工程 `AirExcelConfig.json` 的平台字段选定最大数字版本，同次读取固定该版本。最新表缺失直接失败，不回退默认目录、旧数字版本或仓库 `resource/data`。控制行对照的旧五层表、旧选源用例的 escort 时长表使用显式 `legacyTable` 入口读取配置根下 `default_version` 的历史夹具，日志标记 `LEGACY_FIXTURE`；需要修改时仅写入隔离副本。临时目录中名为 `default_version` 的场景仍保留，用来验证生产兼容行为，不代表真实最新配置来源。`TestConfiguredExcelTestSource` 使用临时工程验证数字选版及版本固定、最新缺表不回退、历史来源显式选择、缺失/损坏配置、平台字段隔离以及缺根目录/数字版本；这些定位单测不启动 Spring 或 Tomcat。
+
 ## TC-CARAVAN-CONFIG-RAW 真实 xlsx 原始业务值严格解析
 
 <!-- meta: {"id": "TC-CARAVAN-CONFIG-RAW", "title": "真实xlsx原始业务值严格解析", "covers": ["BR-5", "AC-18", "AC-19", "DC-2.8", "DC-2.11", "DR-3.4", "TW-2.6"], "priority": "P0", "status": "IMPLEMENTED", "carrier": "src/test/game/caravanguard/TestCaravanConfigLoading.java#testStrictOriginalCells", "testTypes": ["FUNCTIONAL", "NEGATIVE", "BOUNDARY"], "entryPointIds": ["ExcelX2Bean#loadRecords", "ExcelX2Bean#loadStrictRecords"], "variantKeys": ["XLS_STRICT_CARAVAN_MATCH", "XLS_STRICT_CARAVAN_POWER"], "facetIds": ["VALIDATE", "SERIALIZE"], "invariantIds": ["INV-XLS-EXACT-SOURCE"]} -->
