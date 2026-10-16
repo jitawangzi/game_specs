@@ -5,14 +5,14 @@
   "requirement": {
     "artifact": "01_server_rules.md",
     "status": "APPROVED",
-    "sha256": "e107be451394af81ad72c7e598a78bf640a698810cfbb352c42d7df5fb7ac29f",
+    "sha256": "5fe13ea3c8cefbeddd11db572cbdeac8dda1baa3b9e9accc7b455ee1fee7450f",
     "approvedAt": "2026-10-15T14:53:52.8923612+08:00",
     "approvedBy": "hot"
   },
   "design": {
     "artifact": "06_design_contract.md",
     "status": "APPROVED",
-    "sha256": "4d8ee584854d7523da786aca7b0e3e075a8d89dbbc2f5412ff6d87d3c19b0b01",
+    "sha256": "da6a361c0ca4df370b78630d159c6276700176be8b15978355b18207af1bf0d1",
     "approvedAt": "2026-10-15T06:54:09.0753326+00:00",
     "approvedBy": "hot"
   },

@@ -336,9 +336,9 @@
   - 同请求车/owner信息复用，组包不再次批量加载车。原GET_INFO/领奖的SETTLED槽位自愈、运抵车锁与rev CAS、玩家DAO保存保持。
 
 - **DC-2.4 分阶段品质优先抽样 (BR-5, EX-10, EX-11, AC-16, AC-17)**：
-  - 分阶段访问合法层交集：距离<=2、仅新增3~4、仅新增5~6、其余全部。边界不clamp成重复层。每阶段只计数/抽样仍缺的品质；补总量时低品质均算缺口。先补SR/SSR各2与G/N/R各1，再补低品质展示总量，最后仅在已访问层尝试软储备[3,3,3,6,6]和低品质剩余容量。禁止为了软储备进入更远阶段。跨阶段预算保留规则：阶段s取0/1/2/3，未访问阶段数r=3-s，H=max(0,2-validSR)+max(0,2-validSSR)，保留R=r×H个ID给后续阶段；当前任何窗口（包括当前高品质）预留后必须满足remainingBudget>=R。每阶段先给仍缺SR/SSR按各自缺口分配名额，再低品质最低数，再低品质总量；各轮分配名额M=min(当前品质实际缺口, remainingBudget-R)，按下一项距离规则分到非空层。该品质当前轮无可读键则不消耗名额，下一品质继续；同品质过滤后可再轮一次但仍受每键sample_rounds限制。每轮按最新有效数量更新H/R，未花额度随统一预算进入下一阶段；即使近层低品质全部被过滤，仍至少为每个后续阶段的每个缺失高品质展示位保留1次ID读取机会。末阶段R=0；只在展示要求已满足后才用剩余额度尝试已访问层的软储备。
+  - 分阶段访问合法层交集：按 expand_radius 配置的动态阶梯分阶段访问（如默认 [2,4,6,-1] 对应距离 <=2、仅新增 3~4、仅新增 5~6、其余全部；或 [2,4,5,-1] 等）。边界不clamp成重复层。每阶段只计数/抽样仍缺的品质；补总量时低品质均算缺口。先补SR/SSR各2与G/N/R各1，再补低品质展示总量，最后仅在已访问层尝试软储备[3,3,3,6,6]和低品质剩余容量。禁止为了软储备进入更远阶段。跨阶段预算保留规则：阶段s取 0..totalStages-1，未访问阶段数r=totalStages-1-s，H=max(0,2-validSR)+max(0,2-validSSR)，保留R=r×H个ID给后续阶段；当前任何窗口（包括当前高品质）预留后必须满足remainingBudget>=R。每阶段先给仍缺SR/SSR按各自缺口分配名额，再低品质最低数，再低品质总量；各轮分配名额M=min(当前品质实际缺口, remainingBudget-R)，按下一项距离规则分到非空层。该品质当前轮无可读键则不消耗名额，下一品质继续；同品质过滤后可再轮一次但仍受每键sample_rounds限制。每轮按最新有效数量更新H/R，未花额度随统一预算进入下一阶段；即使近层低品质全部被过滤，仍至少为每个后续阶段的每个缺失高品质展示位保留1次ID读取机会。末阶段R=0；只在展示要求已满足后才用剩余额度尝试已访问层的软储备。
   - 展示满12且品质最低数满足即停外扩；否则按阶段找缺品质，最后阶段/预算耗尽后降级。即使已找到12个低品质，仍可为缺失SR/SSR扩展；新补到的缺失品质可替换已满30池的低品质余量。
-  - 初始层权重(-2,-1,0,+1,+2)=(10,20,40,20,10)。同品质按非空层的归一化权重分配整数读取名额：期望值取floor，剩余名额按小数余数加权无放回抽签，同余数随机。车总量只决定层是否可抽，不决定跨层名额。外扩层单层权重为10/(abs(distance)-1)，近层不被远层海量车挤占；只作用建池/补查，展示不重复加权。
+  - 距离权重支持策划灵活配置：以中心位为自身层（distance=0），配置半宽 radius = length/2。默认 5 档时 (-2,-1,0,+1,+2)=(10,20,40,20,10)；亦支持 7 档（如 [5,10,20,35,20,8,2]）或任意 3~15 奇数档位，不强制对称或单峰凸起，允许向强或弱倾斜。同品质按非空层的归一化权重分配整数读取名额：期望值取floor，剩余名额按小数余数加权无放回抽签，同余数随机。车总量只决定层是否可抽，不决定跨层名额。超出配置半径的外扩层单层权重按 10/(abs(distance)-radius+1) 平滑衰减，近层不被远层海量车挤占；只作用建池/补查，展示不重复加权。
   - 各层品质键用ZCOUNT(-inf,now)和ZCOUNT((now,+inf)获取过期前缀与有效数，在有效段随机rank起点读有限窗口，跨尾最多另读一次。并发改变计数允许少取/脏项，过滤后不足可在本阶段再分配一次；每键每次调用最多sample_rounds窗口（硬上限2），单窗口最多sample_window个ID（硬上限12）。
   - 整次建池或补查跨全部阶段共享read_budget（默认120）个从ZSet实际返回的ID，重复同样计入。发pipeline前以每窗口最大返回数预留预算，预留和不超剩余额度，未用额度回收后才发下一批。无车键不发采样；一窗口至少预留1ID，故最多read_budget个窗口、2×read_budget条ZRANGE（默认120/240）。去重后批量CaravanCarDao.getCarModelsByIds，同请求已加载ID不再读DAO。
   - 复核已有候选最多30个ID，明确不占新增ZSet抽样read_budget预算；单请求总唯一车加载<=30+read_budget（默认150）。40层×5品质最多200计数键/400计数命令；层数硬上限64，对应320键/640命令。pipeline每批<=50命令；只计本次读取版本，不能叠加另一个待发布索引。请求全局删除<=(30+read_budget)车×2版本（默认150×2），请求Mongo重建查询恒为0。
@@ -381,15 +381,15 @@
     | display_min#[] | int[]/[1,1,1,2,2] | 展示最低数 |
     | display_max#[] | int[]/[12,12,12,2,2] | 品质上限 |
     | reserve_count#[] | int[]/[3,3,3,6,6] | 软储备 |
-    | distance_weight#[] | int[]/[10,20,40,20,10] | -2..+2层 |
-    | expand_radius#[] | int[]/[2,4,6,-1] | -1为剩余全部层 |
+    | distance_weight#[] | int[]/[10,20,40,20,10] | 相对自身层距离权重（奇数长度3..15，中心为自身层，不强制对称或单峰） |
+    | expand_radius#[] | int[]/[2,4,6,-1] | 动态扩圈阶梯（长度2..8，前项严格单调递增正整数，末项固定-1全服兜底） |
     | read_budget | int/120 | 整次索引ID读取 |
     | refill_interval | int/30 | 补查间隔秒 |
     | sample_window | int/12 | 单窗口ID |
     | sample_rounds | int/2 | 每键最多窗口 |
 
   - checkInitData：拒绝缺值/非整数/溢出；enabled只0/1；不再有release_epoch字段或轮次校验；quality_ids恰好[2..6]无重复；各配额数组长度5、非负；min<=max<=display_count，reserve>=min，sum(min)<=display_count<=candidate_count，sum(reserve)<=candidate_count；低品质min>=1且max=display_count，高品质min=max=2；candidate_count<=60、display_count<=30、candidate_ttl在[60,3600]、0<refill_interval<=ttl、read_budget在[candidate_count,600]、sample_window在[1,min(12,read_budget)]、sample_rounds在[1,2]。
-  - 距离权重5个正数且<=10000、左右对称、中心>=近邻>=远邻；长整型累计防溢出。expand_radius必须[2,4,6,-1]，不接受其他阶段编排。默认值是本次正式配表值，不是程序缺配置回退值。
+  - 距离权重为奇数长度（3~15）且每项0<=w<=10000且sum(w)>0；不强加对称或单峰限制，支持策划自由偏置与正态/非对称分布。expand_radius为长度2~8的正整数严格单调递增序列，末位固定为-1表示全服保底（支持如[2,4,6,-1]、[2,4,5,-1]、[1,3,5,-1]等），服务层动态生成各阶段搜索范围与跨阶段预算保留。默认值是本次正式配表值，不是程序缺配置回退值。
   - checkDependentData：同resolved版本品质2..6存在（不要求SSR产出>0）；power层数1..64、id从1连续、首min=0、min非负、相邻max=下一min、非终段max>min、仅末段max=0，不能有洞/重叠。新增模式enabled=1时516必须=display_count=12，candidate_count=30、ttl=600与批准需求一致；enabled=0允许旧516=15。本轮仅删除发布批次列，不擅自启用新模式，正式源与fixture既有enabled、516数值保持；后续正式启用enabled=1时须按已有发布约束同步516=12。新算法读display_count，516绝不当30候选数。
   - iv仅含边界及有效品质ID；rv为iv+全部匹配业务参数（排除enabled）按原固定字段序列化的SHA-256，删除epoch不会改变相同业务配置的iv/rv。cv仍存候选使接收方版本变化失效；XLS引用由XLSDataManager管理，不另复制长驻Map。合法enabled=1即可使用新匹配；启用点不访问Redis进度，不维护“待READY”状态。非法热更不覆盖有效配置，check返回false仍实际阻断；配置启用、缺配置与非法配置分流保持原边界。
 
@@ -561,6 +561,7 @@
     - `CARAVAN_GUARD_REFRESH_PERSON_NUM(516, 12)`: 新模式个人展示数，与DC-2.8一致；滚更未启用期间保留旧值15
     - `CARAVAN_GUARD_REFRESH_LEGION_NUM(517, 1)`: 刷新出军团商车数量
     - `CARAVAN_GUARD_REFRESH_COOLDOWN_TIME(518, 3)`: 刷新冷却时长（秒）
+    - `CARAVAN_GUARD_SHOW_LEGION_QUALITY(550, 5)`: 对手列表展示车主公会名的最低品质，默认 5（SR）；品质大于等于该值才下发 legion_name，达到该品质且快照防守玩家不是车主时展示护卫
 
     非匹配业务常量保留在 `CaravanGuardHelper`；原MATCH_*仅供切换前旧模式，新模式由DC-2.8配置驱动：
     - `ROB_LOSS_RATIO_BASE = 1500`: 基础被抢比例（15%）
@@ -820,7 +821,7 @@
 | `CARAVAN_START_ESCORT` | `end_time` | Integer | §3.4 标量字段 | 预计到达时间戳（秒） |
 | `CARAVAN_START_ESCORT` | 协议说明 | - | 协议精简 | 【最终精简协议】：成功回包仅含 `result=1` 与上述关键字段，不冗余下发 `code: 0`、`car_id`、`slot` 或 `legion_name` |
 | `CARAVAN_GET_OPPONENTS` | `today_rob_count` | Integer | §3.4 标量字段 | 今日已掠夺次数 |
-| `CARAVAN_GET_OPPONENTS` | `opponents` | Array<Object> | §3.3 集合命名 | 个人镖车简略列表。每项含 `car_id`、`player_id`（车主）、`owner_name`、`quality`、`end_time`、`legion_name`、`avatar`（对象 `{avatar, frame}`，缺失为 -1）、`fighter_id`、`skin_id`、`engine_id`。品质 ≥ `CARAVAN_GUARD_SHOW_LEGION_QUALITY`（523，默认 5）时 `legion_name` 为车主当前公会名，否则为空串。达到该品质且快照防守玩家不是车主时，名字与形象改展示护卫，公会名仍是车主 |
+| `CARAVAN_GET_OPPONENTS` | `opponents` | Array<Object> | §3.3 集合命名 | 个人镖车简略列表。每项含 `car_id`、`player_id`（车主）、`owner_name`、`quality`、`end_time`、`legion_name`、`avatar`（对象 `{avatar, frame}`，缺失为 -1）、`fighter_id`、`skin_id`、`engine_id`。品质 ≥ `CARAVAN_GUARD_SHOW_LEGION_QUALITY`（550，默认 5）时 `legion_name` 为车主当前公会名，否则为空串。达到该品质且快照防守玩家不是车主时，名字与形象改展示护卫，公会名仍是车主 |
 | `CARAVAN_GET_OPPONENTS` | `guild_train` | Object / null | §3.4 对象命名 | 公会列车占位对象（本期恒为 null） |
 | `CARAVAN_GET_TARGET_DETAIL` | `car_id` | String | §3.4 标量字段 | 目标镖车ID |
 | `CARAVAN_GET_TARGET_DETAIL` | `player_id` | String | §3.4 标量字段 | 车主 playerID |
