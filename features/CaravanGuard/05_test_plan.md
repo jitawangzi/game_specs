@@ -409,6 +409,8 @@
 
 **配表输入定位**：`TestCaravanConfigLoading` 通过 `ConfiguredExcelTestSource` 从当前工程 `AirExcelConfig.json` 的平台字段选定最大数字版本，同次读取固定该版本。最新表缺失直接失败，不回退默认目录、旧数字版本或仓库 `resource/data`。控制行对照的旧五层表、旧选源用例的 escort 时长表使用显式 `legacyTable` 入口读取配置根下 `default_version` 的历史夹具，日志标记 `LEGACY_FIXTURE`；需要修改时仅写入隔离副本。临时目录中名为 `default_version` 的场景仍保留，用来验证生产兼容行为，不代表真实最新配置来源。`TestConfiguredExcelTestSource` 使用临时工程验证数字选版及版本固定、最新缺表不回退、历史来源显式选择、缺失/损坏配置、平台字段隔离以及缺根目录/数字版本；这些定位单测不启动 Spring 或 Tomcat。
 
+**冷启动显式来源**：`TestCaravanLegacyOnlineStartup` 的 `caravan.legacy.source` 只在未指定时解析工程默认配置；显式目录优先、允许目录名含空格，空值/非法路径/文件/缺失目录均报错而不回退。`TestConfiguredExcelTestSource` 覆盖显式来源不触发默认解析、未指定时按工程配置选版，以及无效显式值不回退。常用 `caravan-config` Profile 同时执行真实配表与路径回归；`caravan-startup-smoke` 仅按需验证 fresh 单场景，不代表完整启动矩阵，不作为 T2 默认步骤。
+
 ## TC-CARAVAN-CONFIG-RAW 真实 xlsx 原始业务值严格解析
 
 <!-- meta: {"id": "TC-CARAVAN-CONFIG-RAW", "title": "真实xlsx原始业务值严格解析", "covers": ["BR-5", "AC-18", "AC-19", "DC-2.8", "DC-2.11", "DR-3.4", "TW-2.6"], "priority": "P0", "status": "IMPLEMENTED", "carrier": "src/test/game/caravanguard/TestCaravanConfigLoading.java#testStrictOriginalCells", "testTypes": ["FUNCTIONAL", "NEGATIVE", "BOUNDARY"], "entryPointIds": ["ExcelX2Bean#loadRecords", "ExcelX2Bean#loadStrictRecords"], "variantKeys": ["XLS_STRICT_CARAVAN_MATCH", "XLS_STRICT_CARAVAN_POWER"], "facetIds": ["VALIDATE", "SERIALIZE"], "invariantIds": ["INV-XLS-EXACT-SOURCE"]} -->
