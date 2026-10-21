@@ -1,0 +1,8 @@
+# Local runtime and ownership are not portable permissions.
+.runtime/
+.workflow-owner.json
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.workflow-mutation.lock
