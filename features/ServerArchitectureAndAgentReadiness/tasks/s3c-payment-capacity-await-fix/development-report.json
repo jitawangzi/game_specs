@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "s3c-payment-capacity-await-fix",
+  "tier": "T2",
+  "baseline": "58604a324b452238e7f7a05f761d0a107c769b31",
+  "summary": "修复测试等待辅助方法绝对纳秒截止读数及成功条件二次读取导致的即时误报；不修改生产源码。",
+  "needsDecision": false,
+  "requirementBasis": "用户提供BUG-0001及140方法fresh XML验收要求；既有s3c-payment-capacity-review-fixes保持DONE历史。",
+  "fixes": [
+    {
+      "id": "BUG-0001",
+      "status": "OPEN",
+      "disposition": "IMPLEMENTED_PENDING_INDEPENDENT_REVIEW_NOT_CLOSED",
+      "changes": "await使用nanoClock-start计算超时，首次观察到ready直接返回；默认System.nanoTime及5秒上限保持。",
+      "regression": "原blockedMetricsAndThrowingObserverKeepReceiptsAndReleaseResources方法增加单次就绪、接近long边界的成功轮询、跨回绕精确超时断言；原metrics/observer故障及恢复断言保留。",
+      "redEvidence": "新增单次就绪断言使旧await确定失败，fresh XML定位原方法第123行和await第257行；不是根据13ms耗时推断nanoTime实际发生回绕。"
+    }
+  ],
+  "changedFiles": [
+    "game/src/test/java/cn/game/games/net/game/helper/PaymentCapacityReviewFixTest.java",
+    "doc/02_开发流程与研发规范手册.md"
+  ],
+  "documentationSync": "研发手册S3C验收追加等待契约与边界回归说明；容量需求、生产设计、协议和存储格式未改变，无需改动。",
+  "testSync": "在既有用例内增强断言，140方法expected清单不变。",
+  "validation": {
+    "compile": "PASS_ALL_SIX_MODULES_TEST_COMPILE",
+    "tests": "PASS_FRESH_XML_EVERY_EXPECTED_METHOD_NO_SKIP",
+    "expected": 140,
+    "executed": 140,
+    "problems": [],
+    "exitCode": 0,
+    "evidence": [
+      "evidence/red-test-gate.json",
+      "evidence/compile-gate.json",
+      "evidence/test-gate.json",
+      "evidence/method-results.json"
+    ],
+    "taskRunIds": [
+      "22e56ddefb5f426f94187609f36c1a53",
+      "4e71cd953e1e4cc08a8227dd32c7a0b8",
+      "910caff76f1a4037add6a88a1c4884f9"
+    ],
+    "inputsStable": true
+  },
+  "limitations": [
+    "未连接真实数据库或支付平台，未运行集群、性能压测或归档流程。",
+    "不注册或关闭bug，不代表工作台独立审核批准。",
+    "未提交或推送；保留此前未提交的生产实现和其他用户改动。"
+  ]
+}

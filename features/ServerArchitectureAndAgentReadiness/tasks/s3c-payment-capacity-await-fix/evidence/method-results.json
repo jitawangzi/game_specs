@@ -1,0 +1,842 @@
+[
+  {
+    "class": "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest",
+    "method": "jdbcProjectionIsUtf8BoundedAndDoesNotReadOversizedBody",
+    "passed": true,
+    "seconds": "0.828"
+  },
+  {
+    "class": "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest",
+    "method": "diagnosticByteBoundaryIsInclusiveAndDoesNotLimitSaving",
+    "passed": true,
+    "seconds": "0.298"
+  },
+  {
+    "class": "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest",
+    "method": "oversizedStoredRowReturnsExactBoundedSizeWithoutLoadingBody",
+    "passed": true,
+    "seconds": "0.0"
+  },
+  {
+    "class": "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest",
+    "method": "utf8CapacityAndOrdersAreReadOnlyAndRedacted",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+    "method": "loginUnknownMissingAndConflictingRecordsAreNotSuccess",
+    "passed": true,
+    "seconds": "0.008"
+  },
+  {
+    "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+    "method": "cleanupRetainsEveryEvidenceClassAcrossTenDayBoundary",
+    "passed": true,
+    "seconds": "0.034"
+  },
+  {
+    "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+    "method": "versionsAndConflictsRemainManualReview",
+    "passed": true,
+    "seconds": "0.051"
+  },
+  {
+    "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+    "method": "productionSnapshotInspectionIsReadOnlyAndRedacted",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+    "method": "inputMissingMalformedAndQueryFailuresAreExplicit",
+    "passed": true,
+    "seconds": "0.043"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "concurrentCallbacksReserveOnceAndNeverHoldLockDuringAlert",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "captureProbeFailureDoesNotPreventSnapshotOrCommit",
+    "passed": true,
+    "seconds": "8.316"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "capturedScalarsMatchActualFullSnapshotAndIgnoreLaterMutation",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "repeatedSamplesAndClockRollbackKeepIndependentRateLimits",
+    "passed": true,
+    "seconds": "0.0"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "productionMetricsKeepFixedCardinalityAcrossPlayers",
+    "passed": true,
+    "seconds": "0.043"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "largeOrderSetIsCommittedWithoutTruncationOrEviction",
+    "passed": true,
+    "seconds": "0.19"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "playerChurnAndGlobalAlertBudgetRemainBounded",
+    "passed": true,
+    "seconds": "0.004"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "countAndBytesHaveIndependentInclusiveWarnAndCriticalBoundaries",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "throwingMetricsAlertsAndObserverCannotChangeSaveReceipt",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "timeoutDoesNotInventCommitAndLateCommitKeepsOriginalFailure",
+    "passed": true,
+    "seconds": "0.008"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "utf8MeasurementMatchesEncoderWithoutCharacterApproximation",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "failedAndUnknownSavesNeverPublishCommittedCapacityOrLoseProtection",
+    "passed": true,
+    "seconds": "0.022"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+    "method": "policyConfigurationRejectsInvalidAndUsesConservativeDefaults",
+    "passed": true,
+    "seconds": "0.01"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+    "method": "blockedObserverCannotDelayReceiptsOrFollowingSaves",
+    "passed": true,
+    "seconds": "0.021"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+    "method": "productionLoggingIsBehindTheSameBoundedReceiptBoundary",
+    "passed": true,
+    "seconds": "0.034"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+    "method": "wallClockJumpsCannotFreezeAlertWindowOrPlayerReclamation",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+    "method": "failureRateLimitUsesElapsedTimeAndContainsLoggerExceptions",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+    "method": "blockedMetricsAndThrowingObserverKeepReceiptsAndReleaseResources",
+    "passed": true,
+    "seconds": "0.017"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+    "method": "probeFailureLoggingCannotBlockSnapshotOrSave",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "delayedRewardPrecedesFinishSnapshotAndBothAcknowledgements",
+    "passed": true,
+    "seconds": "0.842"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "saveFailureUnknownAndTimeoutNeverReleasePurchaseSuccess",
+    "passed": true,
+    "seconds": "0.034"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "chargeFailureNeverFinishesOrRepeatsRewards",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "monthCardOfflinePurchaseWaitsForActualMailResult",
+    "passed": true,
+    "seconds": "0.018"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "declinedImmediatePaymentKeepsOriginalConsumerError",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "ownerReplacementDuringAsyncRewardCannotFinish",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "partialRewardFailureQuarantinesInsteadOfReplaying",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "bareBooleanCallbackCannotClaimBusinessCompletion",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "persistedReviewStateAndLegacyFinishRemainConservative",
+    "passed": true,
+    "seconds": "0.02"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "actualLimitedGiftOfflinePathCompletesPurchaseBeforeFinish",
+    "passed": true,
+    "seconds": "0.012"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+    "method": "offlineRewardFailureBlocksFurtherDelivery",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "concurrentOfflineRequestsShareLoadingWithoutMailboxDeadlock",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "unsupportedOrFinishedOrdersDoNotExecuteBusiness",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "captureFailureAndEmptySaveReceiptFailClosed",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "staleOwnerOrLoginDuringSaveCannotAcknowledge",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "sendAndCleanupExceptionsNeverProduceOppositeReply",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "onlineDeliveryWaitsForCommitInsideMailbox",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "loadAndMailboxFailuresAreObservable",
+    "passed": true,
+    "seconds": "0.01"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "replacedOwnerAfterLoadingIsRejected",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "residentOfflineUsesOfflinePayAndCleansAfterCommit",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "changedTemporaryConnectionIsRetained",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "queuedLifecycleChangesRejectBeforeBusiness",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "offlineInitializationFailureCarriesOnlyRegisteredIdentity",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "failedRegisteredLoadCannotBecomeReadyOnRetry",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "queuedReconnectRunsAfterOfflineCleanup",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "failedOldLoadDoesNotQuarantineSuccessfulLogin",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "failedUnknownAndTimedOutSavesKeepResident",
+    "passed": true,
+    "seconds": "0.008"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "sameObjectReconnectSurvivesOldSaveCompletion",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+    "method": "failedChargeIsNotUpgradedToSuccessOnReplay",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+    "method": "concurrentAndRepeatedNotificationsSucceedOnlyAfterCommit",
+    "passed": true,
+    "seconds": "0.004"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+    "method": "legacyAndUnprovenStatesRemainBlocked",
+    "passed": true,
+    "seconds": "0.007"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+    "method": "versionedProofRoundTripAndOldJsonCompatibility",
+    "passed": true,
+    "seconds": "0.01"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+    "method": "proofRejectsIdentityProductAndAmountMismatch",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+    "method": "baselineJsonSchemaRejectsNewProofAndRequiresStoppedUpgrade",
+    "passed": true,
+    "seconds": "0.016"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "actualPlayerPayCapturesNormalAndOneYuanOrderParameters",
+    "passed": true,
+    "seconds": "0.145"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "staleRpcChecksOwnerConnectionSessionAndLogout",
+    "passed": true,
+    "seconds": "0.018"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "mailboxRejectionSettlesPaymentWithoutAssociation",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "duplicateOrderPreservesOriginalRecordAndCallback",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "staleAfterCommitCannotPublishToReplacement",
+    "passed": true,
+    "seconds": "0.008"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "commitPrecedesPublicationAndPaymentRemainsPending",
+    "passed": true,
+    "seconds": "0.014"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "publicationKeepsOriginalSequenceAndCopiedArguments",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "standaloneModeRejectsBeforeCreatingOrder",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "callbackDuringSaveWaitsBehindPublication",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "preparationFailureAndUnconfirmedSuccessDoNotPublish",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "invalidNullAndFailedRpcNeverSaveOrPublish",
+    "passed": true,
+    "seconds": "0.004"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "failedAndUnknownWritesRetainAssociationWithoutPublication",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "sendRejectionAndExceptionRemoveOnlyThisCallback",
+    "passed": true,
+    "seconds": "0.004"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "callbackBeforeAssociationHasNoPaymentToComplete",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+    "method": "lateCommitAfterTimeoutNeverRepublishes",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "lateWaitFailureCannotUndoRealCommit",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "repeatedFailedSnapshotsKeepBoundedHistory",
+    "passed": true,
+    "seconds": "0.004"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "protectedNegativeSequenceIsPreserved",
+    "passed": true,
+    "seconds": "0.007"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "oneShotTimerRunsOnceAfterRecoveryAndDoesNotReplayFailure",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "actualLoadHookFailureRetainsDirtyObject",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "thresholdAndRollbackProtectBeforeAnySideEffect",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "permanentFailureRequiresExplicitRecoverySave",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "timeoutAndUnknownNeverAutomaticallyResubmit",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "captureFailureAfterRetryIsAccountedAndBlocked",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "coldLoadDoesNotInventCommitOrDirtyWindow",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "delayedMaintenanceIsUniqueAndChecksOwnerAgain",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "cancelledDeferredTimerCannotRunFromOldQueuedCallback",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "offlinePaymentClosesScopeBeforeSavingAndCleanup",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "actualGuardChecksAtExecutionAndRecoveryBypassesIt",
+    "passed": true,
+    "seconds": "0.004"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "automaticDispatchHasGlobalOutstandingLimit",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "realFullMailboxAndDisconnectedSweepRecover",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "rejectedMaintenanceDispatchIsRetriedWithoutLoginTimers",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "actualMailboxCanSaveProtectedDisconnectedResident",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "actualReconnectProtocolWithZeroClientIdCannotBypassProtection",
+    "passed": true,
+    "seconds": "0.079"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "staleOwnerAndInvalidPolicyAreRejected",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "retryBackoffAndLimitRemainBounded",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "heartbeatAndLogoutRemainAvailableUnderProtection",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "failedHandlerClosesScopeAndKeepsDirtyUntilSaved",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "captureBoundarySplitsLaterChangeBeforeSubmission",
+    "passed": true,
+    "seconds": "0.0"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "openScopeCannotBeReleasedByMidScopeCommit",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "lateOldCommitKeepsNewMutationStart",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "deferredTimerCapacityIsExplicit",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+    "method": "networkWithoutInitialUiRejectsBeforeInvocation",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+    "method": "failedOrTimedOutDaoFutureDoesNotChangeLateParameters",
+    "passed": true,
+    "seconds": "0.021"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+    "method": "beforeSaveAndTypedModuleGraphArePreserved",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+    "method": "mapperCoverageRejectsMissingCopiedField",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+    "method": "preparationFailureDoesNotSubmitOrClearSource",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+    "method": "independentTableAndNoOpBranchesStayUnchanged",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+    "method": "nullableStringsAndBooleanValuesArePreserved",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+    "method": "completionNeverClearsLiveOrSubmittedJson",
+    "passed": true,
+    "seconds": "0.004"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+    "method": "callerTimeoutLeavesPendingWriteSnapshotIntact",
+    "passed": true,
+    "seconds": "0.008"
+  },
+  {
+    "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+    "method": "interleavedSavesKeepEveryMappedValue",
+    "passed": true,
+    "seconds": "0.004"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "fundPendingAndFalseNeverSendSuccess",
+    "passed": true,
+    "seconds": "0.034"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "lateFailureDoesNotReplyToReplacementConnection",
+    "passed": true,
+    "seconds": "0.033"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "nullPaymentResultIsExplicitFailure",
+    "passed": true,
+    "seconds": "0.006"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "businessPaymentFailurePreservesErrorCode",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "failedPaymentFutureNeverAwardsOrSendsSuccess",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "limitedGiftSuccessKeepsOriginalRewardPath",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "dayGiftFalseNeverAwardsSingleOrPackage",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "rewardCallbackFailureReturnsOneError",
+    "passed": true,
+    "seconds": "0.014"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "delayedRepliesKeepOriginalSequenceAndCache",
+    "passed": true,
+    "seconds": "0.02"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "actualHandlersWaitForShipmentRewardsAndCommit",
+    "passed": true,
+    "seconds": "0.008"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "limitedGiftFalseReturnsOnlyFailure",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "dayGiftSuccessAwardsOnlyAfterPayment",
+    "passed": true,
+    "seconds": "0.003"
+  },
+  {
+    "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+    "method": "fundSuccessRepliesExactlyOnce",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "zeroRowMergeRequiresMatchingPersistedResult",
+    "passed": true,
+    "seconds": "0.486"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "receiptWaitsForAllCompletionBoundaries",
+    "passed": true,
+    "seconds": "0.174"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "iosEntryRejectsInvalidAndConflictingReceiptsBeforeGame",
+    "passed": true,
+    "seconds": "0.1"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "gmRejectsInvalidOrdersAndEndsSynchronousFailures",
+    "passed": true,
+    "seconds": "0.009"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "historicalOrdersAndSdkSkuKeepExistingVerificationChain",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "wechatConcurrentAndOutOfOrderResponsesRemainMonotonic",
+    "passed": true,
+    "seconds": "0.109"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "iosEntryUsesPrepayIdentityAndWaitsForCommit",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "databaseAndPlatformFailuresPropagate",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "verificationFailureGameFailureAndTimeoutStayUnsuccessful",
+    "passed": true,
+    "seconds": "0.002"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "wechatEntryRejectsMalformedAmountsStatesAndBoundConflicts",
+    "passed": true,
+    "seconds": "0.011"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "wechatEntryWaitsAndPreservesSdkIdentityForGmReplay",
+    "passed": true,
+    "seconds": "0.005"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "mismatchedAndHistoricalReceiptsNeverShip",
+    "passed": true,
+    "seconds": "0.001"
+  },
+  {
+    "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+    "method": "gmQueriesThirdPartyIdAndHandlesNullOrBlankSdkId",
+    "passed": true,
+    "seconds": "0.017"
+  }
+]
