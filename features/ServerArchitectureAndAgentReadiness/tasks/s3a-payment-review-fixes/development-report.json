@@ -1,0 +1,197 @@
+{
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "s3a-payment-review-fixes",
+  "tier": "T2",
+  "sourceTaskId": "s3a-payment-idempotency",
+  "baseline": "de2fff86d0682076af726a3bee0a174fa136b3e7",
+  "summary": "关联原DONE任务，修复AGY三项实质意见并补实际处理入口及真实库并发回归；原21路径及用户全部既有修改保留。没有commit/push、没有关闭bug、没有自报AGY批准。",
+  "needsDecision": false,
+  "fixes": [],
+  "sourceRepositoryFiles": [
+    "D:/work-all/game/server/doc/01_系统架构设计全景文档.md",
+    "D:/work-all/game/server/doc/02_开发流程与研发规范手册.md",
+    "D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/handler/ServerHandler.java",
+    "D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/recharge/PayItem.java",
+    "D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/PaymentCompletionTest.java",
+    "D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/PaymentIdempotencyTest.java",
+    "D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+    "D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/PlayerSaveRiskTest.java",
+    "D:/work-all/game/server/game/src/test/resources/payment-idempotency-database-expected.json",
+    "D:/work-all/game/server/game/src/test/resources/payment-idempotency-expected.json",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/mapper/PayOrderMapper.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/gm/GmPayOrderSuccessReq.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/ChangYouShipPush.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/IOSPayOrderProcessor.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderState.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/WeChatPayPageReq.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/WechatPushBean.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/WechatShipPush.java",
+    "D:/work-all/game/server/login/src/main/resources/mapping/PayOrderMapper.xml",
+    "D:/work-all/game/server/login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentNotificationTest.java",
+    "D:/work-all/game/server/login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderDatabaseIT.java",
+    "D:/work-all/game/server/login/src/test/resources/payment-idempotency-database-expected.json",
+    "D:/work-all/game/server/login/src/test/resources/payment-idempotency-expected.json"
+  ],
+  "changes": [
+    {
+      "type": "SOURCE",
+      "file": "login/src/main/java/cn/game/login/net/clientpacket/vertx/gm/GmPayOrderSuccessReq.java",
+      "startLine": 38,
+      "endLine": 123,
+      "explanation": "GM非数字thirdOrderId查询可达；null/blank SDK身份统一空串；未知状态与无效id/player/price阻断，异常结束原HTTP。PayOrder没有itemId字段，不制造字段限制，商品由Game持久订单校验。"
+    },
+    {
+      "type": "SOURCE",
+      "file": "login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/WechatShipPush.java",
+      "startLine": 44,
+      "endLine": 125,
+      "explanation": "微信真实JSON解析、原账号、OrigPrice金额、状态和流水前置检查；条件SQL预绑定后才能发货；异常/超时不提前成功。"
+    },
+    {
+      "type": "SOURCE",
+      "file": "login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/IOSPayOrderProcessor.java",
+      "startLine": 102,
+      "endLine": 187,
+      "explanation": "iOS验签后共用完整处理链，校验状态/账号/total金额/transactionId/mchOrderNo；prepayId保持thirdOrderId语义，不与transactionId混淆；保留原账号存在检查及客服待付缓存清理。"
+    },
+    {
+      "type": "SOURCE",
+      "file": "login/src/main/resources/mapping/PayOrderMapper.xml",
+      "startLine": 5,
+      "endLine": 90,
+      "explanation": "SQL新增mch_order_no冲突约束，与transactionId/thirdOrderId共同预绑定，禁止不同并发流水都到Game；原交付单调合并保留。"
+    },
+    {
+      "type": "SOURCE",
+      "file": "game/src/main/java/cn/game/games/net/game/module/recharge/PayItem.java",
+      "startLine": 6,
+      "endLine": 91,
+      "explanation": "仅PayItem及嵌套CompletionProof忽略未知字段；未知version仍不能等同version1凭证。全局JSON策略不变。"
+    }
+  ],
+  "validation": [
+    {
+      "kind": "compile",
+      "batch": "compile-tests",
+      "runId": "5f82a688658841eca36b881605ac72f9",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "1ce0e94abfc803206a62c54dbd82292167958a1560f4e5ae01df34e5d2a94239",
+      "inputsRef": "e5b94ff33d05f811ab8d626067928802b7e465d98b8a76c70e67f8209e4614f4",
+      "artifact": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\s3a-payment-review-fixes\\5f82a688658841eca36b881605ac72f9.log",
+      "quote": "[INFO] BUILD SUCCESS"
+    },
+    {
+      "kind": "test",
+      "batch": "payment-login",
+      "runId": "0b294f672a574c95b2ca22ab04b0cefd",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "1ce0e94abfc803206a62c54dbd82292167958a1560f4e5ae01df34e5d2a94239",
+      "inputsRef": "e5b94ff33d05f811ab8d626067928802b7e465d98b8a76c70e67f8209e4614f4",
+      "artifact": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\s3a-payment-review-fixes\\0b294f672a574c95b2ca22ab04b0cefd.log",
+      "quote": "JAVA_TESTS_PASS: executed=13 reports=1 expected=13 selector=PaymentNotificationTest project=login"
+    },
+    {
+      "kind": "test",
+      "batch": "payment-idempotency",
+      "runId": "02217f218d004a88ae872c1f1b3e56e6",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "1ce0e94abfc803206a62c54dbd82292167958a1560f4e5ae01df34e5d2a94239",
+      "inputsRef": "e5b94ff33d05f811ab8d626067928802b7e465d98b8a76c70e67f8209e4614f4",
+      "artifact": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\s3a-payment-review-fixes\\02217f218d004a88ae872c1f1b3e56e6.log",
+      "quote": "JAVA_TESTS_PASS: executed=90 reports=6 expected=90 selector=PaymentIdempotencyTest,PaymentCompletionTest,PaymentFailureResponseTest,PaymentDeliveryLifecycleTest,PaymentOrderPublisherTest,PlayerSaveRiskTest project=game"
+    },
+    {
+      "kind": "test",
+      "batch": "payment-database",
+      "runId": "cf09e70c0ec04d839b8fb98e3b08276f",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "1ce0e94abfc803206a62c54dbd82292167958a1560f4e5ae01df34e5d2a94239",
+      "inputsRef": "e5b94ff33d05f811ab8d626067928802b7e465d98b8a76c70e67f8209e4614f4",
+      "artifact": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\s3a-payment-review-fixes\\cf09e70c0ec04d839b8fb98e3b08276f.log",
+      "quote": "JAVA_TESTS_PASS: executed=2 reports=1 expected=2 selector=PlayerSaveDatabaseIT#completedPaymentColdReloadDeduplicatesWithoutReplaying+offlineDeliveryCommitsBeforeReplyAndCleanup project=game"
+    },
+    {
+      "kind": "test",
+      "batch": "payment-login-database",
+      "runId": "9a2ef6fecb8b44f9b7e2261d5dff23b1",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "1ce0e94abfc803206a62c54dbd82292167958a1560f4e5ae01df34e5d2a94239",
+      "inputsRef": "e5b94ff33d05f811ab8d626067928802b7e465d98b8a76c70e67f8209e4614f4",
+      "artifact": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\s3a-payment-review-fixes\\9a2ef6fecb8b44f9b7e2261d5dff23b1.log",
+      "quote": "JAVA_TESTS_PASS: executed=4 reports=1 expected=4 selector=PaymentOrderDatabaseIT project=login"
+    }
+  ],
+  "coverageDetails": {
+    "checks": "Game90方法保留支付奖励/原提交确认/玩家邮箱/权威替换/重连/FAILED/UNKNOWN/timeout驻留与凭证去重；同一JSON方法同时验证version1/2附带顶层和凭证未知字段；Login13方法调用GM/微信handle及iOS完整生产处理链，覆盖空值、非数字订单、SDK空身份、金额/状态/流水冲突、同步与异步异常、并发乱序。Game真实库2方法证明聚合快照冷读；Login真实库4方法证明双影响行数、8路并发成功/失败、迟到失败、mch冲突、未知状态，以及8个不同流水抢占仅1个成功。逐方法清单已同步。",
+    "limitations": "HTTP使用接口代理，验签/数据库/RPC/GM审计/账号查找/客服缓存为外部替换边界，非真实监听端口端到端测试。真实库仅专用fixture，不触及业务账号；未调用真实支付平台。微信正式优惠商品与渠道适用范围、畅游验单与本地订单可信绑定及更新业务成功码仍待平台资料；无全局事务、对账或孤儿恢复。SDK真实证书网络未验证。"
+  },
+  "protocolCorrections": [
+    "微信创单源码buyQuantity=1，goodsPrice写入price；回调OrigPrice为原价分值，按此核对，不把ActualPrice优惠实付强制等同原价，测试允许1200原价/900实付。金额单位依据腾讯官方同名参数文档https://intl.cloud.tencent.com/jp/document/product/1219/69511，文档为SAS范围，不能声称完成项目微信真实平台验收。",
+    "iOS thirdOrderId由prepayId生成；transactionId是支付流水，不允许机械按审查建议拿两者判冲突。微信校验已有mchOrderNo/transactionId，畅游继续核对receipt.orderId/orgOrderId与绑定字段。",
+    "四入口的sdkOrderId均采用本订单绑定thirdOrderId，null/blank规范为空；微信不回填mchOrderNo到thirdOrderId，iOS保持prepayId，畅游receipt.orderId与存储绑定一致。Game不会放行不同SDK身份。",
+    "已发行旧JAR不因新注解获得兼容；旧字段模式回归继续证明其拒绝completionProof。保持停旧写入器整体升级、写入新凭证后禁止直接旧JAR回滚。"
+  ],
+  "documentation": {
+    "status": "UPDATED",
+    "paths": [
+      "doc/01_系统架构设计全景文档.md",
+      "doc/02_开发流程与研发规范手册.md"
+    ],
+    "requirementBasis": "用户明确本轮GM/微信/iOS/JSON审查修复及保护既有持久化/奖励/邮箱/驻留机制的要求。"
+  },
+  "databaseEvidence": {
+    "source": "按当前Apollo game/default/jdbc与login/default/jdbc读取configurations，来源沿用run_login.bat/game META-INF已核实配置。",
+    "credentialHandling": "忽略的.runtime内生成仅当前身份可访问临时Properties，仅4字段逐字符Java Properties转义；S2_DB_CONFIG仅测试子进程；finally清理；最终临时凭据文件数0。未打印配置值，未修改Apollo。",
+    "fixtureHandling": "继承真实库专用随机id/marker fixture，精确条件DELETE及冷查确认，不访问业务账号。"
+  },
+  "independentReview": {
+    "status": "PENDING_WORKBENCH_AGY",
+    "priorRun": "16b81c57-2a3b-4040-9bd0-527747e3c067",
+    "priorArtifact": "2-review-bae8d819-1e12-4669-9a4b-b75ba27d679a.response.txt",
+    "priorResult": "原报告REJECTED；外部ISSUE/BUG标签不是本run注册ID，UNKNOWN_BUG_ID导入失败，没有有效APPROVED。原报告与原任务保留。",
+    "request": "控制器安排AGY只读复审本批全部23源码/文档/测试路径及当前5批真实验证；首次verifications=[]，新issues不带id，fixes=[]。开发未派审查agent，不关闭任何bug。"
+  },
+  "preservedFailures": [
+    {
+      "batch": "compile-tests",
+      "runId": "887d02b0d9324bf8ab0000ec99095546",
+      "outcome": "FAILED",
+      "diagnostic": ""
+    },
+    {
+      "batch": "compile-tests",
+      "runId": "9d3913f025c4407c85c176e16e71fdbc",
+      "outcome": "FAILED",
+      "diagnostic": ""
+    },
+    {
+      "batch": "compile-tests",
+      "runId": "65b9fabc9e7c41c9b2099d74057d0f75",
+      "outcome": "FAILED",
+      "diagnostic": "INPUT_FILE_CHANGED:MODIFIED:\"login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/IOSPayOrderProcessor.java\""
+    },
+    {
+      "batch": "payment-login",
+      "runId": "298b23e59b7f47e0a14c5911a3e84aaf",
+      "outcome": "FAILED",
+      "diagnostic": ""
+    }
+  ],
+  "vcs": {
+    "commit": false,
+    "push": false,
+    "sourceIndex": "保留用户原staged .ai-sop和6个新增源/测试文件；未改源码暂存；无新增源文件。新增specs记录按精确路径尝试登记，失败由控制器处理。",
+    "unrelated": "保留.sonarlint/、ANTIGRAVITY.md、GEMINI.md、doc/old/及specs无关增删；未reset/clean/add -A。"
+  },
+  "sop": {
+    "registration": "Discover以本会话CODEX_SESSION_ID；原任务DONE且Discover要求新Start，已登记关联独立review-fixes，未冒用owner或改权限。",
+    "recordSync": "紧接报告保存后登记UPDATED/UPDATED。",
+    "completion": "报告在Complete之前保存，最终完成状态以同目录task.json及Task Complete实际返回为准；本地T2完成不代表AGY或真实平台批准。"
+  },
+  "nextAction": "控制器使用当前验证artifact与quote交AGY独立只读复审；当前无注册bug，开发fixes=[]，不引用外部历史ID；仅控制器最终决定业务归档与精确提交，不push。"
+}
