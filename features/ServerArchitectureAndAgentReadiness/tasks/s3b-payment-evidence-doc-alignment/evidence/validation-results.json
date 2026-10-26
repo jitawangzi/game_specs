@@ -1,0 +1,33 @@
+{
+  "taskId": "s3b-payment-evidence-doc-alignment",
+  "tier": "T2",
+  "checks": [
+    {
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "d802098fadb64ac98b05c92fc98672f4",
+      "logPath": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/s3b-payment-evidence-doc-alignment/d802098fadb64ac98b05c92fc98672f4.log",
+      "quote": [
+        "[INFO] BUILD SUCCESS"
+      ]
+    },
+    {
+      "kind": "test",
+      "batch": "doc-alignment",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "99455003b4494fb0a1ffbbb3e90a1660",
+      "logPath": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/s3b-payment-evidence-doc-alignment/99455003b4494fb0a1ffbbb3e90a1660.log",
+      "quote": [
+        "DOC_ALIGNMENT_PASS: sentence=1 sourceAndOtherBatchFilesUnchanged=9 protectedOriginalFiles=13 rootIndexUnchanged=true taskLocalDiffVerified=true"
+      ]
+    }
+  ],
+  "docsDiff": "docs.diff.txt",
+  "docsDiffSha256": "91E0DFF91A1F92DCF19CF609328EA28DEF3C4370259CC4E7A3DC642488C71AF4",
+  "fullBusinessTestGateRunByThisTask": false
+}

@@ -1,0 +1,101 @@
+{
+  "taskId": "s3b-payment-evidence-doc-alignment",
+  "gitHead": "eb821af6873ad9c8ee1f7a6b25942fceed4052ef",
+  "rootIndexSha256": "6C954D020E6226C481CA89F0C86C9CB9BF0F6B5A51C99704EA0B8EF44E64F4C3",
+  "files": [
+    {
+      "path": "game/src/main/java/cn/game/games/diagnostics/PaymentEvidenceCli.java",
+      "sha256": "EBDD85261EE85D9F2BBD00AE90B1A3A4350FF97618D2F384D777F14F7A624647"
+    },
+    {
+      "path": "game/src/main/java/cn/game/games/net/game/module/player/PlayerModule.java",
+      "sha256": "F5A231E321566767696596165C70C09AB29464EC1F3EDFDEF9C86139A2765015"
+    },
+    {
+      "path": "game/src/main/resources/payment-evidence-log4j2.xml",
+      "sha256": "ED3AE8F8518EEF9F42BB16E45E07E0D2E298DA558BF9B59E490DA9E411DFDE45"
+    },
+    {
+      "path": "payment-evidence.ps1",
+      "sha256": "8B0DCE8FEC9F4BD91336492D1AE7B39322C8A8581F60C1EB5F4751A740E6F13F"
+    },
+    {
+      "path": "game/src/test/java/cn/game/games/diagnostics/PaymentEvidenceTest.java",
+      "sha256": "AE080A2C33F12D3DB90CEB870DA53DD7D87EAA9A9CF08538FD5328ACB753060D"
+    },
+    {
+      "path": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+      "sha256": "F047529A929B30645AB21E6FE17A030058260892211E279C8D2866A4E77B03D0"
+    },
+    {
+      "path": "game/src/test/resources/payment-evidence-expected.json",
+      "sha256": "25DB4C30B9E277ED842519609D897DD3CE6A7C4404EDD63350A6D1B6A9F2D494"
+    },
+    {
+      "path": "game/src/test/resources/payment-evidence-database-expected.json",
+      "sha256": "62EAA69081FF4CF0A8DFC2FE3BEFD159DC3D05EF7A5D5FA67FAD21FD59A85FE5"
+    },
+    {
+      "path": "doc/01_系统架构设计全景文档.md",
+      "sha256": "7947D2214FD0E4597EF2074D5231C3FF12B16E604BB8E654A07F424F6241E75E"
+    },
+    {
+      "path": "doc/02_开发流程与研发规范手册.md",
+      "sha256": "7B93753E31E7DD4CCCD51B52CB3274D0D877E2F1A9EABDE58990B38788E41E63"
+    }
+  ],
+  "protected": [
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-retention\\task.json",
+      "sha256": "21FDBE9162DDB35E550661B05AECEA599C3B8624C77E2E6A28C55E355DE1BD58"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\task.json",
+      "sha256": "1E4CAF10001853A76BAAB70AC19D9623A74137DBFDD2FC797735C61DD9F47145"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\compile-results.json",
+      "sha256": "816F987603FA2086999DC14203ED828DA603DC0FAA320C456CC71319E71867A6"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\database-junit.xml",
+      "sha256": "929530FF4015E1D2B9CED9D3318DE58CBCCF32FEC1C51297C29DABE9F3913E93"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\database-results-attempt-1.json",
+      "sha256": "F1C138EF8E6B81F4FED5F7A4C3188EC9D1C8657DD7BCDCF3F1D3759FA1673462"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\database-results.json",
+      "sha256": "5A676F2EE5157CEB53D628857E2227CC1B5564E59864FEC003C9127B4D55B5C4"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\docs.diff.txt",
+      "sha256": "AD9E9E978A2F9A50EB8F2704225B2742EF27F9B95EBF8807B31C2B5EC5FD336D"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\game-junit.xml",
+      "sha256": "C25C45F3A3A979703D9EA05D92B10AB435785EBB8A36FC30C616618D59FCCF71"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\game-results.json",
+      "sha256": "3267E8B7D21EB869A99D53A6803D2297E0010E9808FDAAF2AE7AA54A28E5EA2D"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\review-log4j2.xml",
+      "sha256": "074A0ACE54E3665A539FB1FBCC50C682C89304E9DA475868203458FD541A6CE7"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\review-summary.json",
+      "sha256": "B40FB131472054A12A4B4825FF9269460A1218D48188A0494862C579EEA18807"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\run-review-tests.ps1",
+      "sha256": "3EE26AC76D78921F2650841088B8B83C3636C32F3B150B416D6810D1AAFA9F09"
+    },
+    {
+      "path": ".ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3b-payment-evidence-review-evidence\\evidence\\source-identity.json",
+      "sha256": "56A8E59F87481C132795CD3EFAD44132738BBF62FB849E26ADA09DC4577C3656"
+    }
+  ]
+}
