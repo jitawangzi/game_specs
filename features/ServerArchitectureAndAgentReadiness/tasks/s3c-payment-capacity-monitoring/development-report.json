@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "s3c-payment-capacity-monitoring",
+  "tier": "T2",
+  "baseline": "58604a324b452238e7f7a05f761d0a107c769b31",
+  "summary": "实现每玩家保留订单数、完整 modules UTF-8 字节观测、可配置容量预算及有界限频告警，扩展只读诊断；不实施归档，不关闭 bug，不提交或推送。",
+  "developmentState": "IMPLEMENTED_AND_VALIDATED",
+  "needsDecision": false,
+  "fixes": [],
+  "scopeCompleted": [
+    "封存边界常数时间读取 payItems.size，复用唯一 JSON 结果测量 UTF-8 字节",
+    "提交确认后的固定指标及脱敏告警，数量/字节独立，状态与输出均有界",
+    "最近确认容量的玩家 status 诊断及超 4 MiB 时的只读尺寸返回",
+    "回归测试、逐方法复跑 runner、两份主文档同步"
+  ],
+  "scopeExcluded": [
+    "可信归档/安全删除/持久去重索引/平台终态证明",
+    "支付履约逻辑或保存事务语义变更",
+    "数据库 DDL、业务数据操作、平台请求、集群部署与真实负载 SLA 验收"
+  ],
+  "changedFiles": [
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PaymentCapacityMonitor.java",
+      "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PaymentCapacityMonitor.java",
+      "startLine": 1,
+      "endLine": 169,
+      "sha256": "425237EFAFDFB676B60FCC129A9641C37D85770D3433FB669DA03D744CE06D27",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PlayerDataSnapshot.java",
+      "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PlayerDataSnapshot.java",
+      "startLine": 1,
+      "endLine": 88,
+      "sha256": "D42427085A67C94EC0D46131564C29F91BB6C5372C7E925CCFD1CEB35C503671",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PlayerSaveCoordinator.java",
+      "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PlayerSaveCoordinator.java",
+      "startLine": 1,
+      "endLine": 656,
+      "sha256": "6B518A0748B4C18FE1F8BC50DAE10C99E80420CF490CB49F207AC9B836C7F5C4",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\module\\player\\PlayerModule.java",
+      "relativePath": "game/src/main/java/cn/game/games/net/game/module/player/PlayerModule.java",
+      "startLine": 1,
+      "endLine": 419,
+      "sha256": "DE696D7B35B93E9FBFBF42543198DB9D3DF001D7E9028DFE1A4AA56C1D75C7CF",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\diagnostics\\PaymentEvidenceCli.java",
+      "relativePath": "game/src/main/java/cn/game/games/diagnostics/PaymentEvidenceCli.java",
+      "startLine": 1,
+      "endLine": 276,
+      "sha256": "7044BF4283AA82274F7C02B2F75667AFD70EECCDE80E2DBAFE7185C98E436B5A",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PaymentCapacityMonitorTest.java",
+      "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PaymentCapacityMonitorTest.java",
+      "startLine": 1,
+      "endLine": 285,
+      "sha256": "312188DA0CEC77127091EB0ACB982A55692CC348BC2F32A643EAD87AB9F5EB41",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\diagnostics\\PaymentCapacityDiagnosticsTest.java",
+      "relativePath": "game/src/test/java/cn/game/games/diagnostics/PaymentCapacityDiagnosticsTest.java",
+      "startLine": 1,
+      "endLine": 106,
+      "sha256": "C4B4A230120A46750DF322EFD49CED0FA4B9C173FF49D43B389509E39AABD6E7",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\testsupport\\PaymentCapacityProbeModule.java",
+      "relativePath": "game/src/test/java/cn/game/testsupport/PaymentCapacityProbeModule.java",
+      "startLine": 1,
+      "endLine": 20,
+      "sha256": "AE851C05D192ED9EFC70E0C7A65B9219892839B0566F46E792AC6A158C285263",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\test\\resources\\payment-capacity-expected.json",
+      "relativePath": "game/src/test/resources/payment-capacity-expected.json",
+      "startLine": 1,
+      "endLine": 123,
+      "sha256": "56691F6A735B9D48F9604AF6A66E628318C53C477A032899B4F548C08457EFE7",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\doc\\01_系统架构设计全景文档.md",
+      "relativePath": "doc/01_系统架构设计全景文档.md",
+      "startLine": 1,
+      "endLine": 740,
+      "sha256": "D8EBABEC11DF1474C4A48FBED6EB184E9B6624D533000DB7396070FB936CDA11",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\doc\\02_开发流程与研发规范手册.md",
+      "relativePath": "doc/02_开发流程与研发规范手册.md",
+      "startLine": 1,
+      "endLine": 908,
+      "sha256": "E02DA930E587E4C1A17E2F00846A3A5172DD4B3E53E4984ABAB464C37D9FB907",
+      "repository": "server.git"
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3c-payment-capacity-monitoring\\evidence\\run-review-tests.ps1",
+      "relativePath": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-monitoring/evidence/run-review-tests.ps1",
+      "startLine": 1,
+      "endLine": 134,
+      "sha256": "CCB52FD28577C39B05918D4AD94EE389D91981712201E3C72500D26A4AD23B36",
+      "repository": "specs.git"
+    }
+  ],
+  "documentChangedRanges": [
+    {
+      "path": "D:/work-all/game/server/doc/01_系统架构设计全景文档.md",
+      "startLine": 716,
+      "endLine": 740
+    },
+    {
+      "path": "D:/work-all/game/server/doc/02_开发流程与研发规范手册.md",
+      "startLine": 897,
+      "endLine": 908
+    }
+  ],
+  "independentReview": {
+    "status": "PENDING_WORKBENCH_AGY",
+    "approved": false,
+    "instructions": "工作台按 SHA256 对齐同一源码版本，实际 read_file 读取全部变更源码、相关保存入口、测试、脚本与文档改动，并读取 root context 工程规范；按完整 snapshot 独立核查并发、异常传播、限频有界性和真实覆盖。不通过接管任务解锁审核工具。本报告不代表审核通过。",
+    "engineeringAndSaveInputs": [
+      {
+        "path": "D:\\work-all\\game\\server\\AGENTS.md",
+        "relativePath": "AGENTS.md",
+        "startLine": 1,
+        "endLine": 101,
+        "sha256": "7A9F28BAF9AE689A984DB7C41454F71BA3AAF9A63BFC71C7FD84233D0689B3FC"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\README.md",
+        "relativePath": ".ai-workspace/context/README.md",
+        "startLine": 1,
+        "endLine": 32,
+        "sha256": "69BF131E2B48472C7566AFC61F45865FEB877D93CAAFA343DAC62973F0C29F06"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\coding-style.md",
+        "relativePath": ".ai-workspace/context/coding-style.md",
+        "startLine": 1,
+        "endLine": 144,
+        "sha256": "D13C394C5AEB59C1511F582CF864EEE8AAA479AFEAF43A341B915D99B8D3D36D"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\project-summary.md",
+        "relativePath": ".ai-workspace/context/project-summary.md",
+        "startLine": 1,
+        "endLine": 40,
+        "sha256": "ADBECE26004AC93D4952A2FE3E0A29E2324D0090971022ED871BE2268342A361"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\business-logic-pattern.md",
+        "relativePath": ".ai-workspace/context/business-logic-pattern.md",
+        "startLine": 1,
+        "endLine": 57,
+        "sha256": "C995B5D2AC7F665AD15D88BC01352CD897B52C30538B915F8DA1F8882D21FC9B"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\project-tooling.md",
+        "relativePath": ".ai-workspace/context/project-tooling.md",
+        "startLine": 1,
+        "endLine": 96,
+        "sha256": "12CC6693584D3850FF6012B804AEA4C4DBFFEFF5557A7410264DFC2CF3731568"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PlayerHelper.java",
+        "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java",
+        "startLine": 1,
+        "endLine": 2257,
+        "sha256": "A33E2087E1F6D3D688AE6E6EA8FAE042CA7748AC09ED5F5F2120ED0E1940AF5E"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PlayerSnapshotWriter.java",
+        "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PlayerSnapshotWriter.java",
+        "startLine": 1,
+        "endLine": 120,
+        "sha256": "1B573F01F78A596505ABD102A6EB98C596B416BFA23B853477808DDC546C4173"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\module\\recharge\\PayItem.java",
+        "relativePath": "game/src/main/java/cn/game/games/net/game/module/recharge/PayItem.java",
+        "startLine": 1,
+        "endLine": 182,
+        "sha256": "F501521808EC338FFB6040979992220F6B98B501324454980DE8D06CB2FA2BAD"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\main\\resources\\mapping\\PlayerDataMapper.xml",
+        "relativePath": "game/src/main/resources/mapping/PlayerDataMapper.xml",
+        "startLine": 1,
+        "endLine": 623,
+        "sha256": "2BCD8589E9F4B961ABA42EB26D884E4BEDC20BC6B0390E56CC8624260EDD7F89"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\util\\src\\main\\java\\cn\\game\\util\\JsonUtil.java",
+        "relativePath": "util/src/main/java/cn/game/util/JsonUtil.java",
+        "startLine": 1,
+        "endLine": 310,
+        "sha256": "7EBD1265AB9695B906DC27181939CBF0270FD5182D4EBA5F3EF95B21F36BA92B"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\util\\src\\main\\java\\cn\\game\\util\\ByteHelp.java",
+        "relativePath": "util/src/main/java/cn/game/util/ByteHelp.java",
+        "startLine": 1,
+        "endLine": 294,
+        "sha256": "72C621733978C7B937115E23E53E241A5322DBE4DA3F6838FED9CA002C0D51F5"
+      }
+    ],
+    "testSourceFiles": [
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\diagnostics\\PaymentCapacityDiagnosticsTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/diagnostics/PaymentCapacityDiagnosticsTest.java",
+        "startLine": 1,
+        "endLine": 106,
+        "sha256": "C4B4A230120A46750DF322EFD49CED0FA4B9C173FF49D43B389509E39AABD6E7"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\diagnostics\\PaymentEvidenceTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/diagnostics/PaymentEvidenceTest.java",
+        "startLine": 1,
+        "endLine": 116,
+        "sha256": "AE080A2C33F12D3DB90CEB870DA53DD7D87EAA9A9CF08538FD5328ACB753060D"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PaymentCapacityMonitorTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PaymentCapacityMonitorTest.java",
+        "startLine": 1,
+        "endLine": 285,
+        "sha256": "312188DA0CEC77127091EB0ACB982A55692CC348BC2F32A643EAD87AB9F5EB41"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PaymentCompletionTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PaymentCompletionTest.java",
+        "startLine": 1,
+        "endLine": 234,
+        "sha256": "C3DD248B89DC6812F3FD461A7C0F4999ED90DBE8AE658572B3845C30E8B2606A"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PaymentDeliveryLifecycleTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PaymentDeliveryLifecycleTest.java",
+        "startLine": 1,
+        "endLine": 408,
+        "sha256": "40192D40383785A2AEED53C6995A6CC8483F28DD98D7D03502575E001638C315"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PaymentIdempotencyTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PaymentIdempotencyTest.java",
+        "startLine": 1,
+        "endLine": 102,
+        "sha256": "B447929F39A8F5C8BD1EE359C0DAA42829B08B9124F2268E55C703F24D0A57CC"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PaymentOrderPublisherTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PaymentOrderPublisherTest.java",
+        "startLine": 1,
+        "endLine": 389,
+        "sha256": "5E492A173E8D6BB2A452652289F90550EC8EA939E2C51033A27AC0911C3F56DD"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PlayerSaveRiskTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveRiskTest.java",
+        "startLine": 1,
+        "endLine": 448,
+        "sha256": "FEC74416E5DBF39D1325A35309C5C0C5532DB7A0D85A6C28A4188E95A809C4A8"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PlayerSaveSnapshotTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveSnapshotTest.java",
+        "startLine": 1,
+        "endLine": 361,
+        "sha256": "B90C24C8B6969AD46CFEA7EFA99B6EBE9833AC41BD62CD8BBB84098B2FE95CC9"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\module\\PaymentFailureResponseTest.java",
+        "relativePath": "game/src/test/java/cn/game/games/net/game/module/PaymentFailureResponseTest.java",
+        "startLine": 1,
+        "endLine": 395,
+        "sha256": "39915A2D90546A6D91732DD99D851DD2E2C9AF13F1FD27E6F8F46C630346DCBA"
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\login\\src\\test\\java\\cn\\game\\login\\net\\clientpacket\\vertx\\wechat\\PaymentNotificationTest.java",
+        "relativePath": "login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentNotificationTest.java",
+        "startLine": 1,
+        "endLine": 328,
+        "sha256": "7F58A24DAB91BC4A6C000AEFF25EE0F509E3F0289010CD016CD7245F0D1FD36C"
+      }
+    ]
+  },
+  "configuration": {
+    "source": "JVM 启动属性，首次已确认保存时整组读取一次，修改需重启进程",
+    "prefix": "payment.capacity.",
+    "defaults": {
+      "orders.warn": 1000,
+      "orders.critical": 5000,
+      "modulesBytes.warn": 1048576,
+      "modulesBytes.critical": 4194304,
+      "alertIntervalMillis": 300000,
+      "trackedPlayers": 8192,
+      "alertsPerInterval": 128
+    },
+    "constraints": "warn、critical 为递增正整数；interval=1000..86400000 毫秒；trackedPlayers=1..65536；alertsPerInterval=1..1024",
+    "invalid": "无效/倒置/溢出/无界配置整组回退默认并脱敏 warn，不能通过零值禁用",
+    "example": "-Dpayment.capacity.orders.warn=1000 -Dpayment.capacity.orders.critical=5000 -Dpayment.capacity.modulesBytes.warn=1048576 -Dpayment.capacity.modulesBytes.critical=4194304",
+    "budgetMeaning": "运营初始预算，非保存硬限额、非实测 SLA；没有声称达到 10ms"
+  },
+  "observation": {
+    "sizeScope": "完整带类型 modules 字段的 UTF-8 编码字节，非订单区域单独大小、非物理磁盘大小",
+    "hotPath": "仅既有保存边界读取 HashMap.size 并遍历唯一 JSON 字符串，不另行序列化、扫描订单或分配等大编码数组；原 ByteHelp.estimateUtf8Bytes 只是字符数乘四的上界估算",
+    "committedStatus": "PlayerSaveCoordinator.shared().status(playerId): confirmedPaymentOrders / confirmedModulesUtf8Bytes 对齐 lastConfirmedGeneration / confirmedSnapshotAt；null 为未知，后续失败不把旧确认值当作新快照",
+    "metrics": [
+      "payment.capacity.committed.orders",
+      "payment.capacity.committed.modules.bytes"
+    ],
+    "metricsMeaning": "既有 Vertx 默认 Micrometer registry 的两个固定无标签 DistributionSummary，记录每次确认快照，不是全库总量、实时在线状态或唯一玩家统计；registry 未就绪时跳过指标",
+    "logs": "仅 playerId、固定 dimension/severity、value、threshold、COMMITTED_MODULES；不含 SDK 单号、receipt、账号或正文",
+    "rateLimit": "每玩家每维度每窗口最多一次，warn 升级 critical 也限频。默认 8192 玩家槽、五分钟、进程 128 条。表满仅回收已到期最旧名额，否则抑制新玩家；全局预算同样抑制。指标仍尝试记录全部确认样本。状态短锁，出口在锁外。",
+    "failureIsolation": "探针、指标、告警或整个观察者异常不改写保存结果、UNKNOWN 或写保护；监控故障日志脱敏并按进程五分钟限频",
+    "diagnosticCommand": "pwsh -NoProfile -File ./payment-evidence.ps1 -PlayerId <正ID> -OrderId <正ID>",
+    "diagnostic": "Game 单玩家主键 SELECT 对 modules 显式 CONVERT USING utf8mb4 再 OCTET_LENGTH，条件读取正文；4 MiB 仅为诊断正文上限。超限返回确切尺寸和 NOT_READ_INPUT_LIMIT，不读取正文、不造大占位字符串、不扫描全表。Login 仍单订单主键只读，跨库非原子。",
+    "manualAction": "warn 时定向核查趋势、预算、保存与恢复开销；critical 时增加存储/备份余量并评估扩容及可信归档。均继续保留证据和已支付履约，不删除、截断、覆盖，不因容量拒绝已支付发货，不重放或解除 UNKNOWN。"
+  },
+  "coverage": [
+    "标准 UTF-8 编码器对照：多字节、代理对、孤立代理字符",
+    "warn/critical 相等与超过，订单数和字节维度独立",
+    "重复、时钟回拨、64 并发预留、锁外出口、1万玩家轮换及全局告警预算",
+    "真实 Micrometer 出口跨1万玩家仅两个固定无标签指标",
+    "真实快照封存与提交后回调，在线后续变化不污染标量",
+    "12000订单且超4MiB完整封存、模拟确认与生产JSON往返保留，不冒充真实DB验证",
+    "NOT_WRITTEN、UNKNOWN、失败Future、等待超时不误报；真实晚提交不改变原等待失败",
+    "探针、指标、告警、整个观察者异常不改变保存回执及写保护",
+    "重复只读诊断、多字节、4MiB相等/超出、超限只返回尺寸",
+    "实际JDBC只读查询装配：UTF8投影、单主键、限行、限时、超限不读正文",
+    "原PaymentEvidence/Idempotency/Completion/FailureResponse/DeliveryLifecycle/OrderPublisher/PlayerSaveRisk/PlayerSaveSnapshot及Login13方法"
+  ],
+  "validationBoundaries": {
+    "database": "NOT_RUN。本次未改写入器、Mapper、持久 JSON 或履约逻辑。诊断尺寸投影增加显式 UTF8 转换，通过 JDBC 替身验证查询装配；未连接 DB，不声明真实数据库冷读/SQL执行/列编码/磁盘大小验证，不复用来源任务 DB 证据冒充本轮验收。",
+    "deployment": "未启动业务环境、调用平台或部署监控平台；没有声明集群或真实负载 SLA 达标。",
+    "suppressedAlerts": "限频日志为有界抽样，不保证逐玩家告警必达；定向查询 status/CLI 补充核查。",
+    "dataGrowth": "全部 PayItem 继续保留，快照与恢复成本仍随订单增长，可信归档尚未实现。"
+  },
+  "runner": {
+    "path": "D:/work-all/game/server/.ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-monitoring/evidence/run-review-tests.ps1",
+    "command": "pwsh -NoProfile -File ./.ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-monitoring/evidence/run-review-tests.ps1",
+    "modes": "默认 All；Task Run 以 -Mode Compile 和 -Mode Test 分别记录 compile-tests/payment-capacity。",
+    "runtime": "每次当前执行者新建 UUID 目录，Windows 仅设置自己本轮目录 ACL，不读取数据库配置，不依赖/修改其他执行者私有目录。",
+    "gate": "真实 test-compile + Surefire 3.5.2，开启测试；选定旧 XML 先移除；逐 fresh XML 核对 suite/testcase 数量和完整类名#方法名恰好执行一次，无失败/错误/跳过/额外/漏跑。保存本轮 XML 副本与输入 SHA256。任何不符非零退出。",
+    "output": "控制台短脱敏摘要；完整问题、日志和XML副本在本轮私有 runtime。工作台应自己运行 runner 取得其身份可读取的独立 artifact。仅跳过 Git 元数据 exec 插件，真实编译/测试不跳过。"
+  },
+  "trustedArchiveFollowUp": {
+    "sourceTask": "s3b-payment-evidence-retention",
+    "id": "payment-evidence-capacity-and-archive",
+    "status": "PENDING_UNCHANGED",
+    "completedScope": "本任务仅完成容量监控、预算、人工处置阈值",
+    "remaining": "可信归档回执、持久去重索引、平台终态证明，以及安全删除的独立设计/实现/验收；由控制器另行派发，不关闭原待办。"
+  },
+  "sop": {
+    "agent": "CODEX",
+    "tier": "T2",
+    "taskStateFile": "D:/work-all/game/server/.ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-monitoring/task.json",
+    "completionAuthority": "RecordSync/Complete 真实结果以 task.json 为准，仅此 task 可标记 DONE；不代表独立审核批准或原归档待办完成。",
+    "nativeSessionId": "01a17973-5dac-7f92-b4c6-ef2b60c243af",
+    "inputEvidenceRefs": [
+      "4252ef985974006ffe3e638df33e6a1480a0941b64b8a06f56807a96ee5492ab",
+      "7577d0e15e0c7806dcdd3f731b25358f72fad1a5ea0ca595034b13899b2f8463",
+      "bca6811ab23f8cdda5aeb6d9869218666e562ad8d6568ed403e3ed46fecb89ac",
+      "d84c27e9ceac0af5481b753bf8bfd002cf9de02032a8166bfe234f95eaeb18e1",
+      "dc9d0e1dbd7fd3dd77ff2968620331b90aa7dfe7e3e632e7149cca17b9884606",
+      "f0a5420136eed5411a81248fb1bc0cd8c91ec04d0ec5a3ffe7fe5636c01520c7",
+      "f90b0c60e0a15980da793ad13f5cab745ae0b19f0f42941926d92d5856cbbc0b"
+    ]
+  },
+  "vcs": {
+    "committed": false,
+    "pushed": false,
+    "sourceRegistration": "精确 git add 尝试被 workspace-write 沙箱拒绝 .git/index.lock 写入。未改权限或绕过，新增源码仍未暂存，由控制器按 changedFiles 精确处理。",
+    "specsRegistration": "仅精确登记本 task/runner/report/gate 副本和本任务输入证据，不包含其他任务历史删除。",
+    "preserved": [
+      "staged .ai-sop",
+      ".sonarlint/",
+      "ANTIGRAVITY.md",
+      "GEMINI.md",
+      "doc/old/",
+      "其他 specs 既有删除和已暂存记录"
+    ]
+  },
+  "compileGate": {
+    "runId": "39b90f480a264e1fbaa2b8f3fa32b9e7",
+    "status": "PASSED",
+    "quote": "PASS_ALL_SIX_MODULES_TEST_COMPILE",
+    "artifact": "D:/work-all/game/server/.ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-monitoring/evidence/development-compile-gate.json",
+    "originalArtifact": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\351d5edf5fc84351af5699d6f5d05e48/gate.json",
+    "log": "D:/work-all/game/server/.ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/s3c-payment-capacity-monitoring/39b90f480a264e1fbaa2b8f3fa32b9e7.log",
+    "scope": "真实六模块生产及测试源码编译；不以 test-compile 声称测试已运行"
+  },
+  "testGate": {
+    "runId": "4a316c16fe4845e08d3ec50821ef5bb1",
+    "status": "PASSED",
+    "quote": "PASS_FRESH_XML_EVERY_EXPECTED_METHOD_NO_SKIP",
+    "artifact": "D:/work-all/game/server/.ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-monitoring/evidence/development-test-gate.json",
+    "originalArtifact": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb/gate.json",
+    "log": "D:/work-all/game/server/.ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/s3c-payment-capacity-monitoring/4a316c16fe4845e08d3ec50821ef5bb1.log",
+    "expected": 134,
+    "executed": 134,
+    "reports": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gameMethods": 121,
+    "loginMethods": 13,
+    "newMethods": 17,
+    "rawReportFiles": [
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.diagnostics.PaymentEvidenceTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.net.game.helper.PaymentCapacityMonitorTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.net.game.helper.PaymentCompletionTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.net.game.helper.PaymentIdempotencyTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.net.game.helper.PaymentOrderPublisherTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.net.game.helper.PlayerSaveRiskTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.net.game.helper.PlayerSaveSnapshotTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.games.net.game.module.PaymentFailureResponseTest.xml",
+      "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-capacity-review\\63415f0977a24fa4a93864a67eb8eccb\\reports\\TEST-cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest.xml"
+    ],
+    "sameCompileAndTestSnapshot": true,
+    "expectedFiles": [
+      "D:/work-all/game/server/game/src/test/resources/payment-capacity-expected.json",
+      "D:/work-all/game/server/login/src/test/resources/payment-idempotency-expected.json"
+    ]
+  },
+  "priorAttempts": [
+    {
+      "runId": "2bc0bcdb13b74d04b9bbf0a263b0fcdf",
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "PASSED",
+      "exitCode": 0
+    },
+    {
+      "runId": "42b81fffdfcd40099b3e75be09ce91ba",
+      "kind": "test",
+      "batch": "payment-capacity",
+      "outcome": "FAILED",
+      "exitCode": 1
+    },
+    {
+      "runId": "3c430b40f2844b34bac517b22e7e6cb1",
+      "kind": "test",
+      "batch": "payment-capacity",
+      "outcome": "FAILED",
+      "exitCode": 1
+    },
+    {
+      "runId": "9e9a0b0ba90546f88551ed6e3560f27f",
+      "kind": "test",
+      "batch": "payment-capacity",
+      "outcome": "PASSED",
+      "exitCode": 0
+    },
+    {
+      "runId": "19bded6305644aed8a744dd55cd299f6",
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "PASSED",
+      "exitCode": 0
+    },
+    {
+      "runId": "9cb761467e6048868fdcf4ba50e1543c",
+      "kind": "test",
+      "batch": "payment-capacity",
+      "outcome": "PASSED",
+      "exitCode": 0
+    },
+    {
+      "runId": "c29f37cec94c49c889d58e3185ec5d51",
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "FAILED",
+      "exitCode": 1
+    },
+    {
+      "runId": "39b90f480a264e1fbaa2b8f3fa32b9e7",
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "PASSED",
+      "exitCode": 0
+    },
+    {
+      "runId": "4a316c16fe4845e08d3ec50821ef5bb1",
+      "kind": "test",
+      "batch": "payment-capacity",
+      "outcome": "PASSED",
+      "exitCode": 0
+    }
+  ],
+  "priorFailureNotes": [
+    "首轮新测试模块误处业务扫描包，导致 Player 静态初始化失败；已移至 cn.game.testsupport，保留失败证据。",
+    "真实 Micrometer 版本的 SimpleMeterRegistry 不实现 AutoCloseable，测试改为显式 finally close；保留原编译失败。",
+    "测试异常断言的 await 方法引用存在 JUnit 重载歧义，已改为明确 void lambda；保留原编译失败。",
+    "最终编码核查移除了诊断依赖数据库列编码的假设，增加 utf8mb4 只读投影与 JDBC 超限边界回归；最终完整回归已重跑。"
+  ]
+}
