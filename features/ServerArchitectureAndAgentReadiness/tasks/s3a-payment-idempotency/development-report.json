@@ -1,0 +1,188 @@
+{
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "s3a-payment-idempotency",
+  "tier": "T2",
+  "baseline": "de2fff86d0682076af726a3bee0a174fa136b3e7",
+  "summary": "本地T2实现与验证完成：Game同快照持久凭证、Login单调回执与未知状态保护、GM异常响应、历史订单/SKU兼容修正。最终编译及Game90、Login6、真实库Game2/Login3目标全部通过，RecordSync和Complete成功。平台契约仍待决，AGY独立审核未完成，未关闭问题。",
+  "needsDecision": true,
+  "complete": true,
+  "fixes": [
+    {
+      "id": "BUG-0001",
+      "summary": "保留同快照版本化凭证及原提交前内存锁；新会话/新Player/新协调器真实数据库冷读安全去重已通过，历史finish及失败/UNKNOWN/timeout仍拒绝盲目重发。新增基线字段模式验证旧读者拒绝新字段，记录停旧写入器整体更新和写入后禁止旧JAR直接回滚的边界。待AGY审核，未关闭。"
+    },
+    {
+      "id": "BUG-0002",
+      "summary": "Login条件合并新增third_uid绑定及仅接受已知支付状态1/2，零行核对同步绑定账号；真实库8路旧快照并发、迟到失败/重复成功、身份/金额/单号冲突、未知状态通过，双MySQL影响行数配置运行。GM订单合并异常进入派生Future失败响应，避免挂起。待AGY审核，未关闭。"
+    },
+    {
+      "id": "BUG-0003",
+      "summary": "撤回缺乏平台依据的内部itemId=SDK字符串SKU、数量固定1及历史debug_text必填限制；保留原验单链和身份/精确金额/绑定单号校验，兼容回归通过。正式商品/金额单位、可信本地订单绑定、更新正文/重试契约仍缺资料，已登记待决验证，未宣称解决真实性缺口或关闭问题。"
+    }
+  ],
+  "sourceRepositoryFiles": [
+    "D:/work-all/game/server/doc/01_系统架构设计全景文档.md",
+    "D:/work-all/game/server/doc/02_开发流程与研发规范手册.md",
+    "D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/handler/ServerHandler.java",
+    "D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/recharge/PayItem.java",
+    "D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/PaymentCompletionTest.java",
+    "D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/PaymentIdempotencyTest.java",
+    "D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+    "D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/PlayerSaveRiskTest.java",
+    "D:/work-all/game/server/game/src/test/resources/payment-idempotency-database-expected.json",
+    "D:/work-all/game/server/game/src/test/resources/payment-idempotency-expected.json",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/mapper/PayOrderMapper.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/gm/GmPayOrderSuccessReq.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/ChangYouShipPush.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/IOSPayOrderProcessor.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderState.java",
+    "D:/work-all/game/server/login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/WechatShipPush.java",
+    "D:/work-all/game/server/login/src/main/resources/mapping/PayOrderMapper.xml",
+    "D:/work-all/game/server/login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentNotificationTest.java",
+    "D:/work-all/game/server/login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderDatabaseIT.java",
+    "D:/work-all/game/server/login/src/test/resources/payment-idempotency-database-expected.json",
+    "D:/work-all/game/server/login/src/test/resources/payment-idempotency-expected.json"
+  ],
+  "newSourceFilesNotStaged": [],
+  "specsEvidenceFiles": [
+    "D:/work-all/game/server/.ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3a-payment-idempotency/task.json",
+    "D:/work-all/game/server/.ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3a-payment-idempotency/development-report.json",
+    "D:/work-all/game/server/.ai-workspace/specs/.artifacts/inputs/214072f40cfdd0b970adc363725c3406a994f2ce49a6b3e2127a6d17fe3794d2.json",
+    "D:/work-all/game/server/.ai-workspace/specs/.artifacts/inputs/50e57461b385ecc2db73405b27763ab62525e9f86931789fce800b904e7b3256.json",
+    "D:/work-all/game/server/.ai-workspace/specs/.artifacts/inputs/5f0e550597f68697ecc4dcda074cb4be0390f82848fa98263ec40c880f489659.json",
+    "D:/work-all/game/server/.ai-workspace/specs/.artifacts/inputs/6e434b914f2512fae76fad15819fc2476a387ee11232d3ca908290497267999d.json",
+    "D:/work-all/game/server/.ai-workspace/specs/.artifacts/inputs/d6f0c86d546abe4414c099a5198c9b449aa8d70198d33fb71f8b9c551c35d722.json",
+    "D:/work-all/game/server/.ai-workspace/specs/.artifacts/inputs/d92eb9a4a68a2957c2a6c36331ce5cc8c26ac88d333c9859ee292c6b4aa70b45.json",
+    "D:/work-all/game/server/.ai-workspace/specs/.artifacts/inputs/f41b11e5e0fc22a9b8618e74ae630c4b52d29acffe71fac7548488ee2d681938.json"
+  ],
+  "vcs": {
+    "sourceRegistration": "本轮精确git add两项新增Login文件曾被.git/index.lock Permission denied拒绝，未重试或扩权。最终只读git status观察两项均已A暂存，登记缺口已由外部控制器处理；原6项新增文件和staged .ai-sop保持。未commit/push。",
+    "specsRegistration": "本任务task.json、development-report.json及其引用输入证据已在独立specs仓库按精确路径登记；不触碰其他specs增删，无commit/push。",
+    "commit": false,
+    "push": false,
+    "preserved": "Original staged .ai-sop, .sonarlint/, ANTIGRAVITY.md, GEMINI.md, doc/old/ and unrelated nested-repository changes retained."
+  },
+  "validation": {
+    "compile/compile-tests": {
+      "runId": "cf80a96c843f4cb382c7c686d98f1011",
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "command": "[\"mvn\",\"-B\",\"-DskipTests\",\"-Dexec.skip=true\",\"test-compile\"]",
+      "inputsStable": true,
+      "inputDigest": "e657223af804306e5309e1de5f05d10bc968c21679ffe6cbab38dbd6a312ec78",
+      "inputsRef": "50e57461b385ecc2db73405b27763ab62525e9f86931789fce800b904e7b3256",
+      "executedAt": "2026-10-26T14:36:14.3245221+00:00",
+      "log": "D:/work-all/game/server/.ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/s3a-payment-idempotency/cf80a96c843f4cb382c7c686d98f1011.log"
+    },
+    "test/payment-idempotency": {
+      "runId": "516c0b0b26e74c91aa6c7803de902ee2",
+      "kind": "test",
+      "batch": "payment-idempotency",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "command": "[\"pwsh\",\"-NoProfile\",\"-Command\",\"$env:MAVEN_OPTS = ($env:MAVEN_OPTS + \\\" -Dexec.skip=true -Dlog4j2.configurationFile=D:/work-all/game/server/.ai-workspace/.runtime/payment-test-log4j2.xml\\\"); & ./.ai-workspace/scripts/run-java-tests.ps1 -Project game -Test \\\"PaymentIdempotencyTest,PaymentCompletionTest,PaymentFailureResponseTest,PaymentDeliveryLifecycleTest,PaymentOrderPublisherTest,PlayerSaveRiskTest\\\" -ExpectedTestsFile ./game/src/test/resources/payment-idempotency-expected.json\"]",
+      "inputsStable": true,
+      "inputDigest": "e657223af804306e5309e1de5f05d10bc968c21679ffe6cbab38dbd6a312ec78",
+      "inputsRef": "50e57461b385ecc2db73405b27763ab62525e9f86931789fce800b904e7b3256",
+      "executedAt": "2026-10-26T14:38:40.1522104+00:00",
+      "log": "D:/work-all/game/server/.ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/s3a-payment-idempotency/516c0b0b26e74c91aa6c7803de902ee2.log",
+      "testGateQuote": "JAVA_TESTS_PASS: executed=90 reports=6 expected=90 selector=PaymentIdempotencyTest,PaymentCompletionTest,PaymentFailureResponseTest,PaymentDeliveryLifecycleTest,PaymentOrderPublisherTest,PlayerSaveRiskTest project=game"
+    },
+    "test/payment-login": {
+      "runId": "306f7a09a9db40db9397cefc226a3b8d",
+      "kind": "test",
+      "batch": "payment-login",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "command": "[\"pwsh\",\"-NoProfile\",\"-Command\",\"$env:MAVEN_OPTS = ($env:MAVEN_OPTS + \\\" -Dexec.skip=true\\\"); & ./.ai-workspace/scripts/run-java-tests.ps1 -Project login -Test PaymentNotificationTest -ExpectedTestsFile ./login/src/test/resources/payment-idempotency-expected.json\"]",
+      "inputsStable": true,
+      "inputDigest": "e657223af804306e5309e1de5f05d10bc968c21679ffe6cbab38dbd6a312ec78",
+      "inputsRef": "50e57461b385ecc2db73405b27763ab62525e9f86931789fce800b904e7b3256",
+      "executedAt": "2026-10-26T14:40:49.6610274+00:00",
+      "log": "D:/work-all/game/server/.ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/s3a-payment-idempotency/306f7a09a9db40db9397cefc226a3b8d.log",
+      "testGateQuote": "JAVA_TESTS_PASS: executed=6 reports=1 expected=6 selector=PaymentNotificationTest project=login"
+    },
+    "test/payment-database": {
+      "runId": "4f9a99b6403244e1998cda46789114ea",
+      "kind": "test",
+      "batch": "payment-database",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "command": "[\"pwsh\",\"-NoProfile\",\"-File\",\"./.ai-workspace/.runtime/run-payment-db.ps1\",\"-Project\",\"game\",\"-Test\",\"PlayerSaveDatabaseIT#completedPaymentColdReloadDeduplicatesWithoutReplaying+offlineDeliveryCommitsBeforeReplyAndCleanup\",\"-ExpectedTestsFile\",\"./game/src/test/resources/payment-idempotency-database-expected.json\"]",
+      "inputsStable": true,
+      "inputDigest": "e657223af804306e5309e1de5f05d10bc968c21679ffe6cbab38dbd6a312ec78",
+      "inputsRef": "50e57461b385ecc2db73405b27763ab62525e9f86931789fce800b904e7b3256",
+      "executedAt": "2026-10-26T14:41:40.2385415+00:00",
+      "log": "D:/work-all/game/server/.ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/s3a-payment-idempotency/4f9a99b6403244e1998cda46789114ea.log",
+      "testGateQuote": "JAVA_TESTS_PASS: executed=2 reports=1 expected=2 selector=PlayerSaveDatabaseIT#completedPaymentColdReloadDeduplicatesWithoutReplaying+offlineDeliveryCommitsBeforeReplyAndCleanup project=game"
+    },
+    "test/payment-login-database": {
+      "runId": "cb38a83e8f934735b61667654e480056",
+      "kind": "test",
+      "batch": "payment-login-database",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "command": "[\"pwsh\",\"-NoProfile\",\"-File\",\"./.ai-workspace/.runtime/run-payment-db.ps1\",\"-Project\",\"login\",\"-Test\",\"PaymentOrderDatabaseIT\",\"-ExpectedTestsFile\",\"./login/src/test/resources/payment-idempotency-database-expected.json\"]",
+      "inputsStable": true,
+      "inputDigest": "e657223af804306e5309e1de5f05d10bc968c21679ffe6cbab38dbd6a312ec78",
+      "inputsRef": "50e57461b385ecc2db73405b27763ab62525e9f86931789fce800b904e7b3256",
+      "executedAt": "2026-10-26T14:37:38.9706554+00:00",
+      "log": "D:/work-all/game/server/.ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/s3a-payment-idempotency/cb38a83e8f934735b61667654e480056.log",
+      "testGateQuote": "JAVA_TESTS_PASS: executed=3 reports=1 expected=3 selector=PaymentOrderDatabaseIT project=login"
+    }
+  },
+  "sop": {
+    "recordSync": {
+      "documentation": "UPDATED",
+      "recordedAt": "2026-10-26T14:43:50.0522106+00:00",
+      "summary": "沿用用户明确T2范围，恢复原任务。本地凭证与Login条件合并保留，追加账号绑定及未知支付状态拒绝；GM合并异常经派生Future返回失败。移除未经证实的内部itemId=SDK SKU、数量固定1及历史debug_text限制，保留原验单和身份/精确金额/绑定单号校验。同步doc/01 9.2.6和doc/02的配置、兼容、部署及平台契约边界。最终compile-tests通过；本轮精确Game90、Login6、Game真实冷读2、Login真实库3均通过，0跳过；当前Apollo按game/login来源生成私有临时凭据并已清理，所有fixture精确清理。旧模式实测拒绝新字段，要求停旧Game写入器整体更新，写入后不得直接回滚旧JAR。真实平台契约及AGY审批仍待决，记录verification FollowUp；不宣称真实平台全链验收，不关闭bug、不commit/push。两项新增Login文件git精确登记被索引权限拒绝，由控制器按报告登记，原staged和无关内容保留。",
+      "tests": "UPDATED"
+    },
+    "checkpointSaved": true,
+    "completeAttempted": true,
+    "completeSucceeded": true,
+    "status": "DONE",
+    "followUps": [
+      {
+        "createdAt": "2026-10-26T14:43:48.8402687+00:00",
+        "id": "platform-contract-acceptance",
+        "kind": "verification",
+        "scope": [
+          "login/src/main/java/cn/game/login/net/clientpacket/vertx/wechat/ChangYouShipPush.java",
+          "core/src/main/java/cn/game/core/sdk/ChangYouSdk.java",
+          "core/src/main/java/cn/game/core/sdk/ChangYouPaymentNotification.java"
+        ],
+        "status": "PENDING",
+        "summary": "本地持久凭证、Login单调SQL与隔离真实库已验证；真实平台验收仍需正式商品编码/数量/金额单位、receipt验单与pushInfo本地订单可信绑定、orderUpdate正文业务成功码及重试契约。现有MD5不含秘密不能证明绑定；不以任意SKU相等或固定数量猜测契约，不调用真实充值平台。由工作台AGY独立审核并取得平台资料后限定验证；本记录不关闭任何bug。"
+      }
+    ],
+    "reason": "本地T2范围的最终五个验证批次均PASSED且inputsStable；RecordSync后Task Complete返回TASK_COMPLETED并释放归属。平台正式契约验收作为platform-contract-acceptance验证FollowUp保留，不代表AGY批准或真实平台验收。"
+  },
+  "limits": [
+    "需要正式平台资料明确：内部SKU与SDK gameGoodsId映射、goodsNumber语义、goodsPrice金额单位及总价/单价、receipt验单与pushInfo.gameOrderId可信绑定、orderUpdate正文业务成功码及重试契约。仓内仅有SDK注释/示例及旧处理器，不能冒充正式保证。",
+    "SDK通知MD5不含秘密，外部验单请求仅含receipt，现有证据不能证明验单绑定本地pushInfo订单；本批保留原兼容路径，不声称弥补这个既有真实性缺口。发布前须由平台资料或明确业务决策限定可用范围。",
+    "去掉上轮无根据的内部数字SKU相等/固定数量/历史debug_text限制，保留原验单和新增身份/精确金额/绑定单号检查；金额元转分依据旧实现，正式单位仍需核实。",
+    "orderUpdate返回Future成功只表明得到正文，未验证业务成功码或幂等/重试保证；本地交付不因平台更新失败而回退。status=1/0、state=200/data=0是仓内既有约定。",
+    "新代码能读历史JSON；基线字段模式实测旧Jackson拒绝completionProof，因此按不兼容持久格式更新停机排空旧Game写入器，不允许新旧Game混跑或写入后直接回滚旧JAR。只验证读取限制，未执行集群部署/回滚演练。",
+    "真实数据库证明仅限本批唯一fixture及受控奖励标记；未调用真实支付平台、不触及业务账号、不启动生产服务。微信/iOS/GM完整外部入口与全部SKU尚未做真实端到端验收；GM异常响应改动已编译，未增加完整HTTP入口fixture。",
+    "无全局事务、孤儿补偿、自动对账、十天清理改造或跨节点接管；跨重启部分副作用窗口及历史订单无法安全证明的状态继续待核对，不reset finish或清空REVIEW_REQUIRED。",
+    "既有Log4j配置仍输出无效路径告警与故障注入堆栈，Game测试存在fork退出延迟；本轮新XML方法门禁及命令退出均通过，未修改生产日志配置。",
+    "AGY独立审核由工作台后续安排；未宣称审核通过或关闭bug。两项新增源码曾遭Git索引权限拒绝，但最终只读观察已由外部控制器暂存；没有commit/push。"
+  ],
+  "nextAction": "工作台AGY独立审核本批21个源码/文档/测试路径与当前真实验证证据，必要时使用当前真实会话合规恢复/登记修复。平台正式契约待决项须在真实平台验收/发布前明确；不把本地T2 DONE当作全链批准。",
+  "completionScope": "Complete仅表示本地T2实现、受影响文档/用例与本轮隔离验证已完成；不是AGY批准、真实平台验收或生产发布批准。",
+  "databaseEvidence": {
+    "configurationSource": "当前Apollo按game与login应用的default/jdbc只读获取；Login app.id依据run_login.bat，Spring使用jdbc namespace。未使用旧本地缓存。",
+    "credentialHandling": "仅生成测试所需4项且逐字符Java Properties转义；临时文件ACL仅当前身份访问，通过子进程S2_DB_CONFIG提供，finally清理；最终检查临时凭据文件数量为0。报告不保存任何配置值。",
+    "game": "本轮2方法在JDBC与Spring两种事务工厂下通过；原提交前零成功，提交后新会话/新Player/新协调器冷读凭证并重复通知，零重复奖励/Charge/保存，fixture精确清理。",
+    "login": "本轮3方法通过；先只读核对表结构，唯一随机主键INSERT专用订单，实际生产XML及PaymentOrderState合并，新会话冷读；覆盖8路并发、迟到失败、重复成功、冲突及未知状态，分别配置useAffectedRows=false/true。callback采用真实JSON列合法数据。按id/player_id/debug_text/third_uid精确DELETE后冷查为空。",
+    "preservedFailures": "保留上轮缺少S2_DB_CONFIG、当前代理请求失败、误用game配置缺订单表、fixture callback不合法JSON等实际失败与修正后的同批次成功证据；未删除或改写历史。"
+  },
+  "independentReview": {
+    "status": "PENDING_WORKBENCH_AGY",
+    "previousRun": "3a419202-fb25-4c55-9aab-a7a34e720c6c",
+    "previousResult": "AGY 1800秒超时，没有有效独立审核报告或问题清单；未复用不存在的批准，开发CLI未派子Agent。"
+  }
+}
