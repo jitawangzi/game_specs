@@ -1,0 +1,47 @@
+{
+  "suite": "Database",
+  "exitCode": 0,
+  "startedAt": "2026-10-26T17:36:39.6614592Z",
+  "endedAt": "2026-10-26T17:37:38.0294111Z",
+  "expectedFile": "game/src/test/resources/payment-evidence-database-expected.json",
+  "expectedMethods": 3,
+  "executed": 3,
+  "reports": [
+    {
+      "sha256": "EFF4C065EB3758F06FA67040371FDB3621BD963AE3C69C043B5DB0E0F5E3CBEE",
+      "failures": 0,
+      "tests": 3,
+      "errors": 0,
+      "path": "D:\\work-all\\game\\server\\game\\target\\surefire-reports\\TEST-cn.game.games.net.game.helper.PlayerSaveDatabaseIT.xml",
+      "skipped": 0
+    }
+  ],
+  "testcases": [
+    {
+      "passed": true,
+      "method": "offlineDeliveryCommitsBeforeReplyAndCleanup",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "seconds": "10.583"
+    },
+    {
+      "passed": true,
+      "method": "agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "seconds": "0.248"
+    },
+    {
+      "passed": true,
+      "method": "completedPaymentColdReloadDeduplicatesWithoutReplaying",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "seconds": "0.224"
+    }
+  ],
+  "gate": [
+    "JAVA_TESTS_PASS: executed=3 reports=1 expected=3 selector=PlayerSaveDatabaseIT#agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli+completedPaymentColdReloadDeduplicatesWithoutReplaying+offlineDeliveryCommitsBeforeReplyAndCleanup project=game"
+  ],
+  "rawLog": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-evidence-private\\review-Database.log",
+  "rawLogSha256": "9128D21574D7F50244A77EB6F816E37B111002919804072FC332CF229F97C2DB",
+  "fixtureCleanupRecords": [],
+  "coldEmptyAssertion": "PlayerSaveDatabaseIT.java:363 Assertions.assertNull(selectByPrimaryKey(id)); each selected test returns successfully only after DatabaseFixture.clean() performs this fresh-session read.",
+  "fixtureColdEmptyProven": false
+}

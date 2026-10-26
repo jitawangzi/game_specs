@@ -1,0 +1,1 @@
+<Configuration status="OFF" shutdownHook="disable"><Appenders><Console name="stderr" target="SYSTEM_ERR"><PatternLayout pattern="%level %logger %msg%n%throwable"/></Console></Appenders><Loggers><Root level="info"><AppenderRef ref="stderr"/></Root></Loggers></Configuration>

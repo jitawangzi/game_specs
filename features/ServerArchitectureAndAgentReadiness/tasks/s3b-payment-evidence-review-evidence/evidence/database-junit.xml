@@ -1,0 +1,10 @@
+<testsuites>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.game.games.net.game.helper.PlayerSaveDatabaseIT" time="11.941" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="offlineDeliveryCommitsBeforeReplyAndCleanup" classname="cn.game.games.net.game.helper.PlayerSaveDatabaseIT" time="10.644">
+    </testcase>
+    <testcase name="agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli" classname="cn.game.games.net.game.helper.PlayerSaveDatabaseIT" time="0.237">
+    </testcase>
+    <testcase name="completedPaymentColdReloadDeduplicatesWithoutReplaying" classname="cn.game.games.net.game.helper.PlayerSaveDatabaseIT" time="0.252">
+    </testcase>
+  </testsuite>
+</testsuites>

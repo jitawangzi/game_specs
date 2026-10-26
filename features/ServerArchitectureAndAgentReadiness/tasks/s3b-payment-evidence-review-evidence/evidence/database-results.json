@@ -1,0 +1,53 @@
+{
+  "suite": "Database",
+  "exitCode": 0,
+  "startedAt": "2026-10-26T17:39:16.1072352Z",
+  "endedAt": "2026-10-26T17:40:15.5161015Z",
+  "expectedFile": "game/src/test/resources/payment-evidence-database-expected.json",
+  "expectedMethods": 3,
+  "executed": 3,
+  "reports": [
+    {
+      "skipped": 0,
+      "path": "D:\\work-all\\game\\server\\game\\target\\surefire-reports\\TEST-cn.game.games.net.game.helper.PlayerSaveDatabaseIT.xml",
+      "sha256": "B6F9E2DFA88F4F2A17B2EAC30CECFB98995E3A5EFCFE0EB304C3BA9E59DF1E11",
+      "failures": 0,
+      "errors": 0,
+      "tests": 3
+    }
+  ],
+  "testcases": [
+    {
+      "method": "offlineDeliveryCommitsBeforeReplyAndCleanup",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "passed": true,
+      "seconds": "10.644"
+    },
+    {
+      "method": "agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "passed": true,
+      "seconds": "0.237"
+    },
+    {
+      "method": "completedPaymentColdReloadDeduplicatesWithoutReplaying",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "passed": true,
+      "seconds": "0.252"
+    }
+  ],
+  "gate": [
+    "JAVA_TESTS_PASS: executed=3 reports=1 expected=3 selector=PlayerSaveDatabaseIT#agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli+completedPaymentColdReloadDeduplicatesWithoutReplaying+offlineDeliveryCommitsBeforeReplyAndCleanup project=game"
+  ],
+  "rawLog": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-evidence-private\\review-Database-4aacd65e44c54d20831bf9cdc08be66e.log",
+  "rawLogSha256": "82D3D60C91D44BF2AF9888D2A300FCC0AF5C4691B6666AD01FA5698691014494",
+  "fixtureCleanupRecords": [
+    "INFO cn.game.games.net.game.helper.PlayerSaveDatabaseIT 数据库测试清理完成 runId=s2_787ac476c3ae45fab7e6d663e48ad97d playerId=5484395920409578054",
+    "INFO cn.game.games.net.game.helper.PlayerSaveDatabaseIT 数据库测试清理完成 runId=s2_50a3027ab3fa4f939f4252430ac37b09 playerId=5979795965232499267",
+    "INFO cn.game.games.net.game.helper.PlayerSaveDatabaseIT 数据库测试清理完成 runId=s2_581b80012e034495a6ac5c632c9eefdd playerId=4927576541279373869",
+    "INFO cn.game.games.net.game.helper.PlayerSaveDatabaseIT 数据库测试清理完成 runId=s2_b924c58608c7461b88d95bec008b7c48 playerId=6011463229176237393",
+    "INFO cn.game.games.net.game.helper.PlayerSaveDatabaseIT 数据库测试清理完成 runId=s2_7457113bdcc848d3b48542bd540ef610 playerId=6162276562054694531"
+  ],
+  "coldEmptyAssertion": "PlayerSaveDatabaseIT.java:364 Assertions.assertNull(selectByPrimaryKey(id)); each selected test returns successfully only after DatabaseFixture.clean() performs this fresh-session read.",
+  "fixtureColdEmptyProven": true
+}

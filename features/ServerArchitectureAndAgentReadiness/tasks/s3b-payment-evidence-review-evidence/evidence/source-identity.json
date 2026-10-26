@@ -1,0 +1,48 @@
+{
+  "gitHead": "eb821af6873ad9c8ee1f7a6b25942fceed4052ef",
+  "files": [
+    {
+      "sha256": "EBDD85261EE85D9F2BBD00AE90B1A3A4350FF97618D2F384D777F14F7A624647",
+      "path": "game/src/main/java/cn/game/games/diagnostics/PaymentEvidenceCli.java"
+    },
+    {
+      "sha256": "F5A231E321566767696596165C70C09AB29464EC1F3EDFDEF9C86139A2765015",
+      "path": "game/src/main/java/cn/game/games/net/game/module/player/PlayerModule.java"
+    },
+    {
+      "sha256": "ED3AE8F8518EEF9F42BB16E45E07E0D2E298DA558BF9B59E490DA9E411DFDE45",
+      "path": "game/src/main/resources/payment-evidence-log4j2.xml"
+    },
+    {
+      "sha256": "8B0DCE8FEC9F4BD91336492D1AE7B39322C8A8581F60C1EB5F4751A740E6F13F",
+      "path": "payment-evidence.ps1"
+    },
+    {
+      "sha256": "AE080A2C33F12D3DB90CEB870DA53DD7D87EAA9A9CF08538FD5328ACB753060D",
+      "path": "game/src/test/java/cn/game/games/diagnostics/PaymentEvidenceTest.java"
+    },
+    {
+      "sha256": "F047529A929B30645AB21E6FE17A030058260892211E279C8D2866A4E77B03D0",
+      "path": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java"
+    },
+    {
+      "sha256": "25DB4C30B9E277ED842519609D897DD3CE6A7C4404EDD63350A6D1B6A9F2D494",
+      "path": "game/src/test/resources/payment-evidence-expected.json"
+    },
+    {
+      "sha256": "62EAA69081FF4CF0A8DFC2FE3BEFD159DC3D05EF7A5D5FA67FAD21FD59A85FE5",
+      "path": "game/src/test/resources/payment-evidence-database-expected.json"
+    },
+    {
+      "sha256": "7947D2214FD0E4597EF2074D5231C3FF12B16E604BB8E654A07F424F6241E75E",
+      "path": "doc/01_系统架构设计全景文档.md"
+    },
+    {
+      "sha256": "7B93753E31E7DD4CCCD51B52CB3274D0D877E2F1A9EABDE58990B38788E41E63",
+      "path": "doc/02_开发流程与研发规范手册.md"
+    }
+  ],
+  "docsDiffSha256": "AD9E9E978A2F9A50EB8F2704225B2742EF27F9B95EBF8807B31C2B5EC5FD336D",
+  "runnerSha256": "3EE26AC76D78921F2650841088B8B83C3636C32F3B150B416D6810D1AAFA9F09",
+  "businessSourceModifiedThisFollowup": false
+}

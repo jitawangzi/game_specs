@@ -1,0 +1,43 @@
+diff --git a/doc/01_系统架构设计全景文档.md b/doc/01_系统架构设计全景文档.md
+index 950dd247..596b3d81 100644
+--- a/doc/01_系统架构设计全景文档.md
++++ b/doc/01_系统架构设计全景文档.md
+@@ -545,7 +545,7 @@ Game 停止包含通知退出、撤下网络入口、关闭任务相关设施、
+ 
+ 本批依据用户明确要求实现任务 `s3a-payment-idempotency`（T2）。完整奖励、同步 Charge 与日志正常完成后，`PayItem` 创建 version=1 的 `completionProof`，绑定 playerId/orderId/sdkOrderId、金额、购买类型、商品和附加参数。凭证与奖励、finish 一同写入原玩家聚合快照，不另起一次保存。新生成的内存凭证由不序列化的等待位锁住；仅原保存回执确认且原权威实例仍有效后启用。失败、UNKNOWN、等待超时及迟到提交不解锁内存凭证、不重发奖励。可信数据库冷读得到的同版本、同身份、同参数凭证可以直接成功回复本次 Login RPC，不再执行奖励、Charge、邮件或保存。JSON 往返不是提交证据，只有现有受信存储加载链可提供冷读来源。
+ 
+-历史 finish、REWARDS_COMPLETED、无凭证或未知版本一律不能推断成功；REVIEW_REQUIRED 不解除。旧 JSON 缺省无凭证，仍可读取。基线字段模式回归实际验证旧 Jackson 拒绝 completionProof；本次属于不兼容持久格式更新，必须停止旧 Game 写入器、排空在途支付及保存后整体更新，不支持新旧 Game 混跑。新版本写入凭证后禁止直接回滚旧 JAR，故障应停写并前向修复；不自动剥离字段、reset finish 或重发奖励。该测试验证字段读取限制，不代表已执行真实集群部署/回滚。十天清理仍可能移除凭证，跨节点写入与重启前部分副作用窗口仍未解决。SDK 单号冲突、玩家或购买参数变化均拒绝。
++历史 finish、REWARDS_COMPLETED、无凭证或未知版本一律不能推断成功；REVIEW_REQUIRED 不解除。旧 JSON 缺省无凭证，仍可读取。基线字段模式回归实际验证旧 Jackson 拒绝 completionProof；本次属于不兼容持久格式更新，必须停止旧 Game 写入器、排空在途支付及保存后整体更新，不支持新旧 Game 混跑。新版本写入凭证后禁止直接回滚旧 JAR，故障应停写并前向修复；不自动剥离字段、reset finish 或重发奖励。该测试验证字段读取限制，不代表已执行真实集群部署/回滚。十天清理的证据删除风险由 S3B 保守保留策略阻断；跨节点写入与重启前部分副作用窗口仍未解决。SDK 单号冲突、玩家或购买参数变化均拒绝。
+ 
+ Login 的畅游、微信发货推送、iOS 回执和 GM 补单统一通过 `mergePaymentReceipt` 条件 SQL 合并。交付只允许 false → true；失败不更新为 false，也不整行回写旧订单。第三方单号/交易号冲突及玩家/金额不匹配不得更新，零行写入须读取并核对目标终态。成功必须来自 Game 提交结果，Login 合并完成后才响应平台。畅游取消提前 status=1；先检查玩家、账号、精确金额和已绑定订单号，验单返回 state=200/data=0 后才发货，Game 和 Login 确认后才执行平台订单更新。
+ 
+@@ -704,3 +704,13 @@ Manager 由现有初始化链调用，从 classpath `xml/<表名>.xml` 读取；
+ 可选取“请求入口 → 邮箱提交/执行 → DAO/RPC → 异步完成 → 响应”作为试点，逐一定义上下文的创建、捕获、传递、恢复和清理位置。验证正常、异常、超时、优先任务及回调重投路径，确认跨玩家不串号、任务结束不残留，并测量日志开销。
+ 
+ trace-id 用于观测，业务请求号用于幂等和恢复，两者分别保留语义。增加 trace 传播不能改变队列归属、原有异常语义或将日志成功写入视为业务提交成功。
++
++### S3B：证据保留与有界离线核对
++
++本批任务 `s3b-payment-evidence-retention`（T2）以人工明确需求为依据。实际清理入口 `PlayerModule.initFromDbAfter` 不再按 finish 和十天日龄删除 PayItem。当前无可信归档或平台终态证明，全部订单保守保留，包括普通未完成记录、历史 finish 无凭证、version=1 凭证、未知版本、EXECUTING、REVIEW_REQUIRED 与结果不明记录。历史 finish 不追认为成功，也不清理后重发。本批不改变持久 JSON 格式或数据库结构，继续遵守停旧写入器、排空后整体升级、新凭证写入后禁止直接回滚旧 JAR 的限制。
++
++`PaymentEvidenceCli` 是显式本地运维入口，一次只接受一个正 playerId/orderId（最多十九位且必须在 long 范围内），不支持分页、列表扫描或任意 SQL。分别按 Game 玩家主键及 Login 订单主键读一行；模块 JSON 限 4 MiB，连接/socket/SQL 各限两秒，CLI 总等待限七秒。只用普通 JSON 树读取现有类型包装，不加载类、不构造 Player、不经过登录/初始化/加载 hook，因而不触发任务、邮件、奖励、保存或清理。未知字段可读取，未知版本、损坏 JSON、无记录、字段异常、查询错误/超时分别保守报告。
++
++返回最小化分类：Game 关联、历史 finish、阶段、凭证版本/一致性；Login 支付/交付值、玩家/订单/金额（Game 元与 Login 分）和绑定平台单号是否匹配。金额/身份冲突不能忽略；不输出原始单号、凭证正文、receipt、完整玩家快照或账号。每次库读取起止时间可见，source 固定为 OFFLINE_STORAGE_NON_ATOMIC；在途及仅内存状态均 NOT_OBSERVABLE，事务终止和 UNKNOWN 解除均 NOT_PROVEN，canResend 固定 false。一致凭证只表示当前持久快照字段一致，不能证明跨库原子终态、在线健康或平台真实性。
++
++当前已具备可查证据与清理保护；未实现自动补偿、孤儿重放、跨节点接管或全平台真实性对账。保留成本随每玩家订单数线性增长，每次全量快照与恢复均承担该成本，没有自动淘汰、硬数量限额或容量告警；CLI 的 4 MiB 限制只限制诊断，不限制保存。后续必须设计可信归档回执、持久去重索引及终态证明，再验收安全删除；同时建立每玩家订单数/快照字节监控、容量预算和人工处置阈值。本批不声称解决全部恢复问题。
+diff --git a/doc/02_开发流程与研发规范手册.md b/doc/02_开发流程与研发规范手册.md
+index f3018f17..df9ed04b 100644
+--- a/doc/02_开发流程与研发规范手册.md
++++ b/doc/02_开发流程与研发规范手册.md
+@@ -886,3 +886,11 @@ Login 真实库独立清单逐方法要求并发/迟到失败、冲突及未知
+ 
+ 
+ S3A 审查修复验证：关联任务 s3a-payment-review-fixes 保留原 DONE 任务与全部失败历史。GM/微信实际 handle 和 iOS 共用生产处理链的回归纳入 Login 逐方法 payment-idempotency-expected.json；覆盖同步异常结束 HTTP、非数字单号、空 SDK 身份、状态/金额/流水冲突、并发乱序及异步失败。PayItem 未知字段与未知版本同时验证；Login 真实库冲突断言增加 mch_order_no。所有本轮证据须重新 Task Run，不能复用原任务通过记录。工作台 AGY 独立复审前不宣称批准，不关闭外部历史标签或未注册 bug。
++
++### S3B 证据保留与只读核对验收
++
++本批新增 `payment-evidence.ps1 -PlayerId <正整数> -OrderId <正整数>`，从当前 game/core/protocol/util 编译目录及 game/target/lib 读取依赖；需要先完成编译和部署依赖，不会自动启动生产服务。S2_DB_CONFIG 指向本地受限 Java Properties 文件：Game 使用 dburl/dbuser/dbpass，Login 使用 login.dburl/login.dbuser/login.dbpass；配置由受控运维提供，禁止进入仓库、日志或结果。测试从 Apollo 的 game/default/jdbc 与 login/default/jdbc 仅读 configurations，正确 Properties 转义、限制文件 ACL，仅测试进程设置环境变量，finally 删除临时文件。CLI 不查询 Apollo，不新增 HTTP/协议或数据库 DDL，运维应使用已有 OS/数据库权限控制并优先只读账号。
++
++清单 `game/src/test/resources/payment-evidence-expected.json` 逐方法覆盖本批实际初始化清理和 CLI 树读、十天边界、旧/新/未知凭证、冲突、异常字段、损坏 JSON、无记录、输入及大小限制、查询失败/超时、重复执行只读性，并保留既有支付/保存回归。`payment-evidence-database-expected.json` 要求唯一 fixture 的真实持久化→新会话冷读→实际初始化清理→CLI 两库核对重复两次→完整 modules 不变→精确清理后冷查为空，并保留实际发货/重启去重回归。Login 本批没有修改，不以 Game reactor 声称覆盖 Login 行为；CLI 对 Login 的查询只读且不读取 receipt。
++
++所有命令由当前任务 Task Run 记录，使用 compile-tests、payment-evidence、payment-database 批次。仅以验证子进程 MAVEN_OPTS 的 -Dexec.skip=true 跳过受沙箱 Git 信任限制的元数据 exec 插件；真实编译与测试不能跳过。定向测试通过 .ai-workspace/scripts/run-java-tests.ps1 显式 Surefire 3.5.2 执行，要求本轮 XML 与精确方法清单；真实库仅唯一 fixture，禁止业务账号/平台请求/启动服务。结果以本任务新证据为准，不复用旧批准。AGY 独立只读审核由工作台执行，开发 CLI 不自报批准或关闭 bug。

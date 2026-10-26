@@ -1,0 +1,73 @@
+{
+  "bugId": "BUG-0001",
+  "bugClosed": false,
+  "taskId": "s3b-payment-evidence-review-evidence",
+  "tier": "T2",
+  "businessAndTestSourceChanged": false,
+  "taskRunAttempts": 4,
+  "verificationHistory": [
+    {
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "PASSED",
+      "runId": "750904a295c34ccba284ff7a84b7e998",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "payment-database",
+      "outcome": "FAILED",
+      "runId": "223fb22c32a64525a91bfb3bddc3620c",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "payment-database",
+      "outcome": "PASSED",
+      "runId": "b21397b49e01421bb1f18b468b9c8dbe",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "payment-evidence",
+      "outcome": "PASSED",
+      "runId": "27109b549cbc4a4ab5716801a2403c27",
+      "inputsStable": true
+    }
+  ],
+  "game": {
+    "reports": 7,
+    "quote": [
+      "JAVA_TESTS_PASS: executed=95 reports=7 expected=95 selector=PaymentEvidenceTest,PaymentIdempotencyTest,PaymentCompletionTest,PaymentFailureResponseTest,PaymentDeliveryLifecycleTest,PaymentOrderPublisherTest,PlayerSaveRiskTest project=game"
+    ],
+    "expected": 95,
+    "executed": 95,
+    "skipped": 0.0
+  },
+  "database": {
+    "exactCleanupRecords": 5,
+    "methods": [
+      "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#offlineDeliveryCommitsBeforeReplyAndCleanup",
+      "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli",
+      "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#completedPaymentColdReloadDeduplicatesWithoutReplaying"
+    ],
+    "sourceQuote": "Assertions.assertNull(session.getMapper(PlayerDataMapper.class).selectByPrimaryKey(id), \"精确清理后冷查必须为空\");",
+    "reports": 1,
+    "quote": [
+      "JAVA_TESTS_PASS: executed=3 reports=1 expected=3 selector=PlayerSaveDatabaseIT#agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli+completedPaymentColdReloadDeduplicatesWithoutReplaying+offlineDeliveryCommitsBeforeReplyAndCleanup project=game"
+    ],
+    "executed": 3,
+    "sourceFile": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+    "freshSessionColdEmptyAssertPassed": true,
+    "skipped": 0.0,
+    "sourceLine": 364,
+    "expected": 3
+  },
+  "docs": {
+    "sha256": "AD9E9E978A2F9A50EB8F2704225B2742EF27F9B95EBF8807B31C2B5EC5FD336D",
+    "fullDiff": "docs.diff.txt"
+  },
+  "xmlCopies": "Original suite/testcase attributes retained; only properties/system-out/system-err removed. Raw XML and log hashes are recorded in results JSON.",
+  "tempCredentialsRemoved": true,
+  "limitations": "No real payment platform or production service started; no new Login-module verification claimed. This follow-up fixes evidence visibility, does not provide AGY approval, and does not close the bug."
+}

@@ -1,0 +1,191 @@
+<testsuites>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.game.games.diagnostics.PaymentEvidenceTest" time="0.957" tests="5" errors="0" skipped="0" failures="0">
+    <testcase name="loginUnknownMissingAndConflictingRecordsAreNotSuccess" classname="cn.game.games.diagnostics.PaymentEvidenceTest" time="0.848" />
+    <testcase name="cleanupRetainsEveryEvidenceClassAcrossTenDayBoundary" classname="cn.game.games.diagnostics.PaymentEvidenceTest" time="0.015" />
+    <testcase name="versionsAndConflictsRemainManualReview" classname="cn.game.games.diagnostics.PaymentEvidenceTest" time="0.034" />
+    <testcase name="productionSnapshotInspectionIsReadOnlyAndRedacted" classname="cn.game.games.diagnostics.PaymentEvidenceTest" time="0.004" />
+    <testcase name="inputMissingMalformedAndQueryFailuresAreExplicit" classname="cn.game.games.diagnostics.PaymentEvidenceTest" time="0.029">
+    </testcase>
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.game.games.net.game.helper.PaymentCompletionTest" time="9.861" tests="11" errors="0" skipped="0" failures="0">
+    <testcase name="delayedRewardPrecedesFinishSnapshotAndBothAcknowledgements" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="9.371">
+    </testcase>
+    <testcase name="saveFailureUnknownAndTimeoutNeverReleasePurchaseSuccess" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.045">
+    </testcase>
+    <testcase name="chargeFailureNeverFinishesOrRepeatsRewards" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.003">
+    </testcase>
+    <testcase name="monthCardOfflinePurchaseWaitsForActualMailResult" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.023">
+    </testcase>
+    <testcase name="declinedImmediatePaymentKeepsOriginalConsumerError" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.007">
+    </testcase>
+    <testcase name="ownerReplacementDuringAsyncRewardCannotFinish" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.005">
+    </testcase>
+    <testcase name="partialRewardFailureQuarantinesInsteadOfReplaying" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.008">
+    </testcase>
+    <testcase name="bareBooleanCallbackCannotClaimBusinessCompletion" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.003">
+    </testcase>
+    <testcase name="persistedReviewStateAndLegacyFinishRemainConservative" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.006">
+    </testcase>
+    <testcase name="actualLimitedGiftOfflinePathCompletesPurchaseBeforeFinish" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.016">
+    </testcase>
+    <testcase name="offlineRewardFailureBlocksFurtherDelivery" classname="cn.game.games.net.game.helper.PaymentCompletionTest" time="0.005">
+    </testcase>
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.125" tests="18" errors="0" skipped="0" failures="0">
+    <testcase name="concurrentOfflineRequestsShareLoadingWithoutMailboxDeadlock" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.007">
+    </testcase>
+    <testcase name="unsupportedOrFinishedOrdersDoNotExecuteBusiness" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.005">
+    </testcase>
+    <testcase name="captureFailureAndEmptySaveReceiptFailClosed" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.005">
+    </testcase>
+    <testcase name="staleOwnerOrLoginDuringSaveCannotAcknowledge" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.007">
+    </testcase>
+    <testcase name="sendAndCleanupExceptionsNeverProduceOppositeReply" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.006">
+    </testcase>
+    <testcase name="onlineDeliveryWaitsForCommitInsideMailbox" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.004">
+    </testcase>
+    <testcase name="loadAndMailboxFailuresAreObservable" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.015">
+    </testcase>
+    <testcase name="replacedOwnerAfterLoadingIsRejected" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.003">
+    </testcase>
+    <testcase name="residentOfflineUsesOfflinePayAndCleansAfterCommit" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.004">
+    </testcase>
+    <testcase name="changedTemporaryConnectionIsRetained" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.004">
+    </testcase>
+    <testcase name="queuedLifecycleChangesRejectBeforeBusiness" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.008">
+    </testcase>
+    <testcase name="offlineInitializationFailureCarriesOnlyRegisteredIdentity" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.009">
+    </testcase>
+    <testcase name="failedRegisteredLoadCannotBecomeReadyOnRetry" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.004">
+    </testcase>
+    <testcase name="queuedReconnectRunsAfterOfflineCleanup" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.003">
+    </testcase>
+    <testcase name="failedOldLoadDoesNotQuarantineSuccessfulLogin" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.006">
+    </testcase>
+    <testcase name="failedUnknownAndTimedOutSavesKeepResident" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.01">
+    </testcase>
+    <testcase name="sameObjectReconnectSurvivesOldSaveCompletion" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.006">
+    </testcase>
+    <testcase name="failedChargeIsNotUpgradedToSuccessOnReplay" classname="cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest" time="0.004">
+    </testcase>
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.game.games.net.game.helper.PaymentIdempotencyTest" time="0.046" tests="5" errors="0" skipped="0" failures="0">
+    <testcase name="concurrentAndRepeatedNotificationsSucceedOnlyAfterCommit" classname="cn.game.games.net.game.helper.PaymentIdempotencyTest" time="0.004">
+    </testcase>
+    <testcase name="legacyAndUnprovenStatesRemainBlocked" classname="cn.game.games.net.game.helper.PaymentIdempotencyTest" time="0.008">
+    </testcase>
+    <testcase name="versionedProofRoundTripAndOldJsonCompatibility" classname="cn.game.games.net.game.helper.PaymentIdempotencyTest" time="0.01">
+    </testcase>
+    <testcase name="proofRejectsIdentityProductAndAmountMismatch" classname="cn.game.games.net.game.helper.PaymentIdempotencyTest" time="0.006">
+    </testcase>
+    <testcase name="baselineJsonSchemaRejectsNewProofAndRequiresStoppedUpgrade" classname="cn.game.games.net.game.helper.PaymentIdempotencyTest" time="0.012">
+    </testcase>
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.171" tests="15" errors="0" skipped="0" failures="0">
+    <testcase name="actualPlayerPayCapturesNormalAndOneYuanOrderParameters" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.107">
+    </testcase>
+    <testcase name="staleRpcChecksOwnerConnectionSessionAndLogout" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.009">
+    </testcase>
+    <testcase name="mailboxRejectionSettlesPaymentWithoutAssociation" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.002">
+    </testcase>
+    <testcase name="duplicateOrderPreservesOriginalRecordAndCallback" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.002">
+    </testcase>
+    <testcase name="staleAfterCommitCannotPublishToReplacement" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.008">
+    </testcase>
+    <testcase name="commitPrecedesPublicationAndPaymentRemainsPending" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.005">
+    </testcase>
+    <testcase name="publicationKeepsOriginalSequenceAndCopiedArguments" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.003">
+    </testcase>
+    <testcase name="standaloneModeRejectsBeforeCreatingOrder" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.002">
+    </testcase>
+    <testcase name="callbackDuringSaveWaitsBehindPublication" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.003">
+    </testcase>
+    <testcase name="preparationFailureAndUnconfirmedSuccessDoNotPublish" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.003">
+    </testcase>
+    <testcase name="invalidNullAndFailedRpcNeverSaveOrPublish" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.003">
+    </testcase>
+    <testcase name="failedAndUnknownWritesRetainAssociationWithoutPublication" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.005">
+    </testcase>
+    <testcase name="sendRejectionAndExceptionRemoveOnlyThisCallback" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.005">
+    </testcase>
+    <testcase name="callbackBeforeAssociationHasNoPaymentToComplete" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.001">
+    </testcase>
+    <testcase name="lateCommitAfterTimeoutNeverRepublishes" classname="cn.game.games.net.game.helper.PaymentOrderPublisherTest" time="0.002">
+    </testcase>
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.159" tests="28" errors="0" skipped="0" failures="0">
+    <testcase name="lateWaitFailureCannotUndoRealCommit" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.007" />
+    <testcase name="repeatedFailedSnapshotsKeepBoundedHistory" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.003">
+    </testcase>
+    <testcase name="protectedNegativeSequenceIsPreserved" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.006">
+    </testcase>
+    <testcase name="oneShotTimerRunsOnceAfterRecoveryAndDoesNotReplayFailure" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.007">
+    </testcase>
+    <testcase name="actualLoadHookFailureRetainsDirtyObject" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.006">
+    </testcase>
+    <testcase name="thresholdAndRollbackProtectBeforeAnySideEffect" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.001">
+    </testcase>
+    <testcase name="permanentFailureRequiresExplicitRecoverySave" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.001">
+    </testcase>
+    <testcase name="timeoutAndUnknownNeverAutomaticallyResubmit" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.0">
+    </testcase>
+    <testcase name="captureFailureAfterRetryIsAccountedAndBlocked" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.004">
+    </testcase>
+    <testcase name="coldLoadDoesNotInventCommitOrDirtyWindow" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.0" />
+    <testcase name="delayedMaintenanceIsUniqueAndChecksOwnerAgain" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.001" />
+    <testcase name="cancelledDeferredTimerCannotRunFromOldQueuedCallback" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.002">
+    </testcase>
+    <testcase name="offlinePaymentClosesScopeBeforeSavingAndCleanup" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.002" />
+    <testcase name="actualGuardChecksAtExecutionAndRecoveryBypassesIt" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.004">
+    </testcase>
+    <testcase name="automaticDispatchHasGlobalOutstandingLimit" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.001" />
+    <testcase name="realFullMailboxAndDisconnectedSweepRecover" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.007">
+    </testcase>
+    <testcase name="rejectedMaintenanceDispatchIsRetriedWithoutLoginTimers" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.001" />
+    <testcase name="actualMailboxCanSaveProtectedDisconnectedResident" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.002">
+    </testcase>
+    <testcase name="actualReconnectProtocolWithZeroClientIdCannotBypassProtection" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.064">
+    </testcase>
+    <testcase name="staleOwnerAndInvalidPolicyAreRejected" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.001" />
+    <testcase name="retryBackoffAndLimitRemainBounded" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.005">
+    </testcase>
+    <testcase name="heartbeatAndLogoutRemainAvailableUnderProtection" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.001" />
+    <testcase name="failedHandlerClosesScopeAndKeepsDirtyUntilSaved" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.012">
+    </testcase>
+    <testcase name="captureBoundarySplitsLaterChangeBeforeSubmission" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.0" />
+    <testcase name="openScopeCannotBeReleasedByMidScopeCommit" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.001">
+    </testcase>
+    <testcase name="lateOldCommitKeepsNewMutationStart" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.0">
+    </testcase>
+    <testcase name="deferredTimerCapacityIsExplicit" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.003">
+    </testcase>
+    <testcase name="networkWithoutInitialUiRejectsBeforeInvocation" classname="cn.game.games.net.game.helper.PlayerSaveRiskTest" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.147" tests="13" errors="0" skipped="0" failures="0">
+    <testcase name="fundPendingAndFalseNeverSendSuccess" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.026">
+    </testcase>
+    <testcase name="lateFailureDoesNotReplyToReplacementConnection" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.031">
+    </testcase>
+    <testcase name="nullPaymentResultIsExplicitFailure" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.005">
+    </testcase>
+    <testcase name="businessPaymentFailurePreservesErrorCode" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.005">
+    </testcase>
+    <testcase name="failedPaymentFutureNeverAwardsOrSendsSuccess" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.007">
+    </testcase>
+    <testcase name="limitedGiftSuccessKeepsOriginalRewardPath" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.003" />
+    <testcase name="dayGiftFalseNeverAwardsSingleOrPackage" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.005">
+    </testcase>
+    <testcase name="rewardCallbackFailureReturnsOneError" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.014">
+    </testcase>
+    <testcase name="delayedRepliesKeepOriginalSequenceAndCache" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.026">
+    </testcase>
+    <testcase name="actualHandlersWaitForShipmentRewardsAndCommit" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.009">
+    </testcase>
+    <testcase name="limitedGiftFalseReturnsOnlyFailure" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.002">
+    </testcase>
+    <testcase name="dayGiftSuccessAwardsOnlyAfterPayment" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.004">
+    </testcase>
+    <testcase name="fundSuccessRepliesExactlyOnce" classname="cn.game.games.net.game.module.PaymentFailureResponseTest" time="0.001" />
+  </testsuite>
+</testsuites>
