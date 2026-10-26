@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "s3c-payment-capacity-review-fixes",
+  "tier": "T2",
+  "agent": "CODEX",
+  "nativeSessionId": "01a17992-dcfa-7f22-9026-1f9b60d7cb19",
+  "baseline": "58604a324b452238e7f7a05f761d0a107c769b31",
+  "summary": "修复已确认提交后容量观察者延迟保存回执的问题；生产 metrics/容量日志/注入 observer 统一进入有界后台出口。告警及故障限频使用 nanoTime 派生单调时长，探针故障日志异步隔离并截断日志自身异常。完成最终六模块编译及140方法fresh XML验证，无提交、推送、数据库/平台连接或bug关闭。",
+  "developmentState": "IMPLEMENTED_AND_VALIDATED",
+  "needsDecision": false,
+  "fixes": [],
+  "requirementBasis": "用户已授权的同批容量审查修复：原报告 MEDIUM 慢 observer 阻塞回执、LOW 墙钟快进回归冻结限频，及直接相关的故障日志隔离边界；不是重开原 DONE 任务，也不扩展至归档或支付业务重写。",
+  "originalTask": {
+    "feature": "ServerArchitectureAndAgentReadiness",
+    "taskId": "s3c-payment-capacity-monitoring",
+    "status": "DONE_UNCHANGED",
+    "report": {
+      "path": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3c-payment-capacity-monitoring\\development-report.json",
+      "relativePath": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-monitoring/development-report.json",
+      "repository": "specs.git",
+      "sha256": "679ccbfeef35595347127653b3e57acca1776ac4865b4cc8d3b3ef0459fa52c9",
+      "ranges": [
+        [
+          1,
+          514
+        ]
+      ],
+      "totalLines": 514
+    },
+    "runner": {
+      "path": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3c-payment-capacity-monitoring\\evidence\\run-review-tests.ps1",
+      "relativePath": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-monitoring/evidence/run-review-tests.ps1",
+      "repository": "specs.git",
+      "sha256": "ccb52fd28577c39b05918d4ad94ee389d91981712201e3c72500d26a4ad23b36",
+      "ranges": [
+        [
+          1,
+          134
+        ]
+      ],
+      "totalLines": 134
+    },
+    "taskRecord": {
+      "path": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3c-payment-capacity-monitoring\\task.json",
+      "relativePath": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-monitoring/task.json",
+      "repository": "specs.git",
+      "sha256": "2601ea6194c0d1e9b057788d800135cb6845316dbd66481cc8c0243b5fb4db6a",
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "totalLines": 1
+    },
+    "history": "来源报告/runner/任务记录/旧验证未改；当前源码 expected 保留121个原Game方法并追加6个修复方法，Login原13方法不变。用户提供的工作台run5190b740-e850-465d-b0c3-a701038703dc及REJECTED/INVALID_AGENT_JSON说明作为问题依据，不冒充本会话亲自读取的AGY artifact。"
+  },
+  "changedFiles": [
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PaymentCapacityMonitor.java",
+      "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PaymentCapacityMonitor.java",
+      "repository": "server.git",
+      "sha256": "c7e4a16cb8e01891a4a44fcf7bf327c2adf56d6098dd178905ec0532b5cadc3d",
+      "ranges": [
+        [
+          10,
+          16
+        ],
+        [
+          58,
+          138
+        ],
+        [
+          158,
+          176
+        ],
+        [
+          190,
+          212
+        ]
+      ],
+      "totalLines": 229
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PlayerSaveCoordinator.java",
+      "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PlayerSaveCoordinator.java",
+      "repository": "server.git",
+      "sha256": "efe594bc5c08416160d4ec686f40a43915fd5adea17cde1da9bc027e1986d39d",
+      "ranges": [
+        [
+          128,
+          132
+        ],
+        [
+          322,
+          360
+        ]
+      ],
+      "totalLines": 650
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PaymentCapacityMonitorTest.java",
+      "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PaymentCapacityMonitorTest.java",
+      "repository": "server.git",
+      "sha256": "48209ff272f7f2d6d4041d356fbeb4de41fae1baf597b0758265d126b228c404",
+      "ranges": [
+        [
+          68,
+          81
+        ],
+        [
+          123,
+          166
+        ],
+        [
+          259,
+          266
+        ]
+      ],
+      "totalLines": 294
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PaymentCapacityReviewFixTest.java",
+      "relativePath": "game/src/test/java/cn/game/games/net/game/helper/PaymentCapacityReviewFixTest.java",
+      "repository": "server.git",
+      "sha256": "3e145c5066d241cfd9c59948e7d3261d48288a9d763d1a9aa1141d52734713e1",
+      "ranges": [
+        [
+          1,
+          267
+        ]
+      ],
+      "totalLines": 267
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\game\\src\\test\\resources\\payment-capacity-expected.json",
+      "relativePath": "game/src/test/resources/payment-capacity-expected.json",
+      "repository": "server.git",
+      "sha256": "af3225e155e9ecea4f7d6d286bcbc1022b5492d26a67279fb05c7751b4a2e526",
+      "ranges": [
+        [
+          1,
+          129
+        ]
+      ],
+      "totalLines": 129
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\doc\\01_系统架构设计全景文档.md",
+      "relativePath": "doc/01_系统架构设计全景文档.md",
+      "repository": "server.git",
+      "sha256": "5ac6bf94374b93ef14b141ba714d5f33d390ceab724839c81b89c6e906674151",
+      "ranges": [
+        [
+          718,
+          740
+        ]
+      ],
+      "totalLines": 740
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\doc\\02_开发流程与研发规范手册.md",
+      "relativePath": "doc/02_开发流程与研发规范手册.md",
+      "repository": "server.git",
+      "sha256": "5119b462ecefc3d8034b7f110f425ad773a170bb85438430fded8612fe1e24cb",
+      "ranges": [
+        [
+          910,
+          914
+        ]
+      ],
+      "totalLines": 914
+    },
+    {
+      "path": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3c-payment-capacity-review-fixes\\evidence\\run-review-tests.ps1",
+      "relativePath": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-review-fixes/evidence/run-review-tests.ps1",
+      "repository": "specs.git",
+      "sha256": "85f2a2ead586228fda2d9b5dc5a31e6b7d025670c276bee49a015cb6a4a81fbc",
+      "ranges": [
+        [
+          1,
+          134
+        ]
+      ],
+      "totalLines": 134
+    }
+  ],
+  "acceptedFindings": [
+    {
+      "severity": "MEDIUM",
+      "originalLocation": "PlayerSaveCoordinator.java:346-362",
+      "resolution": "finish 保持先推进后继的原顺序，通知线程先完成回执，再发布已封存标量。全进程单观察线程+一个队列槽，繁忙丢弃，绝不caller-runs；生产默认出口与注入observer共享边界。status逐次确认容量独立保留。"
+    },
+    {
+      "severity": "LOW",
+      "originalLocation": "PaymentCapacityMonitor.java:71-79,131-145",
+      "resolution": "普通告警与故障日志均使用 System.nanoTime 差值派生的单调经过毫秒。注入时钟同样要求elapsed契约，移除墙钟max钳制；日志时间戳仍走既有设施，不改DateUtil/SOP。"
+    },
+    {
+      "severity": "RELATED_BOUNDARY",
+      "resolution": "reportFailure 异步投递到另一单线程+单槽故障出口，封存线程不接触日志。故障报告原子限频；日志自身抛错在最终边界截断，不递归向失效设施记录，不传播至封存/保存。"
+    }
+  ],
+  "acceptance": [
+    "闩锁仍阻塞observer时，35次保存（34次同玩家、1次另一玩家）全部完成；先等待35个通知线程退出，再核对一个后台工作线程/一个排队样本及释放后恰好两次消费，确定性验证丢弃与资源上界。已提交请求执行到期动作仍成功。",
+    "真实生产默认容量告警经Log4j appender阻塞，及注入metrics阻塞/observer抛错，不改变回执；释放/异常后资源可再次处理样本。",
+    "真实探针失败时故障日志appender仍阻塞，快照和保存已经完成；日志自身抛错不逃逸。闩锁、appender、logger级别及测试专用故障时间状态均在finally恢复。",
+    "告警玩家/全局窗口/满表回收及故障日志按同生产契约的elapsed clock验证墙钟快进与回归、精确时长边界，故障限频另覆盖64线程并发预留与日志异常。",
+    "完整容量/支付/保存定向回归及Login13，包含UNKNOWN、晚提交保留原超时、幂等、原样保存大订单集与诊断边界。"
+  ],
+  "boundedResources": {
+    "observation": "进程最多1个daemon工作线程+1个排队Sample闭包；空闲30秒回收线程；DiscardPolicy不在保存线程执行。",
+    "failureLogging": "独立进程最多1个daemon工作线程+1个排队Throwable闭包；同样繁忙丢弃，单调5分钟限频。",
+    "tradeoff": "慢或永久阻塞出口最多消耗上述有限资源，相关遥测允许丢弃/停滞；不能以指标样本数推断完整提交次数。status确认容量保持最新提交代次。"
+  },
+  "validation": {
+    "compile": {
+      "path": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3c-payment-capacity-review-fixes\\evidence\\development-compile-gate.json",
+      "relativePath": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-review-fixes/evidence/development-compile-gate.json",
+      "repository": "specs.git",
+      "sha256": "66afeaaac50b4b6c6ae4cec4f12cda715ab35c0fccff34d944586c7bc1baf528",
+      "ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "totalLines": 38
+    },
+    "test": {
+      "path": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3c-payment-capacity-review-fixes\\evidence\\development-test-gate.json",
+      "relativePath": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-review-fixes/evidence/development-test-gate.json",
+      "repository": "specs.git",
+      "sha256": "203d9dbb7469816c43b8df8a47024ec5e1e54fabafe8e31672fced3c94b35484",
+      "ranges": [
+        [
+          1,
+          55
+        ]
+      ],
+      "totalLines": 55
+    },
+    "methods": {
+      "path": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3c-payment-capacity-review-fixes\\evidence\\development-method-results.json",
+      "relativePath": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-capacity-review-fixes/evidence/development-method-results.json",
+      "repository": "specs.git",
+      "sha256": "03d89252286eee076d981081181db94fd512e462fe8b65b9460393c4ecaf889f",
+      "ranges": [
+        [
+          1,
+          620
+        ]
+      ],
+      "totalLines": 620
+    },
+    "quote": "PASS_ALL_SIX_MODULES_TEST_COMPILE; PASS_FRESH_XML_EVERY_EXPECTED_METHOD_NO_SKIP; expected=140; executed=140; problems=[]",
+    "taskRunEvidence": [
+      {
+        "kind": "compile",
+        "batch": "compile-tests",
+        "runId": "4f8d7c79c1574c77ac07ff6b0fd489ec",
+        "outcome": "PASSED",
+        "exitCode": 0,
+        "inputsStable": true,
+        "inputDigest": "02f1a6fede67f8cb8f8c5b8227e868a56997e450bee477d63d40e9c4b0ee52a2",
+        "inputsRef": "fd1b9102ba569ce4adf75bba1e41e71501ea8e5c3e9a5b59f4260697bcaf2eb4"
+      },
+      {
+        "kind": "test",
+        "batch": "payment-capacity",
+        "runId": "9b54b517f7b84498b9d292bc56829c3a",
+        "outcome": "PASSED",
+        "exitCode": 0,
+        "inputsStable": true,
+        "inputDigest": "02f1a6fede67f8cb8f8c5b8227e868a56997e450bee477d63d40e9c4b0ee52a2",
+        "inputsRef": "fd1b9102ba569ce4adf75bba1e41e71501ea8e5c3e9a5b59f4260697bcaf2eb4"
+      },
+      {
+        "kind": "compile",
+        "batch": "compile-tests",
+        "runId": "a64ac81c671a40ba8c85c43b119008b6",
+        "outcome": "PASSED",
+        "exitCode": 0,
+        "inputsStable": true,
+        "inputDigest": "aecb93bbb9d9e3869391e8ac12055921989edd2b64ac3a3b3c72aec0118800d7",
+        "inputsRef": "17257e34a0679d355d3df773b55a9ad4f9cc42be8c6a54eb2c87014097b73ee8"
+      },
+      {
+        "kind": "test",
+        "batch": "payment-capacity",
+        "runId": "f5a1eb7b270345e5a15f1e95144f20ac",
+        "outcome": "PASSED",
+        "exitCode": 0,
+        "inputsStable": true,
+        "inputDigest": "aecb93bbb9d9e3869391e8ac12055921989edd2b64ac3a3b3c72aec0118800d7",
+        "inputsRef": "17257e34a0679d355d3df773b55a9ad4f9cc42be8c6a54eb2c87014097b73ee8"
+      }
+    ],
+    "memoryLimits": "Maven -Xmx1024m，测试JVM -Xmx512m；仅新建当前执行者独占ACL随机runtime目录。",
+    "repeatReason": "首轮编译/140方法也PASS；为阻塞测试增加全部通知线程退出屏障后，用原compile-tests/payment-capacity批次记录最终快照复跑，不覆盖首轮历史。"
+  },
+  "documentationSync": "doc/01 S3C同步有界异步采样、status独立确认、elapsed限频和故障日志边界；doc/02新增本修复任务的验收与独立runner小节。无协议/持久格式/表结构变化，不需修改相关规范。",
+  "independentReview": {
+    "status": "PENDING_WORKBENCH_AGY",
+    "approved": false,
+    "requestedModel": "claude-sonnet-5-5-medium",
+    "capabilityGap": "当前开发会话无AGY/Sonnet或工作台review工具；没有替换为其他模型，额度不足时仅由controller决定Flash。",
+    "instructions": "先read_file本报告及关键修复/新用例，按changedFiles精确范围读取当前哈希对应源码与两份文档修改段。只读read_file，不shell/grep/git/list_directory，不Start/Resume。再按实际需要补充reviewInputs及来源report的其他容量/支付范围；未变部分可引用来源报告但不得声称本会话亲读。核查慢observer、线程/队列上界、elapsed限频、日志故障隔离、并发预留、保存回执/UNKNOWN/幂等及整体容量要求。必要范围未读完不得APPROVED，准确列余项并同会话补读。最终严格只输出工作台schema的单个JSON，无自然语言前言/markdown/工具进度；新run的issues不复用旧id，verifications按本run实际填写，coverageDetails.checks/limitations为字符串。",
+    "reviewInputs": [
+      {
+        "path": "D:\\work-all\\game\\server\\AGENTS.md",
+        "relativePath": "AGENTS.md",
+        "repository": "server.git",
+        "sha256": "7a9f28baf9ae689a984db7c41454f71ba3aaf9a63bfc71c7fd84233d0689b3fc",
+        "ranges": [
+          [
+            1,
+            101
+          ]
+        ],
+        "totalLines": 101
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\README.md",
+        "relativePath": ".ai-workspace/context/README.md",
+        "repository": "server.git",
+        "sha256": "69bf131e2b48472c7566afc61f45865feb877d93caafa343dac62973f0c29f06",
+        "ranges": [
+          [
+            1,
+            32
+          ]
+        ],
+        "totalLines": 32
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\coding-style.md",
+        "relativePath": ".ai-workspace/context/coding-style.md",
+        "repository": "server.git",
+        "sha256": "d13c394c5aeb59c1511f582cf864eee8aaa479afeaf43a341b915d99b8d3d36d",
+        "ranges": [
+          [
+            1,
+            144
+          ]
+        ],
+        "totalLines": 144
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\project-summary.md",
+        "relativePath": ".ai-workspace/context/project-summary.md",
+        "repository": "server.git",
+        "sha256": "adbece26004ac93d4952a2fe3e0a29e2324d0090971022ed871be2268342a361",
+        "ranges": [
+          [
+            1,
+            40
+          ]
+        ],
+        "totalLines": 40
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\business-logic-pattern.md",
+        "relativePath": ".ai-workspace/context/business-logic-pattern.md",
+        "repository": "server.git",
+        "sha256": "c995b5d2ac7f665ad15d88bc01352cd897b52c30538b915f8da1f8882d21fc9b",
+        "ranges": [
+          [
+            1,
+            57
+          ]
+        ],
+        "totalLines": 57
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\.ai-workspace\\context\\project-tooling.md",
+        "relativePath": ".ai-workspace/context/project-tooling.md",
+        "repository": "server.git",
+        "sha256": "12cc6693584d3850ff6012b804aea4c4dbffeff5557a7410264dfc2cf3731568",
+        "ranges": [
+          [
+            1,
+            96
+          ]
+        ],
+        "totalLines": 96
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PlayerDataSnapshot.java",
+        "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PlayerDataSnapshot.java",
+        "repository": "server.git",
+        "sha256": "d42427085a67c94ec0d46131564c29f91bb6c5372c7e925ccfd1ceb35c503671",
+        "ranges": [
+          [
+            24,
+            88
+          ]
+        ],
+        "totalLines": 88
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PlayerHelper.java",
+        "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java",
+        "repository": "server.git",
+        "sha256": "a33e2087e1f6d3d688ae6e6ea8fae042ca7748ac09ed5f5f2120ed0e1940af5e",
+        "ranges": [
+          [
+            1510,
+            1555
+          ],
+          [
+            1855,
+            1910
+          ]
+        ],
+        "totalLines": 2257
+      },
+      {
+        "path": "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\net\\game\\helper\\PlayerSnapshotWriter.java",
+        "relativePath": "game/src/main/java/cn/game/games/net/game/helper/PlayerSnapshotWriter.java",
+        "repository": "server.git",
+        "sha256": "1b573f01f78a596505abd102a6eb98c596b416bfa23b853477808ddc546c4173",
+        "ranges": [
+          [
+            43,
+            120
+          ]
+        ],
+        "totalLines": 120
+      }
+    ]
+  },
+  "limitations": [
+    "未运行真实DB、支付平台、DDL、业务数据修改、集群/负载SLA或旧DB IT；受控事务/JDBC替身不冒充真实环境验收。",
+    "仅监控边界修复；不改保存事务、UNKNOWN保护/恢复、支付履约或幂等业务，不实施归档/删除/限额。",
+    "沙箱对宿主.git只读，新增PaymentCapacityReviewFixTest.java的逐路径git add因index.lock权限被拒；保持未暂存，未绕过权限。原staged .ai-sop及无关文件保留，未commit/push/git add -A。",
+    "开发测试证据不代表AGY独立复审通过；本报告不注册或关闭bug。"
+  ]
+}
