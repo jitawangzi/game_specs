@@ -1,0 +1,197 @@
+#requires -Version 7.0
+<# 独立执行真实六模块编译、完整逐方法回归和隔离两库验收；每轮私有目录，不复用旧证据或配置。 #>
+[CmdletBinding()]
+param([ValidateSet('All','Compile','Test','Database')][string]$Mode = 'All')
+$ErrorActionPreference = 'Stop'
+$root = $PSScriptRoot
+while (-not (Test-Path -LiteralPath (Join-Path $root 'ai-sop.ps1'))) {
+    $parent = Split-Path -Parent $root
+    if (-not $parent -or $parent -eq $root) { throw 'REVIEW_ROOT_NOT_FOUND' }
+    $root = $parent
+}
+$runtime = Join-Path $root ('.ai-workspace/.runtime/payment-safe-cleanup/' + [guid]::NewGuid().ToString('N'))
+$oldEnvironment = @{}
+foreach ($name in @('MAVEN_OPTS','JAVA_TOOL_OPTIONS','S2_DB_CONFIG','S3_ARCHIVE_TEST_ROOT')) { $oldEnvironment[$name] = [Environment]::GetEnvironmentVariable($name) }
+$configPath = Join-Path $runtime 'jdbc.properties'
+$exitCode = 1
+$summary = [ordered]@{ status='FAILED'; mode=$Mode; runtime=$runtime; compile='NOT_RUN'; suites=@(); configRemoved=$false; fixtureColdEmpty=$false; problems=@() }
+
+function Read-Expected([string[]]$Paths) {
+    $methods = @()
+    foreach ($path in $Paths) {
+        $entries = Get-Content -LiteralPath (Join-Path $root $path) -Raw | ConvertFrom-Json -NoEnumerate
+        if ($entries -isnot [array] -or $entries.Count -eq 0) { throw 'EXPECTED_LIST_EMPTY' }
+        foreach ($entry in $entries) {
+            if ($entry -isnot [string] -or $entry -notmatch '^[\w.$]+#[\w]+$') { throw 'EXPECTED_METHOD_INVALID' }
+            $methods += $entry
+        }
+    }
+    if (@($methods | Sort-Object -Unique).Count -ne $methods.Count) { throw 'EXPECTED_METHOD_DUPLICATE' }
+    return $methods
+}
+
+function Invoke-MethodSuite([string]$Name, [string]$Module, [string[]]$ExpectedFiles, [switch]$SelectMethods) {
+    $expected = @(Read-Expected $ExpectedFiles)
+    $classes = @($expected | ForEach-Object { ($_ -split '#')[0] } | Sort-Object -Unique)
+    $reports = @()
+    foreach ($class in $classes) {
+        $report = Join-Path $root "$Module/target/surefire-reports/TEST-$class.xml"
+        if (Test-Path -LiteralPath $report) { Remove-Item -LiteralPath $report }
+        $reports += $report
+    }
+    $selector = if ($SelectMethods) {
+        ($classes | ForEach-Object { $class=$_; (($class -split '\.')[-1]) + '#' + (($expected | Where-Object { ($_ -split '#')[0] -ceq $class } | ForEach-Object { ($_ -split '#')[1] }) -join '+') }) -join ','
+    } else { ($classes | ForEach-Object { ($_ -split '\.')[-1] }) -join ',' }
+    $started = [DateTime]::UtcNow
+    $rawLog = Join-Path $runtime "$Name.log"
+    & mvn -B -pl $Module -am '-DskipTests=false' '-Dmaven.test.skip=false' '-Dsurefire.failIfNoSpecifiedTests=false' "-Dtest=$selector" '-DargLine=-Xmx512m' test-compile org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test *> $rawLog
+    $mavenExit = $LASTEXITCODE
+    $actual = @(); $problems = [Collections.Generic.List[string]]::new(); $artifacts = @()
+    $reportDirectory = Join-Path $runtime "$Name-reports"
+    New-Item -ItemType Directory -Path $reportDirectory | Out-Null
+    foreach ($report in $reports) {
+        if (-not (Test-Path -LiteralPath $report)) { $problems.Add('MISSING_REPORT:' + [IO.Path]::GetFileName($report)); continue }
+        if ((Get-Item -LiteralPath $report).LastWriteTimeUtc -lt $started) { $problems.Add('STALE_REPORT:' + [IO.Path]::GetFileName($report)); continue }
+        [xml]$xml = Get-Content -LiteralPath $report -Raw
+        $copy = Join-Path $reportDirectory ([IO.Path]::GetFileName($report))
+        Copy-Item -LiteralPath $report -Destination $copy
+        $artifacts += [ordered]@{ path=$copy; sha256=(Get-FileHash -LiteralPath $copy).Hash }
+        foreach ($suite in $xml.SelectNodes('//testsuite')) {
+            if ([int]$suite.tests -ne @($suite.SelectNodes('testcase')).Count) { $problems.Add('SUITE_COUNT_MISMATCH:' + $suite.name) }
+            if ([int]$suite.failures -gt 0 -or [int]$suite.errors -gt 0 -or [int]$suite.skipped -gt 0) { $problems.Add('SUITE_NOT_PASS:' + $suite.name) }
+        }
+        foreach ($case in $xml.SelectNodes('//testcase')) {
+            $method = $case.GetAttribute('classname') + '#' + ($case.GetAttribute('name') -replace '\(\)$','')
+            $actual += $method
+            if ($case.SelectSingleNode('skipped|failure|error')) { $problems.Add('CASE_NOT_PASS:' + $method) }
+        }
+    }
+    foreach ($method in $expected) { if (@($actual | Where-Object { $_ -ceq $method }).Count -ne 1) { $problems.Add('METHOD_COUNT_NOT_ONE:' + $method) } }
+    foreach ($method in $actual) { if ($method -cnotin $expected) { $problems.Add('UNEXPECTED_METHOD:' + $method) } }
+    if ($actual.Count -ne $expected.Count) { $problems.Add('TOTAL_COUNT_MISMATCH') }
+    $suiteResult = [ordered]@{ suite=$Name; module=$Module; expected=$expected.Count; executed=$actual.Count; mavenExit=$mavenExit; problems=@($problems); methods=$actual; reports=$artifacts; log=$rawLog }
+    $summary.suites += $suiteResult
+    if ($mavenExit -ne 0 -or $problems.Count -gt 0) { throw 'FRESH_METHOD_TEST_GATE_FAILED' }
+}
+
+try {
+    New-Item -ItemType Directory -Path $runtime | Out-Null
+    if ($IsWindows) {
+        # 仅设置当前身份本轮新建目录，不改其他执行者目录或已有 ACL。
+        $identity = [Security.Principal.WindowsIdentity]::GetCurrent().User
+        $acl = [Security.AccessControl.DirectorySecurity]::new(); $acl.SetAccessRuleProtection($true, $false)
+        $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($identity, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow'))
+        Set-Acl -LiteralPath $runtime -AclObject $acl
+    } else { & chmod 700 -- $runtime; if ($LASTEXITCODE -ne 0) { throw 'PRIVATE_RUNTIME_FAILED' } }
+    $env:S3_ARCHIVE_TEST_ROOT = $runtime
+    $env:S2_DB_CONFIG = $null
+    $env:MAVEN_OPTS = "$($oldEnvironment.MAVEN_OPTS) -Xmx1024m -Dexec.skip=true"
+    $logConfig = Join-Path $runtime 'log4j2.xml'
+    $logFile = (Join-Path $runtime 'private-java.log').Replace('\','/')
+    $xmlPath = [Security.SecurityElement]::Escape($logFile)
+    [IO.File]::WriteAllText($logConfig, ('<?xml version="1.0" encoding="UTF-8"?><Configuration status="OFF" shutdownHook="disable"><Appenders><File name="private" fileName="' + $xmlPath + '"><PatternLayout pattern="%level %msg%n%throwable"/></File></Appenders><Loggers><Root level="info"><AppenderRef ref="private"/></Root></Loggers></Configuration>'))
+    $env:JAVA_TOOL_OPTIONS = '-Dlog4j.configurationFile=' + ([uri]$logConfig).AbsoluteUri
+    Push-Location $root
+    try {
+        $paths = @('game/src/main/java/cn/game/games/net/game/helper/PaymentDedupStore.java',
+            'game/src/main/java/cn/game/games/net/game/helper/PlayerDataSnapshot.java',
+            'game/src/main/java/cn/game/games/net/game/helper/PlayerSnapshotWriter.java',
+            'game/src/main/java/cn/game/games/net/game/helper/PlayerSaveCoordinator.java',
+            'game/src/main/java/cn/game/games/net/game/handler/ServerHandler.java',
+            'game/src/main/java/cn/game/games/net/game/module/player/PlayerModule.java',
+            'util/src/main/java/cn/game/util/Config.java',
+            'game/src/main/resources/db/migration/payment-durable-dedup-v1.sql',
+            'game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupTest.java',
+            'game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java',
+            'game/src/test/java/cn/game/games/net/game/helper/PaymentDeliveryLifecycleTest.java',
+            'game/src/test/resources/payment-durable-dedup-expected.json',
+            'game/src/test/resources/payment-durable-dedup-database-expected.json',
+            'game/src/main/java/cn/game/games/diagnostics/PaymentArchiveEvidence.java','game/src/main/java/cn/game/games/diagnostics/PaymentArchiveStore.java',
+            'game/src/main/java/cn/game/games/diagnostics/PaymentArchiveCli.java','game/src/main/java/cn/game/games/diagnostics/PaymentEvidenceCli.java',
+            'game/src/test/java/cn/game/games/diagnostics/PaymentArchiveTest.java','game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java',
+            'login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderDatabaseIT.java','payment-archive.ps1',
+            'doc/01_系统架构设计全景文档.md','doc/02_开发流程与研发规范手册.md',$PSCommandPath,
+            'game/src/test/resources/payment-capacity-expected.json','game/src/test/resources/payment-archive-expected.json',
+            'game/src/test/resources/payment-archive-database-expected.json','login/src/test/resources/payment-idempotency-expected.json',
+            'login/src/test/resources/payment-idempotency-database-expected.json')
+        $summary.inputs = [ordered]@{}
+        $paths += @('game/src/main/java/cn/game/games/diagnostics/PaymentCleanupCli.java','payment-cleanup-preflight.ps1',
+            'game/src/test/java/cn/game/games/diagnostics/PaymentCleanupTest.java',
+            'game/src/test/java/cn/game/games/net/game/helper/PaymentCleanupDurableTest.java',
+            'game/src/test/java/cn/game/games/net/game/helper/PaymentCleanupDatabaseIT.java',
+            'game/src/test/resources/payment-cleanup-expected.json','game/src/test/resources/payment-cleanup-database-expected.json',
+            (Join-Path $PSScriptRoot 'fixture-plan.json'))
+        # 所有Java/资源/构建输入进入快照，不只依赖开发者挑选的核心文件；不包含生成日志和target。
+        $paths += @(Get-ChildItem util,protocol,core,game,login,simulationclient -Recurse -File | Where-Object { $_.FullName -notmatch '[\\/](target|\.git)[\\/]' -and ($_.FullName -match '[\\/]src[\\/]' -or $_.Name -eq 'pom.xml') } | ForEach-Object FullName)
+        $paths += 'pom.xml'
+        foreach ($path in $paths) { $absolute=(Resolve-Path -LiteralPath $path).Path; $summary.inputs[$absolute]=(Get-FileHash -LiteralPath $absolute).Hash }
+        if ($Mode -in @('All','Compile')) {
+            & mvn -B '-DskipTests' '-Dmaven.test.skip=false' test-compile *> (Join-Path $runtime 'compile.log')
+            if ($LASTEXITCODE -ne 0) { throw 'REAL_SIX_MODULE_COMPILE_FAILED' }
+            $summary.compile = 'PASS_ALL_SIX_MODULES_TEST_COMPILE'
+        }
+        if ($Mode -in @('All','Test')) {
+            Invoke-MethodSuite 'Game' 'game' @('game/src/test/resources/payment-capacity-expected.json','game/src/test/resources/payment-archive-expected.json','game/src/test/resources/payment-durable-dedup-expected.json','game/src/test/resources/payment-cleanup-expected.json')
+            Invoke-MethodSuite 'Login' 'login' @('login/src/test/resources/payment-idempotency-expected.json')
+        }
+        if ($Mode -in @('All','Database')) {
+            $lines = [Collections.Generic.List[string]]::new()
+            foreach ($entry in @(@{prefix='';app='game'},@{prefix='login.';app='login'})) {
+                $configuration = (Invoke-RestMethod -Uri ('http://test:9888/configs/'+$entry.app+'/default/jdbc') -NoProxy -TimeoutSec 5).configurations
+                foreach ($name in @('dburl','dbuser','dbpass','driverClassName')) {
+                    $value = [string]$configuration.$name
+                    if ([string]::IsNullOrEmpty($value)) { throw 'MISSING_REQUIRED_CONFIG' }
+                    # 每个字符都按 Java Properties unicode 形式转义，包括冒号、反斜杠及非 ASCII。
+                    $escaped = ($value.ToCharArray() | ForEach-Object { '\u{0:x4}' -f [int]$_ }) -join ''
+                    $lines.Add($entry.prefix + $name + '=' + $escaped)
+                }
+            }
+            [IO.File]::WriteAllLines($configPath, $lines, [Text.Encoding]::ASCII)
+            $env:S2_DB_CONFIG = $configPath
+            $logStart = if (Test-Path -LiteralPath $logFile) { [IO.File]::ReadAllText($logFile).Length } else { 0 }
+            Invoke-MethodSuite 'DatabaseGame' 'game' @('game/src/test/resources/payment-archive-database-expected.json','game/src/test/resources/payment-durable-dedup-database-expected.json','game/src/test/resources/payment-cleanup-database-expected.json') -SelectMethods
+            Invoke-MethodSuite 'DatabaseLogin' 'login' @('login/src/test/resources/payment-idempotency-database-expected.json') -SelectMethods
+            $freshLog = [IO.File]::ReadAllText($logFile).Substring($logStart)
+            $summary.fixtureColdReads = [ordered]@{
+                game=([regex]::Matches($freshLog,'PAYMENT_GAME_FIXTURE_COLD_EMPTY')).Count
+                login=([regex]::Matches($freshLog,'PAYMENT_LOGIN_FIXTURE_COLD_EMPTY')).Count
+                archiveLogin=([regex]::Matches($freshLog,'TRUSTED_ARCHIVE_LOGIN_FIXTURE_COLD_EMPTY')).Count
+                archiveBoth=([regex]::Matches($freshLog,'TRUSTED_ARCHIVE_FIXTURE_COLD_EMPTY game=1 login=1')).Count
+                durable=([regex]::Matches($freshLog,'PAYMENT_DURABLE_FIXTURE_COLD_EMPTY game=1 tables=2')).Count
+                cleanup=([regex]::Matches($freshLog,'PAYMENT_CLEANUP_FIXTURE_COLD_EMPTY suffix=[0-9a-f]{32} game=1 login=1 tables=2')).Count
+            }
+            # 按逐方法夹具结构清单求和，双事务/affectedRows循环算两组；不写死合计数。
+            $plan = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'fixture-plan.json') -Raw | ConvertFrom-Json)
+            $dbMethods = @($summary.suites | Where-Object { $_.suite -in @('DatabaseGame','DatabaseLogin') } | ForEach-Object methods)
+            if ($plan.Count -ne $dbMethods.Count -or @($plan.method | Sort-Object -Unique).Count -ne $plan.Count) { throw 'FIXTURE_PLAN_INVALID' }
+            $summary.fixtureExpected = [ordered]@{ game=0; login=0; archiveLogin=0; archiveBoth=0; durable=0; cleanup=0 }
+            foreach ($fixture in $plan) {
+                if ($fixture.method -cnotin $dbMethods -or $fixture.runs -lt 1 -or -not $fixture.basis) { throw 'FIXTURE_PLAN_INVALID' }
+                $source = [IO.File]::ReadAllText((Join-Path $root $fixture.source))
+                if (-not $source.Contains(($fixture.method -split '#')[1] + '()')) { throw 'FIXTURE_PLAN_INVALID' }
+                foreach ($marker in $fixture.markers) { $summary.fixtureExpected[$marker] += $fixture.runs }
+            }
+            $opened = @([regex]::Matches($freshLog,'PAYMENT_CLEANUP_FIXTURE_OPENED suffix=([0-9a-f]{32})') | ForEach-Object { $_.Groups[1].Value })
+            $closed = @([regex]::Matches($freshLog,'PAYMENT_CLEANUP_FIXTURE_COLD_EMPTY suffix=([0-9a-f]{32})') | ForEach-Object { $_.Groups[1].Value })
+            $summary.fixtureColdEmpty = $opened.Count -eq $summary.fixtureExpected.cleanup -and @($opened | Sort-Object -Unique).Count -eq $opened.Count -and @($closed | Sort-Object -Unique).Count -eq $closed.Count
+            foreach ($suffix in $opened) { if (@($closed | Where-Object { $_ -ceq $suffix }).Count -ne 1) { $summary.fixtureColdEmpty=$false } }
+            foreach ($marker in $summary.fixtureExpected.Keys) { if ($summary.fixtureColdReads[$marker] -ne $summary.fixtureExpected[$marker]) { $summary.fixtureColdEmpty=$false } }
+            if (-not $summary.fixtureColdEmpty) { throw 'FIXTURE_COLD_EMPTY_NOT_PROVEN' }
+        }
+        foreach ($path in $summary.inputs.Keys) { if ((Get-FileHash -LiteralPath $path).Hash -cne $summary.inputs[$path]) { throw 'INPUT_SNAPSHOT_CHANGED' } }
+        $summary.status='PASSED'; $exitCode=0
+    } finally { Pop-Location }
+} catch {
+    # 原始异常、Maven/JDBC日志留在私有runtime；stdout只给出固定失败码和精确门禁问题。
+    $summary.error = $_.Exception.GetType().Name
+    $summary.reason = if ($_.Exception.Message -match '^(REAL_SIX_MODULE_COMPILE_FAILED|FRESH_METHOD_TEST_GATE_FAILED|EXPECTED_[A-Z_]+|INPUT_SNAPSHOT_CHANGED|MISSING_REQUIRED_CONFIG|FIXTURE_COLD_EMPTY_NOT_PROVEN|FIXTURE_PLAN_INVALID|PRIVATE_RUNTIME_FAILED)$') { $_.Exception.Message } else { 'RUNNER_INFRASTRUCTURE_ERROR' }
+} finally {
+    if (Test-Path -LiteralPath $configPath) { Remove-Item -LiteralPath $configPath -Force }
+    $summary.configRemoved = -not (Test-Path -LiteralPath $configPath)
+    if (-not $summary.configRemoved) { $summary.status='FAILED'; $exitCode=1; $summary.reason='TEMP_CONFIG_NOT_REMOVED' }
+    foreach ($name in $oldEnvironment.Keys) { [Environment]::SetEnvironmentVariable($name,$oldEnvironment[$name]) }
+    if (Test-Path -LiteralPath $runtime) { $summary | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $runtime 'gate.json') -Encoding utf8 }
+}
+$out = [ordered]@{ status=$summary.status; mode=$Mode; compile=$summary.compile; suites=@($summary.suites | ForEach-Object { [ordered]@{ suite=$_.suite; expected=$_.expected; executed=$_.executed; mavenExit=$_.mavenExit; problems=@($_.problems | Select-Object -First 12) } }); fixtureColdEmpty=$summary.fixtureColdEmpty; fixtureColdReads=$summary.fixtureColdReads; fixtureExpected=$summary.fixtureExpected; configRemoved=$summary.configRemoved; reason=$summary.reason; artifact=(Join-Path $runtime 'gate.json') }
+$out | ConvertTo-Json -Depth 6 -Compress
+exit $exitCode

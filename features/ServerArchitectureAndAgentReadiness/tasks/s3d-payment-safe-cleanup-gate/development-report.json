@@ -1,0 +1,48 @@
+{
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "s3d-payment-safe-cleanup-gate",
+  "tier": "T2",
+  "scope": "SAFE CLEANUP PREFLIGHT ONLY: explicit single-player/single-order read-only authenticated archive, current Game/Login and durable claim/receipt comparison. All canDelete/canResend results remain false. No business mutations.",
+  "baseline": "7be85f6edf2fb956b342f443349ee03d0d4c101c (first, durable-dedup task); this is the separate second task, not a new commit by this developer",
+  "implementation": [
+    "Reauthenticate actual archive V1 bytes and external key on every request; reuse archive ACL, size, JSON and HMAC boundaries. Strict fixed PayItem mapping preserves private completion fields without archive-directed polymorphic loading.",
+    "Bounded current Game/Login cold reads and Game claim/receipt SELECTs reuse durable identity/completion validation. Compare all purchase parameters, complete proof and current/archive content; canonical V1 integer comparison avoids IntNode/LongNode representation mismatches without weakening exact values.",
+    "Safe reason codes distinguish missing, pending, corrupt, conflicting, timeout and already-not-present observations. Local readiness never authorizes deletion or resend; platform terminal and old-writer/UNKNOWN fencing remain NOT_PROVEN. Multi-connection observations are non-atomic and subject to TOCTOU.",
+    "Real DB fixtures exercise committed JDBC/Spring transactions, actual reader and child CLI, full-row/count and archive-byte equality around preflight, fixture-only faults, and exact identity/comment-verified cleanup. Production fixed-table CLI is also exercised and remains blocked."
+  ],
+  "changedFiles": [
+    "game/src/main/java/cn/game/games/diagnostics/PaymentCleanupCli.java",
+    "game/src/main/java/cn/game/games/diagnostics/PaymentArchiveEvidence.java",
+    "game/src/main/java/cn/game/games/diagnostics/PaymentArchiveStore.java",
+    "game/src/main/java/cn/game/games/diagnostics/PaymentEvidenceCli.java",
+    "game/src/main/java/cn/game/games/net/game/helper/PaymentDedupStore.java",
+    "payment-cleanup-preflight.ps1",
+    "game/src/test/java/cn/game/games/diagnostics/PaymentCleanupTest.java",
+    "game/src/test/java/cn/game/games/net/game/helper/PaymentCleanupDurableTest.java",
+    "game/src/test/java/cn/game/games/net/game/helper/PaymentCleanupDatabaseIT.java",
+    "game/src/test/resources/payment-cleanup-expected.json",
+    "game/src/test/resources/payment-cleanup-database-expected.json",
+    "doc/01_系统架构设计全景文档.md",
+    "doc/02_开发流程与研发规范手册.md"
+  ],
+  "taskArtifacts": [
+    "evidence/run-review-tests.ps1",
+    "evidence/fixture-plan.json",
+    "development-report.json",
+    "task.json and referenced preserved .artifacts/inputs manifests"
+  ],
+  "evidence": {
+    "compile": {"batch": "compile-tests", "runId": "4e9b4122e9f54eceb8ae3236b7874bab", "gate": "81d9bb0dce9d464482427f35203a7d20", "result": "PASSED six-module test-compile"},
+    "regression": {"batch": "regression", "runId": "cba0095267c64138881189e8295e28ab", "gate": "377724d439644bc9a77cdbcc1727401d", "result": "PASSED Game 156 / Login 13"},
+    "database": {"batch": "payment-database", "runId": "89e72094b440425893c7afa8a4fc0f56", "gate": "cf8a4ae000c046ac8c5f5e7689d1fa6a", "result": "PASSED Game 21 / Login 4; fresh Apollo Game/Login configuration; fixtureColdEmpty=true; configRemoved=true", "fixtureExpectedAndObserved": {"game": 27, "login": 5, "archiveLogin": 1, "archiveBoth": 1, "durable": 17, "cleanup": 4}},
+    "artifactRoot": ".ai-workspace/.runtime/payment-safe-cleanup/",
+    "inputDigest": "179d6c951a58fa5c51bc70babd4769e6e7f1803976d9ef0d5e0250bf8309863a",
+    "takeoverRecheck": "All three final gate artifacts are PASSED; all 2482 recorded inputs per gate match current hashes. Copied JUnit hashes and exact method sets match, with no failures, skips, duplicates or missing/extra methods. Temporary jdbc.properties files are absent. Existing valid tests were not repeated solely for takeover.",
+    "totalMethods": 194,
+    "coverageDelta": "Existing 181 methods retained, plus 10 targeted unit methods and 3 real DB methods. Fixture totals derive from per-method structure/loops in fixture-plan.json."
+  },
+  "failedAttempts": "Preserved regression failures 4829d28da1804b85af0a6ceca17fee7e and b75083f6a23c481d97672e1bd49c5bb3, and DB failure e4fce3dc5fa245f4b5f5bb46fda8591f. Final source includes fixed-field PayItem mapping and canonical-integer comparison corrections. The initial fixture JSON string substitution did not reliably change the serialized tree; it was replaced by explicit tree injection with an assertion that the injected tree actually differs. These earlier failures are not represented as successful attempts. The previous Studio developer invocation subsequently timed out at 1800 seconds after the final passed compile/tests; that CLI timeout is separate from the recorded earlier test failures.",
+  "handoff": "Resumed existing ACTIVE T2 using uppercase CODEX, actual native session 01a17c3e-f626-7a21-89be-50e1e2188f5c and supported ConfirmTakeover. All 17 recorded verification runner/child PIDs were absent; running Codex processes did not include the old standalone CLI start. No direct ACL/state/session-registry edits. This continuation found no concrete source defect and made no source/test/runner changes.",
+  "synchronization": "doc01/doc02 describe preflight-only behavior, blockers, output/exit codes, acceptance and rollback limits. New targeted tests and expected-method lists are synchronized with the implemented scope. RecordSync and Complete are recorded separately by the supported task commands.",
+  "limits": "Actual hot deletion intentionally remains unavailable: no trusted independent platform-terminal source or old-writer/UNKNOWN fencing evidence exists. Retain hot items, authenticated archives and every claim/receipt row. No scanning, scheduled cleanup, force/assume-terminal, recovery or backfill. Default-off and opt-in migration remain unchanged; production schema untouched. No production deployment, platform calls or online capacity-reduction claim. Stop using the new offline CLI to roll back this task; retain durable dedup semantics and evidence. Independent Studio All gate and AGY review are controller steps after this developer report, not claimed here as completed. Capacity/archive follow-ups remain open. No bugs closed, no commit or push; controller may create the second separate commit only after approval and source-snapshot equality."
+}
