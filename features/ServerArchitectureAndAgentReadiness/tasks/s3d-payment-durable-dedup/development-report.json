@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "s3d-payment-durable-dedup",
+  "tier": "T2",
+  "baseline": "6e6a06104b29398843558fa857c3699cc9d4f951",
+  "summary": "继续同一T2实现任务：Game同库不可覆盖占位与完成凭证、奖励聚合原子提交、冷恢复去重及失败隔离已实现。本次仅接管收尾、核对并保全最终真实证据及补充报告，不修改实现、测试、runner或已同步主文档。",
+  "needsDecision": false,
+  "fixes": [],
+  "requirementBasis": "用户明确授权继续Studio run 8657a620-0810-4111-91c6-aae223d50b92的同一任务，原CLI已由Studio停止；复用当前未过期的最终通过证据，完成报告、RecordSync和Complete，不提交或推送。",
+  "recovery": {
+    "previousNativeSessionId": "01a17bef-b86a-7511-8318-1b6484e59257",
+    "nativeSessionId": "01a17c0c-a9d6-7ed0-92ec-68c8c50a4f30",
+    "diagnosis": "Discover/InspectRecovery记录有效，owner/session仍标ACTIVE，建议INTENTIONAL_HANDOFF；Status只报告MISSING_SYNC_REVIEW，没有过期证据或未结束Run。",
+    "stoppedExecution": "逐一核对全部已记录runner/child的PID和启动时间，均非原进程；没有RUNNING尝试。其他现存服务未终止。",
+    "result": "Resume -ConfirmTakeover成功绑定真实当前CODEX会话，沿用taskId/T2；按诊断无需Recover。没有修改ACL、手写归属、重拍基线、新建任务或删除失败记录。"
+  },
+  "changedFiles": {
+    "exactImplementationAndDocumentationManifest": "evidence/source-files.json",
+    "manifestIncludes": "17个精确文件、用途、关键行、总行数及SHA256；本次已核对其对应最终gate输入未变化。",
+    "production": [
+      {"path":"game/src/main/java/cn/game/games/net/game/helper/PaymentDedupStore.java","keyLines":[24,88,137,179,217],"purpose":"固定生产表名，版本化全购买参数，发奖前独占持久claim，冷查严格核验，同连接不可覆盖receipt INSERT"},
+      {"path":"game/src/main/java/cn/game/games/net/game/handler/ServerHandler.java","keyLines":[439,447,478,488,496,588],"purpose":"重复通知先冷查，首次奖励前占位，false返回/异常及保存失败隔离，提交确认后回复"},
+      {"path":"game/src/main/java/cn/game/games/net/game/helper/PlayerDataSnapshot.java","keyLines":[20,71,105],"purpose":"完成正文与奖励快照核对，封存不进入模块JSON的附件"},
+      {"path":"game/src/main/java/cn/game/games/net/game/helper/PlayerSnapshotWriter.java","keyLines":[111,115],"purpose":"原玩家事务UPDATE后同连接INSERT完成凭证，统一提交/回滚"},
+      {"path":"game/src/main/java/cn/game/games/net/game/helper/PlayerSaveCoordinator.java","keyLines":[250,285,334,370,484,517,650,661,677],"purpose":"失败冻结、取消未开始快照、禁止普通保存/自动重试/变更/释放，迟到commit不解冻"},
+      {"path":"game/src/main/java/cn/game/games/net/game/module/player/PlayerModule.java","keyLines":[85,89,92],"purpose":"临时不可变完成附件，不改持久模块格式"},
+      {"path":"util/src/main/java/cn/game/util/Config.java","keyLines":[27],"purpose":"game.paymentDurableDedup启动开关，默认false"},
+      {"path":"game/src/main/resources/db/migration/payment-durable-dedup-v1.sql","keyLines":[1,3,5,15],"purpose":"仅交付两张固定InnoDB追加表DDL，order主键与SDK独立唯一键；未部署生产schema"}
+    ],
+    "tests": [
+      "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupTest.java:16,29,38,51；新增4方法",
+      "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java:36-355；新增14方法、17组独占fixture",
+      "game/src/test/java/cn/game/games/net/game/helper/PaymentDeliveryLifecycleTest.java:320,394-396；增加隔离store/coordinator注入，保留生产处理流程",
+      "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java:337,446,453,467-516；复用真实fixture和受控SQL/提交故障屏障",
+      "game/src/test/resources/payment-durable-dedup-expected.json；4方法完整expected",
+      "game/src/test/resources/payment-durable-dedup-database-expected.json；14方法完整expected"
+    ],
+    "documentation": [
+      "doc/01_系统架构设计全景文档.md:738,752,754-770；当前需求/验收、设计、旧数据、并发/事务、冷恢复与清理边界",
+      "doc/02_开发流程与研发规范手册.md:939,941-958；默认开关、停服迁移/启用/回滚、隔离库验收与限制"
+    ],
+    "runner": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3d-payment-durable-dedup/evidence/run-review-tests.ps1:4-173；默认All，Compile/Test/Database分组；本次未修改或执行",
+    "continuationOnly": [
+      "development-report.json",
+      "evidence/database-gate.json（原始最终通过gate逐字节保全）",
+      "evidence/reports/DatabaseGame/TEST-cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT.xml",
+      "evidence/reports/DatabaseGame/TEST-cn.game.games.net.game.helper.PlayerSaveDatabaseIT.xml",
+      "evidence/reports/DatabaseLogin/TEST-cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT.xml",
+      "evidence/test-gate.json（最新各批次实际证据汇总，不冒充新执行或外部Studio testGate）"
+    ]
+  },
+  "designDecisions": [
+    "先提交不可覆盖claim再发奖；无租约、无代次过期、无自动接管。相同订单或SDK唯一键竞争失败者没有token，不执行奖励。",
+    "receipt正文绑定player/order/sdk、完整购买参数、版本、原V1完成证明和SHA256；只与本次实际奖励聚合在同一Game数据库事务INSERT并commit。",
+    "重复通知仅在冷查两表、身份/参数/token/版本/正文/摘要一致后返回幂等成功；可无热PayItem、不依赖归档目录，不再奖励、Charge、邮件或保存付款事实。",
+    "不存在不等于可重发；还需合法未执行热订单、原权威对象、写保护检查和本次claim提交。查询异常、缺依赖、未知版本、冲突及未完成claim保守拒绝。",
+    "部分奖励、持久凭证失败及等待超时冻结原对象和排队后继保存；真实在途事务可以结束，迟到commit不能更改原失败回复或自动解冻。"
+  ],
+  "validation": {
+    "status": "PASSED_DEVELOPMENT_GATES",
+    "evidence": "evidence/test-gate.json",
+    "executionPolicy": "最终通过的三个原Task Run均仍有效；本次仅读取gate、日志和XML并核对29项输入以及17份XML哈希和方法集合，未重跑未变命令。",
+    "compile": {"runId":"3fc3e34379bb465fa810a11b31ce9764","batch":"compile-tests","status":"PASS_ALL_SIX_MODULES_TEST_COMPILE","evidence":"evidence/compile-gate.json"},
+    "regression": {"runId":"ba54f6ca8efa46398751efa09a077af0","batch":"payment-regression","game":146,"login":13,"total":159,"failures":0,"errors":0,"skipped":0,"evidence":"evidence/regression-gate.json","scope":"保留Game既有142、Login既有13，增加Game4；没有删除旧expected目标"},
+    "database": {"runId":"5f63e910720541f499a034ee7235ce5b","batch":"payment-database","game":18,"login":4,"total":22,"failures":0,"errors":0,"skipped":0,"evidence":"evidence/database-gate.json","scope":"保留旧Game4/Login4，加Game14；真实JDBC/Spring事务、原子回滚、claim竞争、无热记录冷读、旧V1阻断、缺表/缺唯一约束/查询故障、部分奖励异常、迟到提交、提交确认丢失及离线顺序"},
+    "exactCleanup": {"fixtureColdEmpty":true,"fixtureColdReads":{"game":23,"login":5,"archiveLogin":1,"archiveBoth":1,"durable":17},"durableTestTablesCreatedAndDropped":34,"configRemoved":true,"configActuallyAbsent":true,"proof":"逐组精确玩家归属清理后新连接查空；本轮两张随机表核对comment身份后才DROP，information_schema冷查为空。私有jdbc.properties在finally删除，本次再次检查不存在。"},
+    "preservedFailures": [
+      {"runId":"fd7c1f63fc1747d89a0df0c108ee90c7","evidence":"evidence/database-attempt-a43afa21774647ecbf15779365982a78.json"},
+      {"runId":"5c74b2689ed9401780a187ab01baae7e","evidence":"evidence/database-attempt-d59705b2d5f046e194377b69317d6ea3.json"},
+      {"runId":"387ba74e2b334a7f9d1e365a1f054707","evidence":"evidence/database-attempt-fe2b9adc632540b7a0d03cb48ce5e87f.json"}
+    ],
+    "freezeVerificationLimit": "ServerHandler:488的直接false返回分支与496异常分支均静态核对保留freeze。最终partialRewardFailureFreezesWithoutInventingReceipt实际注入失败Future并走异常隔离；freezeRejectsQueuedAndFutureSavesEvenAfterLateCommit、timeoutLateCommitDoesNotThawOriginalOwner实际验证迟到commit不解冻。现有最终expected没有单独直接processPayment=false注入，不将静态核对宣称为该分支自动化执行。"
+  },
+  "deployment": {
+    "default": "OFF；未迁移/缺新表时保持旧V1支付行为，继续保留全部热PayItem，禁止清理。",
+    "enabledHistoricalData": "启用后历史已完成V1即使有旧完成证明，只要没有新claim/receipt，也会被保守阻断；没有历史补建写入口、全库扫描或静默回填，不允许通过重放奖励制造凭证。",
+    "prerequisites": [
+      "完整停止支付受理和全部旧Game写入器，等待并核对库侧在途事务结束，保全快照和证据；每玩家单节点权威写入。",
+      "部署前验证SDK单号在当前Game库的单一全局命名空间唯一。现有消息没有平台命名空间；多平台可重号部署不能启用，须先扩展协议/身份及唯一键并受控迁移。",
+      "由运维审查后在目标Game库执行交付DDL，核对三表InnoDB和两张新表独立唯一键；新表业务账号仅SELECT/INSERT；生产DDL未由本任务执行。",
+      "停服更新对应JAR并显式-Dgame.paymentDurableDedup=true启动；验证新单commit后回包和重复通知零副作用；缺依赖不得降级。"
+    ],
+    "rollback": "一旦出现新claim，不能直接关闭开关或回滚忽略凭证的旧JAR；须完整停服、排除旧事务，逐单冷核对并制定兼容恢复。早于V1的JAR也可能无法读取既有V1字段；格式兼容不代表履约语义兼容。保留两表和全部热订单。",
+    "limits": "唯一键不能提供跨节点玩家整聚合写权或外部邮件事务；不承诺跨节点接管、整体exactly-once、平台真实性或独立终态。不调用真实支付平台，不改价格/退款合同或五分钟保存目标。",
+    "remainingCleanupConditions": "平台独立终态、跨节点权威/旧事务终止及旧版本回写保护、可信归档保全、逐单当前数据库冷核对仍需后续验收；热记录清理另行任务。原payment-evidence-capacity-and-archive整体待办保持PENDING，platform-contract-acceptance未关闭。"
+  },
+  "synchronization": {"documentation":"UPDATED","tests":"UPDATED","summary":"原任务已同步doc01/doc02需求、设计、部署和验收条款以及新增4+14方法和逐方法expected；本次仅补齐报告/保全最终证据，无需再次修改已与最终输入哈希一致的文档或用例。"},
+  "completion": {"recordSync":"Task RecordSync成功，Documentation=UPDATED、Tests=UPDATED，范围与限制已记录","result":"TASK_COMPLETED:ServerArchitectureAndAgentReadiness/s3d-payment-durable-dedup tier=T2 status=DONE; ownership released","verificationReuse":"Complete接受当前有效证据，无需重跑；没有改变或豁免验证输入。"},
+  "independentReview": "PENDING_EXTERNAL_STUDIO_AGY；不自报独立审核通过，不关闭BUG。Studio应审查其本轮最终testGate和实际源码，历史开发测试不替代独立验收。",
+  "versionControl": "未commit/push/reset/add -A，未改宿主已有暂存项；仅精确登记本次新增报告和证据文件。既有无关.ai-sop暂存及.sonarlint、ANTIGRAVITY.md、GEMINI.md、doc/old和其他baseline改动保持原状。controller在Studio AGY APPROVED和snapshot检查后精确提交。"
+}

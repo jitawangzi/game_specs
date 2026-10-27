@@ -1,0 +1,375 @@
+{
+  "schemaVersion": "1.0",
+  "status": "PASSED_DEVELOPMENT_GATES",
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "s3d-payment-durable-dedup",
+  "tier": "T2",
+  "provenance": "Read-only reconciliation of latest actual SOP Task Run evidence; no commands rerun and no synthetic test execution. External Studio testGate/AGY review remains pending.",
+  "reconciledAt": "2026-10-27T00:34:05.7329004-06:00",
+  "nativeSessionId": "01a17c0c-a9d6-7ed0-92ec-68c8c50a4f30",
+  "groups": [
+    {
+      "batch": "compile-tests",
+      "runId": "3fc3e34379bb465fa810a11b31ce9764",
+      "outcome": "PASSED",
+      "executedAt": "2026-10-27T00:22:13.8405652-06:00",
+      "inputsRef": "2ba6d99a6599c90c9269a5b8a5c00bd08eafdd507d526440883c09e255524f08",
+      "inputDigest": "40755f4d25306dc45d9d71f25f5a48dd871d4d1d315dd8b3b86543561bc7cdd8",
+      "inputsStable": true,
+      "gate": "compile-gate.json",
+      "gateSha256": "DD84902DB7EA617A866B5139D75B9D7DEB09C727CE134878ECCE7746A84BD7A3",
+      "compile": "PASS_ALL_SIX_MODULES_TEST_COMPILE",
+      "suites": [],
+      "temporaryConfigActuallyAbsent": true
+    },
+    {
+      "batch": "payment-regression",
+      "runId": "ba54f6ca8efa46398751efa09a077af0",
+      "outcome": "PASSED",
+      "executedAt": "2026-10-27T00:23:22.7018217-06:00",
+      "inputsRef": "2ba6d99a6599c90c9269a5b8a5c00bd08eafdd507d526440883c09e255524f08",
+      "inputDigest": "40755f4d25306dc45d9d71f25f5a48dd871d4d1d315dd8b3b86543561bc7cdd8",
+      "inputsStable": true,
+      "gate": "regression-gate.json",
+      "gateSha256": "0BF3313084687D14E8B011FF0F1C205851F5657C95C49ADEA393599F1CF5DC2F",
+      "compile": "NOT_RUN",
+      "suites": [
+        {
+          "suite": "Game",
+          "expected": 146,
+          "executed": 146,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "methods": [
+            "cn.game.games.diagnostics.PaymentArchiveTest#identicalObservationIsIdempotentAndConflictNeverOverwrites",
+            "cn.game.games.diagnostics.PaymentArchiveTest#missingWrongEmbeddedKeyAndUnknownVersionFailClosed",
+            "cn.game.games.diagnostics.PaymentArchiveTest#partialWriteForceAndColdReadFailuresNeverReportSuccessOrRepair",
+            "cn.game.games.diagnostics.PaymentArchiveTest#pathsAndNonRegularTargetsFailClosed",
+            "cn.game.games.diagnostics.PaymentArchiveTest#unsafeOrUnreadableSourcesProduceNoArchive",
+            "cn.game.games.diagnostics.PaymentArchiveTest#diskBytesAuthenticateWithIndependentJcaAndColdRead",
+            "cn.game.games.diagnostics.PaymentArchiveTest#standaloneVerifyHasRedactedStdoutAndNonzeroFailureExit",
+            "cn.game.games.diagnostics.PaymentArchiveTest#signaturePayloadIdentityAndConclusionsCannotBeRewritten",
+            "cn.game.games.diagnostics.PaymentArchiveTest#ambiguousDeepOversizedAndTruncatedArchivesAreRejected",
+            "cn.game.games.diagnostics.PaymentArchiveTest#historicalAndUnknownProofsRetainRiskWithoutDeleteOrResendAuthority",
+            "cn.game.games.diagnostics.PaymentArchiveTest#reparseRedirectedRootCannotEscapeControlledDirectory",
+            "cn.game.games.diagnostics.PaymentArchiveTest#collectionPreservesSourceAndExcludesOtherPlayerData",
+            "cn.game.games.diagnostics.PaymentArchiveTest#validMacDoesNotAuthorizeDifferentExpectedIdentity",
+            "cn.game.games.diagnostics.PaymentArchiveTest#crossProcessLockIsBoundedAndReleasedOnExit",
+            "cn.game.games.diagnostics.PaymentArchiveTest#concurrentWritersPublishOnlyOneCompleteAuthenticatedFile",
+            "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest#jdbcProjectionIsUtf8BoundedAndDoesNotReadOversizedBody",
+            "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest#diagnosticByteBoundaryIsInclusiveAndDoesNotLimitSaving",
+            "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest#oversizedStoredRowReturnsExactBoundedSizeWithoutLoadingBody",
+            "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest#utf8CapacityAndOrdersAreReadOnlyAndRedacted",
+            "cn.game.games.diagnostics.PaymentEvidenceTest#loginUnknownMissingAndConflictingRecordsAreNotSuccess",
+            "cn.game.games.diagnostics.PaymentEvidenceTest#cleanupRetainsEveryEvidenceClassAcrossTenDayBoundary",
+            "cn.game.games.diagnostics.PaymentEvidenceTest#versionsAndConflictsRemainManualReview",
+            "cn.game.games.diagnostics.PaymentEvidenceTest#productionSnapshotInspectionIsReadOnlyAndRedacted",
+            "cn.game.games.diagnostics.PaymentEvidenceTest#inputMissingMalformedAndQueryFailuresAreExplicit",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#concurrentCallbacksReserveOnceAndNeverHoldLockDuringAlert",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#captureProbeFailureDoesNotPreventSnapshotOrCommit",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#capturedScalarsMatchActualFullSnapshotAndIgnoreLaterMutation",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#repeatedSamplesAndClockRollbackKeepIndependentRateLimits",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#productionMetricsKeepFixedCardinalityAcrossPlayers",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#largeOrderSetIsCommittedWithoutTruncationOrEviction",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#playerChurnAndGlobalAlertBudgetRemainBounded",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#countAndBytesHaveIndependentInclusiveWarnAndCriticalBoundaries",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#throwingMetricsAlertsAndObserverCannotChangeSaveReceipt",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#timeoutDoesNotInventCommitAndLateCommitKeepsOriginalFailure",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#utf8MeasurementMatchesEncoderWithoutCharacterApproximation",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#failedAndUnknownSavesNeverPublishCommittedCapacityOrLoseProtection",
+            "cn.game.games.net.game.helper.PaymentCapacityMonitorTest#policyConfigurationRejectsInvalidAndUsesConservativeDefaults",
+            "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest#blockedObserverCannotDelayReceiptsOrFollowingSaves",
+            "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest#productionLoggingIsBehindTheSameBoundedReceiptBoundary",
+            "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest#wallClockJumpsCannotFreezeAlertWindowOrPlayerReclamation",
+            "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest#failureRateLimitUsesElapsedTimeAndContainsLoggerExceptions",
+            "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest#blockedMetricsAndThrowingObserverKeepReceiptsAndReleaseResources",
+            "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest#probeFailureLoggingCannotBlockSnapshotOrSave",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#delayedRewardPrecedesFinishSnapshotAndBothAcknowledgements",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#saveFailureUnknownAndTimeoutNeverReleasePurchaseSuccess",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#chargeFailureNeverFinishesOrRepeatsRewards",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#monthCardOfflinePurchaseWaitsForActualMailResult",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#declinedImmediatePaymentKeepsOriginalConsumerError",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#ownerReplacementDuringAsyncRewardCannotFinish",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#partialRewardFailureQuarantinesInsteadOfReplaying",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#bareBooleanCallbackCannotClaimBusinessCompletion",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#persistedReviewStateAndLegacyFinishRemainConservative",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#actualLimitedGiftOfflinePathCompletesPurchaseBeforeFinish",
+            "cn.game.games.net.game.helper.PaymentCompletionTest#offlineRewardFailureBlocksFurtherDelivery",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#concurrentOfflineRequestsShareLoadingWithoutMailboxDeadlock",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#unsupportedOrFinishedOrdersDoNotExecuteBusiness",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#captureFailureAndEmptySaveReceiptFailClosed",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#staleOwnerOrLoginDuringSaveCannotAcknowledge",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#sendAndCleanupExceptionsNeverProduceOppositeReply",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#onlineDeliveryWaitsForCommitInsideMailbox",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#loadAndMailboxFailuresAreObservable",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#replacedOwnerAfterLoadingIsRejected",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#residentOfflineUsesOfflinePayAndCleansAfterCommit",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#changedTemporaryConnectionIsRetained",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#queuedLifecycleChangesRejectBeforeBusiness",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#offlineInitializationFailureCarriesOnlyRegisteredIdentity",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#failedRegisteredLoadCannotBecomeReadyOnRetry",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#queuedReconnectRunsAfterOfflineCleanup",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#failedOldLoadDoesNotQuarantineSuccessfulLogin",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#failedUnknownAndTimedOutSavesKeepResident",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#sameObjectReconnectSurvivesOldSaveCompletion",
+            "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest#failedChargeIsNotUpgradedToSuccessOnReplay",
+            "cn.game.games.net.game.helper.PaymentDurableDedupTest#controlledTableNamesRejectBusinessInput",
+            "cn.game.games.net.game.helper.PaymentDurableDedupTest#freezeRejectsQueuedAndFutureSavesEvenAfterLateCommit",
+            "cn.game.games.net.game.helper.PaymentDurableDedupTest#identityBindsAllArgumentsAndCopiesSubIds",
+            "cn.game.games.net.game.helper.PaymentDurableDedupTest#completionRequiresOriginalProofAndMatchingIdentity",
+            "cn.game.games.net.game.helper.PaymentIdempotencyTest#concurrentAndRepeatedNotificationsSucceedOnlyAfterCommit",
+            "cn.game.games.net.game.helper.PaymentIdempotencyTest#legacyAndUnprovenStatesRemainBlocked",
+            "cn.game.games.net.game.helper.PaymentIdempotencyTest#versionedProofRoundTripAndOldJsonCompatibility",
+            "cn.game.games.net.game.helper.PaymentIdempotencyTest#proofRejectsIdentityProductAndAmountMismatch",
+            "cn.game.games.net.game.helper.PaymentIdempotencyTest#baselineJsonSchemaRejectsNewProofAndRequiresStoppedUpgrade",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#actualPlayerPayCapturesNormalAndOneYuanOrderParameters",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#staleRpcChecksOwnerConnectionSessionAndLogout",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#mailboxRejectionSettlesPaymentWithoutAssociation",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#duplicateOrderPreservesOriginalRecordAndCallback",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#staleAfterCommitCannotPublishToReplacement",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#commitPrecedesPublicationAndPaymentRemainsPending",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#publicationKeepsOriginalSequenceAndCopiedArguments",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#standaloneModeRejectsBeforeCreatingOrder",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#callbackDuringSaveWaitsBehindPublication",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#preparationFailureAndUnconfirmedSuccessDoNotPublish",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#invalidNullAndFailedRpcNeverSaveOrPublish",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#failedAndUnknownWritesRetainAssociationWithoutPublication",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#sendRejectionAndExceptionRemoveOnlyThisCallback",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#callbackBeforeAssociationHasNoPaymentToComplete",
+            "cn.game.games.net.game.helper.PaymentOrderPublisherTest#lateCommitAfterTimeoutNeverRepublishes",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#lateWaitFailureCannotUndoRealCommit",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#repeatedFailedSnapshotsKeepBoundedHistory",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#protectedNegativeSequenceIsPreserved",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#oneShotTimerRunsOnceAfterRecoveryAndDoesNotReplayFailure",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#actualLoadHookFailureRetainsDirtyObject",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#thresholdAndRollbackProtectBeforeAnySideEffect",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#permanentFailureRequiresExplicitRecoverySave",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#timeoutAndUnknownNeverAutomaticallyResubmit",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#captureFailureAfterRetryIsAccountedAndBlocked",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#coldLoadDoesNotInventCommitOrDirtyWindow",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#delayedMaintenanceIsUniqueAndChecksOwnerAgain",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#cancelledDeferredTimerCannotRunFromOldQueuedCallback",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#offlinePaymentClosesScopeBeforeSavingAndCleanup",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#actualGuardChecksAtExecutionAndRecoveryBypassesIt",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#automaticDispatchHasGlobalOutstandingLimit",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#realFullMailboxAndDisconnectedSweepRecover",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#rejectedMaintenanceDispatchIsRetriedWithoutLoginTimers",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#actualMailboxCanSaveProtectedDisconnectedResident",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#actualReconnectProtocolWithZeroClientIdCannotBypassProtection",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#staleOwnerAndInvalidPolicyAreRejected",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#retryBackoffAndLimitRemainBounded",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#heartbeatAndLogoutRemainAvailableUnderProtection",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#failedHandlerClosesScopeAndKeepsDirtyUntilSaved",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#captureBoundarySplitsLaterChangeBeforeSubmission",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#openScopeCannotBeReleasedByMidScopeCommit",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#lateOldCommitKeepsNewMutationStart",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#deferredTimerCapacityIsExplicit",
+            "cn.game.games.net.game.helper.PlayerSaveRiskTest#networkWithoutInitialUiRejectsBeforeInvocation",
+            "cn.game.games.net.game.helper.PlayerSaveSnapshotTest#failedOrTimedOutDaoFutureDoesNotChangeLateParameters",
+            "cn.game.games.net.game.helper.PlayerSaveSnapshotTest#beforeSaveAndTypedModuleGraphArePreserved",
+            "cn.game.games.net.game.helper.PlayerSaveSnapshotTest#mapperCoverageRejectsMissingCopiedField",
+            "cn.game.games.net.game.helper.PlayerSaveSnapshotTest#preparationFailureDoesNotSubmitOrClearSource",
+            "cn.game.games.net.game.helper.PlayerSaveSnapshotTest#independentTableAndNoOpBranchesStayUnchanged",
+            "cn.game.games.net.game.helper.PlayerSaveSnapshotTest#nullableStringsAndBooleanValuesArePreserved",
+            "cn.game.games.net.game.helper.PlayerSaveSnapshotTest#completionNeverClearsLiveOrSubmittedJson",
+            "cn.game.games.net.game.helper.PlayerSaveSnapshotTest#callerTimeoutLeavesPendingWriteSnapshotIntact",
+            "cn.game.games.net.game.helper.PlayerSaveSnapshotTest#interleavedSavesKeepEveryMappedValue",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#fundPendingAndFalseNeverSendSuccess",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#lateFailureDoesNotReplyToReplacementConnection",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#nullPaymentResultIsExplicitFailure",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#businessPaymentFailurePreservesErrorCode",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#failedPaymentFutureNeverAwardsOrSendsSuccess",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#limitedGiftSuccessKeepsOriginalRewardPath",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#dayGiftFalseNeverAwardsSingleOrPackage",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#rewardCallbackFailureReturnsOneError",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#delayedRepliesKeepOriginalSequenceAndCache",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#actualHandlersWaitForShipmentRewardsAndCommit",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#limitedGiftFalseReturnsOnlyFailure",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#dayGiftSuccessAwardsOnlyAfterPayment",
+            "cn.game.games.net.game.module.PaymentFailureResponseTest#fundSuccessRepliesExactlyOnce"
+          ],
+          "reports": [
+            {
+              "path": "reports/Game/TEST-cn.game.games.diagnostics.PaymentArchiveTest.xml",
+              "sha256": "AED03AB5AC18D47CEA947FEABFB036D13ABFC7F5E13F2A0CAD0155E54AF9907E"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest.xml",
+              "sha256": "CCDA8CFE1884BD89E89C2B1AC13C71FFA0580CEFF7E88165CF505E87194492B5"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.diagnostics.PaymentEvidenceTest.xml",
+              "sha256": "837E14DC96ED3B5223F41B8155B2C0581ED2BA4AD1F6F05F1FF47C3DDECFFD49"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.helper.PaymentCapacityMonitorTest.xml",
+              "sha256": "E038DC4D883B408766E9993DE4A1DBF9FC30FE21445C2B9E8E945CCBE5D8A8C3"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.helper.PaymentCapacityReviewFixTest.xml",
+              "sha256": "8FDC729125317DD7744BB313172F20AA007BDE6D2C5067FADADD270CC58421AC"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.helper.PaymentCompletionTest.xml",
+              "sha256": "89D1945228CF16B2DED9BDC42AEB8F9EFE7A9D5569614BA6EF0C6A43A34E9AF2"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest.xml",
+              "sha256": "EADF6412B80D22164557B77EEC1C70CABC5938BF915ECB25C95246A1DD83C9D1"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.helper.PaymentDurableDedupTest.xml",
+              "sha256": "060C4E1CD25E12D61590F68D9D8CB3D3B7C685A617D1A9D3C22BB4DC7185F9AA"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.helper.PaymentIdempotencyTest.xml",
+              "sha256": "B8C139B54F587CEDEA3EF512567816724B3BD53F7A58E66DB0E500E69E27CAF8"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.helper.PaymentOrderPublisherTest.xml",
+              "sha256": "A40C2583BC0D545F0A4D59B215731B44429826D0C4378BF78B048C88854F6CFF"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.helper.PlayerSaveRiskTest.xml",
+              "sha256": "BE15ECC8EB99A0405F01F4328A80275C22B3E76BAAEBCF56541FCCA96FCE3B61"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.helper.PlayerSaveSnapshotTest.xml",
+              "sha256": "AB206C2950F1F9896CD40B7334D09B608B8187A84D100F5393B21BA56410D142"
+            },
+            {
+              "path": "reports/Game/TEST-cn.game.games.net.game.module.PaymentFailureResponseTest.xml",
+              "sha256": "680BED656D021876AD34FBE89955B3A7720534CA5079F66CFA3644F1300051E4"
+            }
+          ]
+        },
+        {
+          "suite": "Login",
+          "expected": 13,
+          "executed": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "methods": [
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#zeroRowMergeRequiresMatchingPersistedResult",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#receiptWaitsForAllCompletionBoundaries",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#iosEntryRejectsInvalidAndConflictingReceiptsBeforeGame",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#gmRejectsInvalidOrdersAndEndsSynchronousFailures",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#historicalOrdersAndSdkSkuKeepExistingVerificationChain",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#wechatConcurrentAndOutOfOrderResponsesRemainMonotonic",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#iosEntryUsesPrepayIdentityAndWaitsForCommit",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#databaseAndPlatformFailuresPropagate",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#verificationFailureGameFailureAndTimeoutStayUnsuccessful",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#wechatEntryRejectsMalformedAmountsStatesAndBoundConflicts",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#wechatEntryWaitsAndPreservesSdkIdentityForGmReplay",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#mismatchedAndHistoricalReceiptsNeverShip",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest#gmQueriesThirdPartyIdAndHandlesNullOrBlankSdkId"
+          ],
+          "reports": [
+            {
+              "path": "reports/Login/TEST-cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest.xml",
+              "sha256": "5142278ADB05E3EBF001F4A183FF36A5D991B1C5B224182C5027E0547614FE96"
+            }
+          ]
+        }
+      ],
+      "temporaryConfigActuallyAbsent": true
+    },
+    {
+      "batch": "payment-database",
+      "runId": "5f63e910720541f499a034ee7235ce5b",
+      "outcome": "PASSED",
+      "executedAt": "2026-10-27T00:25:55.2257797-06:00",
+      "inputsRef": "2ba6d99a6599c90c9269a5b8a5c00bd08eafdd507d526440883c09e255524f08",
+      "inputDigest": "40755f4d25306dc45d9d71f25f5a48dd871d4d1d315dd8b3b86543561bc7cdd8",
+      "inputsStable": true,
+      "gate": "database-gate.json",
+      "gateSha256": "F5F346E4D0BC58682C8BFFA6136DE379CC53913C133EAA87A044301D4B5696C2",
+      "compile": "NOT_RUN",
+      "suites": [
+        {
+          "suite": "DatabaseGame",
+          "expected": 18,
+          "executed": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "methods": [
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#timeoutLateCommitDoesNotThawOriginalOwner",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#wrongIdentityArgumentsVersionsAndCorruptionFailClosed",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#legacyAndRestartedPendingOrdersRemainBlocked",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#missingUniqueConstraintRejectsBeforeReward",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#partialRewardFailureFreezesWithoutInventingReceipt",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#coldWithoutHotOrderDeduplicatesWithoutArchiveOrSideEffects",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#lostCommitAcknowledgementRemainsUnknown",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#immutableReceiptConflictRollsBackSecondSnapshot",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#concurrentClaimsRejectSameOrderAndSdkWithDifferentArguments",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#disabledAndMissingTableDeploymentBoundaries",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#offlineShipmentCommitsReceiptBeforeReplyAndRelease",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#atomicJdbcAndSpringCommitBeforeSuccess",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#queryFailureNeverBecomesPermissionToReward",
+            "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#receiptInsertFailureRollsBackAggregateAndFreezesOwner",
+            "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#offlineDeliveryCommitsBeforeReplyAndCleanup",
+            "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#trustedArchiveReadsBothDatabasesWithoutMutatingSource",
+            "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli",
+            "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#completedPaymentColdReloadDeduplicatesWithoutReplaying"
+          ],
+          "reports": [
+            {
+              "path": "reports/DatabaseGame/TEST-cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT.xml",
+              "sha256": "F1563917A357DBB22A33BB7FAC689B530E011A65CDFE2576239EAED2C39F93E6"
+            },
+            {
+              "path": "reports/DatabaseGame/TEST-cn.game.games.net.game.helper.PlayerSaveDatabaseIT.xml",
+              "sha256": "49A0A44841311B84D622D85BC01F6C6C5DF0DCADFE5D2291244D1C425EBCD4B1"
+            }
+          ]
+        },
+        {
+          "suite": "DatabaseLogin",
+          "expected": 4,
+          "executed": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "methods": [
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT#concurrentConflictingBindingsPermitOnlyOneReceipt",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT#conflictingReceiptsCannotClaimOrDowngradeOrder",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT#concurrentReceiptsAndLateFailurePreserveCompletion",
+            "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT#unknownPaymentStateCannotPublishDelivery"
+          ],
+          "reports": [
+            {
+              "path": "reports/DatabaseLogin/TEST-cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT.xml",
+              "sha256": "0FBD9E71C9363FC2F1534BC080ADCD68DD253E40F8DF4EFEA09C6C2724B298B0"
+            }
+          ]
+        }
+      ],
+      "temporaryConfigActuallyAbsent": true
+    }
+  ],
+  "fixtureColdEmpty": true,
+  "fixtureColdReads": {
+    "game": 23,
+    "login": 5,
+    "archiveLogin": 1,
+    "archiveBoth": 1,
+    "durable": 17
+  },
+  "configRemoved": true,
+  "sourceManifest": "source-files.json",
+  "historicalFailedRunIds": [
+    "fd7c1f63fc1747d89a0df0c108ee90c7",
+    "5c74b2689ed9401780a187ab01baae7e",
+    "387ba74e2b334a7f9d1e365a1f054707"
+  ],
+  "limitations": [
+    "No production schema deployed or real payment network called.",
+    "Single authoritative writer per player required; no cross-node takeover or external-effect transaction guarantee.",
+    "SDK identifiers use one global namespace; multi-platform overlaps block until namespace contract/protocol/unique-key migration.",
+    "Enabled historical V1 without new receipt is rejected; default OFF preserves old behavior.",
+    "Direct processPayment false-return freeze is source-checked; final automated cases exercise partial-reward exceptions and late commits, not a dedicated direct false-return injection."
+  ]
+}

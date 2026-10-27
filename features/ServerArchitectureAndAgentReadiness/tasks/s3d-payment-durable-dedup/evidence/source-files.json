@@ -1,0 +1,262 @@
+[
+  {
+    "path": "game/src/main/java/cn/game/games/net/game/helper/PaymentDedupStore.java",
+    "purpose": "固定表名、全参数身份、持久占位、严格冷查及同事务不可覆盖完成INSERT",
+    "lines": 244,
+    "keyLines": [
+      24,
+      88,
+      137,
+      160,
+      179,
+      217
+    ],
+    "sha256": "384A0F967E984608BDD58D3C87C4B98F0225B60BE01A05D44D5641AA37A74FD6"
+  },
+  {
+    "path": "game/src/main/java/cn/game/games/net/game/helper/PlayerDataSnapshot.java",
+    "purpose": "原奖励快照核对并封存临时凭证附件",
+    "lines": 108,
+    "keyLines": [
+      20,
+      71,
+      73,
+      74,
+      80,
+      105,
+      106
+    ],
+    "sha256": "814D1066447916D31F1C24E00DF4AEF013E57EAE2BEECF041AF983D6CC160A7C"
+  },
+  {
+    "path": "game/src/main/java/cn/game/games/net/game/helper/PlayerSnapshotWriter.java",
+    "purpose": "原玩家事务连接内插入完成凭证，任一步失败聚合不提交",
+    "lines": 130,
+    "keyLines": [
+      111,
+      115
+    ],
+    "sha256": "7023DAA7BB2F85EF351D7018C0650292F7325F7012EE0D54A955B240BF80FCB2"
+  },
+  {
+    "path": "game/src/main/java/cn/game/games/net/game/helper/PlayerSaveCoordinator.java",
+    "purpose": "支付失败冻结、排队拒绝、普通保存/变更/自动恢复/释放保护",
+    "lines": 684,
+    "keyLines": [
+      183,
+      250,
+      285,
+      286,
+      345,
+      370,
+      371,
+      404,
+      484,
+      485,
+      517,
+      650,
+      661,
+      665,
+      677,
+      680
+    ],
+    "sha256": "5115F53880E03B84A75D2E0E69B29D8EAEE0296701C8DC5249E112EE18F74AAA"
+  },
+  {
+    "path": "game/src/main/java/cn/game/games/net/game/handler/ServerHandler.java",
+    "purpose": "先查持久凭证、发奖前占位、原保存回执后确认；失败冻结",
+    "lines": 885,
+    "keyLines": [
+      440,
+      447,
+      449,
+      478,
+      483,
+      484,
+      488,
+      496,
+      505,
+      510,
+      515,
+      588
+    ],
+    "sha256": "99F337A0B268D63EBA6B0E6CE2DFB5AD522F54D1648B99B1D6E0CCCE047C39A8"
+  },
+  {
+    "path": "game/src/main/java/cn/game/games/net/game/module/player/PlayerModule.java",
+    "purpose": "不序列化的当前支付凭证附件",
+    "lines": 433,
+    "keyLines": [
+      85,
+      89,
+      92,
+      93,
+      94
+    ],
+    "sha256": "23D0A9A02FFFD59DE31B1D7F5FFAB265E741818A56563F928594F3418CD27170"
+  },
+  {
+    "path": "util/src/main/java/cn/game/util/Config.java",
+    "purpose": "默认false的启动JVM开关",
+    "lines": 322,
+    "keyLines": [
+      27,
+      28
+    ],
+    "sha256": "626F69066412C3C60EE4912BA1B7F8627084D2F258A6620D133A43F0BDF029EC"
+  },
+  {
+    "path": "game/src/main/resources/db/migration/payment-durable-dedup-v1.sql",
+    "purpose": "仅交付两张固定InnoDB追加表迁移，生产不应用",
+    "lines": 26,
+    "keyLines": [
+      5,
+      11,
+      12,
+      15,
+      24,
+      25
+    ],
+    "sha256": "BFA1FD6AE79DD0CBF6BE45E52E017CCEF3202441A7FE6804B6C5AC2F661A8ABA"
+  },
+  {
+    "path": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupTest.java",
+    "purpose": "4个新增身份/版本/隔离表名/冻结保存回归",
+    "lines": 79,
+    "keyLines": [
+      16,
+      29,
+      38,
+      51
+    ],
+    "sha256": "234A900CB8B963F404D6CCCD38F7F4EF821B181B07588B5BDFE40FE61B3DBF09"
+  },
+  {
+    "path": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "purpose": "14个新增真实Game库方法、17组独占fixture、34张受控测试表",
+    "lines": 355,
+    "keyLines": [
+      36,
+      59,
+      82,
+      102,
+      124,
+      148,
+      172,
+      189,
+      201,
+      209,
+      225,
+      238,
+      253,
+      262,
+      278,
+      297,
+      328,
+      340
+    ],
+    "sha256": "A51A3C25161CFAB3862E54DC4CC8FA4C8B02B7432EC3C8A6E030F344081DD513"
+  },
+  {
+    "path": "game/src/test/java/cn/game/games/net/game/helper/PaymentDeliveryLifecycleTest.java",
+    "purpose": "复用生产Handler fixture，仅增加持久存储与隔离协调器注入",
+    "lines": 413,
+    "keyLines": [
+      320,
+      394,
+      395,
+      396
+    ],
+    "sha256": "D6CBED9A116AB8BC70840EB5B487C6EBC76034806F4E9E51A9F5D9034401FF9A"
+  },
+  {
+    "path": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+    "purpose": "包内复用真实数据库fixture，增加凭证插入/读取/提交故障屏障，旧覆盖保留",
+    "lines": 522,
+    "keyLines": [
+      337,
+      446,
+      453,
+      467,
+      471,
+      475,
+      485,
+      495,
+      513
+    ],
+    "sha256": "E61A8418CE58E12485CAEB322146971258E90A1935F28BB23165E3DF64561953"
+  },
+  {
+    "path": "game/src/test/resources/payment-durable-dedup-expected.json",
+    "purpose": "新增4方法expected，旧清单不改",
+    "lines": 6,
+    "keyLines": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "sha256": "00E7BA4AF3FF94F6B6E0902561F94E28CF84DE3A7DE7621AF4B1174F496B9009"
+  },
+  {
+    "path": "game/src/test/resources/payment-durable-dedup-database-expected.json",
+    "purpose": "新增14方法expected，旧8个DB目标保留",
+    "lines": 16,
+    "keyLines": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "sha256": "8929AD0B86EBD8187545FF0CBFA74724FD847FFD4318265087CAF6602182043B"
+  },
+  {
+    "path": "doc/01_系统架构设计全景文档.md",
+    "purpose": "同步S3D设计/验收、同事务/并发/冷恢复和未授权清理边界；原待办保持PENDING",
+    "lines": 770,
+    "keyLines": [
+      738,
+      752,
+      754
+    ],
+    "sha256": "B963A48B8ACA618DA1656323BFD84C09CA97CCDAAF1D08CE37D47A5EE1130E6C"
+  },
+  {
+    "path": "doc/02_开发流程与研发规范手册.md",
+    "purpose": "同步默认开关、停服迁移、启用/回滚限制和真实库隔离验收",
+    "lines": 958,
+    "keyLines": [
+      939,
+      941,
+      943,
+      954,
+      956
+    ],
+    "sha256": "9F489D74EC7871C6D4290CF311F25A5DACE8307FF90D31D4071604186ADD621F"
+  },
+  {
+    "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3d-payment-durable-dedup/evidence/run-review-tests.ps1",
+    "purpose": "新任务独立All入口；当前身份私有runtime、实时Apollo、freshXML逐方法及精确清理门禁",
+    "lines": 173,
+    "keyLines": [
+      4,
+      12,
+      33,
+      84,
+      131,
+      154,
+      166
+    ],
+    "sha256": "3834E7A961BC6813BCD21CCD6319FED4349C586F9581A5563E29A12C53813D0E"
+  }
+]
