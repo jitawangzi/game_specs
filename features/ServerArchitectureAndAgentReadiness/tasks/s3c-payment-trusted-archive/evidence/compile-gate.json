@@ -1,0 +1,28 @@
+{
+  "status": "PASSED",
+  "mode": "Compile",
+  "runtime": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\payment-trusted-archive\\4b51e6905ab14fad8cff8ef356707b4d",
+  "compile": "PASS_ALL_SIX_MODULES_TEST_COMPILE",
+  "suites": [],
+  "configRemoved": true,
+  "fixtureColdEmpty": false,
+  "problems": [],
+  "inputs": {
+    "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\diagnostics\\PaymentArchiveEvidence.java": "A920D6236830426A95FC8B96EA6D847ABA68FE00E3102233FDC402C1853927F5",
+    "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\diagnostics\\PaymentArchiveStore.java": "854FE82C8430184B6CE46A60E5498578F1418D94AFA94D10157EF6051894EA37",
+    "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\diagnostics\\PaymentArchiveCli.java": "D368E2CAD83BBD65A2BCE9889AB3153717DC8879C9961E9BDA8A85E91B5B1D5A",
+    "D:\\work-all\\game\\server\\game\\src\\main\\java\\cn\\game\\games\\diagnostics\\PaymentEvidenceCli.java": "EA9A4BC60426677399085DDDDED070FD388A3A42654E3C1E048851BE1447C3D3",
+    "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\diagnostics\\PaymentArchiveTest.java": "2D894EF40C11B1E121CB423686775A699F05C89CCCEF2B4C5299CE3D573C3E63",
+    "D:\\work-all\\game\\server\\game\\src\\test\\java\\cn\\game\\games\\net\\game\\helper\\PlayerSaveDatabaseIT.java": "94371DA6094976011BAA7B31BF82140009036AA667079B37FC7304D7086B1723",
+    "D:\\work-all\\game\\server\\login\\src\\test\\java\\cn\\game\\login\\net\\clientpacket\\vertx\\wechat\\PaymentOrderDatabaseIT.java": "81DBD7F7FD845C63A93F24241B6B587C5159E007D39FFBCCDCB5BBE0781F0D22",
+    "D:\\work-all\\game\\server\\payment-archive.ps1": "45E03931C1A93284752A100AAEA24D3CA4AD5607FF1FD283150B75826ACAF524",
+    "D:\\work-all\\game\\server\\doc\\01_系统架构设计全景文档.md": "D196231B805ADA1868B3A4EC436F5C57C9A7E5C3DBAB8CC6E8A378BD77C28985",
+    "D:\\work-all\\game\\server\\doc\\02_开发流程与研发规范手册.md": "E6444BFC8E8FB1FBABFF5F9E9614963F049D1757A05F9B855DAFC1972CF6630D",
+    "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\s3c-payment-trusted-archive\\evidence\\run-review-tests.ps1": "4EDEB8315BB3228066B3E54828768AB13A661B869A84F85D42CC2CD246B6882A",
+    "D:\\work-all\\game\\server\\game\\src\\test\\resources\\payment-capacity-expected.json": "AF3225E155E9ECEA4F7D6D286BCBC1022B5492D26A67279FB05C7751B4A2E526",
+    "D:\\work-all\\game\\server\\game\\src\\test\\resources\\payment-archive-expected.json": "F954CCB317608E6A8F5132A7BCD367A7ABA17A2AB64D1746F68A35F361AB896F",
+    "D:\\work-all\\game\\server\\game\\src\\test\\resources\\payment-archive-database-expected.json": "7FE7EF9A1B089A30275D08DA2F4EBBE9024420361D3A795B37F130FFCCB01959",
+    "D:\\work-all\\game\\server\\login\\src\\test\\resources\\payment-idempotency-expected.json": "A4734BF240897F467BCE934E356CA0DA704AC1E279B598F50C3A6FE6E9665A11",
+    "D:\\work-all\\game\\server\\login\\src\\test\\resources\\payment-idempotency-database-expected.json": "D99132FBE3BD90256AEA1D8BF6A698F2E6B98714A27B587541DA00E7FFE06E35"
+  }
+}

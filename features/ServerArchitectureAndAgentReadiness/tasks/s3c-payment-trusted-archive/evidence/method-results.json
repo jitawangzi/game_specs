@@ -1,0 +1,1312 @@
+{
+  "schemaVersion": "1.0",
+  "origin": "Fresh XML copied by this development run; report hashes verified before extraction",
+  "expected": 163,
+  "executed": 163,
+  "testcases": [
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "identicalObservationIsIdempotentAndConflictNeverOverwrites",
+      "seconds": "8.856",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "missingWrongEmbeddedKeyAndUnknownVersionFailClosed",
+      "seconds": "0.07",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "partialWriteForceAndColdReadFailuresNeverReportSuccessOrRepair",
+      "seconds": "0.16",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "pathsAndNonRegularTargetsFailClosed",
+      "seconds": "0.062",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "unsafeOrUnreadableSourcesProduceNoArchive",
+      "seconds": "0.076",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "diskBytesAuthenticateWithIndependentJcaAndColdRead",
+      "seconds": "0.05",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "standaloneVerifyHasRedactedStdoutAndNonzeroFailureExit",
+      "seconds": "1.991",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "signaturePayloadIdentityAndConclusionsCannotBeRewritten",
+      "seconds": "0.133",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "ambiguousDeepOversizedAndTruncatedArchivesAreRejected",
+      "seconds": "0.105",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "historicalAndUnknownProofsRetainRiskWithoutDeleteOrResendAuthority",
+      "seconds": "0.128",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "reparseRedirectedRootCannotEscapeControlledDirectory",
+      "seconds": "0.04",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "collectionPreservesSourceAndExcludesOtherPlayerData",
+      "seconds": "0.013",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "validMacDoesNotAuthorizeDifferentExpectedIdentity",
+      "seconds": "0.043",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "crossProcessLockIsBoundedAndReleasedOnExit",
+      "seconds": "0.186",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentArchiveTest",
+      "method": "concurrentWritersPublishOnlyOneCompleteAuthenticatedFile",
+      "seconds": "0.104",
+      "passed": true,
+      "reportSha256": "9939F89DF93B2D4152F9392294168F13492731CF1E6FDA7238364BED068DD5C2"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest",
+      "method": "jdbcProjectionIsUtf8BoundedAndDoesNotReadOversizedBody",
+      "seconds": "0.03",
+      "passed": true,
+      "reportSha256": "DFFBED73D4DCB8904AC09D32587358EF910A55839312F565952038B79708E2F9"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest",
+      "method": "diagnosticByteBoundaryIsInclusiveAndDoesNotLimitSaving",
+      "seconds": "0.027",
+      "passed": true,
+      "reportSha256": "DFFBED73D4DCB8904AC09D32587358EF910A55839312F565952038B79708E2F9"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest",
+      "method": "oversizedStoredRowReturnsExactBoundedSizeWithoutLoadingBody",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "DFFBED73D4DCB8904AC09D32587358EF910A55839312F565952038B79708E2F9"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentCapacityDiagnosticsTest",
+      "method": "utf8CapacityAndOrdersAreReadOnlyAndRedacted",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "DFFBED73D4DCB8904AC09D32587358EF910A55839312F565952038B79708E2F9"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+      "method": "loginUnknownMissingAndConflictingRecordsAreNotSuccess",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "554189D92337D327BB3B0CE390A1789A5EE6723169D6EDE3E0CB16730064591D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+      "method": "cleanupRetainsEveryEvidenceClassAcrossTenDayBoundary",
+      "seconds": "0.014",
+      "passed": true,
+      "reportSha256": "554189D92337D327BB3B0CE390A1789A5EE6723169D6EDE3E0CB16730064591D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+      "method": "versionsAndConflictsRemainManualReview",
+      "seconds": "0.009",
+      "passed": true,
+      "reportSha256": "554189D92337D327BB3B0CE390A1789A5EE6723169D6EDE3E0CB16730064591D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+      "method": "productionSnapshotInspectionIsReadOnlyAndRedacted",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "554189D92337D327BB3B0CE390A1789A5EE6723169D6EDE3E0CB16730064591D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.diagnostics.PaymentEvidenceTest",
+      "method": "inputMissingMalformedAndQueryFailuresAreExplicit",
+      "seconds": "0.011",
+      "passed": true,
+      "reportSha256": "554189D92337D327BB3B0CE390A1789A5EE6723169D6EDE3E0CB16730064591D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "concurrentCallbacksReserveOnceAndNeverHoldLockDuringAlert",
+      "seconds": "0.006",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "captureProbeFailureDoesNotPreventSnapshotOrCommit",
+      "seconds": "0.208",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "capturedScalarsMatchActualFullSnapshotAndIgnoreLaterMutation",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "repeatedSamplesAndClockRollbackKeepIndependentRateLimits",
+      "seconds": "0.0",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "productionMetricsKeepFixedCardinalityAcrossPlayers",
+      "seconds": "0.044",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "largeOrderSetIsCommittedWithoutTruncationOrEviction",
+      "seconds": "0.178",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "playerChurnAndGlobalAlertBudgetRemainBounded",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "countAndBytesHaveIndependentInclusiveWarnAndCriticalBoundaries",
+      "seconds": "0.0",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "throwingMetricsAlertsAndObserverCannotChangeSaveReceipt",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "timeoutDoesNotInventCommitAndLateCommitKeepsOriginalFailure",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "utf8MeasurementMatchesEncoderWithoutCharacterApproximation",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "failedAndUnknownSavesNeverPublishCommittedCapacityOrLoseProtection",
+      "seconds": "0.015",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityMonitorTest",
+      "method": "policyConfigurationRejectsInvalidAndUsesConservativeDefaults",
+      "seconds": "0.006",
+      "passed": true,
+      "reportSha256": "4F86C66E62281982BA8D7C370E92D3E6B17BEE29A870C3878D7760DB822DEF89"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+      "method": "blockedObserverCannotDelayReceiptsOrFollowingSaves",
+      "seconds": "0.011",
+      "passed": true,
+      "reportSha256": "90EE1488FAD11C41A456AE35C2977BE57B30B162FA1F144165B227A615072DBB"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+      "method": "productionLoggingIsBehindTheSameBoundedReceiptBoundary",
+      "seconds": "0.027",
+      "passed": true,
+      "reportSha256": "90EE1488FAD11C41A456AE35C2977BE57B30B162FA1F144165B227A615072DBB"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+      "method": "wallClockJumpsCannotFreezeAlertWindowOrPlayerReclamation",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "90EE1488FAD11C41A456AE35C2977BE57B30B162FA1F144165B227A615072DBB"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+      "method": "failureRateLimitUsesElapsedTimeAndContainsLoggerExceptions",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "90EE1488FAD11C41A456AE35C2977BE57B30B162FA1F144165B227A615072DBB"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+      "method": "blockedMetricsAndThrowingObserverKeepReceiptsAndReleaseResources",
+      "seconds": "0.012",
+      "passed": true,
+      "reportSha256": "90EE1488FAD11C41A456AE35C2977BE57B30B162FA1F144165B227A615072DBB"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCapacityReviewFixTest",
+      "method": "probeFailureLoggingCannotBlockSnapshotOrSave",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "90EE1488FAD11C41A456AE35C2977BE57B30B162FA1F144165B227A615072DBB"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "delayedRewardPrecedesFinishSnapshotAndBothAcknowledgements",
+      "seconds": "0.729",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "saveFailureUnknownAndTimeoutNeverReleasePurchaseSuccess",
+      "seconds": "0.026",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "chargeFailureNeverFinishesOrRepeatsRewards",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "monthCardOfflinePurchaseWaitsForActualMailResult",
+      "seconds": "0.012",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "declinedImmediatePaymentKeepsOriginalConsumerError",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "ownerReplacementDuringAsyncRewardCannotFinish",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "partialRewardFailureQuarantinesInsteadOfReplaying",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "bareBooleanCallbackCannotClaimBusinessCompletion",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "persistedReviewStateAndLegacyFinishRemainConservative",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "actualLimitedGiftOfflinePathCompletesPurchaseBeforeFinish",
+      "seconds": "0.009",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentCompletionTest",
+      "method": "offlineRewardFailureBlocksFurtherDelivery",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "07B12EB73FEDAC6D0E250BE71714D2EADA2B05F0F7F25E7918DAAD351E8B46A6"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "concurrentOfflineRequestsShareLoadingWithoutMailboxDeadlock",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "unsupportedOrFinishedOrdersDoNotExecuteBusiness",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "captureFailureAndEmptySaveReceiptFailClosed",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "staleOwnerOrLoginDuringSaveCannotAcknowledge",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "sendAndCleanupExceptionsNeverProduceOppositeReply",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "onlineDeliveryWaitsForCommitInsideMailbox",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "loadAndMailboxFailuresAreObservable",
+      "seconds": "0.01",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "replacedOwnerAfterLoadingIsRejected",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "residentOfflineUsesOfflinePayAndCleansAfterCommit",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "changedTemporaryConnectionIsRetained",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "queuedLifecycleChangesRejectBeforeBusiness",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "offlineInitializationFailureCarriesOnlyRegisteredIdentity",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "failedRegisteredLoadCannotBecomeReadyOnRetry",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "queuedReconnectRunsAfterOfflineCleanup",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "failedOldLoadDoesNotQuarantineSuccessfulLogin",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "failedUnknownAndTimedOutSavesKeepResident",
+      "seconds": "0.007",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "sameObjectReconnectSurvivesOldSaveCompletion",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentDeliveryLifecycleTest",
+      "method": "failedChargeIsNotUpgradedToSuccessOnReplay",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "9BCFA3E5F279CF540843DD7E6C3954C1D97F9039EB70D650D49555D2EAD26B9A"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+      "method": "concurrentAndRepeatedNotificationsSucceedOnlyAfterCommit",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "C889EA8CFF3798C5E929A074A5C30D2A206850E55DAE929F8B742BEF5E8FD0A1"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+      "method": "legacyAndUnprovenStatesRemainBlocked",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "C889EA8CFF3798C5E929A074A5C30D2A206850E55DAE929F8B742BEF5E8FD0A1"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+      "method": "versionedProofRoundTripAndOldJsonCompatibility",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "C889EA8CFF3798C5E929A074A5C30D2A206850E55DAE929F8B742BEF5E8FD0A1"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+      "method": "proofRejectsIdentityProductAndAmountMismatch",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "C889EA8CFF3798C5E929A074A5C30D2A206850E55DAE929F8B742BEF5E8FD0A1"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentIdempotencyTest",
+      "method": "baselineJsonSchemaRejectsNewProofAndRequiresStoppedUpgrade",
+      "seconds": "0.007",
+      "passed": true,
+      "reportSha256": "C889EA8CFF3798C5E929A074A5C30D2A206850E55DAE929F8B742BEF5E8FD0A1"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "actualPlayerPayCapturesNormalAndOneYuanOrderParameters",
+      "seconds": "0.093",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "staleRpcChecksOwnerConnectionSessionAndLogout",
+      "seconds": "0.006",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "mailboxRejectionSettlesPaymentWithoutAssociation",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "duplicateOrderPreservesOriginalRecordAndCallback",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "staleAfterCommitCannotPublishToReplacement",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "commitPrecedesPublicationAndPaymentRemainsPending",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "publicationKeepsOriginalSequenceAndCopiedArguments",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "standaloneModeRejectsBeforeCreatingOrder",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "callbackDuringSaveWaitsBehindPublication",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "preparationFailureAndUnconfirmedSuccessDoNotPublish",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "invalidNullAndFailedRpcNeverSaveOrPublish",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "failedAndUnknownWritesRetainAssociationWithoutPublication",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "sendRejectionAndExceptionRemoveOnlyThisCallback",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "callbackBeforeAssociationHasNoPaymentToComplete",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PaymentOrderPublisherTest",
+      "method": "lateCommitAfterTimeoutNeverRepublishes",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "7D6E72B77FC5DA2656051D84A09F69681D941EF8F6BC2BD1B12E77E2D4088326"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "lateWaitFailureCannotUndoRealCommit",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "repeatedFailedSnapshotsKeepBoundedHistory",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "protectedNegativeSequenceIsPreserved",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "oneShotTimerRunsOnceAfterRecoveryAndDoesNotReplayFailure",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "actualLoadHookFailureRetainsDirtyObject",
+      "seconds": "0.006",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "thresholdAndRollbackProtectBeforeAnySideEffect",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "permanentFailureRequiresExplicitRecoverySave",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "timeoutAndUnknownNeverAutomaticallyResubmit",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "captureFailureAfterRetryIsAccountedAndBlocked",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "coldLoadDoesNotInventCommitOrDirtyWindow",
+      "seconds": "0.0",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "delayedMaintenanceIsUniqueAndChecksOwnerAgain",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "cancelledDeferredTimerCannotRunFromOldQueuedCallback",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "offlinePaymentClosesScopeBeforeSavingAndCleanup",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "actualGuardChecksAtExecutionAndRecoveryBypassesIt",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "automaticDispatchHasGlobalOutstandingLimit",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "realFullMailboxAndDisconnectedSweepRecover",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "rejectedMaintenanceDispatchIsRetriedWithoutLoginTimers",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "actualMailboxCanSaveProtectedDisconnectedResident",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "actualReconnectProtocolWithZeroClientIdCannotBypassProtection",
+      "seconds": "0.053",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "staleOwnerAndInvalidPolicyAreRejected",
+      "seconds": "0.0",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "retryBackoffAndLimitRemainBounded",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "heartbeatAndLogoutRemainAvailableUnderProtection",
+      "seconds": "0.0",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "failedHandlerClosesScopeAndKeepsDirtyUntilSaved",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "captureBoundarySplitsLaterChangeBeforeSubmission",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "openScopeCannotBeReleasedByMidScopeCommit",
+      "seconds": "0.0",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "lateOldCommitKeepsNewMutationStart",
+      "seconds": "0.0",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "deferredTimerCapacityIsExplicit",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveRiskTest",
+      "method": "networkWithoutInitialUiRejectsBeforeInvocation",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "A751FFE18B73831F14F5011BA7714A657A037DC25454A2B949F29DDBF5EA6A77"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+      "method": "failedOrTimedOutDaoFutureDoesNotChangeLateParameters",
+      "seconds": "0.017",
+      "passed": true,
+      "reportSha256": "AAC147EEC94E87FE223736569E8CA7ED4D0E54FB9E2B7533DE996FB13AB68BE7"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+      "method": "beforeSaveAndTypedModuleGraphArePreserved",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "AAC147EEC94E87FE223736569E8CA7ED4D0E54FB9E2B7533DE996FB13AB68BE7"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+      "method": "mapperCoverageRejectsMissingCopiedField",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "AAC147EEC94E87FE223736569E8CA7ED4D0E54FB9E2B7533DE996FB13AB68BE7"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+      "method": "preparationFailureDoesNotSubmitOrClearSource",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "AAC147EEC94E87FE223736569E8CA7ED4D0E54FB9E2B7533DE996FB13AB68BE7"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+      "method": "independentTableAndNoOpBranchesStayUnchanged",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "AAC147EEC94E87FE223736569E8CA7ED4D0E54FB9E2B7533DE996FB13AB68BE7"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+      "method": "nullableStringsAndBooleanValuesArePreserved",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "AAC147EEC94E87FE223736569E8CA7ED4D0E54FB9E2B7533DE996FB13AB68BE7"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+      "method": "completionNeverClearsLiveOrSubmittedJson",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "AAC147EEC94E87FE223736569E8CA7ED4D0E54FB9E2B7533DE996FB13AB68BE7"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+      "method": "callerTimeoutLeavesPendingWriteSnapshotIntact",
+      "seconds": "0.005",
+      "passed": true,
+      "reportSha256": "AAC147EEC94E87FE223736569E8CA7ED4D0E54FB9E2B7533DE996FB13AB68BE7"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.helper.PlayerSaveSnapshotTest",
+      "method": "interleavedSavesKeepEveryMappedValue",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "AAC147EEC94E87FE223736569E8CA7ED4D0E54FB9E2B7533DE996FB13AB68BE7"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "fundPendingAndFalseNeverSendSuccess",
+      "seconds": "0.031",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "lateFailureDoesNotReplyToReplacementConnection",
+      "seconds": "0.026",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "nullPaymentResultIsExplicitFailure",
+      "seconds": "0.003",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "businessPaymentFailurePreservesErrorCode",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "failedPaymentFutureNeverAwardsOrSendsSuccess",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "limitedGiftSuccessKeepsOriginalRewardPath",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "dayGiftFalseNeverAwardsSingleOrPackage",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "rewardCallbackFailureReturnsOneError",
+      "seconds": "0.007",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "delayedRepliesKeepOriginalSequenceAndCache",
+      "seconds": "0.011",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "actualHandlersWaitForShipmentRewardsAndCommit",
+      "seconds": "0.006",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "limitedGiftFalseReturnsOnlyFailure",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "dayGiftSuccessAwardsOnlyAfterPayment",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Game",
+      "class": "cn.game.games.net.game.module.PaymentFailureResponseTest",
+      "method": "fundSuccessRepliesExactlyOnce",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "25D4112E4485E804A6D7D3317955B524CD069F4494D696B15EDEC0FD9669F25D"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "zeroRowMergeRequiresMatchingPersistedResult",
+      "seconds": "0.456",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "receiptWaitsForAllCompletionBoundaries",
+      "seconds": "0.173",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "iosEntryRejectsInvalidAndConflictingReceiptsBeforeGame",
+      "seconds": "0.076",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "gmRejectsInvalidOrdersAndEndsSynchronousFailures",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "historicalOrdersAndSdkSkuKeepExistingVerificationChain",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "wechatConcurrentAndOutOfOrderResponsesRemainMonotonic",
+      "seconds": "0.073",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "iosEntryUsesPrepayIdentityAndWaitsForCommit",
+      "seconds": "0.004",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "databaseAndPlatformFailuresPropagate",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "verificationFailureGameFailureAndTimeoutStayUnsuccessful",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "wechatEntryRejectsMalformedAmountsStatesAndBoundConflicts",
+      "seconds": "0.006",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "wechatEntryWaitsAndPreservesSdkIdentityForGmReplay",
+      "seconds": "0.002",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "mismatchedAndHistoricalReceiptsNeverShip",
+      "seconds": "0.001",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "Login",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentNotificationTest",
+      "method": "gmQueriesThirdPartyIdAndHandlesNullOrBlankSdkId",
+      "seconds": "0.011",
+      "passed": true,
+      "reportSha256": "F4B863EB2EEFEEDEBC944C1FA579B7262F35EA9B126D1F8B27863B9B51F6D331"
+    },
+    {
+      "suite": "DatabaseGame",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "method": "offlineDeliveryCommitsBeforeReplyAndCleanup",
+      "seconds": "10.059",
+      "passed": true,
+      "reportSha256": "E0242AC98AEFECEF03D237F1E303C429AA8735EC53BF1CAAAEC9319B341467AE"
+    },
+    {
+      "suite": "DatabaseGame",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "method": "trustedArchiveReadsBothDatabasesWithoutMutatingSource",
+      "seconds": "0.289",
+      "passed": true,
+      "reportSha256": "E0242AC98AEFECEF03D237F1E303C429AA8735EC53BF1CAAAEC9319B341467AE"
+    },
+    {
+      "suite": "DatabaseGame",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "method": "agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli",
+      "seconds": "0.154",
+      "passed": true,
+      "reportSha256": "E0242AC98AEFECEF03D237F1E303C429AA8735EC53BF1CAAAEC9319B341467AE"
+    },
+    {
+      "suite": "DatabaseGame",
+      "class": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT",
+      "method": "completedPaymentColdReloadDeduplicatesWithoutReplaying",
+      "seconds": "0.157",
+      "passed": true,
+      "reportSha256": "E0242AC98AEFECEF03D237F1E303C429AA8735EC53BF1CAAAEC9319B341467AE"
+    },
+    {
+      "suite": "DatabaseLogin",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT",
+      "method": "concurrentConflictingBindingsPermitOnlyOneReceipt",
+      "seconds": "9.033",
+      "passed": true,
+      "reportSha256": "FC14BC7131BD57544C8CCE04E05ECCFF03180F3735597CD1EA040AEA4677939E"
+    },
+    {
+      "suite": "DatabaseLogin",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT",
+      "method": "conflictingReceiptsCannotClaimOrDowngradeOrder",
+      "seconds": "0.34",
+      "passed": true,
+      "reportSha256": "FC14BC7131BD57544C8CCE04E05ECCFF03180F3735597CD1EA040AEA4677939E"
+    },
+    {
+      "suite": "DatabaseLogin",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT",
+      "method": "concurrentReceiptsAndLateFailurePreserveCompletion",
+      "seconds": "0.354",
+      "passed": true,
+      "reportSha256": "FC14BC7131BD57544C8CCE04E05ECCFF03180F3735597CD1EA040AEA4677939E"
+    },
+    {
+      "suite": "DatabaseLogin",
+      "class": "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT",
+      "method": "unknownPaymentStateCannotPublishDelivery",
+      "seconds": "0.081",
+      "passed": true,
+      "reportSha256": "FC14BC7131BD57544C8CCE04E05ECCFF03180F3735597CD1EA040AEA4677939E"
+    }
+  ]
+}

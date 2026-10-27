@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "s3c-payment-trusted-archive",
+  "tier": "T2",
+  "baseline": "c0ebbe2267fe3b90208228122d03d88379e88e12",
+  "summary": "续接重启前实现并完成第一阶段单玩家单订单可信封存交付验证：独立HMAC信任锚、不可覆盖单文件、force后冷读验证、源订单保留。修正真实数据库验收中Login回归误用Game配置的问题。",
+  "needsDecision": false,
+  "fixes": [],
+  "requirementBasis": "用户明确授权恢复同一T2任务、保留既有实现；完成真实Apollo两库隔离fixture验收、完整既有140方法及15个归档单测、同步doc01/doc02、RecordSync和Complete。工作台随后独立运行默认All和AGY审核；开发不调用AGY、不关闭bug、不提交或推送。",
+  "recovery": {
+    "nativeSessionId": "01a17bc7-9f8c-7582-b43a-efe532a9c900",
+    "diagnosis": "Discover/InspectRecovery: owner ACTIVE, session EXPIRED, records VALID, suggestedAction RESUME_SESSION",
+    "result": "Resume成功绑定当前真实CODEX会话；沿用原TaskId和T2，未新建任务、未改写权限、未删除历史失败"
+  },
+  "developmentCorrections": [
+    "保留重启前原生执行身份ACL识别及规范字节比较修复；本轮15个归档单测重新通过。",
+    "首轮DatabaseGame四方法通过；DatabaseLogin四方法在表结构检查失败，尚未INSERT。Apollo Game/Login连接地址不同，旧Login fixture错误读取无前缀Game配置。",
+    "Login fixture优先使用login.*，兼容原单库无前缀配置；同一payment-database批次真实复测四加四方法通过，保留原失败。"
+  ],
+  "changedFiles": [
+    {
+      "path": "game/src/main/java/cn/game/games/diagnostics/PaymentArchiveCli.java",
+      "ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "purpose": "显式archive/verify、总采集等待、脱敏stdout与失败退出"
+    },
+    {
+      "path": "game/src/main/java/cn/game/games/diagnostics/PaymentArchiveEvidence.java",
+      "ranges": [
+        [
+          1,
+          175
+        ]
+      ],
+      "purpose": "单笔最小采集、结构/身份/金额校验、风险评估与禁止业务权限"
+    },
+    {
+      "path": "game/src/main/java/cn/game/games/diagnostics/PaymentArchiveStore.java",
+      "ranges": [
+        [
+          1,
+          288
+        ]
+      ],
+      "purpose": "HMAC、版本化规范化、外置key、路径/权限约束、锁和不可覆盖force/冷读"
+    },
+    {
+      "path": "game/src/main/java/cn/game/games/diagnostics/PaymentEvidenceCli.java",
+      "ranges": [
+        [
+          239,
+          243
+        ]
+      ],
+      "purpose": "仅将既有JdbcReader改为包内可复用；原诊断兼容"
+    },
+    {
+      "path": "payment-archive.ps1",
+      "ranges": [
+        [
+          1,
+          15
+        ]
+      ],
+      "purpose": "本地显式单玩家单订单脚本入口"
+    },
+    {
+      "path": "game/src/test/java/cn/game/games/diagnostics/PaymentArchiveTest.java",
+      "ranges": [
+        [
+          1,
+          382
+        ]
+      ],
+      "purpose": "15方法真实磁盘、独立JCA、故障/并发/路径/新JVM回归"
+    },
+    {
+      "path": "game/src/test/resources/payment-archive-expected.json",
+      "ranges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "purpose": "15个逐方法expected"
+    },
+    {
+      "path": "game/src/test/resources/payment-archive-database-expected.json",
+      "ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "purpose": "Game旧三方法和新增两库端到端"
+    },
+    {
+      "path": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+      "ranges": [
+        [
+          56,
+          130
+        ]
+      ],
+      "purpose": "唯一两库fixture采集→封存→冷读verify；Game modules/Login全部列未变；精确清理及新会话查空；临时key/归档删除"
+    },
+    {
+      "path": "login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderDatabaseIT.java",
+      "ranges": [
+        [
+          154,
+          166
+        ],
+        [
+          220,
+          235
+        ]
+      ],
+      "purpose": "专属Login配置选择与精确清理冷查标记"
+    },
+    {
+      "path": "doc/01_系统架构设计全景文档.md",
+      "ranges": [
+        [
+          715,
+          716
+        ],
+        [
+          742,
+          752
+        ]
+      ],
+      "purpose": "封存设计、信任锚、风险/存储保证边界和原待办部分完成"
+    },
+    {
+      "path": "doc/02_开发流程与研发规范手册.md",
+      "ranges": [
+        [
+          918,
+          939
+        ]
+      ],
+      "purpose": "命令、配置、验证状态、冲突恢复、部署回滚及仍不可删除"
+    },
+    {
+      "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/s3c-payment-trusted-archive/evidence/run-review-tests.ps1",
+      "ranges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "purpose": "原有默认All独立runner，Compile/Test/Database逐方法fresh XML、私有runtime、真实Apollo与凭据finally删除"
+    }
+  ],
+  "supportingReads": [
+    {
+      "path": "game/src/main/java/cn/game/games/diagnostics/PaymentEvidenceCli.java",
+      "ranges": [
+        [
+          25,
+          58
+        ],
+        [
+          97,
+          207
+        ],
+        [
+          219,
+          277
+        ]
+      ],
+      "purpose": "复用的有界普通树分类和两库只读SQL；仅239-243范围有改动"
+    },
+    {
+      "path": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+      "ranges": [
+        [
+          337,
+          449
+        ]
+      ],
+      "purpose": "复用的唯一Game夹具、精确删除及新会话冷查；不需读取无关PlayerHelper"
+    },
+    {
+      "path": "game/src/test/resources/payment-capacity-expected.json",
+      "purpose": "既有Game127逐方法范围，未修改"
+    },
+    {
+      "path": "login/src/test/resources/payment-idempotency-expected.json",
+      "purpose": "既有Login13逐方法范围，未修改"
+    },
+    {
+      "path": "login/src/test/resources/payment-idempotency-database-expected.json",
+      "purpose": "Login四个真实数据库方法，未修改"
+    }
+  ],
+  "acceptance": [
+    {
+      "area": "信任锚/身份/完整性",
+      "evidence": "外部32字节key，JCA HMAC-SHA256覆盖版本化全信封，MessageDigest.isEqual；独立MAC、篡改、错单、错/缺key及未知版本测试"
+    },
+    {
+      "area": "最小采集/保守业务语义",
+      "evidence": "普通树只提取指定PayItem及最小Login；冲突/读取故障拒绝，历史/未知凭证仅风险；canDelete/canResend=false，平台真实性/事务终态NOT_PROVEN"
+    },
+    {
+      "area": "持久化/竞争/失败",
+      "evidence": "CREATE_NEW及有界进程锁，force后新通道回读；同观察幂等，内容变化冲突不覆盖；半写/write/force/read故障保留原产物"
+    },
+    {
+      "area": "路径/隐私",
+      "evidence": "固定文件名、绝对私有根、外置key，拒绝点段/UNC/ADS及实际junction；新JVM stdout脱敏；不改他人ACL"
+    },
+    {
+      "area": "真实两库",
+      "evidence": "本轮Apollo Game/Login配置；无DDL、无业务账号写入、无支付调用。新增fixture核对Game modules和Login所有列未变，归属条件精确删除及新连接/会话查空"
+    }
+  ],
+  "validation": {
+    "status": "PASSED_DEVELOPMENT_GATES",
+    "inputDigest": "4025d946700e4381d1503fd5371eacd2039f3e99a3a31c9141155ecc347f9f62",
+    "inputsStable": true,
+    "compile": {
+      "status": "PASS_ALL_SIX_MODULES_TEST_COMPILE",
+      "runId": "dbc00ee6d881440881aa5a6856e7ae5c",
+      "evidence": "evidence/compile-gate.json"
+    },
+    "unit": {
+      "game": 142,
+      "login": 13,
+      "total": 155,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "runId": "91f103186dcf414b9f3844fb4c18dfb8",
+      "evidence": "evidence/test-gate.json"
+    },
+    "database": {
+      "game": 4,
+      "login": 4,
+      "total": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "runId": "e54719d75f2b42c088492e5031e787f5",
+      "evidence": "evidence/database-gate.json",
+      "fixtureColdReads": {
+        "game": 6,
+        "login": 5,
+        "archiveLogin": 1,
+        "archiveBoth": 1
+      },
+      "fixtureColdEmpty": true,
+      "configRemoved": true,
+      "temporaryArchiveDirectoriesRemaining": 0
+    },
+    "firstDatabaseFailure": {
+      "runId": "a8cc753600034f3d98c9f49ef0b803d5",
+      "evidence": "evidence/database-initial-failed-gate.json",
+      "reason": "Login fixture连到Game配置，四方法均在插入前表结构断言失败；Game四方法及其夹具清理成功；临时凭据已删除"
+    },
+    "methods": {
+      "count": 163,
+      "evidence": "evidence/method-results.json",
+      "origin": "从本轮fresh XML提取并核对保存的SHA256；未输出XML中system-out、系统属性或原始日志"
+    },
+    "whitespace": "git diff --check通过"
+  },
+  "documentationSync": "doc01同步封存设计和限制；doc02同步命令/运维/测试及Login配置选择；用户明确需求直接作为本次依据，不新建整套T3规格。",
+  "testSync": "保留既有140方法，新增15个归档方法及1个两库端到端；完整163个单元/数据库方法通过。本轮配置修复由真实Login四方法回归验证。",
+  "followUpProgress": {
+    "sourceTaskId": "s3b-payment-evidence-retention",
+    "id": "payment-evidence-capacity-and-archive",
+    "status": "PENDING",
+    "completedParts": [
+      "既有容量观测",
+      "本批可验证证据封存"
+    ],
+    "remainingParts": [
+      "平台真实性/终态证明",
+      "外置持久去重",
+      "安全删除/清理"
+    ],
+    "note": "未关闭、重开或覆盖旧任务及待办；本批未减少在线快照容量。"
+  },
+  "review": {
+    "status": "PENDING_WORKBENCH_ALL_TEST_GATE_AND_AGY",
+    "independentApprovalClaimed": false,
+    "bugsClosed": [],
+    "note": "这里仅列开发验证；数据库审核证据须使用随后工作台本run独立All testGate，不把本报告或旧容量APPROVED冒充本次审查批准。"
+  },
+  "vcs": {
+    "commit": false,
+    "push": false,
+    "indexPreserved": true,
+    "registration": "精确git add -N尝试因沙箱.git只读权限无法创建index.lock；源码新文件仍保留未登记，交控制器精确登记。未修改权限或绕过保护。",
+    "unrelatedChangesPreserved": [
+      "staged .ai-sop",
+      ".sonarlint/",
+      "ANTIGRAVITY.md",
+      "GEMINI.md",
+      "doc/old/",
+      "其他specs已有改动"
+    ]
+  },
+  "limitations": [
+    "仅本地第一阶段证据封存；源PayItem和持久去重依据全部保留。",
+    "两库非原子，Login payState/isDeliver不构成独立平台终态证明；不删除、不补发、不解除UNKNOWN、不跨节点接管。",
+    "force和本地文件锁不证明父目录fsync、断电持久性或跨节点原子性；同权限管理员/密钥泄漏不在防护范围。",
+    "未进行真实支付平台、线上业务单归档、集群或负载SLA验收；未启用线上清理。"
+  ]
+}
