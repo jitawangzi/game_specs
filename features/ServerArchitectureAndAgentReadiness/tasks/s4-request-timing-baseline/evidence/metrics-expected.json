@@ -1,0 +1,19 @@
+[
+  "cn.game.core.execute.TimingMetricsTest#monotonicHistogramHasExactThresholdAndBoundedBuckets",
+  "cn.game.core.execute.TimingMetricsTest#concurrentEndAndResetDoNotDuplicateOrMoveSamples",
+  "cn.game.core.execute.TimingMetricsTest#concurrentSnapshotsAccountForEveryAttemptWithoutBlockingProducers",
+  "cn.game.core.execute.TimingMetricsTest#telemetryFailureAndDisabledModeCannotChangeBusinessResult",
+  "cn.game.core.execute.TimingMetricsTest#timeoutAndLateActualCompletionRemainSeparateForBothCallbackOrders",
+  "cn.game.core.execute.TimingMetricsTest#lateFailureAndRpcTimeoutAreClassifiedWithoutChangingFutures",
+  "cn.game.core.execute.TimingMetricsTest#requestScopeCleansUpAndIsolatesConnectionsAndNestedDispatch",
+  "cn.game.core.execute.TimingMetricsTest#requestWaitsForWriteAndReportsMissingResponseAndRejection",
+  "cn.game.core.execute.TimingMetricsTest#realMailboxLongQueueFailureAndCloseKeepSerialization",
+  "cn.game.core.execute.TimingMetricsTest#monitorRepeatedSnapshotsDoNotAccumulateExistingTotals",
+  "cn.game.core.execute.TimingMetricsTest#injectedClockSeparatesLongQueueFromActualExecution",
+  "cn.game.core.execute.TimingMetricsTest#queuedCloseAndCapacityRejectionNeverCountAsExecuted",
+  "cn.game.core.execute.RpcTimingTest#decodedBusinessFailureIsNotTransportSuccess",
+  "cn.game.core.execute.RpcTimingTest#synchronousRpcSubmissionFailurePreservesIdentity",
+  "cn.game.core.execute.RpcTimingTest#rpcTransportTimeoutIsSeparateWithoutInventedRemoteCompletion",
+  "cn.game.core.execute.TimingMetricsTest#actualTimeoutFailureNeverInventsLateCompletion",
+  "cn.game.core.execute.TimingMetricsTest#concurrentPromiseCompletionRecordsOnlyActualWinningOutcome"
+]

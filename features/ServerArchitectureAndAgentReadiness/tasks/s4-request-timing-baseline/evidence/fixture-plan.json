@@ -1,0 +1,471 @@
+[
+  {
+    "method": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#agedPaymentEvidenceSurvivesColdCleanupAndReadOnlyCli",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#completedPaymentColdReloadDeduplicatesWithoutReplaying",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+    "runs": 2,
+    "basis": "一个Case/DatabaseFixture在false,true的事务或affectedRows循环内，各执行一次finally冷查",
+    "markers": [
+      "game"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#offlineDeliveryCommitsBeforeReplyAndCleanup",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+    "runs": 2,
+    "basis": "一个Case/DatabaseFixture在false,true的事务或affectedRows循环内，各执行一次finally冷查",
+    "markers": [
+      "game"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PlayerSaveDatabaseIT#trustedArchiveReadsBothDatabasesWithoutMutatingSource",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PlayerSaveDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "archiveLogin",
+      "archiveBoth"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#atomicJdbcAndSpringCommitBeforeSuccess",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 2,
+    "basis": "一个Case/DatabaseFixture在false,true的事务或affectedRows循环内，各执行一次finally冷查",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#coldWithoutHotOrderDeduplicatesWithoutArchiveOrSideEffects",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#receiptInsertFailureRollsBackAggregateAndFreezesOwner",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 2,
+    "basis": "一个Case/DatabaseFixture在false,true的事务或affectedRows循环内，各执行一次finally冷查",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#immutableReceiptConflictRollsBackSecondSnapshot",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 2,
+    "basis": "一个Case/DatabaseFixture在false,true的事务或affectedRows循环内，各执行一次finally冷查",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#concurrentClaimsRejectSameOrderAndSdkWithDifferentArguments",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#wrongIdentityArgumentsVersionsAndCorruptionFailClosed",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#legacyAndRestartedPendingOrdersRemainBlocked",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#disabledAndMissingTableDeploymentBoundaries",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#missingUniqueConstraintRejectsBeforeReward",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#timeoutLateCommitDoesNotThawOriginalOwner",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#lostCommitAcknowledgementRemainsUnknown",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#partialRewardFailureFreezesWithoutInventingReceipt",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#queryFailureNeverBecomesPermissionToReward",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDurableDedupDatabaseIT#offlineShipmentCommitsReceiptBeforeReplyAndRelease",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDurableDedupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "durable"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentCleanupDatabaseIT#completedTransactionAndStandaloneCliRemainReadOnlyAndBlocked",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentCleanupDatabaseIT.java",
+    "runs": 2,
+    "basis": "一个Case/DatabaseFixture在false,true的事务或affectedRows循环内，各执行一次finally冷查",
+    "markers": [
+      "game",
+      "cleanup"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentCleanupDatabaseIT#receiptClaimCorruptionAndMissingTableFailClosed",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentCleanupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "cleanup"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentCleanupDatabaseIT#changedAbsentPendingAndArchiveRisksRemainBlocked",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentCleanupDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "game",
+      "cleanup"
+    ]
+  },
+  {
+    "method": "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT#unknownPaymentStateCannotPublishDelivery",
+    "source": "login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "login"
+    ]
+  },
+  {
+    "method": "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT#concurrentReceiptsAndLateFailurePreserveCompletion",
+    "source": "login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderDatabaseIT.java",
+    "runs": 2,
+    "basis": "一个Case/DatabaseFixture在false,true的事务或affectedRows循环内，各执行一次finally冷查",
+    "markers": [
+      "login"
+    ]
+  },
+  {
+    "method": "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT#conflictingReceiptsCannotClaimOrDowngradeOrder",
+    "source": "login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "login"
+    ]
+  },
+  {
+    "method": "cn.game.login.net.clientpacket.vertx.wechat.PaymentOrderDatabaseIT#concurrentConflictingBindingsPermitOnlyOneReceipt",
+    "source": "login/src/test/java/cn/game/login/net/clientpacket/vertx/wechat/PaymentOrderDatabaseIT.java",
+    "runs": 1,
+    "basis": "方法内一个Case/DatabaseFixture；故障参数循环复用同一夹具，不增加行或表组",
+    "markers": [
+      "login"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentSchemaDatabaseIT#missingAndWrongSignedIntegerColumnsRejectBeforeClaimAndReward",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentSchemaDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一个随机表/玩家夹具；变体循环在同一夹具重建自有表，finally执行一次玩家和表冷查",
+    "markers": [
+      "game",
+      "schema"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentSchemaDatabaseIT#stringLengthCharsetCollationAndTextCapacityRejectBeforeMutation",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentSchemaDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一个随机表/玩家夹具；变体循环在同一夹具重建自有表，finally执行一次玩家和表冷查",
+    "markers": [
+      "game",
+      "schema"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentSchemaDatabaseIT#nullabilityDefaultsExtrasAndGeneratedColumnsRejectBeforeMutation",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentSchemaDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一个随机表/玩家夹具；变体循环在同一夹具重建自有表，finally执行一次玩家和表冷查",
+    "markers": [
+      "game",
+      "schema"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentSchemaDatabaseIT#compositePrefixMissingAndAdditionalUniqueConstraintsReject",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentSchemaDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一个随机表/玩家夹具；变体循环在同一夹具重建自有表，finally执行一次玩家和表冷查",
+    "markers": [
+      "game",
+      "schema"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentSchemaDatabaseIT#allThreeTablesRequireTransactionalBaseTables",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentSchemaDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一个随机表/玩家夹具；变体循环在同一夹具重建自有表，finally执行一次玩家和表冷查",
+    "markers": [
+      "game",
+      "schema"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentSchemaDatabaseIT#correctSchemaCommitsAndReadonlyReportDoesNotAuthorizeEnablement",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentSchemaDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一个随机表/玩家夹具；变体循环在同一夹具重建自有表，finally执行一次玩家和表冷查",
+    "markers": [
+      "game",
+      "schema"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentSchemaDatabaseIT#schemaChangeAfterLookupIsRecheckedBeforeClaimWithoutCache",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentSchemaDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一个随机表/玩家夹具；变体循环在同一夹具重建自有表，finally执行一次玩家和表冷查",
+    "markers": [
+      "game",
+      "schema"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentSchemaDatabaseIT#declaredSafeMetadataVariationsStillCommit",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentSchemaDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一个随机表/玩家夹具；变体循环在同一夹具重建自有表，finally执行一次玩家和表冷查",
+    "markers": [
+      "game",
+      "schema"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentSchemaDatabaseIT#foreignKeyAndTriggerWriteRestrictionsAreRejected",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentSchemaDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一个随机表/玩家夹具；变体循环在同一夹具重建自有表，finally执行一次玩家和表冷查",
+    "markers": [
+      "game",
+      "schema"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDatabaseTimeoutDatabaseIT#slowSqlUsesRealQueryTimeout",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDatabaseTimeoutDatabaseIT.java",
+    "runs": 1,
+    "basis": "独立随机表fixture；JDBC/Spring循环各一组，归属注释及冷查后DROP，仅本轮表",
+    "markers": [
+      "timeout"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDatabaseTimeoutDatabaseIT#saturatedHikariAcquisitionHasFiniteWait",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDatabaseTimeoutDatabaseIT.java",
+    "runs": 1,
+    "basis": "独立随机表fixture；JDBC/Spring循环各一组，归属注释及冷查后DROP，仅本轮表",
+    "markers": [
+      "timeout"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDatabaseTimeoutDatabaseIT#blockedSqlIsUnknownForJdbcAndSpring",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDatabaseTimeoutDatabaseIT.java",
+    "runs": 2,
+    "basis": "独立随机表fixture；JDBC/Spring循环各一组，归属注释及冷查后DROP，仅本轮表",
+    "markers": [
+      "timeout"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDatabaseTimeoutDatabaseIT#lostCommitAcknowledgementNeverAllowsReplay",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDatabaseTimeoutDatabaseIT.java",
+    "runs": 2,
+    "basis": "独立随机表fixture；JDBC/Spring循环各一组，归属注释及冷查后DROP，仅本轮表",
+    "markers": [
+      "timeout"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDatabaseTimeoutDatabaseIT#lateCommitKeepsOwnershipUntilActualExit",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDatabaseTimeoutDatabaseIT.java",
+    "runs": 2,
+    "basis": "独立随机表fixture；JDBC/Spring循环各一组，归属注释及冷查后DROP，仅本轮表",
+    "markers": [
+      "timeout"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDatabaseTimeoutDatabaseIT#unsupportedNetworkTimeoutFailsBeforeEitherMapper",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDatabaseTimeoutDatabaseIT.java",
+    "runs": 1,
+    "basis": "独立随机表fixture；JDBC/Spring循环各一组，归属注释及冷查后DROP，仅本轮表",
+    "markers": [
+      "timeout"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.PaymentDatabaseTimeoutDatabaseIT#springAndJdbcRestoreOrDiscardOwnedConnection",
+    "source": "game/src/test/java/cn/game/games/net/game/helper/PaymentDatabaseTimeoutDatabaseIT.java",
+    "runs": 2,
+    "basis": "独立随机表fixture；JDBC/Spring循环各一组，归属注释及冷查后DROP，仅本轮表",
+    "markers": [
+      "timeout"
+    ]
+  },
+  {
+    "method": "cn.game.games.diagnostics.PaymentLegacyInventoryDatabaseIT#realTwoDatabaseClassificationAndDurableStatesPreserveAllBytes",
+    "source": "game/src/test/java/cn/game/games/diagnostics/PaymentLegacyInventoryDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一组四张随机隔离表，Game三表/Login一表，精确归属comment及新连接冷查；子JVM复用本组不建表",
+    "markers": [
+      "inventory"
+    ]
+  },
+  {
+    "method": "cn.game.games.diagnostics.PaymentLegacyInventoryDatabaseIT#futureVersionGapsCorruptReceiptsAndDuplicateClaimsStayBlocked",
+    "source": "game/src/test/java/cn/game/games/diagnostics/PaymentLegacyInventoryDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一组四张随机隔离表，Game三表/Login一表，精确归属comment及新连接冷查；子JVM复用本组不建表",
+    "markers": [
+      "inventory"
+    ]
+  },
+  {
+    "method": "cn.game.games.diagnostics.PaymentLegacyInventoryDatabaseIT#malformedLargeAndWrappedPersistedJsonNeverRunsInitialization",
+    "source": "game/src/test/java/cn/game/games/diagnostics/PaymentLegacyInventoryDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一组四张随机隔离表，Game三表/Login一表，精确归属comment及新连接冷查；子JVM复用本组不建表",
+    "markers": [
+      "inventory"
+    ]
+  },
+  {
+    "method": "cn.game.games.diagnostics.PaymentLegacyInventoryDatabaseIT#missingLiveRowsAndMissingDurableTablesAreDistinctFromConnectionError",
+    "source": "game/src/test/java/cn/game/games/diagnostics/PaymentLegacyInventoryDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一组四张随机隔离表，Game三表/Login一表，精确归属comment及新连接冷查；子JVM复用本组不建表",
+    "markers": [
+      "inventory"
+    ]
+  },
+  {
+    "method": "cn.game.games.diagnostics.PaymentLegacyInventoryDatabaseIT#exactInputPagesCoverOnlyRequestedKeysWithNoCrossDatabaseAtomicityClaim",
+    "source": "game/src/test/java/cn/game/games/diagnostics/PaymentLegacyInventoryDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一组四张随机隔离表，Game三表/Login一表，精确归属comment及新连接冷查；子JVM复用本组不建表",
+    "markers": [
+      "inventory"
+    ]
+  },
+  {
+    "method": "cn.game.games.diagnostics.PaymentLegacyInventoryDatabaseIT#actualSlowQueryAndChildJvmExitContractAreFiniteAndReadOnly",
+    "source": "game/src/test/java/cn/game/games/diagnostics/PaymentLegacyInventoryDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一组四张随机隔离表，Game三表/Login一表，精确归属comment及新连接冷查；子JVM复用本组不建表",
+    "markers": [
+      "inventory"
+    ]
+  },
+  {
+    "method": "cn.game.games.diagnostics.PaymentLegacyInventoryDatabaseIT#productionCliRequiresPrivateBoundedConfigurationAndHonestFailureExit",
+    "source": "game/src/test/java/cn/game/games/diagnostics/PaymentLegacyInventoryDatabaseIT.java",
+    "runs": 1,
+    "basis": "每方法一组四张随机隔离表，Game三表/Login一表，精确归属comment及新连接冷查；子JVM复用本组不建表",
+    "markers": [
+      "inventory"
+    ]
+  },
+  {
+    "method": "cn.game.games.net.game.helper.TimingDatabaseIT#realOwnedSaveReportsConnectionSqlTransactionAndSerialization",
+    "runs": 1,
+    "source": "game/src/test/java/cn/game/games/net/game/helper/TimingDatabaseIT.java",
+    "markers": [
+      "game"
+    ],
+    "basis": "复用一组独有玩家聚合行与新会话冷查清理"
+  }
+]

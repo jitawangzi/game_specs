@@ -1,0 +1,8 @@
+[
+  "cn.game.games.net.game.helper.TimingBoundariesTest#connectionSqlAndFailureKeepOriginalDiscardSemantics",
+  "cn.game.games.net.game.helper.TimingBoundariesTest#acquisitionFailureIsNotSqlWork",
+  "cn.game.games.net.game.helper.TimingBoundariesTest#snapshotSerializationObservesRealJsonWithoutPlayerLabels",
+  "cn.game.games.net.game.helper.TimingBoundariesTest#databaseWorkerCountsSuccessAndFailureWithoutReplacingCause",
+  "cn.game.games.net.game.helper.TimingBoundariesTest#databaseTimeoutLeavesActualWorkerOwnedUntilLateCompletion",
+  "cn.game.games.net.game.helper.TimingBoundariesTest#synchronousWorkerSubmissionFailureIsRecordedAsRejected"
+]
