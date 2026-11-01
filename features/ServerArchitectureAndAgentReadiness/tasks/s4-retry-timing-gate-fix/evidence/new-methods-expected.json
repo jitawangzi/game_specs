@@ -1,0 +1,9 @@
+[
+  "cn.game.core.task.SchedulerServiceTimingTest#relativeDelayIgnoresForwardWallClock",
+  "cn.game.core.task.SchedulerServiceTimingTest#relativeDelayIgnoresBackwardWallClock",
+  "cn.game.core.task.SchedulerServiceTimingTest#submillisecondDelayKeepsPrecision",
+  "cn.game.core.task.SchedulerServiceTimingTest#realSchedulerDoesNotFireEarlyAcrossReuse",
+  "cn.game.core.task.SchedulerServiceTimingTest#cancellationAndShutdownKeepTheirContract",
+  "cn.game.core.task.SchedulerServiceTimingTest#taskThrowableDoesNotBreakSchedulerReuse",
+  "cn.game.core.execute.TaskRetryTimingTest#retryWaitsForEachDeadlineAndPreservesQueueOrder"
+]
