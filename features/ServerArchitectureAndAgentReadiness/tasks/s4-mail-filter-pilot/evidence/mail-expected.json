@@ -1,0 +1,22 @@
+[
+  "cn.game.games.net.game.module.mail.MailFilterTest#actualRoutePreservesLegacyAndBoundsNewDefaultWithoutEffects",
+  "cn.game.games.net.game.module.mail.MailFilterTest#actualRouteRejectsUnknownAndInvalidPageWithReasons",
+  "cn.game.games.net.game.module.mail.MailFilterTest#actualRouteRejectsUnauthenticatedAndReplacedSessions",
+  "cn.game.games.net.game.module.mail.MailFilterTest#actualMailboxOrdersStatusBeforeList",
+  "cn.game.games.net.game.module.mail.MailFilterTest#allUnreadAndClaimableAreIndependent",
+  "cn.game.games.net.game.module.mail.MailFilterTest#tiedTimesAndRepeatedPagesAreDeterministic",
+  "cn.game.games.net.game.module.mail.MailFilterTest#pageBoundsAreExplicit",
+  "cn.game.games.net.game.module.mail.MailFilterTest#unknownFilterValuesAreRejected",
+  "cn.game.games.net.game.module.mail.MailFilterTest#malformedAndTamperedCursorsAreRejected",
+  "cn.game.games.net.game.module.mail.MailFilterTest#cursorsAreBoundToPlayerAndFilter",
+  "cn.game.games.net.game.module.mail.MailFilterTest#arrivalsRespectUpperBoundaryWithLiveTail",
+  "cn.game.games.net.game.module.mail.MailFilterTest#statusChangesAndDeletedAnchorUseLiveState",
+  "cn.game.games.net.game.module.mail.MailFilterTest#foreignAndDeletedRowsNeverLeak",
+  "cn.game.games.net.game.module.mail.MailFilterTest#largeMailboxHasFiniteLinearScanAndBoundedPage",
+  "cn.game.games.net.game.module.mail.MailFilterTest#legacyProtobufAndUnknownEnumRoundTrip",
+  "cn.game.games.net.game.module.mail.MailFilterTest#explicitAndConfiguredRewardsMatchClaimGuard",
+  "cn.game.games.net.game.module.mail.MailFilterTest#missingEmptyAndMalformedConfigAreNotClaimable",
+  "cn.game.games.net.game.module.mail.MailFilterTest#malformedAttachmentsCannotFallbackOrMutateCache",
+  "cn.game.games.net.game.module.mail.MailFilterTest#expiryBoundaryOverflowFutureAndNotice",
+  "cn.game.games.net.game.module.mail.MailFilterTest#invalidReceiveIsReadOnlyAndAgreesWithFilter"
+]
