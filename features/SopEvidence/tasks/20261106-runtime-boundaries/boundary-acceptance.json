@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "SopEvidence",
+  "taskId": "20261106-runtime-boundaries",
+  "tier": "T2",
+  "status": "ACCEPTANCE_PASSED",
+  "verifiedAt": "2026-11-06T13:06:15.8936615-07:00",
+  "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+  "snapshotId": "976d2afba52f4a19b7561164b8af770d",
+  "environment": {
+    "gameId": "game_test",
+    "testAccount": "sop_boundaries_976d2afb",
+    "loginId": "login_test",
+    "apolloCluster": "SYQ",
+    "logicServerId": "server4"
+  },
+  "counts": {
+    "actualStartupRejections": 6,
+    "syntaxChecks": 23,
+    "runtimeEvidenceChecks": 30,
+    "javaTests": 18,
+    "concurrencyChecks": 7,
+    "contractChecks": 103
+  },
+  "verificationRuns": [
+    {
+      "kind": "compile",
+      "batch": "compile-tests",
+      "runId": "da958903eb684a3ba88ee0e7e69e78a6",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+      "inputsRef": "6cae1abef4c5973b900955916b1b4bc4dd2241755cef5476156aaf656306a1ec"
+    },
+    {
+      "kind": "compile",
+      "batch": "deployment-snapshot",
+      "runId": "fa70556786744e399296f090584aeabd",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+      "inputsRef": "6cae1abef4c5973b900955916b1b4bc4dd2241755cef5476156aaf656306a1ec"
+    },
+    {
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "runId": "b9e179a31d17458e98a3b5352ffe67ee",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+      "inputsRef": "6cae1abef4c5973b900955916b1b4bc4dd2241755cef5476156aaf656306a1ec"
+    },
+    {
+      "kind": "test",
+      "batch": "deployment-lifecycle",
+      "runId": "100b89354a8049ec81479a53a5ca89ca",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+      "inputsRef": "6cae1abef4c5973b900955916b1b4bc4dd2241755cef5476156aaf656306a1ec"
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-concurrency-tests",
+      "runId": "21e2119c828645b2a1849655d4a3b48b",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+      "inputsRef": "6cae1abef4c5973b900955916b1b4bc4dd2241755cef5476156aaf656306a1ec"
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-evidence-tests",
+      "runId": "87c3db02245840f7a4c4cda9eb5d721e",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+      "inputsRef": "6cae1abef4c5973b900955916b1b4bc4dd2241755cef5476156aaf656306a1ec"
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-identity-java",
+      "runId": "7cac528da59d49a290abe29ff5024833",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+      "inputsRef": "6cae1abef4c5973b900955916b1b4bc4dd2241755cef5476156aaf656306a1ec"
+    },
+    {
+      "kind": "test",
+      "batch": "startup-boundaries",
+      "runId": "12f111a68a4640f189bc46d10363147e",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+      "inputsRef": "6cae1abef4c5973b900955916b1b4bc4dd2241755cef5476156aaf656306a1ec"
+    },
+    {
+      "kind": "test",
+      "batch": "workspace-contract",
+      "runId": "dea476dee8104723aa642034f1061aa4",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "dbb50a0f01e8831e3924e8e1051312541e371b5ade6418a5837f78dcd01ecdb7",
+      "inputsRef": "6cae1abef4c5973b900955916b1b4bc4dd2241755cef5476156aaf656306a1ec"
+    }
+  ],
+  "runtimeObservation": {
+    "expectedLogicServerId": "server4",
+    "before": {
+      "requestedAt": "2026-11-06T13:02:57.0929003-07:00",
+      "receivedAt": "2026-11-06T13:03:02.5373089-07:00",
+      "identity": {
+        "startedAt": "2026-11-06T20:02:20.404Z",
+        "configSha256": "6e260701b87ba456842e07728f4113f5122dec998bb46e74077286e947772861",
+        "buildId": "local-976d2afba52f4a19b7561164b8af770d",
+        "dataNamespace": "storage-sha256:95458728b3b56969c84935a007256db49608f6ad39df887b8c1350a49d7760df",
+        "schemaVersion": "1.0",
+        "protocolSha256": "5ae8bcc5d90c80c46599864dab670c7da4fba0b0d9dbad99bba2535c5b99bf11",
+        "instanceId": "91b4d974-e0be-41dc-9383-5206db32d7d6",
+        "targetId": "game_test",
+        "artifactSha256": "c265cd85ab7cc6dadf2fc0bf061a269e24107c06927dffa948441b224074ef0c",
+        "challenge": "9f88c2a3f02c495fbf5d82e9b5bb4290",
+        "sourceDigest": "34891db9ae51a2324de49d2f8b0fe59c169c86fe4d7ea6b693a40a1329a2e24f"
+      },
+      "status": "OBSERVED_MATCH",
+      "expectedSha256": "bfbf3516cf19bfc1923a307912004949f109ffde07b868050954572cda8deeca"
+    },
+    "schemaVersion": "1.0",
+    "runtimeStatus": "OBSERVED_MATCH",
+    "testClass": "cn.game.simulation.test.ai.ClientRuntimeIdentityTest",
+    "exitCode": 0.0,
+    "scenario": {
+      "before": {
+        "startedAt": "2026-11-06T20:02:20.404Z",
+        "challenge": "239c9fb4d61544aaa420f7d7f6bee0eb",
+        "playerId": "140001",
+        "instanceId": "91b4d974-e0be-41dc-9383-5206db32d7d6",
+        "logicServerId": "server4",
+        "targetId": "game_test"
+      },
+      "scenarioSucceeded": true,
+      "after": {
+        "startedAt": "2026-11-06T20:02:20.404Z",
+        "challenge": "91d4f7ff92544b7786adcc0a5af9d7a7",
+        "playerId": "140001",
+        "instanceId": "91b4d974-e0be-41dc-9383-5206db32d7d6",
+        "logicServerId": "server4",
+        "targetId": "game_test"
+      },
+      "status": "PROBES_MATCH",
+      "runId": "58d0f7604521445dbb0f44704922c6e3",
+      "scope": "AUTHENTICATED_GAME_NODE_PROBES"
+    },
+    "after": {
+      "requestedAt": "2026-11-06T13:03:20.3718978-07:00",
+      "receivedAt": "2026-11-06T13:03:25.4415669-07:00",
+      "identity": {
+        "startedAt": "2026-11-06T20:02:20.404Z",
+        "configSha256": "6e260701b87ba456842e07728f4113f5122dec998bb46e74077286e947772861",
+        "buildId": "local-976d2afba52f4a19b7561164b8af770d",
+        "dataNamespace": "storage-sha256:95458728b3b56969c84935a007256db49608f6ad39df887b8c1350a49d7760df",
+        "schemaVersion": "1.0",
+        "protocolSha256": "5ae8bcc5d90c80c46599864dab670c7da4fba0b0d9dbad99bba2535c5b99bf11",
+        "instanceId": "91b4d974-e0be-41dc-9383-5206db32d7d6",
+        "targetId": "game_test",
+        "artifactSha256": "c265cd85ab7cc6dadf2fc0bf061a269e24107c06927dffa948441b224074ef0c",
+        "challenge": "a9600c2b32be4be28548b09c8692abc7",
+        "sourceDigest": "34891db9ae51a2324de49d2f8b0fe59c169c86fe4d7ea6b693a40a1329a2e24f"
+      },
+      "status": "OBSERVED_MATCH",
+      "expectedSha256": "bfbf3516cf19bfc1923a307912004949f109ffde07b868050954572cda8deeca"
+    },
+    "scenarioRouting": "AUTHENTICATED_GAME_NODE_PROBES_MATCH"
+  },
+  "revocation": {
+    "status": "PASSED",
+    "sequence": [
+      "modify XML comment",
+      "actual Quest loader completed",
+      "restore original bytes",
+      "first identity probe rejected"
+    ],
+    "expectedHttpStatus": 503
+  },
+  "cleanup": {
+    "status": "PASSED",
+    "portsClosed": [
+      9390,
+      7011,
+      17011
+    ],
+    "stoppedPids": [
+      26408,
+      25184
+    ]
+  },
+  "sourceHashes": {
+    "core/src/main/java/cn/game/core/runtime/RuntimeIdentityInventory.java": "81d35d38cb68063f20804a7e5c86374280461fee6bbcf20f8db73e64443d7963",
+    "core/src/main/java/cn/game/core/runtime/RuntimeStartup.java": "5a86928e5a57db9a7aaba8f67e7c7ce2ad176f7b4cae39b3e89b045473acb4d7",
+    "game/src/main/java/cn/game/games/core/runtime/RuntimeIdentity.java": "93c332420a15288670582d24b8812e91bf64f28a4c90d23bf33f25aa296af760",
+    "game/src/main/java/cn/game/games/core/runtime/RuntimeIdentityManifest.java": "bfa1647c72ae0995f7713741fa8d3d6f817fefbf87c881fa05970abad8e6c3b8",
+    "game/src/test/java/cn/game/games/core/runtime/RuntimeIdentityInventoryTest.java": "f20ecb18088f6a3bdaef2efd2173e234144716c600bb59568836f189bbad1e33",
+    "login/src/main/java/cn/game/login/LoginServer.java": "e5ef2788654934f99c505725409d144fa951581fdd5996986163c9671ce8f317",
+    "util/src/main/java/cn/game/util/file/WatchServiceManager.java": "3aaa3cc71bbdb534fe123fe938f47b308efa9c3287339f19178a671e936802d1",
+    "util/src/main/java/cn/game/util/runtime/FrozenApollo.java": "73ffd5c6f806d2f94838b13da42d733760b387bbec9dbfc3ea6e98bc41ef22a0",
+    "util/src/main/java/cn/game/util/runtime/FrozenApolloInjector.java": "39f5a5f1209d7dff36111801e7d4059aa9d5e7aec7dddcba13fd6ab051831fb8",
+    "util/src/main/java/cn/game/util/SpringContextLoader.java": "ac97165dd78c3f7822885ffb5c1327da61ab658646c548d7ee0315bdcc7e97c3",
+    "util/src/main/resources/META-INF/services/com.ctrip.framework.apollo.spi.ApolloInjectorCustomizer": "98830b2fdf820aa1fb8b9d7b33c7ba0d5e74fb2fd348b7249b395aae4d114c31",
+    "util/src/test/java/cn/game/util/runtime/FrozenApolloTest.java": "f992df76f6f18c279809a43702ae6f0791680df50a480ffb68347f514cb28445",
+    ".ai-workspace/context/runtime-verification.md": "63cf576aa2c900af461e76d0ab7fc5da209820a8828c0e1dfdd6da7b19e7ca6b",
+    ".ai-workspace/context/test-suites/runtime-identity.json": "479874279c49a99caa847c110d773828588b495d3d25c17b984aa4f8080f8c90",
+    ".ai-workspace/context/verification-commands.json": "e7917e6ccc5e733293fa3a9abd6573ea2b0aabe4e0a47b36d0c3a14c58c30127",
+    ".ai-workspace/scripts/local-runtime.ps1": "54650895880d279511d13e685aee7420beb4fe475e9225c7b7e0248619285851",
+    ".ai-workspace/scripts/check-local-runtime.ps1": "9814b2154e85e766d44fe74e1ff34b73e7d597efc8749555c2e5532f26633067",
+    ".ai-workspace/scripts/runtime-state.ps1": "f26f167bca9d11d10e1dd4ba009b6ac7356e8b369efe03960f4729c52a657918",
+    ".ai-workspace/scripts/runtime-concurrency.tests.ps1": "2bace56fb5b349b8bd3127de3752a1f1b4c141861487b44dbfcb28c01a1ae035",
+    ".ai-workspace/scripts/runtime-startup-boundary.tests.ps1": "f735183b3e8d3a725f5e9e7ec7b4c7231c7228eec7265f96409a9a4fd29b5854"
+  },
+  "reviews": {
+    "review_runtime": "FINAL_SOURCE_AND_EVIDENCE_PASS",
+    "review_rules": "FINAL_SOURCE_AND_EVIDENCE_PASS"
+  },
+  "limitations": [
+    "真实环境范围为SYQ/server4，未代表所有业务或所有区服验收",
+    "错误存储目标通过实际JVM有效配置覆盖到本机陷阱端口；共享Apollo未作故障变更",
+    "Apollo属性和XML更新恢复使用隔离JVM受控来源验证",
+    "并发使用独立pwsh和实际文件锁，业务JVM为受控夹具",
+    "严格模式保证标准配置入口，不审计任意自定义Java行为；普通模式保持原行为"
+  ]
+}
