@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "独立pwsh控制器与受控业务进程夹具；不连接真实存储或启动Game/Login",
+  "latest": [
+    {
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "runId": "ba6f4e92500f4abdb34fae48a6d83082",
+      "outcome": "PASSED",
+      "inputDigest": "276eed8626c1963c2e8d60f0383c3ff2b1e1dfae54bb0e92af1a5ed8feb49f17",
+      "inputsRef": "8ca38636d658e2123cb086d6f0cb3ae12ce074d5bfb920406323ba20612c531b",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-concurrency-tests",
+      "runId": "1a0e81f9f75c44b6be44eee10b89a6c0",
+      "outcome": "PASSED",
+      "inputDigest": "276eed8626c1963c2e8d60f0383c3ff2b1e1dfae54bb0e92af1a5ed8feb49f17",
+      "inputsRef": "8ca38636d658e2123cb086d6f0cb3ae12ce074d5bfb920406323ba20612c531b",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-evidence-tests",
+      "runId": "79642b3eb73d4c13bb93e8f96146da58",
+      "outcome": "PASSED",
+      "inputDigest": "276eed8626c1963c2e8d60f0383c3ff2b1e1dfae54bb0e92af1a5ed8feb49f17",
+      "inputsRef": "8ca38636d658e2123cb086d6f0cb3ae12ce074d5bfb920406323ba20612c531b",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "workspace-contract",
+      "runId": "1de43bf2ba7a40d6ae01f934d6100221",
+      "outcome": "PASSED",
+      "inputDigest": "276eed8626c1963c2e8d60f0383c3ff2b1e1dfae54bb0e92af1a5ed8feb49f17",
+      "inputsRef": "8ca38636d658e2123cb086d6f0cb3ae12ce074d5bfb920406323ba20612c531b",
+      "inputsStable": true
+    }
+  ],
+  "history": [
+    {
+      "kind": "test",
+      "batch": "runtime-concurrency-tests",
+      "runId": "a0ff3a2f33e148f7a9b041b499f45c6e",
+      "outcome": "PASSED",
+      "inputDigest": "7aa58ab41af23b4730f79964e84ca9301126d64eff286cdfaf904b50a45bca5a",
+      "inputsRef": "80f22d3290932f94f3d3ac9c1312f4118bf51689f8f091ffe6943839e7bacc56",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-concurrency-tests",
+      "runId": "dad5cf6adba24aac8037053f53acec97",
+      "outcome": "PASSED",
+      "inputDigest": "b41a8582c1eef851714e545c89ff4179206fb75df4efc60948ad54abf834bffa",
+      "inputsRef": "02798defaa301faa836b70e1f182c5d577b16bdf695b266b20952c49ccd1b862",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-concurrency-tests",
+      "runId": "3f2bf66fe8e64917a003d4be6853a023",
+      "outcome": "PASSED",
+      "inputDigest": "be7f74c7f83337110773312bfd59aa4c3182070ce5b2c0458391809acb02e763",
+      "inputsRef": "02c1b6e5deb414cb84b7720abe5b2d1149b86bc0f7d4d2d2604f2fb22e32a433",
+      "inputsStable": true
+    },
+    {
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "runId": "d3a8e4acaa1442bc8ea5cb6a78020f5d",
+      "outcome": "PASSED",
+      "inputDigest": "be7f74c7f83337110773312bfd59aa4c3182070ce5b2c0458391809acb02e763",
+      "inputsRef": "02c1b6e5deb414cb84b7720abe5b2d1149b86bc0f7d4d2d2604f2fb22e32a433",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "workspace-contract",
+      "runId": "3bf322c19abe4bc680647975109cda99",
+      "outcome": "PASSED",
+      "inputDigest": "be7f74c7f83337110773312bfd59aa4c3182070ce5b2c0458391809acb02e763",
+      "inputsRef": "02c1b6e5deb414cb84b7720abe5b2d1149b86bc0f7d4d2d2604f2fb22e32a433",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-concurrency-tests",
+      "runId": "cd2f180048b242499b4ebd1189630670",
+      "outcome": "PASSED",
+      "inputDigest": "be2f6fc7156c88865ff5f4d59523f0e40209bb8e07b299b0793de5dec06f2aec",
+      "inputsRef": "5618e02267e6e275b0b6b836d3dc2e34ce75597dfe552dfdd0b3ad86c75242ff",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-evidence-tests",
+      "runId": "338f6f41707949ef8d55e3fea7f01bc0",
+      "outcome": "FAILED",
+      "inputDigest": "be2f6fc7156c88865ff5f4d59523f0e40209bb8e07b299b0793de5dec06f2aec",
+      "inputsRef": "5618e02267e6e275b0b6b836d3dc2e34ce75597dfe552dfdd0b3ad86c75242ff",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-concurrency-tests",
+      "runId": "4feadf13963143f6af6c1f1157d9fca6",
+      "outcome": "PASSED",
+      "inputDigest": "836bf9d09e1a011e22b59be639871954166a7574f8ec3eaba40cb6fb53e25f79",
+      "inputsRef": "c9b55278f79ada3c9d94404fe152fc1b2f0dd1b79fb25665f522891e2a6e58f8",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-evidence-tests",
+      "runId": "009a2b7b0be64158b13fb0bdc9d20aef",
+      "outcome": "PASSED",
+      "inputDigest": "836bf9d09e1a011e22b59be639871954166a7574f8ec3eaba40cb6fb53e25f79",
+      "inputsRef": "c9b55278f79ada3c9d94404fe152fc1b2f0dd1b79fb25665f522891e2a6e58f8",
+      "inputsStable": true
+    },
+    {
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "runId": "1658ff0fc0da46a8ad43a20cf6ec4997",
+      "outcome": "PASSED",
+      "inputDigest": "836bf9d09e1a011e22b59be639871954166a7574f8ec3eaba40cb6fb53e25f79",
+      "inputsRef": "c9b55278f79ada3c9d94404fe152fc1b2f0dd1b79fb25665f522891e2a6e58f8",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "workspace-contract",
+      "runId": "ba4244300f614688bdfcdc80fa41d53b",
+      "outcome": "PASSED",
+      "inputDigest": "836bf9d09e1a011e22b59be639871954166a7574f8ec3eaba40cb6fb53e25f79",
+      "inputsRef": "c9b55278f79ada3c9d94404fe152fc1b2f0dd1b79fb25665f522891e2a6e58f8",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-concurrency-tests",
+      "runId": "f7410a1ae6034ac8ab80f0c8611a725f",
+      "outcome": "FAILED",
+      "inputDigest": "20117d09a2306e43b78c5bce33007f9f15a07e01b16e024686529beaa27ec8ff",
+      "inputsRef": "6aadef5fbfd591644df4fa1e00eced72c37c753df09e2698703f56f1d716f8e3",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-concurrency-tests",
+      "runId": "1a0e81f9f75c44b6be44eee10b89a6c0",
+      "outcome": "PASSED",
+      "inputDigest": "276eed8626c1963c2e8d60f0383c3ff2b1e1dfae54bb0e92af1a5ed8feb49f17",
+      "inputsRef": "8ca38636d658e2123cb086d6f0cb3ae12ce074d5bfb920406323ba20612c531b",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "runtime-evidence-tests",
+      "runId": "79642b3eb73d4c13bb93e8f96146da58",
+      "outcome": "PASSED",
+      "inputDigest": "276eed8626c1963c2e8d60f0383c3ff2b1e1dfae54bb0e92af1a5ed8feb49f17",
+      "inputsRef": "8ca38636d658e2123cb086d6f0cb3ae12ce074d5bfb920406323ba20612c531b",
+      "inputsStable": true
+    },
+    {
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "runId": "ba6f4e92500f4abdb34fae48a6d83082",
+      "outcome": "PASSED",
+      "inputDigest": "276eed8626c1963c2e8d60f0383c3ff2b1e1dfae54bb0e92af1a5ed8feb49f17",
+      "inputsRef": "8ca38636d658e2123cb086d6f0cb3ae12ce074d5bfb920406323ba20612c531b",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "workspace-contract",
+      "runId": "1de43bf2ba7a40d6ae01f934d6100221",
+      "outcome": "PASSED",
+      "inputDigest": "276eed8626c1963c2e8d60f0383c3ff2b1e1dfae54bb0e92af1a5ed8feb49f17",
+      "inputsRef": "8ca38636d658e2123cb086d6f0cb3ae12ce074d5bfb920406323ba20612c531b",
+      "inputsStable": true
+    }
+  ],
+  "files": [
+    {
+      "sha256": "8abacfe31e0e3110650e0bc0d2e9636c696818ea262d50984f7c596aa62831f2",
+      "path": "scripts/local-runtime.ps1"
+    },
+    {
+      "sha256": "5182ae44c6d51ba771524c1e9dd5e0b8deedf3ab6f959e3fa1afc399ceca224d",
+      "path": "scripts/native-arguments.ps1"
+    },
+    {
+      "sha256": "5cdd50658aee4c1143f02db44982b3d10c36f9d06385e692266017e5b83b2291",
+      "path": "scripts/runtime-concurrency.tests.ps1"
+    },
+    {
+      "sha256": "c3b6812d431afd1c4ff5b8c94f7665a2291aec32afdce8913aa5fb01fc65cb39",
+      "path": "scripts/runtime-evidence.tests.ps1"
+    },
+    {
+      "sha256": "92c640e7037d10b852bc19afa1a54280c113affa25ee6295c00d77835dd2679f",
+      "path": "context/runtime-verification.md"
+    }
+  ],
+  "limitations": [
+    "不宣称真实业务故障注入",
+    "PID复用保护以持有OS句柄的源码约束核验，未诱发系统PID复用",
+    "早期失败夹具按旧finally清理，仅保留Task日志；最后一版失败保留夹具材料"
+  ]
+}

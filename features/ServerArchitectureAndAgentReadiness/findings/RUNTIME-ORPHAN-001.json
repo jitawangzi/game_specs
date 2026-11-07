@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "id": "RUNTIME-ORPHAN-001",
+  "severity": "P2",
+  "status": "CLOSED",
+  "title": "启动登记失败且清理失败时，新执行者无法找回未登记进程",
+  "scope": [
+    ".ai-workspace/scripts/local-runtime.ps1",
+    ".ai-workspace/scripts/runtime-state.ps1"
+  ],
+  "trigger": "业务进程创建成功，登记写失败，清理也失败，原控制器退出后再次Stop",
+  "impact": "仍存活的本轮业务进程可能不在登记文件中，后续Stop遗漏",
+  "source": {
+    "revision": "a44176c9d2e803bea03fd5186647b69228642ef5",
+    "repository": "ai-workspace.git",
+    "path": "scripts/local-runtime.ps1",
+    "line": 144
+  },
+  "repair": {
+    "regressionRunIds": [
+      "1a0e81f9f75c44b6be44eee10b89a6c0",
+      "79642b3eb73d4c13bb93e8f96146da58"
+    ],
+    "taskId": "runtime-recoverable-cleanup",
+    "commits": [
+      "8706553581c019ca24ecd7c7eddd0e7bb83ff7aa"
+    ],
+    "feature": "ServerArchitectureAndAgentReadiness"
+  },
+  "closure": {
+    "limits": "受控业务进程夹具，未运行真实Game/Login故障注入",
+    "reviewers": [
+      "/root/review_runtime",
+      "/root/review_rules"
+    ],
+    "inputDigest": "276eed8626c1963c2e8d60f0383c3ff2b1e1dfae54bb0e92af1a5ed8feb49f17",
+    "result": "PASS",
+    "reason": "启动前持久意图、独立执行者发现、实际argv身份、固定进程句柄、逐项失败隔离；14/30/24/104项通过",
+    "evidence": "tasks/runtime-recoverable-cleanup/evidence.json"
+  },
+  "history": [
+    {
+      "reason": "源码确认未登记进程清理再次失败时仅输出警告",
+      "status": "OPEN"
+    },
+    {
+      "reason": "修复并按真实调用链补组合回归",
+      "status": "IN_REVIEW"
+    },
+    {
+      "reason": "双人独立复审与同版本验证通过；不关闭其他发现",
+      "status": "CLOSED"
+    }
+  ]
+}
