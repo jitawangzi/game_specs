@@ -1,0 +1,6 @@
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-59c9415ef7244ae7aa5a8b4c09043c0a\success\evidence\result.json
+����: CLEAN_CHECKOUT_BUILD_FAILED
+CLEAN_CHECKOUT_RESULT:FAILED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-59c9415ef7244ae7aa5a8b4c09043c0a\failure\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-59c9415ef7244ae7aa5a8b4c09043c0a\bound\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-59c9415ef7244ae7aa5a8b4c09043c0a\gitlink\evidence\result.json
+PASS: derived review histories, stale/corrupt inputs, nonblocking findings, readonly boundary, fresh committed checkout and missing dependency detection

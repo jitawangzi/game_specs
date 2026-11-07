@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "FAILED",
+  "manifestSha256": "d5aa15775cc9fd5f7175172d3d7a87fc767efbfa89762e53bebcf79407a52fda",
+  "repositories": [
+    {
+      "revision": "679a23102ffaf547d0102f88d03e1dbe2f58b50e",
+      "path": "."
+    },
+    {
+      "revision": "1cec2c4c222a0c7cbe44015907a6abdc6dc73bda",
+      "path": "protocol"
+    }
+  ],
+  "command": {
+    "timeoutSeconds": 1800,
+    "arguments": [
+      "-B",
+      "-DskipTests",
+      "test-compile"
+    ],
+    "workingDirectory": ".",
+    "executable": "mvn"
+  },
+  "environmentNotes": "本机已安装Java与Maven，复用本机Maven依赖缓存；不复制原工作树源码、target/classes或配置，不启动业务服务，不宣称完全密封构建",
+  "exitCode": 1,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ],
+  "diagnostic": "CLEAN_CHECKOUT_BUILD_FAILED"
+}

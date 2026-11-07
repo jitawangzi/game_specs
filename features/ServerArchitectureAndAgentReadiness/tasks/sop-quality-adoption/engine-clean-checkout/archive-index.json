@@ -1,0 +1,42 @@
+[
+  {
+    "originalName": "001.err.log",
+    "sha256": "c2289a4ec04e7668a7e5f585588ec93f814692cc03e3df62149601cca3192546",
+    "archiveName": "001.err.txt"
+  },
+  {
+    "originalName": "001.out.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archiveName": "001.out.txt"
+  },
+  {
+    "originalName": "002.err.log",
+    "sha256": "ab4d646158c483040e12e859d84bb2b9c9af25cd7816d6c3655008d2ad966bcc",
+    "archiveName": "002.err.txt"
+  },
+  {
+    "originalName": "002.out.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archiveName": "002.out.txt"
+  },
+  {
+    "originalName": "003.err.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archiveName": "003.err.txt"
+  },
+  {
+    "originalName": "003.out.log",
+    "sha256": "ee9f3382078a6c6ba6064ed541b34ec9fb3f2038b95eb916d85da317730b0ecb",
+    "archiveName": "003.out.txt"
+  },
+  {
+    "originalName": "manifest.json",
+    "sha256": "4d12c6f62a8a98280c799062cf99b1ffc0e17f3fd72d23376a097966a6aeffc9",
+    "archiveName": "manifest.json"
+  },
+  {
+    "originalName": "result.json",
+    "sha256": "e5395bda1e7e5a34a927f517eb16793ebf578e96f38eacd78b4d5c5cae3f8a79",
+    "archiveName": "result.json"
+  }
+]

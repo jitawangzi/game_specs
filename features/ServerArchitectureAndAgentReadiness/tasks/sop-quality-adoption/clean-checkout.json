@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "FAILED",
+  "repositories": [
+    {
+      "revision": "679a23102ffaf547d0102f88d03e1dbe2f58b50e",
+      "path": "."
+    },
+    {
+      "revision": "1cec2c4c222a0c7cbe44015907a6abdc6dc73bda",
+      "path": "protocol"
+    }
+  ],
+  "command": {
+    "timeoutSeconds": 1800,
+    "arguments": [
+      "-B",
+      "-DskipTests",
+      "test-compile"
+    ],
+    "workingDirectory": ".",
+    "executable": "mvn"
+  },
+  "manifestSha256": "d5aa15775cc9fd5f7175172d3d7a87fc767efbfa89762e53bebcf79407a52fda",
+  "exitCode": 1,
+  "rawBuildLogSha256": "0b263192fe33504cbe4b88e5b09f995d887092e398f553a6483f7fdc49a804a2",
+  "reason": "protocol生成工具ClassGenerator/HandlerGenerator依赖尚未生成的cn.game.protocol.protobuf.PbProtocol；干净检出时Maven在protocol编译阶段失败",
+  "scope": "新目录、仅两个锁定Git提交、未复制本机生成源码或target、无业务进程或数据库连接",
+  "next": "独立修复生成引导和配置生成输入的版本/步骤，复测同一干净构建目标",
+  "toolStatus": "诊断试用；此失败不代表工具本身回归失败，也不是宿主构建成功证据",
+  "archivedRawEvidence": "host-clean-checkout/"
+}

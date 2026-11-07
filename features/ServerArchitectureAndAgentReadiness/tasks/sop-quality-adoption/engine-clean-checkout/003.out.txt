@@ -1,0 +1,7 @@
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-453d5bef99ad4681aa44302546f9a2ca\success\evidence\result.json
+¾¯¸æ: CLEAN_CHECKOUT_BUILD_FAILED
+CLEAN_CHECKOUT_RESULT:FAILED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-453d5bef99ad4681aa44302546f9a2ca\failure\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-453d5bef99ad4681aa44302546f9a2ca\bound\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-453d5bef99ad4681aa44302546f9a2ca\gitlink\evidence\result.json
+PASS: derived review histories, stale/corrupt inputs, nonblocking findings, readonly boundary, fresh committed checkout and missing dependency detection
+All doc-script contract tests passed (15 legacy and 34 Task commands verified).

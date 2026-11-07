@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0",
+  "tier": "T2",
+  "scope": "SOP工具与宿主接入；不修改业务源码、Complete或授权语义",
+  "engine": {
+    "revision": "79a84c946604aeebb96e3daff0c0fa17c2e5b9e0",
+    "fullSuite": {
+      "passed": 37,
+      "result": "engine-regression/results.json",
+      "postFreezeChange": "恢复指南仅末尾空行格式修正，额外文档契约PASS",
+      "archiveIndex": "engine-regression/archive-index.json",
+      "discovered": 37,
+      "failed": 0,
+      "resultSha256": "f316be82d1b15b4ba2d725495b3a852f715247228dbaab97bbf6fb9422ddf79c",
+      "sourceIdentity": "source-identity.json"
+    },
+    "cleanCheckout": {
+      "manifest": "engine-clean-checkout/manifest.json",
+      "result": "engine-clean-checkout/result.json",
+      "outcome": "PASSED",
+      "proof": "固定提交上的新增工具回归与文档契约；不是第二轮全量37套"
+    }
+  },
+  "host": {
+    "protocolRevision": "1cec2c4c222a0c7cbe44015907a6abdc6dc73bda",
+    "sources": [
+      {
+        "path": "tools/ai-sop/ai-sop.lock.json",
+        "sha256": "958ab3de3c9e6e578aeca6bb2d83f76e1bc51fb8dd383636fd88329179af3eba"
+      },
+      {
+        "path": ".claude/skills/quality-assurance/SKILL.md",
+        "sha256": "f4521bcb2681bd8ed9619e61a95b9b9735adae726c8aaaac5d6b1996c56fa0fd"
+      },
+      {
+        "path": ".ai-workspace/context/README.md",
+        "sha256": "83105a0d0e0e46dcff5a51a7e8d5bc890cf9cf2b1a325d158053df7d3b043910"
+      },
+      {
+        "path": ".ai-workspace/context/project-tooling.md",
+        "sha256": "d88a6aa4ccab69295e0b6a26ad97c7bdf0585e3a7f16dd06daebb1dd28f73aa2"
+      },
+      {
+        "path": ".ai-workspace/context/verification-effects.md",
+        "sha256": "37d248da9c2ac372d372570492603c9401e5b5372a41774263f5dd768ab83977"
+      }
+    ],
+    "installation": "VERIFIED",
+    "doctor": "12 passed, 1 warning: 未安装Superpowers，T2不依赖；不证明客户端实际信任Hook",
+    "baselineRevision": "679a23102ffaf547d0102f88d03e1dbe2f58b50e"
+  },
+  "latest": [
+    {
+      "runId": "ab3677ad391d443abc0dde3b5e3894ac",
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "outcome": "PASSED",
+      "inputDigest": "5ff9b2fc11f91780123c9186021b3fb1ba44e15c66522dc645c6a5f091bd095e",
+      "inputsRef": "b2c24f93b26b655c0e573a878b9e8175f7f972ebcec96b96fe13459351a87efd",
+      "inputsStable": true,
+      "rawLog": "host-validation/ab3677ad391d443abc0dde3b5e3894ac.txt",
+      "rawLogSha256": "0b34dc0e7e094b4d73a2978256f24a7aa8b84a07814ebbf18acc228bdd429585"
+    },
+    {
+      "runId": "b23f2f7af17e40dba49e059a7db78683",
+      "kind": "test",
+      "batch": "workspace-contract",
+      "outcome": "PASSED",
+      "inputDigest": "5ff9b2fc11f91780123c9186021b3fb1ba44e15c66522dc645c6a5f091bd095e",
+      "inputsRef": "b2c24f93b26b655c0e573a878b9e8175f7f972ebcec96b96fe13459351a87efd",
+      "inputsStable": true,
+      "rawLog": "host-validation/b23f2f7af17e40dba49e059a7db78683.txt",
+      "rawLogSha256": "4304900270223305d9c0bddabc7023db4a1aa17b636667de096cb554f37cca75"
+    },
+    {
+      "runId": "9b8a110275a84a5ea70849c9a2825fb9",
+      "kind": "test",
+      "batch": "review-quality",
+      "outcome": "PASSED",
+      "inputDigest": "5ff9b2fc11f91780123c9186021b3fb1ba44e15c66522dc645c6a5f091bd095e",
+      "inputsRef": "b2c24f93b26b655c0e573a878b9e8175f7f972ebcec96b96fe13459351a87efd",
+      "inputsStable": true,
+      "rawLog": "host-validation/9b8a110275a84a5ea70849c9a2825fb9.txt",
+      "rawLogSha256": "dfeda10c58a9ce531f863e66a2818750ff228c2ceb74a5e1012482eec454d59d"
+    }
+  ],
+  "reviews": [
+    {
+      "result": "PASS",
+      "scope": "最终引擎13文件、37套证据、宿主说明与发现状态",
+      "reviewer": "/root/review_rules"
+    },
+    {
+      "result": "PASS",
+      "scope": "最终引擎异常边界、37套证据、宿主说明与发现状态",
+      "reviewer": "/root/review_runtime"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RUNTIME-ORPHAN-001",
+      "status": "CLOSED",
+      "repair": "8706553581c019ca24ecd7c7eddd0e7bb83ff7aa"
+    },
+    {
+      "id": "BUILD-GENERATION-001",
+      "evidence": "clean-checkout.json",
+      "status": "OPEN"
+    }
+  ],
+  "cleanup": {
+    "outcome": "PASSED",
+    "retained": "干净检出目录及原始日志按工具约定保留用于复核，不代表所有临时目录已删除",
+    "scope": "本批测试控制器已退出；完成后未发现本批测试入口在运行；未启动Game/Login或连接数据库"
+  },
+  "limitations": [
+    "宿主完整干净构建FAILED，独立生成引导缺口保持OPEN",
+    "仅Windows实际执行，未跑Linux/macOS",
+    "导出是派生导航，哈希不证明测试语义或业务正确",
+    "未重新验收真实区服、支付平台、存储故障或所有历史发现"
+  ]
+}

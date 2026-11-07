@@ -1,0 +1,5 @@
+# 原始报告逐字节保存，避免跨平台换行转换使归档摘要失配。
+engine-regression/* -text -whitespace
+engine-clean-checkout/* -text -whitespace
+host-clean-checkout/* -text -whitespace
+host-validation/* -text -whitespace

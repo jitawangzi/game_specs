@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "id": "BUILD-GENERATION-001",
+  "severity": "P2",
+  "status": "OPEN",
+  "title": "干净检出缺少可引导的协议与配置生成步骤",
+  "scope": [
+    "protocol",
+    "protocol.bat",
+    "pom.xml"
+  ],
+  "trigger": "从server 679a2310和protocol 1cec2c4的完整提交检出后执行mvn -DskipTests test-compile",
+  "impact": "本机编译通过依赖被忽略的生成产物，干净交付不能直接构建",
+  "source": {
+    "line": 24,
+    "revision": "679a23102ffaf547d0102f88d03e1dbe2f58b50e / 1cec2c4c222a0c7cbe44015907a6abdc6dc73bda",
+    "repository": "server.git + protocol.git",
+    "path": "protocol/src/main/java/cn/game/protocol/tool/ClassGenerator.java"
+  },
+  "history": [
+    {
+      "status": "OPEN",
+      "reason": "真实干净构建失败；证据tasks/sop-quality-adoption/clean-checkout.json。后续须锁定生成工具、配置源版本和引导步骤，不能拷贝本地生成源码冒充通过。"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "baseline": "adcf817869e6dd2e2d10a785c53634c223041283",
+  "files": [
+    {
+      "path": "distribution/project-manifest.json",
+      "sha256": "0f06fd0508d2cdcd8e79dbcd30ea40960bcbc96cc81e325e59cbd0556247002a"
+    },
+    {
+      "path": "distribution/templates/root/AGENTS.md",
+      "sha256": "a9f741b0b04b5a730302941f7fa5e77d2a33b43b8f32236bdff01ea01b1a7a9d"
+    },
+    {
+      "path": "docs/REVIEW_AND_FINDINGS.md",
+      "sha256": "eaa8c2f88b511133cf1a33577f864c8cc287b276137b1575cef4713780d8ce73"
+    },
+    {
+      "path": "docs/TASK_RECOVERY_GUIDE.md",
+      "sha256": "a477fb5e799cf9bb3cc939c3c70fb617186f0b945233a2071ea4d5714e26566b"
+    },
+    {
+      "path": "docs/VERIFICATION_RELEASE_BOUNDARIES.md",
+      "sha256": "851ee540bb3a729fb9e6c7c064f4a789252ba1ac2e300eb799c157fe3c69593a"
+    },
+    {
+      "path": "schemas/finding.schema.json",
+      "sha256": "344d5fc9bc0b6c968d11f8b34c985c0cdddb9fd5439e290f0a2a879e4ad9aa94"
+    },
+    {
+      "path": "scripts/export-review.ps1",
+      "sha256": "f599c25520d9146d8e318713ecfa325e4aa671572c414b87c841f09bd41311c1"
+    },
+    {
+      "path": "scripts/invoke-clean-command.ps1",
+      "sha256": "8604c056789512865e580612bc622723adbe1eedc03771137d384781bb63473b"
+    },
+    {
+      "path": "scripts/review-paths.ps1",
+      "sha256": "2481eb560f75dd86e238fbb48f13209e6e4c5f54d1cf8e045de83cef8aa1e098"
+    },
+    {
+      "path": "scripts/tests/review-quality.tests.ps1",
+      "sha256": "6d4da088f7bd46389e843735d91db1f9f70f3a7c35f7ee4eebdeb942a6e1d35f"
+    },
+    {
+      "path": "scripts/verify-clean-checkout.ps1",
+      "sha256": "8a5191d2765ea0a2140dfa0073bb81e177b64a57828c20b8087703c201978c77"
+    },
+    {
+      "path": "skills/logic-auditor/SKILL.md",
+      "sha256": "5401e6f71dbb721da4f744bcf37472d416819d89b9e66b7859025dfa14f27c7f"
+    },
+    {
+      "path": "skills/quality-assurance/SKILL.md",
+      "sha256": "f4521bcb2681bd8ed9619e61a95b9b9735adae726c8aaaac5d6b1996c56fa0fd"
+    }
+  ],
+  "fullSuiteDirectory": "C:/Users/jitaw/AppData/Local/Temp/ai-sop-tests-c60fbcd3d5374ed39bf3508fbbe1c626",
+  "finding": "RUNTIME-ORPHAN-001 closed with host task evidence",
+  "scope": "Engine quality tools, guides and distribution entry; no Complete or ownership semantics changed",
+  "postFreezeChange": "TASK_RECOVERY_GUIDE.md removed extra EOF blank line only; doc-script-contract rerun PASS"
+}

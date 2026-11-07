@@ -1,0 +1,114 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] server                                                             [pom]
+[INFO] util                                                               [jar]
+[INFO] protocol                                                           [jar]
+[INFO] core                                                               [jar]
+[INFO] game                                                               [jar]
+[INFO] login                                                              [jar]
+[INFO] simulationclient                                                   [jar]
+[INFO] 
+[INFO] ---------------------------< cn.game:server >---------------------------
+[INFO] Building server 1.0                                                [1/7]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- exec-maven-plugin:1.6.0:exec (get-git-commit-hash) @ server ---
+[INFO] 
+[INFO] ----------------------------< cn.game:util >----------------------------
+[INFO] Building util 1.0                                                  [2/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec-maven-plugin:1.6.0:exec (get-git-commit-hash) @ util ---
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ util ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 2 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ util ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 98 source files with javac [debug release 21] to target\classes
+[INFO] 由于在类路径中发现了一个或多个处理程序，因此启用了
+  批注处理。未来发行版的 javac 可能会禁用批注处理，
+  除非至少按名称指定了一个处理程序 (-processor)，
+  或指定了搜索路径 (--processor-path, --processor-module-path)，
+  或显式启用了批注处理 (-proc:only, -proc:full)。
+  可使用 -Xlint:-options 隐藏此消息。
+  可使用 -proc:none 禁用批注处理。
+[INFO] /D:/work-all/.tmp/server-clean-80f2f2db3fc14324bc315a5c5b0180b0/checkout/util/src/main/java/cn/game/util/RedisUtil.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /D:/work-all/.tmp/server-clean-80f2f2db3fc14324bc315a5c5b0180b0/checkout/util/src/main/java/cn/game/util/RedisUtil.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /D:/work-all/.tmp/server-clean-80f2f2db3fc14324bc315a5c5b0180b0/checkout/util/src/main/java/cn/game/util/MapUtil.java: 某些输入文件使用了未经检查或不安全的操作。
+[INFO] /D:/work-all/.tmp/server-clean-80f2f2db3fc14324bc315a5c5b0180b0/checkout/util/src/main/java/cn/game/util/MapUtil.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ util ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:testCompile (default-testCompile) @ util ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 3 source files with javac [debug release 21] to target\test-classes
+[INFO] 由于在类路径中发现了一个或多个处理程序，因此启用了
+  批注处理。未来发行版的 javac 可能会禁用批注处理，
+  除非至少按名称指定了一个处理程序 (-processor)，
+  或指定了搜索路径 (--processor-path, --processor-module-path)，
+  或显式启用了批注处理 (-proc:only, -proc:full)。
+  可使用 -Xlint:-options 隐藏此消息。
+  可使用 -proc:none 禁用批注处理。
+[INFO] 
+[INFO] --------------------------< cn.game:protocol >--------------------------
+[INFO] Building protocol 1.0                                              [3/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec-maven-plugin:1.6.0:exec (get-git-commit-hash) @ protocol ---
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ protocol ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 11 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ protocol ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 24 source files with javac [debug release 21] to target\classes
+[INFO] 由于在类路径中发现了一个或多个处理程序，因此启用了
+  批注处理。未来发行版的 javac 可能会禁用批注处理，
+  除非至少按名称指定了一个处理程序 (-processor)，
+  或指定了搜索路径 (--processor-path, --processor-module-path)，
+  或显式启用了批注处理 (-proc:only, -proc:full)。
+  可使用 -Xlint:-options 隐藏此消息。
+  可使用 -proc:none 禁用批注处理。
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/work-all/.tmp/server-clean-80f2f2db3fc14324bc315a5c5b0180b0/checkout/protocol/src/main/java/cn/game/protocol/tool/HandlerGenerator.java:[15,33] 程序包cn.game.protocol.protobuf不存在
+[ERROR] /D:/work-all/.tmp/server-clean-80f2f2db3fc14324bc315a5c5b0180b0/checkout/protocol/src/main/java/cn/game/protocol/tool/ClassGenerator.java:[24,33] 程序包cn.game.protocol.protobuf不存在
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for server 1.0:
+[INFO] 
+[INFO] server ............................................. SUCCESS [  0.900 s]
+[INFO] util ............................................... SUCCESS [  3.895 s]
+[INFO] protocol ........................................... FAILURE [  0.633 s]
+[INFO] core ............................................... SKIPPED
+[INFO] game ............................................... SKIPPED
+[INFO] login .............................................. SKIPPED
+[INFO] simulationclient ................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.017 s
+[INFO] Finished at: 2026-11-07T11:19:37-07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project protocol: Compilation failure: Compilation failure: 
+[ERROR] /D:/work-all/.tmp/server-clean-80f2f2db3fc14324bc315a5c5b0180b0/checkout/protocol/src/main/java/cn/game/protocol/tool/HandlerGenerator.java:[15,33] 程序包cn.game.protocol.protobuf不存在
+[ERROR] /D:/work-all/.tmp/server-clean-80f2f2db3fc14324bc315a5c5b0180b0/checkout/protocol/src/main/java/cn/game/protocol/tool/ClassGenerator.java:[24,33] 程序包cn.game.protocol.protobuf不存在
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :protocol

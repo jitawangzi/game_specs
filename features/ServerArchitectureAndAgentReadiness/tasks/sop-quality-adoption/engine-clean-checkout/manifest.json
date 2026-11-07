@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "79a84c946604aeebb96e3daff0c0fa17c2e5b9e0",
+      "source": "D:/work-all/agent-sop-quality"
+    }
+  ],
+  "command": {
+    "timeoutSeconds": 300,
+    "workingDirectory": ".",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "& ./scripts/tests/review-quality.tests.ps1; if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}; & ./scripts/tests/doc-script-contract.tests.ps1; exit $LASTEXITCODE"
+    ],
+    "executable": "pwsh"
+  },
+  "environmentNotes": "Windows PowerShell 7 / Git；仅从已提交引擎源码检出，无未跟踪源码或旧编译产物；定向新工具回归与文档契约，不替代此前37套全量结果"
+}
