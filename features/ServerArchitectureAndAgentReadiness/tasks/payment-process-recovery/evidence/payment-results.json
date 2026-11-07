@@ -1,0 +1,1197 @@
+{
+  "schemaVersion": "1.0",
+  "runtimeId": "8306b8d1211743ad8c8981b09b9b01b6",
+  "sopRunId": "c2e05d3948a74f10b07784e883bdd2e4",
+  "junit": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "rawReportSha256": "e795407994bb7f49e0c596bf8cd86da57261a542f335e4aba40fa9fe4ba162a1",
+    "methods": [
+      {
+        "class": "cn.game.games.net.game.helper.PaymentProcessRecoveryIT",
+        "method": "crashAfterRewardBeforeSaveRemainsBlocked",
+        "seconds": 24.546,
+        "outcome": "PASSED"
+      },
+      {
+        "class": "cn.game.games.net.game.helper.PaymentProcessRecoveryIT",
+        "method": "committedResponseLostThenCrashRecoversWithoutRewardReplay",
+        "seconds": 21.575,
+        "outcome": "PASSED"
+      },
+      {
+        "class": "cn.game.games.net.game.helper.PaymentProcessRecoveryIT",
+        "method": "duplicateCrossProcessShipmentAndCommittedRestart",
+        "seconds": 22.048,
+        "outcome": "PASSED"
+      },
+      {
+        "class": "cn.game.games.net.game.helper.PaymentProcessRecoveryIT",
+        "method": "timedOutRequestCompletesAndRetryDoesNotRepeatReward",
+        "seconds": 8.356,
+        "outcome": "PASSED"
+      },
+      {
+        "class": "cn.game.games.net.game.helper.PaymentProcessRecoveryIT",
+        "method": "crashAfterClaimBeforeRewardRemainsBlocked",
+        "seconds": 21.729,
+        "outcome": "PASSED"
+      },
+      {
+        "class": "cn.game.games.net.game.helper.PaymentProcessRecoveryIT",
+        "method": "crashInsideTransactionBeforeCommitRemainsBlocked",
+        "seconds": 21.988,
+        "outcome": "PASSED"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "case": "before_commit",
+      "runId": "s2_36f0236151854303971b0211049aa698",
+      "playerId": 5707269492341754584,
+      "orderId": 91,
+      "scenarioPassed": true,
+      "cleanupPassed": true,
+      "passed": true,
+      "cleanupErrors": [],
+      "rawEvidenceSha256": "c3837cccd2a2020353f7dc27a239212988bd520273b0f46e36743a91afdb1da5",
+      "observations": [
+        {
+          "event": "ready",
+          "pid": 10324,
+          "instance": "e90239a3-29b0-4ea3-8e4b-7bd1388a6366",
+          "clusterNodeId": "c3820a50-fbbf-456f-8ea4-af9058b56d7c",
+          "members": [
+            "c3820a50-fbbf-456f-8ea4-af9058b56d7c"
+          ],
+          "role": "target",
+          "node": "payment_target_26788d15a8c5401ea6f0bdeae6bd57fc",
+          "received": 0,
+          "business": 0,
+          "port": 53794
+        },
+        {
+          "event": "ready",
+          "pid": 25320,
+          "instance": "aef186f1-4a0c-4c58-b6a1-b4a34755e037",
+          "clusterNodeId": "e56cf057-5636-4784-8ba3-8083a3f03fae",
+          "members": [
+            "c3820a50-fbbf-456f-8ea4-af9058b56d7c",
+            "e56cf057-5636-4784-8ba3-8083a3f03fae"
+          ],
+          "role": "sender",
+          "node": "payment_sender_26788d15a8c5401ea6f0bdeae6bd57fc",
+          "received": 0,
+          "business": 0,
+          "port": 53809
+        },
+        {
+          "event": "reply",
+          "pid": 25320,
+          "instance": "aef186f1-4a0c-4c58-b6a1-b4a34755e037",
+          "clusterNodeId": "e56cf057-5636-4784-8ba3-8083a3f03fae",
+          "members": [
+            "c3820a50-fbbf-456f-8ea4-af9058b56d7c",
+            "e56cf057-5636-4784-8ba3-8083a3f03fae"
+          ],
+          "role": "sender",
+          "node": "payment_sender_26788d15a8c5401ea6f0bdeae6bd57fc",
+          "received": 0,
+          "business": 0,
+          "success": false,
+          "failure": "ReplyException",
+          "replyFailure": "TIMEOUT"
+        },
+        {
+          "event": "fault_gate",
+          "pid": 10324,
+          "instance": "e90239a3-29b0-4ea3-8e4b-7bd1388a6366",
+          "clusterNodeId": "c3820a50-fbbf-456f-8ea4-af9058b56d7c",
+          "members": [
+            "c3820a50-fbbf-456f-8ea4-af9058b56d7c",
+            "e56cf057-5636-4784-8ba3-8083a3f03fae"
+          ],
+          "role": "target",
+          "node": "payment_target_26788d15a8c5401ea6f0bdeae6bd57fc",
+          "received": 1,
+          "business": 1,
+          "point": "before_commit",
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": false
+        },
+        {
+          "event": "cold",
+          "diamonds": 100,
+          "receipts": 0,
+          "complete": false
+        },
+        {
+          "event": "forced_exit",
+          "pid": 10324,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "old_member_removed",
+          "oldClusterNodeId": "c3820a50-fbbf-456f-8ea4-af9058b56d7c",
+          "waitMillis": 9032
+        },
+        {
+          "event": "ready",
+          "pid": 30460,
+          "instance": "2e54ec9e-96ab-4c08-b71c-f0144b809a35",
+          "clusterNodeId": "08fa5aee-e6bb-401c-8e55-f6b45c093f42",
+          "members": [
+            "08fa5aee-e6bb-401c-8e55-f6b45c093f42",
+            "e56cf057-5636-4784-8ba3-8083a3f03fae"
+          ],
+          "role": "target",
+          "node": "payment_target_26788d15a8c5401ea6f0bdeae6bd57fc",
+          "received": 0,
+          "business": 0,
+          "port": 54006
+        },
+        {
+          "event": "target_observation",
+          "pid": 30460,
+          "instance": "2e54ec9e-96ab-4c08-b71c-f0144b809a35",
+          "clusterNodeId": "08fa5aee-e6bb-401c-8e55-f6b45c093f42",
+          "members": [
+            "08fa5aee-e6bb-401c-8e55-f6b45c093f42",
+            "e56cf057-5636-4784-8ba3-8083a3f03fae"
+          ],
+          "role": "target",
+          "node": "payment_target_26788d15a8c5401ea6f0bdeae6bd57fc",
+          "received": 0,
+          "business": 0,
+          "diamonds": 100,
+          "recharge": 0,
+          "rechargeCount": 0,
+          "vipLevel": 0,
+          "vipExp": 0,
+          "finish": false,
+          "proof": false
+        },
+        {
+          "event": "reply",
+          "pid": 25320,
+          "instance": "aef186f1-4a0c-4c58-b6a1-b4a34755e037",
+          "clusterNodeId": "e56cf057-5636-4784-8ba3-8083a3f03fae",
+          "members": [
+            "08fa5aee-e6bb-401c-8e55-f6b45c093f42",
+            "e56cf057-5636-4784-8ba3-8083a3f03fae"
+          ],
+          "role": "sender",
+          "node": "payment_sender_26788d15a8c5401ea6f0bdeae6bd57fc",
+          "received": 0,
+          "business": 0,
+          "success": false
+        },
+        {
+          "event": "reply",
+          "pid": 25320,
+          "instance": "aef186f1-4a0c-4c58-b6a1-b4a34755e037",
+          "clusterNodeId": "e56cf057-5636-4784-8ba3-8083a3f03fae",
+          "members": [
+            "08fa5aee-e6bb-401c-8e55-f6b45c093f42",
+            "e56cf057-5636-4784-8ba3-8083a3f03fae"
+          ],
+          "role": "sender",
+          "node": "payment_sender_26788d15a8c5401ea6f0bdeae6bd57fc",
+          "received": 0,
+          "business": 0,
+          "success": false
+        },
+        {
+          "event": "cold",
+          "diamonds": 100,
+          "receipts": 0,
+          "complete": false
+        },
+        {
+          "event": "target_observation",
+          "pid": 30460,
+          "instance": "2e54ec9e-96ab-4c08-b71c-f0144b809a35",
+          "clusterNodeId": "08fa5aee-e6bb-401c-8e55-f6b45c093f42",
+          "members": [
+            "08fa5aee-e6bb-401c-8e55-f6b45c093f42",
+            "e56cf057-5636-4784-8ba3-8083a3f03fae"
+          ],
+          "role": "target",
+          "node": "payment_target_26788d15a8c5401ea6f0bdeae6bd57fc",
+          "received": 2,
+          "business": 0,
+          "diamonds": 100,
+          "recharge": 0,
+          "rechargeCount": 0,
+          "vipLevel": 0,
+          "vipExp": 0,
+          "finish": false,
+          "proof": false
+        },
+        {
+          "event": "forced_exit",
+          "pid": 30460,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "forced_exit",
+          "pid": 25320,
+          "role": "sender",
+          "exit": 1
+        }
+      ]
+    },
+    {
+      "case": "before_reward",
+      "runId": "s2_1a006394d39845f1a3acadb8b5c78240",
+      "playerId": 6853324925598779560,
+      "orderId": 91,
+      "scenarioPassed": true,
+      "cleanupPassed": true,
+      "passed": true,
+      "cleanupErrors": [],
+      "rawEvidenceSha256": "b6e20fd09d8f1c426b3e192995cda6d2f2a832703eef4074e9b8cf066aaf016d",
+      "observations": [
+        {
+          "event": "ready",
+          "pid": 10496,
+          "instance": "95754857-4f56-4fdb-aa18-3295440b290b",
+          "clusterNodeId": "a188745c-2e59-4cdb-ba84-0cd99c93d473",
+          "members": [
+            "a188745c-2e59-4cdb-ba84-0cd99c93d473"
+          ],
+          "role": "target",
+          "node": "payment_target_90b3487ed8f54ba286e78161293e8c90",
+          "received": 0,
+          "business": 0,
+          "port": 53531
+        },
+        {
+          "event": "ready",
+          "pid": 31408,
+          "instance": "46d07ad4-dff6-4809-8bd5-2de3038f7a97",
+          "clusterNodeId": "c6dd458e-8973-4387-aa81-bd2ad54d2f61",
+          "members": [
+            "a188745c-2e59-4cdb-ba84-0cd99c93d473",
+            "c6dd458e-8973-4387-aa81-bd2ad54d2f61"
+          ],
+          "role": "sender",
+          "node": "payment_sender_90b3487ed8f54ba286e78161293e8c90",
+          "received": 0,
+          "business": 0,
+          "port": 53547
+        },
+        {
+          "event": "reply",
+          "pid": 31408,
+          "instance": "46d07ad4-dff6-4809-8bd5-2de3038f7a97",
+          "clusterNodeId": "c6dd458e-8973-4387-aa81-bd2ad54d2f61",
+          "members": [
+            "a188745c-2e59-4cdb-ba84-0cd99c93d473",
+            "c6dd458e-8973-4387-aa81-bd2ad54d2f61"
+          ],
+          "role": "sender",
+          "node": "payment_sender_90b3487ed8f54ba286e78161293e8c90",
+          "received": 0,
+          "business": 0,
+          "success": false,
+          "failure": "ReplyException",
+          "replyFailure": "TIMEOUT"
+        },
+        {
+          "event": "fault_gate",
+          "pid": 10496,
+          "instance": "95754857-4f56-4fdb-aa18-3295440b290b",
+          "clusterNodeId": "a188745c-2e59-4cdb-ba84-0cd99c93d473",
+          "members": [
+            "a188745c-2e59-4cdb-ba84-0cd99c93d473",
+            "c6dd458e-8973-4387-aa81-bd2ad54d2f61"
+          ],
+          "role": "target",
+          "node": "payment_target_90b3487ed8f54ba286e78161293e8c90",
+          "received": 1,
+          "business": 1,
+          "point": "before_reward",
+          "diamonds": 100,
+          "recharge": 0,
+          "rechargeCount": 0,
+          "vipLevel": 0,
+          "vipExp": 0,
+          "finish": false,
+          "proof": false
+        },
+        {
+          "event": "cold",
+          "diamonds": 100,
+          "receipts": 0,
+          "complete": false
+        },
+        {
+          "event": "forced_exit",
+          "pid": 10496,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "old_member_removed",
+          "oldClusterNodeId": "a188745c-2e59-4cdb-ba84-0cd99c93d473",
+          "waitMillis": 8897
+        },
+        {
+          "event": "ready",
+          "pid": 23820,
+          "instance": "d58351b2-7f9a-4bfa-8cdd-795b6dda5a26",
+          "clusterNodeId": "0e69ac36-6f1a-4a35-922d-73c4df6c7c0d",
+          "members": [
+            "0e69ac36-6f1a-4a35-922d-73c4df6c7c0d",
+            "c6dd458e-8973-4387-aa81-bd2ad54d2f61"
+          ],
+          "role": "target",
+          "node": "payment_target_90b3487ed8f54ba286e78161293e8c90",
+          "received": 0,
+          "business": 0,
+          "port": 53727
+        },
+        {
+          "event": "target_observation",
+          "pid": 23820,
+          "instance": "d58351b2-7f9a-4bfa-8cdd-795b6dda5a26",
+          "clusterNodeId": "0e69ac36-6f1a-4a35-922d-73c4df6c7c0d",
+          "members": [
+            "0e69ac36-6f1a-4a35-922d-73c4df6c7c0d",
+            "c6dd458e-8973-4387-aa81-bd2ad54d2f61"
+          ],
+          "role": "target",
+          "node": "payment_target_90b3487ed8f54ba286e78161293e8c90",
+          "received": 0,
+          "business": 0,
+          "diamonds": 100,
+          "recharge": 0,
+          "rechargeCount": 0,
+          "vipLevel": 0,
+          "vipExp": 0,
+          "finish": false,
+          "proof": false
+        },
+        {
+          "event": "reply",
+          "pid": 31408,
+          "instance": "46d07ad4-dff6-4809-8bd5-2de3038f7a97",
+          "clusterNodeId": "c6dd458e-8973-4387-aa81-bd2ad54d2f61",
+          "members": [
+            "0e69ac36-6f1a-4a35-922d-73c4df6c7c0d",
+            "c6dd458e-8973-4387-aa81-bd2ad54d2f61"
+          ],
+          "role": "sender",
+          "node": "payment_sender_90b3487ed8f54ba286e78161293e8c90",
+          "received": 0,
+          "business": 0,
+          "success": false
+        },
+        {
+          "event": "reply",
+          "pid": 31408,
+          "instance": "46d07ad4-dff6-4809-8bd5-2de3038f7a97",
+          "clusterNodeId": "c6dd458e-8973-4387-aa81-bd2ad54d2f61",
+          "members": [
+            "0e69ac36-6f1a-4a35-922d-73c4df6c7c0d",
+            "c6dd458e-8973-4387-aa81-bd2ad54d2f61"
+          ],
+          "role": "sender",
+          "node": "payment_sender_90b3487ed8f54ba286e78161293e8c90",
+          "received": 0,
+          "business": 0,
+          "success": false
+        },
+        {
+          "event": "cold",
+          "diamonds": 100,
+          "receipts": 0,
+          "complete": false
+        },
+        {
+          "event": "target_observation",
+          "pid": 23820,
+          "instance": "d58351b2-7f9a-4bfa-8cdd-795b6dda5a26",
+          "clusterNodeId": "0e69ac36-6f1a-4a35-922d-73c4df6c7c0d",
+          "members": [
+            "0e69ac36-6f1a-4a35-922d-73c4df6c7c0d",
+            "c6dd458e-8973-4387-aa81-bd2ad54d2f61"
+          ],
+          "role": "target",
+          "node": "payment_target_90b3487ed8f54ba286e78161293e8c90",
+          "received": 2,
+          "business": 0,
+          "diamonds": 100,
+          "recharge": 0,
+          "rechargeCount": 0,
+          "vipLevel": 0,
+          "vipExp": 0,
+          "finish": false,
+          "proof": false
+        },
+        {
+          "event": "forced_exit",
+          "pid": 23820,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "forced_exit",
+          "pid": 31408,
+          "role": "sender",
+          "exit": 1
+        }
+      ]
+    },
+    {
+      "case": "before_save",
+      "runId": "s2_22eda25f0e934b7b89f87c10ece0180b",
+      "playerId": 6395162563691627044,
+      "orderId": 91,
+      "scenarioPassed": true,
+      "cleanupPassed": true,
+      "passed": true,
+      "cleanupErrors": [],
+      "rawEvidenceSha256": "c710fc733c6b1daa0e1cbb0c7e88faa835fb3f43f96c4a9da4a86c6a58da288a",
+      "observations": [
+        {
+          "event": "ready",
+          "pid": 26444,
+          "instance": "99e7e754-0444-4883-921b-3df6d755b917",
+          "clusterNodeId": "31a166c4-baa4-461e-b123-243706c61245",
+          "members": [
+            "31a166c4-baa4-461e-b123-243706c61245"
+          ],
+          "role": "target",
+          "node": "payment_target_35e503efdf61404ab9220f09ecebfff5",
+          "received": 0,
+          "business": 0,
+          "port": 52647
+        },
+        {
+          "event": "ready",
+          "pid": 1812,
+          "instance": "b847d463-e6ee-49cb-a895-bd7b7251658f",
+          "clusterNodeId": "e358284c-ee9c-478e-bc6f-04613937cf2e",
+          "members": [
+            "31a166c4-baa4-461e-b123-243706c61245",
+            "e358284c-ee9c-478e-bc6f-04613937cf2e"
+          ],
+          "role": "sender",
+          "node": "payment_sender_35e503efdf61404ab9220f09ecebfff5",
+          "received": 0,
+          "business": 0,
+          "port": 52658
+        },
+        {
+          "event": "reply",
+          "pid": 1812,
+          "instance": "b847d463-e6ee-49cb-a895-bd7b7251658f",
+          "clusterNodeId": "e358284c-ee9c-478e-bc6f-04613937cf2e",
+          "members": [
+            "31a166c4-baa4-461e-b123-243706c61245",
+            "e358284c-ee9c-478e-bc6f-04613937cf2e"
+          ],
+          "role": "sender",
+          "node": "payment_sender_35e503efdf61404ab9220f09ecebfff5",
+          "received": 0,
+          "business": 0,
+          "success": false,
+          "failure": "ReplyException",
+          "replyFailure": "TIMEOUT"
+        },
+        {
+          "event": "fault_gate",
+          "pid": 26444,
+          "instance": "99e7e754-0444-4883-921b-3df6d755b917",
+          "clusterNodeId": "31a166c4-baa4-461e-b123-243706c61245",
+          "members": [
+            "31a166c4-baa4-461e-b123-243706c61245",
+            "e358284c-ee9c-478e-bc6f-04613937cf2e"
+          ],
+          "role": "target",
+          "node": "payment_target_35e503efdf61404ab9220f09ecebfff5",
+          "received": 1,
+          "business": 1,
+          "point": "before_save",
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": false
+        },
+        {
+          "event": "cold",
+          "diamonds": 100,
+          "receipts": 0,
+          "complete": false
+        },
+        {
+          "event": "forced_exit",
+          "pid": 26444,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "old_member_removed",
+          "oldClusterNodeId": "31a166c4-baa4-461e-b123-243706c61245",
+          "waitMillis": 9490
+        },
+        {
+          "event": "ready",
+          "pid": 17628,
+          "instance": "87d123b4-acd2-4318-8acc-c9e9f7ff3e27",
+          "clusterNodeId": "26397de0-2b0c-43c0-8dda-c66b4df2e2ef",
+          "members": [
+            "26397de0-2b0c-43c0-8dda-c66b4df2e2ef",
+            "e358284c-ee9c-478e-bc6f-04613937cf2e"
+          ],
+          "role": "target",
+          "node": "payment_target_35e503efdf61404ab9220f09ecebfff5",
+          "received": 0,
+          "business": 0,
+          "port": 52872
+        },
+        {
+          "event": "target_observation",
+          "pid": 17628,
+          "instance": "87d123b4-acd2-4318-8acc-c9e9f7ff3e27",
+          "clusterNodeId": "26397de0-2b0c-43c0-8dda-c66b4df2e2ef",
+          "members": [
+            "26397de0-2b0c-43c0-8dda-c66b4df2e2ef",
+            "e358284c-ee9c-478e-bc6f-04613937cf2e"
+          ],
+          "role": "target",
+          "node": "payment_target_35e503efdf61404ab9220f09ecebfff5",
+          "received": 0,
+          "business": 0,
+          "diamonds": 100,
+          "recharge": 0,
+          "rechargeCount": 0,
+          "vipLevel": 0,
+          "vipExp": 0,
+          "finish": false,
+          "proof": false
+        },
+        {
+          "event": "reply",
+          "pid": 1812,
+          "instance": "b847d463-e6ee-49cb-a895-bd7b7251658f",
+          "clusterNodeId": "e358284c-ee9c-478e-bc6f-04613937cf2e",
+          "members": [
+            "26397de0-2b0c-43c0-8dda-c66b4df2e2ef",
+            "e358284c-ee9c-478e-bc6f-04613937cf2e"
+          ],
+          "role": "sender",
+          "node": "payment_sender_35e503efdf61404ab9220f09ecebfff5",
+          "received": 0,
+          "business": 0,
+          "success": false
+        },
+        {
+          "event": "reply",
+          "pid": 1812,
+          "instance": "b847d463-e6ee-49cb-a895-bd7b7251658f",
+          "clusterNodeId": "e358284c-ee9c-478e-bc6f-04613937cf2e",
+          "members": [
+            "26397de0-2b0c-43c0-8dda-c66b4df2e2ef",
+            "e358284c-ee9c-478e-bc6f-04613937cf2e"
+          ],
+          "role": "sender",
+          "node": "payment_sender_35e503efdf61404ab9220f09ecebfff5",
+          "received": 0,
+          "business": 0,
+          "success": false
+        },
+        {
+          "event": "cold",
+          "diamonds": 100,
+          "receipts": 0,
+          "complete": false
+        },
+        {
+          "event": "target_observation",
+          "pid": 17628,
+          "instance": "87d123b4-acd2-4318-8acc-c9e9f7ff3e27",
+          "clusterNodeId": "26397de0-2b0c-43c0-8dda-c66b4df2e2ef",
+          "members": [
+            "26397de0-2b0c-43c0-8dda-c66b4df2e2ef",
+            "e358284c-ee9c-478e-bc6f-04613937cf2e"
+          ],
+          "role": "target",
+          "node": "payment_target_35e503efdf61404ab9220f09ecebfff5",
+          "received": 2,
+          "business": 0,
+          "diamonds": 100,
+          "recharge": 0,
+          "rechargeCount": 0,
+          "vipLevel": 0,
+          "vipExp": 0,
+          "finish": false,
+          "proof": false
+        },
+        {
+          "event": "forced_exit",
+          "pid": 17628,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "forced_exit",
+          "pid": 1812,
+          "role": "sender",
+          "exit": 1
+        }
+      ]
+    },
+    {
+      "case": "duplicate",
+      "runId": "s2_52845d38a9fd4e3891d1e12659bea923",
+      "playerId": 6534078995196825536,
+      "orderId": 91,
+      "scenarioPassed": true,
+      "cleanupPassed": true,
+      "passed": true,
+      "cleanupErrors": [],
+      "rawEvidenceSha256": "5f27033ef0dc70ecd1c963feca99a8ae829bc93b4c77e21e9d839d1018f1e684",
+      "observations": [
+        {
+          "event": "ready",
+          "pid": 30136,
+          "instance": "3b44559e-eb7f-4661-88ee-4622f5e2670d",
+          "clusterNodeId": "935ee3e4-1366-4f61-9dec-91fc9483a63a",
+          "members": [
+            "935ee3e4-1366-4f61-9dec-91fc9483a63a"
+          ],
+          "role": "target",
+          "node": "payment_target_78850c6a793844ba8d7c87fd07a87fdf",
+          "received": 0,
+          "business": 0,
+          "port": 53163
+        },
+        {
+          "event": "ready",
+          "pid": 30188,
+          "instance": "2fa05e00-c145-43ed-a5c2-c4899ba1fbd0",
+          "clusterNodeId": "b5eac461-f4cf-4969-bc6c-3d6b0f876634",
+          "members": [
+            "935ee3e4-1366-4f61-9dec-91fc9483a63a",
+            "b5eac461-f4cf-4969-bc6c-3d6b0f876634"
+          ],
+          "role": "sender",
+          "node": "payment_sender_78850c6a793844ba8d7c87fd07a87fdf",
+          "received": 0,
+          "business": 0,
+          "port": 53173
+        },
+        {
+          "event": "reply",
+          "pid": 30188,
+          "instance": "2fa05e00-c145-43ed-a5c2-c4899ba1fbd0",
+          "clusterNodeId": "b5eac461-f4cf-4969-bc6c-3d6b0f876634",
+          "members": [
+            "935ee3e4-1366-4f61-9dec-91fc9483a63a",
+            "b5eac461-f4cf-4969-bc6c-3d6b0f876634"
+          ],
+          "role": "sender",
+          "node": "payment_sender_78850c6a793844ba8d7c87fd07a87fdf",
+          "received": 0,
+          "business": 0,
+          "success": true
+        },
+        {
+          "event": "reply",
+          "pid": 30188,
+          "instance": "2fa05e00-c145-43ed-a5c2-c4899ba1fbd0",
+          "clusterNodeId": "b5eac461-f4cf-4969-bc6c-3d6b0f876634",
+          "members": [
+            "935ee3e4-1366-4f61-9dec-91fc9483a63a",
+            "b5eac461-f4cf-4969-bc6c-3d6b0f876634"
+          ],
+          "role": "sender",
+          "node": "payment_sender_78850c6a793844ba8d7c87fd07a87fdf",
+          "received": 0,
+          "business": 0,
+          "success": true
+        },
+        {
+          "event": "cold",
+          "diamonds": 160,
+          "receipts": 1,
+          "complete": true
+        },
+        {
+          "event": "target_observation",
+          "pid": 30136,
+          "instance": "3b44559e-eb7f-4661-88ee-4622f5e2670d",
+          "clusterNodeId": "935ee3e4-1366-4f61-9dec-91fc9483a63a",
+          "members": [
+            "935ee3e4-1366-4f61-9dec-91fc9483a63a",
+            "b5eac461-f4cf-4969-bc6c-3d6b0f876634"
+          ],
+          "role": "target",
+          "node": "payment_target_78850c6a793844ba8d7c87fd07a87fdf",
+          "received": 2,
+          "business": 1,
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": true
+        },
+        {
+          "event": "forced_exit",
+          "pid": 30136,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "old_member_removed",
+          "oldClusterNodeId": "935ee3e4-1366-4f61-9dec-91fc9483a63a",
+          "waitMillis": 9005
+        },
+        {
+          "event": "ready",
+          "pid": 30460,
+          "instance": "899b3083-fc66-4f5d-8d49-ba00d865d804",
+          "clusterNodeId": "ba02b085-513a-442a-ae2d-8d4889da1ce9",
+          "members": [
+            "b5eac461-f4cf-4969-bc6c-3d6b0f876634",
+            "ba02b085-513a-442a-ae2d-8d4889da1ce9"
+          ],
+          "role": "target",
+          "node": "payment_target_78850c6a793844ba8d7c87fd07a87fdf",
+          "received": 0,
+          "business": 0,
+          "port": 53353
+        },
+        {
+          "event": "cold",
+          "diamonds": 160,
+          "receipts": 1,
+          "complete": true
+        },
+        {
+          "event": "target_observation",
+          "pid": 30460,
+          "instance": "899b3083-fc66-4f5d-8d49-ba00d865d804",
+          "clusterNodeId": "ba02b085-513a-442a-ae2d-8d4889da1ce9",
+          "members": [
+            "b5eac461-f4cf-4969-bc6c-3d6b0f876634",
+            "ba02b085-513a-442a-ae2d-8d4889da1ce9"
+          ],
+          "role": "target",
+          "node": "payment_target_78850c6a793844ba8d7c87fd07a87fdf",
+          "received": 0,
+          "business": 0,
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": true
+        },
+        {
+          "event": "reply",
+          "pid": 30188,
+          "instance": "2fa05e00-c145-43ed-a5c2-c4899ba1fbd0",
+          "clusterNodeId": "b5eac461-f4cf-4969-bc6c-3d6b0f876634",
+          "members": [
+            "b5eac461-f4cf-4969-bc6c-3d6b0f876634",
+            "ba02b085-513a-442a-ae2d-8d4889da1ce9"
+          ],
+          "role": "sender",
+          "node": "payment_sender_78850c6a793844ba8d7c87fd07a87fdf",
+          "received": 0,
+          "business": 0,
+          "success": true
+        },
+        {
+          "event": "cold",
+          "diamonds": 160,
+          "receipts": 1,
+          "complete": true
+        },
+        {
+          "event": "target_observation",
+          "pid": 30460,
+          "instance": "899b3083-fc66-4f5d-8d49-ba00d865d804",
+          "clusterNodeId": "ba02b085-513a-442a-ae2d-8d4889da1ce9",
+          "members": [
+            "b5eac461-f4cf-4969-bc6c-3d6b0f876634",
+            "ba02b085-513a-442a-ae2d-8d4889da1ce9"
+          ],
+          "role": "target",
+          "node": "payment_target_78850c6a793844ba8d7c87fd07a87fdf",
+          "received": 1,
+          "business": 0,
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": true
+        },
+        {
+          "event": "forced_exit",
+          "pid": 30460,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "forced_exit",
+          "pid": 30188,
+          "role": "sender",
+          "exit": 1
+        }
+      ]
+    },
+    {
+      "case": "lost_response",
+      "runId": "s2_90dee1e36e544711ac4690c6c2f9e983",
+      "playerId": 4935428826844841477,
+      "orderId": 91,
+      "scenarioPassed": true,
+      "cleanupPassed": true,
+      "passed": true,
+      "cleanupErrors": [],
+      "rawEvidenceSha256": "73005bf959478f8f993a108e544efc115a3713c2d89a828d37144d3225ffd525",
+      "observations": [
+        {
+          "event": "ready",
+          "pid": 17080,
+          "instance": "65e6482b-4957-4181-9665-d0b8feb331d4",
+          "clusterNodeId": "8345cf6e-51fe-42cc-b221-6ae77e9df280",
+          "members": [
+            "8345cf6e-51fe-42cc-b221-6ae77e9df280"
+          ],
+          "role": "target",
+          "node": "payment_target_b111f31146a441e98d4e3841223b7a21",
+          "received": 0,
+          "business": 0,
+          "port": 52932
+        },
+        {
+          "event": "ready",
+          "pid": 14028,
+          "instance": "259e8d5a-f8e3-4555-a9ab-51eed99e2cfe",
+          "clusterNodeId": "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+          "members": [
+            "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+            "8345cf6e-51fe-42cc-b221-6ae77e9df280"
+          ],
+          "role": "sender",
+          "node": "payment_sender_b111f31146a441e98d4e3841223b7a21",
+          "received": 0,
+          "business": 0,
+          "port": 52954
+        },
+        {
+          "event": "reply",
+          "pid": 14028,
+          "instance": "259e8d5a-f8e3-4555-a9ab-51eed99e2cfe",
+          "clusterNodeId": "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+          "members": [
+            "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+            "8345cf6e-51fe-42cc-b221-6ae77e9df280"
+          ],
+          "role": "sender",
+          "node": "payment_sender_b111f31146a441e98d4e3841223b7a21",
+          "received": 0,
+          "business": 0,
+          "success": false,
+          "failure": "ReplyException",
+          "replyFailure": "TIMEOUT"
+        },
+        {
+          "event": "fault_gate",
+          "pid": 17080,
+          "instance": "65e6482b-4957-4181-9665-d0b8feb331d4",
+          "clusterNodeId": "8345cf6e-51fe-42cc-b221-6ae77e9df280",
+          "members": [
+            "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+            "8345cf6e-51fe-42cc-b221-6ae77e9df280"
+          ],
+          "role": "target",
+          "node": "payment_target_b111f31146a441e98d4e3841223b7a21",
+          "received": 1,
+          "business": 1,
+          "point": "after_commit",
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": true
+        },
+        {
+          "event": "cold",
+          "diamonds": 160,
+          "receipts": 1,
+          "complete": true
+        },
+        {
+          "event": "forced_exit",
+          "pid": 17080,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "old_member_removed",
+          "oldClusterNodeId": "8345cf6e-51fe-42cc-b221-6ae77e9df280",
+          "waitMillis": 8655
+        },
+        {
+          "event": "ready",
+          "pid": 26960,
+          "instance": "5884fe41-636e-4c16-b382-6951052c935a",
+          "clusterNodeId": "f8ce0513-48c4-4550-aa33-e8a75b9aad05",
+          "members": [
+            "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+            "f8ce0513-48c4-4550-aa33-e8a75b9aad05"
+          ],
+          "role": "target",
+          "node": "payment_target_b111f31146a441e98d4e3841223b7a21",
+          "received": 0,
+          "business": 0,
+          "port": 53109
+        },
+        {
+          "event": "target_observation",
+          "pid": 26960,
+          "instance": "5884fe41-636e-4c16-b382-6951052c935a",
+          "clusterNodeId": "f8ce0513-48c4-4550-aa33-e8a75b9aad05",
+          "members": [
+            "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+            "f8ce0513-48c4-4550-aa33-e8a75b9aad05"
+          ],
+          "role": "target",
+          "node": "payment_target_b111f31146a441e98d4e3841223b7a21",
+          "received": 0,
+          "business": 0,
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": true
+        },
+        {
+          "event": "reply",
+          "pid": 14028,
+          "instance": "259e8d5a-f8e3-4555-a9ab-51eed99e2cfe",
+          "clusterNodeId": "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+          "members": [
+            "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+            "f8ce0513-48c4-4550-aa33-e8a75b9aad05"
+          ],
+          "role": "sender",
+          "node": "payment_sender_b111f31146a441e98d4e3841223b7a21",
+          "received": 0,
+          "business": 0,
+          "success": true
+        },
+        {
+          "event": "cold",
+          "diamonds": 160,
+          "receipts": 1,
+          "complete": true
+        },
+        {
+          "event": "target_observation",
+          "pid": 26960,
+          "instance": "5884fe41-636e-4c16-b382-6951052c935a",
+          "clusterNodeId": "f8ce0513-48c4-4550-aa33-e8a75b9aad05",
+          "members": [
+            "1fab3bb1-1536-4ed1-9d0d-d6b09c493fe4",
+            "f8ce0513-48c4-4550-aa33-e8a75b9aad05"
+          ],
+          "role": "target",
+          "node": "payment_target_b111f31146a441e98d4e3841223b7a21",
+          "received": 1,
+          "business": 0,
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": true
+        },
+        {
+          "event": "forced_exit",
+          "pid": 26960,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "forced_exit",
+          "pid": 14028,
+          "role": "sender",
+          "exit": 1
+        }
+      ]
+    },
+    {
+      "case": "timeout",
+      "runId": "s2_cedf754fe17749af8a5ffefb16edeab4",
+      "playerId": 5659229625178539086,
+      "orderId": 91,
+      "scenarioPassed": true,
+      "cleanupPassed": true,
+      "passed": true,
+      "cleanupErrors": [],
+      "rawEvidenceSha256": "5ef192a8b28b9ef9d52ac8138e9317cb58cac6f6c61d95603e79419ad71ad7e3",
+      "observations": [
+        {
+          "event": "ready",
+          "pid": 17616,
+          "instance": "bef556ab-e411-4be2-913a-b35e77ab1707",
+          "clusterNodeId": "d5e0477a-5b14-4ad0-aa65-76628b017d45",
+          "members": [
+            "d5e0477a-5b14-4ad0-aa65-76628b017d45"
+          ],
+          "role": "target",
+          "node": "payment_target_79c8c857a3844f8d9143aa2d790480af",
+          "received": 0,
+          "business": 0,
+          "port": 53432
+        },
+        {
+          "event": "ready",
+          "pid": 15968,
+          "instance": "f7db7db6-7b0b-4084-8659-00128a48b95e",
+          "clusterNodeId": "09139683-2219-4d1c-b2c6-6ef66efff2ef",
+          "members": [
+            "09139683-2219-4d1c-b2c6-6ef66efff2ef",
+            "d5e0477a-5b14-4ad0-aa65-76628b017d45"
+          ],
+          "role": "sender",
+          "node": "payment_sender_79c8c857a3844f8d9143aa2d790480af",
+          "received": 0,
+          "business": 0,
+          "port": 53465
+        },
+        {
+          "event": "reply",
+          "pid": 15968,
+          "instance": "f7db7db6-7b0b-4084-8659-00128a48b95e",
+          "clusterNodeId": "09139683-2219-4d1c-b2c6-6ef66efff2ef",
+          "members": [
+            "09139683-2219-4d1c-b2c6-6ef66efff2ef",
+            "d5e0477a-5b14-4ad0-aa65-76628b017d45"
+          ],
+          "role": "sender",
+          "node": "payment_sender_79c8c857a3844f8d9143aa2d790480af",
+          "received": 0,
+          "business": 0,
+          "success": false,
+          "failure": "ReplyException",
+          "replyFailure": "TIMEOUT"
+        },
+        {
+          "event": "fault_gate",
+          "pid": 17616,
+          "instance": "bef556ab-e411-4be2-913a-b35e77ab1707",
+          "clusterNodeId": "d5e0477a-5b14-4ad0-aa65-76628b017d45",
+          "members": [
+            "09139683-2219-4d1c-b2c6-6ef66efff2ef",
+            "d5e0477a-5b14-4ad0-aa65-76628b017d45"
+          ],
+          "role": "target",
+          "node": "payment_target_79c8c857a3844f8d9143aa2d790480af",
+          "received": 1,
+          "business": 1,
+          "point": "before_save",
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": false
+        },
+        {
+          "event": "cold",
+          "diamonds": 100,
+          "receipts": 0,
+          "complete": false
+        },
+        {
+          "event": "reply",
+          "pid": 15968,
+          "instance": "f7db7db6-7b0b-4084-8659-00128a48b95e",
+          "clusterNodeId": "09139683-2219-4d1c-b2c6-6ef66efff2ef",
+          "members": [
+            "09139683-2219-4d1c-b2c6-6ef66efff2ef",
+            "d5e0477a-5b14-4ad0-aa65-76628b017d45"
+          ],
+          "role": "sender",
+          "node": "payment_sender_79c8c857a3844f8d9143aa2d790480af",
+          "received": 0,
+          "business": 0,
+          "success": true
+        },
+        {
+          "event": "cold",
+          "diamonds": 160,
+          "receipts": 1,
+          "complete": true
+        },
+        {
+          "event": "target_observation",
+          "pid": 17616,
+          "instance": "bef556ab-e411-4be2-913a-b35e77ab1707",
+          "clusterNodeId": "d5e0477a-5b14-4ad0-aa65-76628b017d45",
+          "members": [
+            "09139683-2219-4d1c-b2c6-6ef66efff2ef",
+            "d5e0477a-5b14-4ad0-aa65-76628b017d45"
+          ],
+          "role": "target",
+          "node": "payment_target_79c8c857a3844f8d9143aa2d790480af",
+          "received": 2,
+          "business": 1,
+          "diamonds": 160,
+          "recharge": 6,
+          "rechargeCount": 1,
+          "vipLevel": 1,
+          "vipExp": 0,
+          "finish": true,
+          "proof": true
+        },
+        {
+          "event": "forced_exit",
+          "pid": 17616,
+          "role": "target",
+          "exit": 1
+        },
+        {
+          "event": "forced_exit",
+          "pid": 15968,
+          "role": "sender",
+          "exit": 1
+        }
+      ]
+    }
+  ],
+  "credentialFileRemoved": true
+}

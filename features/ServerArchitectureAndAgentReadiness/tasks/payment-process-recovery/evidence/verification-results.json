@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0",
+  "latest": [
+    {
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "eb9af32c5d9a4c0db1dbebadff7f2f66",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42"
+    },
+    {
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "01612b29ae3f4af59ce3dd16bf3a8004",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42"
+    },
+    {
+      "kind": "test",
+      "batch": "cbor-codec",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "b2d5ead1a5b14c3191afbd35e24ee3b9",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42"
+    },
+    {
+      "kind": "test",
+      "batch": "payment-process",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "c2e05d3948a74f10b07784e883bdd2e4",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42"
+    },
+    {
+      "kind": "test",
+      "batch": "workspace-contract",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "aef941bd1bfd4ceeb89a6330a611335b",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42"
+    }
+  ],
+  "history": [
+    {
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "21af128ff6ec49269e05af898b114d59",
+      "inputDigest": "836282ad9901d2c52ec03e287d14b86fa2d75c6e1016f0fc0c9cee30c934e612",
+      "inputsRef": "d61832e1297acf888565ea99cf43453774a91fe7535202e5fc84718c79a988b2",
+      "diagnostic": null
+    },
+    {
+      "kind": "test",
+      "batch": "payment-process",
+      "outcome": "FAILED",
+      "exitCode": 1,
+      "inputsStable": true,
+      "runId": "35435850f6884257bcf2623beda50173",
+      "inputDigest": "836282ad9901d2c52ec03e287d14b86fa2d75c6e1016f0fc0c9cee30c934e612",
+      "inputsRef": "d61832e1297acf888565ea99cf43453774a91fe7535202e5fc84718c79a988b2",
+      "diagnostic": null
+    },
+    {
+      "kind": "test",
+      "batch": "payment-process",
+      "outcome": "FAILED",
+      "exitCode": 1,
+      "inputsStable": true,
+      "runId": "5b270e343e574607a8022f2d03208828",
+      "inputDigest": "34567cf03fc731eb56b1cc742d17a1535353abf8b6e97d2a8740bf8c3896cae4",
+      "inputsRef": "aab19b646a91052b5f7497c5860a4948482965335665bcb45ca78728c293d8ad",
+      "diagnostic": null
+    },
+    {
+      "kind": "test",
+      "batch": "payment-process",
+      "outcome": "FAILED",
+      "exitCode": 1,
+      "inputsStable": false,
+      "runId": "6c110b081e2f4595802f154d25210e8a",
+      "inputDigest": "b17cd09598f1297e1298764117f4442cfc2ffdd439dad4d3bc5adc0e8e148a50",
+      "inputsRef": "c29ec282abf84b0d340e3c1a94b71a3384573d50c8c8350cc98c10b9dfa05e24",
+      "diagnostic": "INPUT_FILE_CHANGED:MODIFIED:\"game/src/test/java/cn/game/games/net/game/helper/PaymentProcessNode.java\""
+    },
+    {
+      "kind": "test",
+      "batch": "payment-process",
+      "outcome": "FAILED",
+      "exitCode": 1,
+      "inputsStable": true,
+      "runId": "8ef905b6074d4fd2b18f83f85f2717b3",
+      "inputDigest": "8b41e0e5ae3cdbec6da7031b9ac0f6c4a7bed01ac75ad99191760c7726d882d6",
+      "inputsRef": "cdd2d25be5f5f092154354416638d29bc8fc4eb5030f9b7fa4e265d2e8bc4eba",
+      "diagnostic": null
+    },
+    {
+      "kind": "test",
+      "batch": "payment-process",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "678e1a940e8a4833b07054b2e4ddffae",
+      "inputDigest": "890476f3335e80479db0f23c60876499de2ef09f00e0861c425bc08f022c6757",
+      "inputsRef": "442ae354d5448ac8632c01a5abf18393a8b12710ab5040f5c4958128ef658b9c",
+      "diagnostic": null
+    },
+    {
+      "kind": "test",
+      "batch": "cbor-codec",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "b2d5ead1a5b14c3191afbd35e24ee3b9",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42",
+      "diagnostic": null
+    },
+    {
+      "kind": "compile",
+      "batch": "compile-tests",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "eb9af32c5d9a4c0db1dbebadff7f2f66",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42",
+      "diagnostic": null
+    },
+    {
+      "kind": "test",
+      "batch": "payment-process",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "c2e05d3948a74f10b07784e883bdd2e4",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42",
+      "diagnostic": null
+    },
+    {
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "01612b29ae3f4af59ce3dd16bf3a8004",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42",
+      "diagnostic": null
+    },
+    {
+      "kind": "test",
+      "batch": "workspace-contract",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "inputsStable": true,
+      "runId": "aef941bd1bfd4ceeb89a6330a611335b",
+      "inputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+      "inputsRef": "160ea9806e96c8d6ef26f60b26b45cc0e5c0553a3bbb317eaa9984de17f85b42",
+      "diagnostic": null
+    }
+  ]
+}

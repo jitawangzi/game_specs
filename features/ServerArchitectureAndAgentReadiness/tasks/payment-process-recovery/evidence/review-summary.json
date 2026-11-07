@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "taskId": "payment-process-recovery",
+  "mode": "two independent read-only reviewers; controller records returned conclusions",
+  "sourceIdentity": "source-identity.json",
+  "verifiedInputDigest": "7500a9685d69351e05c6f30b5022dd5ccc0fa0015455594010c225ccd4529a41",
+  "reviewers": [
+    {
+      "reviewer": "/root/review_runtime",
+      "result": "PASS",
+      "blockingFindingsRemaining": 0,
+      "checked": ["正式充值奖励和完整Charge字段", "冷读与新JVM恢复", "真实业务拒绝与传输失败区分", "六场景与四项codec原始JUnit", "源文件与导出证据摘要", "进程、凭据和测试数据清理"],
+      "resolved": ["补齐受支持Source、玩家登记和正式模块恢复钩子", "严格凭证lookup及基线副作用断言", "未提交重试要求无传输失败且继任收到两次请求", "保留本轮新鲜JUnit", "已引用codec原字节补登记并通过四例"]
+    },
+    {
+      "reviewer": "/root/review_rules",
+      "result": "PASS",
+      "blockingFindingsRemaining": 0,
+      "checked": ["五批最终证据均通过且输入稳定", "精确六加四方法覆盖，无跳过", "原始与导出证据一致", "17次进程生命周期记录对应16个不同PID均已退出，控制端口无监听", "原字节codec交付", "acceptance.md范围与证据一致"],
+      "resolved": ["新JVM自身观测与独立冷读同时验证", "清理逐个处理本轮进程句柄", "场景通过与清理通过共同决定最终结果", "就绪和故障点JSON原子发布", "失败历史与后续精确清理均保留"]
+    }
+  ],
+  "finalVerification": {"compile": "PASS", "paymentMethods": 6, "codecMethods": 4, "failures": 0, "errors": 0, "skipped": 0, "workspaceSyntaxChecks": 24, "workspaceContractChecks": 104},
+  "limits": ["专用业务启动器；不包含完整Game/Login或支付平台扣款验单", "前任确认死亡后恢复；不验证Redis归属、并存写权或旧节点存活接管", "未提交恢复为待核对，不是自动补偿成功", "当前CBOR格式和新玩家；不覆盖所有历史数据迁移及活动副作用", "进程强杀不等价数据库断电"]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "hashBasis": "SHA256 of reviewed working-tree bytes; repository may normalize line endings",
+  "hostBaseline": "beb7e17f004905dee93677bb1c0d6c9b67d67cb3",
+  "workspaceBaseline": "af30cb1f0c876035040254d95a2d25cf905c8437",
+  "protocolRevision": "1cec2c4c222a0c7cbe44015907a6abdc6dc73bda",
+  "files": [
+    {
+      "path": "game/src/test/java/cn/game/games/net/game/helper/PaymentProcessNode.java",
+      "sha256": "f82bf5fe57af252a858cdc2b34fe035537a3764ad6b86aecca61e86b915efd2d"
+    },
+    {
+      "path": "game/src/test/java/cn/game/games/net/game/helper/PaymentProcessRecoveryIT.java",
+      "sha256": "23248028f16c20d545ecf9bff8d5f80f0a675d76d3c479ba2c4040e20610e515"
+    },
+    {
+      "path": "game/src/test/resources/payment-process-recovery-expected.json",
+      "sha256": "bab73de07ae4ecab9e71f0f75bd09323f2d07a082fc148994abc02469911a9b9"
+    },
+    {
+      "path": "util/src/main/java/cn/game/util/CborSnappyUtil.java",
+      "sha256": "d9027edf02d6721b143592bd2d2537831c860d4188c1c75ffe13c5830dda058d"
+    },
+    {
+      "path": "util/src/test/java/cn/game/util/CborSnappyUtilTest.java",
+      "sha256": "3b6763c179b654aeb1151faa7e5fb4b43b96b42808bbcce90868a7ca489f35a8"
+    },
+    {
+      "path": "util/src/test/resources/cbor-snappy-expected.json",
+      "sha256": "95b49c5ecf11a943ab824cecad36856168bd32207cf1110b03db9ad7a5310267"
+    },
+    {
+      "path": "doc/payment-process-recovery.md",
+      "sha256": "7457a3c95c33551dc7d9e9c493d3745383ef8c906496b79169561b29c2a44551"
+    },
+    {
+      "path": ".ai-workspace/scripts/run-payment-process-tests.ps1",
+      "sha256": "5a0f9151561cdac97defaa4b3e53fc6f71464dbd79fcecbf0a3266a55778eca3"
+    },
+    {
+      "path": ".ai-workspace/context/state-integrity-testing.md",
+      "sha256": "591b4f94a068e892f199bb4e88b66042d1c40816c62c9b67e5d2a5300dd3ca61"
+    },
+    {
+      "path": "protocol/src/main/resources/xml/Recharge.xml",
+      "sha256": "af98012eac1fa11b5d33246d213c04975c1ba1587cf977e1b9648fcf1d67ff11"
+    }
+  ]
+}

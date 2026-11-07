@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "taskId": "payment-process-recovery",
+  "review": "evidence/review-summary.json",
+  "sourceIdentity": "evidence/source-identity.json",
+  "server": {
+    "repository": "https://github.com/jitawangzi/server.git",
+    "targetBranch": "dev",
+    "commit": "679a23102ffaf547d0102f88d03e1dbe2f58b50e"
+  },
+  "workspace": {
+    "repository": "https://github.com/jitawangzi/ai-workspace.git",
+    "targetBranch": "main",
+    "commit": "a44176c9d2e803bea03fd5186647b69228642ef5"
+  },
+  "specs": {
+    "repository": "https://github.com/jitawangzi/game_specs.git",
+    "targetBranch": "main",
+    "commitReference": "包含本交付记录与已完成任务的提交",
+    "path": "features/ServerArchitectureAndAgentReadiness/tasks/payment-process-recovery"
+  },
+  "unchangedDependency": {
+    "protocolRevision": "1cec2c4c222a0c7cbe44015907a6abdc6dc73bda"
+  },
+  "authorization": "用户明确要求审核后推送各自仓库，沿用已有dev/main目标授权"
+}

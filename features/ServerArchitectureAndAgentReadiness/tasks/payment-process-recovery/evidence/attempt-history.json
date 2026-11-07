@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "1.0",
+  "attempts": [
+    {
+      "runtimeId": "214c1ff669a84a1ea1317039daebd69f",
+      "findingAndResolution": "夹具未绑定 dispatcher、未实现受支持 Source 适配且日志 URI 不合法；已修复并保留失败。",
+      "privateLogSha256": "6ab5f3eb4e445e4f13a6498bf01447d0ae48839911079e43cb78f505f08f5b0f",
+      "scenarios": [
+        {
+          "case": "before_commit",
+          "passed": false,
+          "scenarioPassed": null,
+          "cleanupPassed": null
+        },
+        {
+          "case": "before_reward",
+          "passed": false,
+          "scenarioPassed": null,
+          "cleanupPassed": null
+        },
+        {
+          "case": "before_save",
+          "passed": false,
+          "scenarioPassed": null,
+          "cleanupPassed": null
+        },
+        {
+          "case": "duplicate",
+          "passed": false,
+          "scenarioPassed": null,
+          "cleanupPassed": null
+        },
+        {
+          "case": "lost_response",
+          "passed": false,
+          "scenarioPassed": null,
+          "cleanupPassed": null
+        },
+        {
+          "case": "timeout",
+          "passed": false,
+          "scenarioPassed": null,
+          "cleanupPassed": null
+        }
+      ]
+    },
+    {
+      "runtimeId": "1b28fc767e684d9898628e7c5c629137",
+      "findingAndResolution": "完整 Charge 事件需要玩家登记及正式模块恢复钩子；夹具已补齐。",
+      "privateLogSha256": "4c3ed5d15cdf47fb178884743d054ccb43d7c1c31538ba0b4646285a36b7530b",
+      "scenarios": [
+        {
+          "case": "before_commit",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "before_reward",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "before_save",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "duplicate",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "lost_response",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "timeout",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        }
+      ]
+    },
+    {
+      "runtimeId": "2c7e0a308dd84a22b744e1e23c5d76e8",
+      "findingAndResolution": "空独立表单行查询合法返回 null；夹具已接纳，启动失败显式退出，保留运行中输入变化记录。",
+      "privateLogSha256": "67e3bb9f2b3787b8f29bbcc61943f5a858b2c3f5a28bb8b1b69ac6381d394358",
+      "scenarios": [
+        {
+          "case": "before_commit",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "before_reward",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "before_save",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "duplicate",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "lost_response",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "timeout",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        }
+      ]
+    },
+    {
+      "runtimeId": "1cf560cfd973451485d0cd638df4a40e",
+      "findingAndResolution": "五例通过；强杀后旧集群成员未退场造成新实例重试超时，现等待发送方实际成员视图移除前任。",
+      "privateLogSha256": "476e0d91c09c686273883f5b82c4aaee4ed7ed7dbf47ce0a9536a01606e38940",
+      "scenarios": [
+        {
+          "case": "before_commit",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "before_reward",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "before_save",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "duplicate",
+          "passed": false,
+          "scenarioPassed": false,
+          "cleanupPassed": true
+        },
+        {
+          "case": "lost_response",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "timeout",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        }
+      ]
+    },
+    {
+      "runtimeId": "fda36fd6d22a409ba613d8397cff0cd8",
+      "findingAndResolution": "六例通过；复核后进一步收紧拒绝断言并留存JUnit，最终同批次重跑。",
+      "privateLogSha256": "c11d77600ea928fe740a3995a8816932103d4873447ab85a9eb48712e00854f2",
+      "scenarios": [
+        {
+          "case": "before_commit",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "before_reward",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "before_save",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "duplicate",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "lost_response",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        },
+        {
+          "case": "timeout",
+          "passed": true,
+          "scenarioPassed": true,
+          "cleanupPassed": true
+        }
+      ]
+    }
+  ],
+  "firstFailureRetainedFixtureCleanup": {
+    "status": "PASS",
+    "players": 6,
+    "tables": 12
+  },
+  "cleanupEvidenceSha256": "927f8ab26c59a86c3b2e17e5fc7c12ea1f66a6be31b18d693bdd811f29af0bd5",
+  "note": "初轮原始失败与保留记录不改写；后续精确清理六条本轮玩家和十二张专用表，其他轮均由场景清理。原始日志和JUnit保留本机私有目录，仓库只含白名单摘要。"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "sopRunId": "b2d5ead1a5b14c3191afbd35e24ee3b9",
+  "junit": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "rawReportSha256": "8256e535fabee387e02615cdda05bfd8e4a7d842f361fbf06af61e9455264189",
+    "methods": [
+      {
+        "class": "cn.game.util.CborSnappyUtilTest",
+        "method": "testNullAndEmptyBoundary",
+        "seconds": 0.288,
+        "outcome": "PASSED"
+      },
+      {
+        "class": "cn.game.util.CborSnappyUtilTest",
+        "method": "testCompressionRatio",
+        "seconds": 0.135,
+        "outcome": "PASSED"
+      },
+      {
+        "class": "cn.game.util.CborSnappyUtilTest",
+        "method": "testBitSetAndTime",
+        "seconds": 0.045,
+        "outcome": "PASSED"
+      },
+      {
+        "class": "cn.game.util.CborSnappyUtilTest",
+        "method": "testPolymorphicModulesRoundTrip",
+        "seconds": 0.012,
+        "outcome": "PASSED"
+      }
+    ]
+  }
+}
