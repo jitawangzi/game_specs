@@ -1,0 +1,26 @@
+[
+  {
+    "genTempBranch": "exit_3f75667aa8ef4aa5b258b753c3d0bd9d",
+    "cachePath": "C:\\java_temp\\exit_3f75667aa8ef4aa5b258b753c3d0bd9d",
+    "case": "success",
+    "retention": "保留独占缓存供核验，不自动删除"
+  },
+  {
+    "genTempBranch": "exit_3aa1d4c4437e4316a6c6bf2b261dd2df",
+    "cachePath": "C:\\java_temp\\exit_3aa1d4c4437e4316a6c6bf2b261dd2df",
+    "case": "invalid-reference",
+    "retention": "保留独占缓存供核验，不自动删除"
+  },
+  {
+    "genTempBranch": "exit_35dbeaac808b4753a4c40f05928b4883",
+    "cachePath": "C:\\java_temp\\exit_35dbeaac808b4753a4c40f05928b4883",
+    "case": "read-error",
+    "retention": "保留独占缓存供核验，不自动删除"
+  },
+  {
+    "genTempBranch": "exit_878f084e37d547a094a3e17e6c96ec9c",
+    "cachePath": "C:\\java_temp\\exit_878f084e37d547a094a3e17e6c96ec9c",
+    "case": "full-app",
+    "retention": "保留独占缓存供核验，不自动删除"
+  }
+]

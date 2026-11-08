@@ -1,0 +1,14 @@
+{
+  "installedSha256": "80ef1ade6974b7885ff0768e16702a5ee95ed44a00c5c7e3df49f5934ba58817",
+  "candidate": "D:/work-all/.tmp/datachecker-clean-20261108-r2/checkout/target/Gen.jar",
+  "installed": "D:/work-all/game/configs/Server/dic_generate/Gen.jar",
+  "activeToolProcessesBeforeInstall": 0,
+  "deployedAt": "2026-11-08T10:51:38.1361041Z",
+  "sourceRepository": "https://github.com/jitawangzi/dic_generate.git",
+  "sourceRevision": "b35345460e3617353aa40b4ba6bfddfa7e3ece26",
+  "backup": "D:/work-all/.tmp/datachecker-release-20261108/Gen.previous.jar",
+  "oldSha256": "37de1cf184c793c778824e7032481b1308081d319dbddd3c563f62c98ea89012",
+  "dependenciesUnchanged": true,
+  "configsVersionControl": "配置目录不是Git仓库，本地部署以摘要记录",
+  "dependencyJarCount": 38
+}

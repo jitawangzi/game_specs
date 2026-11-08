@@ -1,0 +1,47 @@
+[
+  {
+    "differences": [],
+    "candidateCount": 75,
+    "part": "Excels",
+    "baselineCount": 75
+  },
+  {
+    "differences": [],
+    "candidateCount": 1,
+    "part": "Server/ExcelMeta.xlsx",
+    "baselineCount": 1
+  },
+  {
+    "differences": [],
+    "candidateCount": 1,
+    "part": "Server/DataChecker.xlsx",
+    "baselineCount": 1
+  },
+  {
+    "differences": [
+      {
+        "InputObject": "Server\\output\\java\\init\\ManagerHelper.java:C9A24BA71F9BF072558B3CD40BA069A40B7E79D6921478039C09FFB0D93B8FC7",
+        "SideIndicator": "=>"
+      },
+      {
+        "InputObject": "Server\\output\\java\\init\\ManagerHelper.java:7DF4602815F4BA2AF3C665F33BCF32AA86AE9519C2489AF33311BA4BA5666B8F",
+        "SideIndicator": "<="
+      }
+    ],
+    "candidateCount": 335,
+    "part": "Server/output/java",
+    "baselineCount": 335
+  },
+  {
+    "differences": [],
+    "candidateCount": 180,
+    "part": "Server/output/xml/data",
+    "baselineCount": 180
+  },
+  {
+    "differences": [],
+    "candidateCount": 183,
+    "part": "Ts",
+    "baselineCount": 183
+  }
+]

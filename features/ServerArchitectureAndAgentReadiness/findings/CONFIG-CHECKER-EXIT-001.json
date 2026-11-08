@@ -9,9 +9,13 @@
     {
       "status": "OPEN",
       "reason": "run0288535b96d04e088578f0a4a54e7ff1超时；临时包装调用同一检查并finally执行TaskManager.shutdown后run c68c76f3393441978703e2d915df5da8通过，尚未修改部署工具"
+    },
+    {
+      "status": "CLOSED",
+      "reason": "b353454实现修复，6d8f77安装回归0/1/1/0自然退出，两位独立审核PASS；完整生成物六模块构建通过，详细版本和原始证据见对应任务"
     }
   ],
-  "status": "OPEN",
+  "status": "CLOSED",
   "source": {
     "repository": "configs部署工具文件快照",
     "revision": "sha256:37de1cf184c793c778824e7032481b1308081d319dbddd3c563f62c98ea89012",
@@ -20,5 +24,28 @@
   },
   "trigger": "独立运行部署Gen.jar的x.dic.check.DataChecker，数据检查通过但180秒仍未退出",
   "title": "独立DataChecker检查通过后线程池未关闭，进程驻留",
-  "impact": "直接使用手册独立引用检查入口可能超时；App主生成流程已有线程池收尾，不影响本轮完整构建"
+  "impact": "直接使用手册独立引用检查入口可能超时；App主生成流程已有线程池收尾，不影响本轮完整构建",
+  "repair": {
+    "regressionRunIds": [
+      "8268cdda07b740eeb738ac2c3e34b6e8",
+      "6d8f77a74bd34fb186937ff84fb08c5f",
+      "e1372b2ae54f44518aaaf4b10228ec96",
+      "018ab5daf011473bbf681fb558f19e58"
+    ],
+    "taskId": "datachecker-process-exit",
+    "commits": [
+      "b35345460e3617353aa40b4ba6bfddfa7e3ece26"
+    ],
+    "feature": "ServerArchitectureAndAgentReadiness"
+  },
+  "closure": {
+    "result": "PASS",
+    "reason": "独立main在finally关闭解析线程池，真实安装包正常、规则失败、文件读取异常及完整App均自然退出，保留异常及非零退出码",
+    "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/datachecker-process-exit/acceptance.md",
+    "limits": "本机工具与配置副本验收；notParse和库复用仅静态核对，不代表业务加载或永久阻塞任务的强制终止",
+    "reviewers": [
+      "review_rules",
+      "review_runtime"
+    ]
+  }
 }

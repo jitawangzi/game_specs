@@ -1,0 +1,79 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< dic_generate:dic >--------------------------
+[INFO] Building dic 0.0.1-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ dic ---
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.0:resources (default-resources) @ dic ---
+[INFO] Copying 1 resource
+[INFO] Copying 32 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:compile (default-compile) @ dic ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 62 source files to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\classes
+[INFO] /D:/work-all/.tmp/datachecker-clean-20261108/checkout/src/java/x/dic/json/DictExcelToJson.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /D:/work-all/.tmp/datachecker-clean-20261108/checkout/src/java/x/dic/json/DictExcelToJson.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /D:/work-all/.tmp/datachecker-clean-20261108/checkout/src/java/x/util/DBUtil.java: 某些输入文件使用或覆盖了标记为待删除的已过时 API。
+[INFO] /D:/work-all/.tmp/datachecker-clean-20261108/checkout/src/java/x/util/DBUtil.java: 有关详细信息, 请使用 -Xlint:removal 重新编译。
+[INFO] /D:/work-all/.tmp/datachecker-clean-20261108/checkout/src/java/x/dic/util/ParseUtil.java: 某些输入文件使用了未经检查或不安全的操作。
+[INFO] /D:/work-all/.tmp/datachecker-clean-20261108/checkout/src/java/x/dic/util/ParseUtil.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.0:testResources (default-testResources) @ dic ---
+[INFO] skip non existing resourceDirectory D:\work-all\.tmp\datachecker-clean-20261108\checkout\src\test\resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:testCompile (default-testCompile) @ dic ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ dic ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ dic ---
+[INFO] Building jar: D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\Gen.jar
+[INFO] 
+[INFO] --- maven-dependency-plugin:2.8:copy-dependencies (copy-dependencies) @ dic ---
+[INFO] Copying SparseBitSet-1.3.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\SparseBitSet-1.3.jar
+[INFO] Copying jackson-annotations-2.16.1.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\jackson-annotations-2.16.1.jar
+[INFO] Copying poi-ooxml-schemas-4.1.2.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\poi-ooxml-schemas-4.1.2.jar
+[INFO] Copying commons-lang-2.6.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-lang-2.6.jar
+[INFO] Copying poi-ooxml-lite-5.2.5.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\poi-ooxml-lite-5.2.5.jar
+[INFO] Copying log4j-over-slf4j-2.0.13.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\log4j-over-slf4j-2.0.13.jar
+[INFO] Copying jackson-datatype-guava-2.16.1.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\jackson-datatype-guava-2.16.1.jar
+[INFO] Copying logback-core-1.2.3.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\logback-core-1.2.3.jar
+[INFO] Copying commons-lang3-3.12.0.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-lang3-3.12.0.jar
+[INFO] Copying fastjson2-2.0.46.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\fastjson2-2.0.46.jar
+[INFO] Copying fastjson2-extension-2.0.46.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\fastjson2-extension-2.0.46.jar
+[INFO] Copying commons-math3-3.6.1.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-math3-3.6.1.jar
+[INFO] Copying commons-io-2.15.0.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-io-2.15.0.jar
+[INFO] Copying commons-beanutils-1.9.4.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-beanutils-1.9.4.jar
+[INFO] Copying logback-classic-1.2.3.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\logback-classic-1.2.3.jar
+[INFO] Copying jcl-over-slf4j-1.7.30.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\jcl-over-slf4j-1.7.30.jar
+[INFO] Copying commons-codec-1.15.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-codec-1.15.jar
+[INFO] Copying log4j-api-2.23.1.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\log4j-api-2.23.1.jar
+[INFO] Copying xmlbeans-5.2.0.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\xmlbeans-5.2.0.jar
+[INFO] Copying commons-collections4-4.4.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-collections4-4.4.jar
+[INFO] Copying xercesImpl-2.12.2.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\xercesImpl-2.12.2.jar
+[INFO] Copying logback-access-1.2.3.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\logback-access-1.2.3.jar
+[INFO] Copying curvesapi-1.08.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\curvesapi-1.08.jar
+[INFO] Copying commons-collections-3.2.2.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-collections-3.2.2.jar
+[INFO] Copying jdom2-2.0.6.1.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\jdom2-2.0.6.1.jar
+[INFO] Copying fastjson-2.0.46.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\fastjson-2.0.46.jar
+[INFO] Copying jackson-databind-2.16.1.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\jackson-databind-2.16.1.jar
+[INFO] Copying guava-18.0.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\guava-18.0.jar
+[INFO] Copying poi-ooxml-5.2.5.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\poi-ooxml-5.2.5.jar
+[INFO] Copying commons-logging-1.2.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-logging-1.2.jar
+[INFO] Copying slf4j-api-1.7.25.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\slf4j-api-1.7.25.jar
+[INFO] Copying commons-compress-1.25.0.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\commons-compress-1.25.0.jar
+[INFO] Copying jackson-core-2.13.3.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\jackson-core-2.13.3.jar
+[INFO] Copying poi-scratchpad-5.2.5.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\poi-scratchpad-5.2.5.jar
+[INFO] Copying log4j-core-2.23.1.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\log4j-core-2.23.1.jar
+[INFO] Copying poi-5.2.5.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\poi-5.2.5.jar
+[INFO] Copying velocity-1.7.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\velocity-1.7.jar
+[INFO] Copying jul-to-slf4j-1.7.30.jar to D:\work-all\.tmp\datachecker-clean-20261108\checkout\target\lib\jul-to-slf4j-1.7.30.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.547 s
+[INFO] Finished at: 2026-11-08T03:46:59-07:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,24 @@
+diff --git a/D:/work-all/.tmp/clean-build-doc-retry-20261108-r2/configs/Server/output/java/init/ManagerHelper.java b/D:/work-all/.tmp/datachecker-installed-20261108/full-app/Server/output/java/init/ManagerHelper.java
+index 4c0da506..c06eb2b9 100644
+--- a/D:/work-all/.tmp/clean-build-doc-retry-20261108-r2/configs/Server/output/java/init/ManagerHelper.java
++++ b/D:/work-all/.tmp/datachecker-installed-20261108/full-app/Server/output/java/init/ManagerHelper.java
+@@ -157,8 +157,8 @@ import cn.game.protocol.generated.manager.BattleManager;
+ import cn.game.protocol.generated.manager.HCHeroUpgradeManager;
+ import cn.game.protocol.generated.manager.MountainMonsterManager;
+ import cn.game.protocol.generated.manager.SevenDaysCarnivalManager;
+-import cn.game.protocol.generated.manager.ExpManager;
+ import cn.game.protocol.generated.manager.TowerAchievementManager;
++import cn.game.protocol.generated.manager.ExpManager;
+ import cn.game.protocol.generated.manager.MountainLayerManager;
+ import cn.game.protocol.generated.manager.VIPManager;
+ import cn.game.protocol.generated.manager.InviteManager;
+@@ -329,8 +329,8 @@ public class ManagerHelper {
+ 		HCHeroUpgradeManager.instance().load();
+ 		MountainMonsterManager.instance().load();
+ 		SevenDaysCarnivalManager.instance().load();
+-		ExpManager.instance().load();
+ 		TowerAchievementManager.instance().load();
++		ExpManager.instance().load();
+ 		MountainLayerManager.instance().load();
+ 		VIPManager.instance().load();
+ 		InviteManager.instance().load();

@@ -1,0 +1,1 @@
+HEAD is now at d51e429 fix: close DataChecker worker pool on every checked exit

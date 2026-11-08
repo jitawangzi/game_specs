@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "5cf0600fdfa3b4a4917cd1b5a74c13430bfff2d3fa8f7bfe69ce6aa00207ed01",
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "d51e429a907c8f5dc66ad78f859ac83da6df16f4"
+    }
+  ],
+  "command": {
+    "executable": "mvn.cmd",
+    "timeoutSeconds": 900,
+    "arguments": [
+      "-B",
+      "clean",
+      "package",
+      "-DskipTests",
+      "-Dproject.build.sourceEncoding=UTF-8"
+    ],
+    "workingDirectory": "."
+  },
+  "environmentNotes": "生成器提交干净检出；JDK 21 编译到 Java 11，使用本机 Maven 缓存；不执行 install 或 Ant 旧路径部署",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

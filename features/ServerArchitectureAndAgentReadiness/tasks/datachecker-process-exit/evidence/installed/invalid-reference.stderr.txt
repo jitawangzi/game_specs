@@ -1,0 +1,4 @@
+id[1]规则校验错误：源表[EXIT_REGRESSION_MISSING_TABLE]没有找到，可能是拼写错误，或者是表被删除了
+数据检查失败。 (T＿T)
+Exception in thread "main" java.lang.RuntimeException: 中断后续流程
+	at x.dic.check.DataChecker.main(DataChecker.java:537)

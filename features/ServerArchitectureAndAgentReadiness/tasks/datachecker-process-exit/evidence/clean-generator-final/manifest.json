@@ -1,0 +1,23 @@
+{
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "b35345460e3617353aa40b4ba6bfddfa7e3ece26",
+      "source": "D:/work-all/game/dic_generate"
+    }
+  ],
+  "command": {
+    "executable": "mvn.cmd",
+    "timeoutSeconds": 900,
+    "arguments": [
+      "-B",
+      "clean",
+      "package",
+      "-DskipTests",
+      "-Dproject.build.sourceEncoding=UTF-8"
+    ],
+    "workingDirectory": "."
+  },
+  "schemaVersion": "1.0",
+  "environmentNotes": "生成器提交干净检出；JDK 21 编译到 Java 11，使用本机 Maven 缓存；不执行 install 或 Ant 旧路径部署"
+}

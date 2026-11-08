@@ -1,0 +1,555 @@
+{
+  "binaries": [
+    {
+      "sha256": "80ef1ade6974b7885ff0768e16702a5ee95ed44a00c5c7e3df49f5934ba58817",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\Gen.jar"
+    },
+    {
+      "sha256": "ca55aa2fffaaa17c99b28127fced3fb7c78042c876eed61759717d9d24065158",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\bin\\java.exe"
+    },
+    {
+      "sha256": "7d938c81789028045c08c065e94be75fc280527620d5bd62b519d5838532368a",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-beanutils-1.9.4.jar"
+    },
+    {
+      "sha256": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-codec-1.15.jar"
+    },
+    {
+      "sha256": "eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-collections-3.2.2.jar"
+    },
+    {
+      "sha256": "1df8b9430b5c8ed143d7815e403e33ef5371b2400aadbe9bda0883762e0846d1",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-collections4-4.4.jar"
+    },
+    {
+      "sha256": "d0ec8014ebbb0749f471803122b21796afddf2e98e194e4374622e5fbaf69f49",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-compress-1.25.0.jar"
+    },
+    {
+      "sha256": "a328dad730921d197b6a9b195dffa00e41c974c2dac8fe37e84d31706bca7792",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-io-2.15.0.jar"
+    },
+    {
+      "sha256": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-lang-2.6.jar"
+    },
+    {
+      "sha256": "d919d904486c037f8d193412da0c92e22a9fa24230b9d67a57855c5c31c7e94e",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-lang3-3.12.0.jar"
+    },
+    {
+      "sha256": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-logging-1.2.jar"
+    },
+    {
+      "sha256": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\commons-math3-3.6.1.jar"
+    },
+    {
+      "sha256": "ad95b08b8bbf9d7d17e5e00814898fa23324f32bc5b62f1a37801e6a56ce0079",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\curvesapi-1.08.jar"
+    },
+    {
+      "sha256": "cedb29c3b1bc7695741fd2d2bd0dd1b20fa55a8e4f571cd4412715bb833e1b6c",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\fastjson-2.0.46.jar"
+    },
+    {
+      "sha256": "b54d5c27a1a9758d742286105e11351fca4335498dcf6fdc87db511c6be0c8cb",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\fastjson2-2.0.46.jar"
+    },
+    {
+      "sha256": "139b40bde8ca47630b42c014b43bfe89d5acc5ecbdefa245fbb2ba61ee056c8a",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\fastjson2-extension-2.0.46.jar"
+    },
+    {
+      "sha256": "d664fbfc03d2e5ce9cab2a44fb01f1d0bf9dfebeccc1a473b1f9ea31f79f6f99",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\guava-18.0.jar"
+    },
+    {
+      "sha256": "a4730771e6a495dd3793a42cdb8ce6bddb96c77e15f40c98fd8d9a7ae09e7286",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\jackson-annotations-2.16.1.jar"
+    },
+    {
+      "sha256": "ab119a8ea3cc69472ebc0e870b849bfbbe536ad57d613dc38453ccd592ca6a3d",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\jackson-core-2.13.3.jar"
+    },
+    {
+      "sha256": "baf8a8ebee8f45ef68cdd5e2dd3923b3e296c0937b96ec0b4806aa3a31bccd1d",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\jackson-databind-2.16.1.jar"
+    },
+    {
+      "sha256": "fd8f5172fcff4e6070d4d37c5c801733c6f06ca688d1ce46459976a019c78afd",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\jackson-datatype-guava-2.16.1.jar"
+    },
+    {
+      "sha256": "71e9ee37b9e4eb7802a2acc5f41728a4cf3915e7483d798db3b4ff2ec8847c50",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\jcl-over-slf4j-1.7.30.jar"
+    },
+    {
+      "sha256": "0b20f45e3a0fd8f0d12cdc5316b06776e902b1365db00118876f9175c60f302c",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\jdom2-2.0.6.1.jar"
+    },
+    {
+      "sha256": "bbcbfdaa72572255c4f85207a9bfdb24358dc993e41252331bd4d0913e4988b9",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\jul-to-slf4j-1.7.30.jar"
+    },
+    {
+      "sha256": "92ec1fd36ab3bc09de6198d2d7c0914685c0f7127ea931acc32fd2ecdd82ea89",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\log4j-api-2.23.1.jar"
+    },
+    {
+      "sha256": "7079368005fc34f56248f57f8a8a53361c3a53e9007d556dbc66fc669df081b5",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\log4j-core-2.23.1.jar"
+    },
+    {
+      "sha256": "fe55a985e82370e5c457119a79195a4639cbd6ffa73963d4fdae85dfa228e724",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\log4j-over-slf4j-2.0.13.jar"
+    },
+    {
+      "sha256": "0a4fc8753abe266ea7245e6d9653d6275dc1137cad6ecd1b2612204033d89687",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\logback-access-1.2.3.jar"
+    },
+    {
+      "sha256": "fb53f8539e7fcb8f093a56e138112056ec1dc809ebb020b59d8a36a5ebac37e0",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\logback-classic-1.2.3.jar"
+    },
+    {
+      "sha256": "5946d837fe6f960c02a53eda7a6926ecc3c758bbdd69aa453ee429f858217f22",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\logback-core-1.2.3.jar"
+    },
+    {
+      "sha256": "352e1b44a5777af2df3d7dc408cda9f75f932d0e0125fa1a7d336a13c0a663a7",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\poi-5.2.5.jar"
+    },
+    {
+      "sha256": "c6ad01a10cefa1d2a9c1b552bd4293a3eca29b513353f1ec814041d38da9ec5b",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\poi-ooxml-5.2.5.jar"
+    },
+    {
+      "sha256": "6d4ce6736c422c52e47ffbfa08c784e1b8c188efb69583ac001a0ab16022d774",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\poi-ooxml-lite-5.2.5.jar"
+    },
+    {
+      "sha256": "b4c579f34c377008ec16a5a784539b73776a1dcedf15196f88a80f1b208d9bb2",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\poi-ooxml-schemas-4.1.2.jar"
+    },
+    {
+      "sha256": "233b279830c8c68ce57b3202164d5bcee53850a770883c4674cfb8d3dd52fc56",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\poi-scratchpad-5.2.5.jar"
+    },
+    {
+      "sha256": "18c4a0095d5c1da6b817592e767bb23d29dd2f560ad74df75ff3961dbde25b79",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\slf4j-api-1.7.25.jar"
+    },
+    {
+      "sha256": "f76b85adb0c00721ae267b7cfde4da7f71d3121cc2160c9fc00c0c89f8c53c8a",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\SparseBitSet-1.3.jar"
+    },
+    {
+      "sha256": "ec92dae810034f4b46dbb16ef4364a4013b0efb24a8c5dd67435cae46a290d8e",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\velocity-1.7.jar"
+    },
+    {
+      "sha256": "6fc991829af1708d15aea50c66f0beadcd2cfeb6968e0b2f55c1b0909883fe16",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\xercesImpl-2.12.2.jar"
+    },
+    {
+      "sha256": "5a344f323c049b7024edd39bbd58a38e77eb44218aad2794879e7f4ac3ca1de1",
+      "path": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib\\xmlbeans-5.2.0.jar"
+    }
+  ],
+  "java": "D:\\work-all\\game\\configs\\Server\\dic_generate\\bin\\java.exe",
+  "caches": [
+    {
+      "retention": "保留独占缓存供核验，不自动删除",
+      "genTempBranch": "exit_3f75667aa8ef4aa5b258b753c3d0bd9d",
+      "cachePath": "C:\\java_temp\\exit_3f75667aa8ef4aa5b258b753c3d0bd9d",
+      "case": "success",
+      "exists": false
+    },
+    {
+      "retention": "保留独占缓存供核验，不自动删除",
+      "genTempBranch": "exit_3aa1d4c4437e4316a6c6bf2b261dd2df",
+      "cachePath": "C:\\java_temp\\exit_3aa1d4c4437e4316a6c6bf2b261dd2df",
+      "case": "invalid-reference",
+      "exists": false
+    },
+    {
+      "retention": "保留独占缓存供核验，不自动删除",
+      "genTempBranch": "exit_35dbeaac808b4753a4c40f05928b4883",
+      "cachePath": "C:\\java_temp\\exit_35dbeaac808b4753a4c40f05928b4883",
+      "case": "read-error",
+      "exists": false
+    },
+    {
+      "retention": "保留独占缓存供核验，不自动删除",
+      "genTempBranch": "exit_878f084e37d547a094a3e17e6c96ec9c",
+      "cachePath": "C:\\java_temp\\exit_878f084e37d547a094a3e17e6c96ec9c",
+      "case": "full-app",
+      "exists": true
+    }
+  ],
+  "results": [
+    {
+      "passed": true,
+      "naturalExit": true,
+      "exitCode": 0,
+      "durationMs": 9317,
+      "expectedExitCode": 0,
+      "case": "success",
+      "expectedMarker": "数据检查通过"
+    },
+    {
+      "passed": true,
+      "naturalExit": true,
+      "exitCode": 1,
+      "durationMs": 8625,
+      "expectedExitCode": 1,
+      "case": "invalid-reference",
+      "expectedMarker": "EXIT_REGRESSION_MISSING_TABLE"
+    },
+    {
+      "passed": true,
+      "naturalExit": true,
+      "exitCode": 1,
+      "durationMs": 4689,
+      "expectedExitCode": 1,
+      "case": "read-error",
+      "expectedMarker": "DataChecker.xlsx"
+    },
+    {
+      "passed": true,
+      "naturalExit": true,
+      "exitCode": 0,
+      "durationMs": 23523,
+      "expectedExitCode": 0,
+      "case": "full-app",
+      "expectedMarker": "数据检查通过"
+    }
+  ],
+  "limits": "仅本机独立JVM与配置副本；超时不会计为通过；证据目录及C:/java_temp/exit_<guid>独占缓存保留",
+  "testSources": [
+    {
+      "sha256": "515e9cc82958f2d2b45e9fbddca4db9a39e91e99e9b1844ccdbc38ae37451a2a",
+      "path": "D:\\work-all\\.tmp\\datachecker-clean-20261108-r2\\checkout\\tests\\process-exit.tests.ps1"
+    },
+    {
+      "sha256": "9aab9c2a3538f48b5bcc6955bb3ed240aec7f01a26670cf9cbb70c346cec0df1",
+      "path": "D:\\work-all\\.tmp\\datachecker-clean-20261108-r2\\checkout\\tests\\BreakReference.java"
+    }
+  ],
+  "libraries": "D:\\work-all\\game\\configs\\Server\\dic_generate\\lib",
+  "inputs": [
+    {
+      "sha256": "a32df3f7a9fcaf8bf0701387a979faf33975635d22d7449eb6812cc8c96ac821",
+      "path": "Excels\\Activity.xlsx"
+    },
+    {
+      "sha256": "06bffc742d0c8ee2c2a7ef680bd9bbad4997d7af5c9d934458256435b41b1589",
+      "path": "Excels\\ActivityFirstCharge.xlsx"
+    },
+    {
+      "sha256": "a0094419b55544d961ce4da31e1a900aecee2031a37dde4a5b3fd7d2f1e27e3b",
+      "path": "Excels\\ActivityFundPass.xlsx"
+    },
+    {
+      "sha256": "aa532809585c83f979c440e0ce491247b73bd1b76905598059ad18ba4d469fc2",
+      "path": "Excels\\ActivityJQB.xlsx"
+    },
+    {
+      "sha256": "2a4151738e823f84786fb5c2382cfbf77e26fc8ec3ebe48360877d99f77f487a",
+      "path": "Excels\\ActivityLeiChong.xlsx"
+    },
+    {
+      "sha256": "88a436592b6d3fa46b28062d2c846ade96925bdf10b4d8c43c1643cc0b8b141e",
+      "path": "Excels\\ActivityMeiRiBaoLi.xlsx"
+    },
+    {
+      "sha256": "d0d3907132b0e8b36949516ca566b1cc16c4bda88dd5f86b6fd3c213ccd516f5",
+      "path": "Excels\\ActivityMeiRiTeHui.xlsx"
+    },
+    {
+      "sha256": "580ddcecfd0d99a1403c185948d34df6fe858bf65412e77a20b718c973812a99",
+      "path": "Excels\\ActivityMonthCard.xlsx"
+    },
+    {
+      "sha256": "989455380ee328318063777109249c3046d43bd88e6aa6b9279b4b6a7ad94ee2",
+      "path": "Excels\\ActivityPacksChoice.xlsx"
+    },
+    {
+      "sha256": "874c30cc714c06085984eb06998c1816230f797154555f30a93b4be4c9d814e1",
+      "path": "Excels\\ActivityQingShen.xlsx"
+    },
+    {
+      "sha256": "9a010cfa4f0ba081c2146c9572fc4bb32adeb6d443128182322bc771ce1445cf",
+      "path": "Excels\\ActivityServerOpenRank.xlsx"
+    },
+    {
+      "sha256": "5ae69eb5c99a5ef915d0b64695568b19a35f4c860f29e07f564f24700578c61d",
+      "path": "Excels\\ActivitySevenDaysSign.xlsx"
+    },
+    {
+      "sha256": "54910f9b94fb35128998f013f9792e52d7e57380755bb4725023a6f84caa8b9c",
+      "path": "Excels\\ActivityWestLucky.xlsx"
+    },
+    {
+      "sha256": "5960cc68f750a35fd60d4b68cb375746c84a904b04d8d6da32d6ac132627a902",
+      "path": "Excels\\ActivityXianShiLiBao.xlsx"
+    },
+    {
+      "sha256": "8b7bbc6f2442118c3cca08167568dd85848b6e5e0453d03fd9f50a66ae86508d",
+      "path": "Excels\\ArtResource.xlsx"
+    },
+    {
+      "sha256": "01f271796832d8e9ec8a2fccdce4bed6cbdad0ee6bd21d3b14d2f1019e8e2c43",
+      "path": "Excels\\Asset.xlsx"
+    },
+    {
+      "sha256": "9aac1fa356211d7f6a86a22e4b18531034881a00788f74ab7345f186928d4a3a",
+      "path": "Excels\\AttrEffectConfig.xlsx"
+    },
+    {
+      "sha256": "b52e4283fff53ad7035eedba727933fdaac47160782b85babefb947de3f91b56",
+      "path": "Excels\\Battle.xlsx"
+    },
+    {
+      "sha256": "dbf10edd4b1063f0b06e3698b1c06f24a565f98954e8ea2f0ae9927269c7854b",
+      "path": "Excels\\BossMode.xlsx"
+    },
+    {
+      "sha256": "c4ec5eceefc907cbfb5a74a219ac1ac73c485d5872250e77428057e91e9fcd1d",
+      "path": "Excels\\Condition.xlsx"
+    },
+    {
+      "sha256": "208d65a8c3f3f1be98ce35b22aa7118a2b0e3c87d8d48636053f90694f32e4f6",
+      "path": "Excels\\Consume.xlsx"
+    },
+    {
+      "sha256": "67647b856acf1319244ff9188fe635abdcd6cbcdf02264055dd18d931413584b",
+      "path": "Excels\\Cultivation.xlsx"
+    },
+    {
+      "sha256": "c7c844d2080ffb63575a26a2162db4556ffff08506bfba935dc64c237f360eb4",
+      "path": "Excels\\DaSheng.xlsx"
+    },
+    {
+      "sha256": "e4a65da39e5e1c015de0b4f8a277a63d7ed65000771f8795fc22798312dde8c1",
+      "path": "Excels\\DayCard.xlsx"
+    },
+    {
+      "sha256": "50cfa258ec7ee265db4d8787bd551267852f622c486c53424da9bb7af0cd25f9",
+      "path": "Excels\\DefenceLine.xlsx"
+    },
+    {
+      "sha256": "9fdeb266cd472eff53a2ccb593bba69c9c5f366d78294134d129bf622f476f84",
+      "path": "Excels\\Draw.xlsx"
+    },
+    {
+      "sha256": "7650fd6a26fc9274f4039ccfb825c4077d5a3448248e841dc7d7bfcf9b40d3bb",
+      "path": "Excels\\EntryEffect.xlsx"
+    },
+    {
+      "sha256": "17ba73c8caec9e6b83967bca47f315d2d7e7fc224cc2a4238161f284305df3c4",
+      "path": "Excels\\Enverment.xlsx"
+    },
+    {
+      "sha256": "e1fca12401c5251c6f7a6b6a765f152353913bdc3c3c7a9ce1ce50eb4f254aaa",
+      "path": "Excels\\Equip.xlsx"
+    },
+    {
+      "sha256": "a11a258d8f10672a9b8b11d6ef0c3c622539cf9c0c61d5a60ad6ef3261ad00a6",
+      "path": "Excels\\EquipmentTower.xlsx"
+    },
+    {
+      "sha256": "b705827e56bb374c638902fc7694af721f4056768fdefe7104716a03a10944c0",
+      "path": "Excels\\ErrorMsgEnum.xlsx"
+    },
+    {
+      "sha256": "e7cdecf10f10734216edb20df84905e9bacf012070fff52b50276d5af558189c",
+      "path": "Excels\\Exp.xlsx"
+    },
+    {
+      "sha256": "de7d50f27e0c368623c6da7d4135ae54c582118ad2783f99d344f8229fe53fae",
+      "path": "Excels\\FairyFriend.xlsx"
+    },
+    {
+      "sha256": "fe7d3c40ec4ce89fa86442509d80ed31a9f4d9fe2723e0088bef96ade620a293",
+      "path": "Excels\\FuncOpen.xlsx"
+    },
+    {
+      "sha256": "92d8e6fcebffb68f63af13e4835efc79d60d409022b98f55115902ed4288bf34",
+      "path": "Excels\\Gem.xlsx"
+    },
+    {
+      "sha256": "f34f71dc0202a6f8d966ff1fb41266b1c279192be346fd0e403791a034247165",
+      "path": "Excels\\GemTower.xlsx"
+    },
+    {
+      "sha256": "87c513adc622d48a7e00c9285ef6ff161b4e1852bc71c8c6c8fd41482d07ec2c",
+      "path": "Excels\\Guarantee.xlsx"
+    },
+    {
+      "sha256": "14cf381c2f4ea979504479dffb650d72223338c20f6791c020b1813874fbc36d",
+      "path": "Excels\\Guide.xlsx"
+    },
+    {
+      "sha256": "367800e5899e1250138f0d4c9c673f49bd4a0ba752aff6b1d560c626fcfe3904",
+      "path": "Excels\\Guild.xlsx"
+    },
+    {
+      "sha256": "1e3df87a3e24932b682c4d669aa3c9a9e55211a53fc056d3eb22a306e82daa42",
+      "path": "Excels\\HCServerAll.xlsx"
+    },
+    {
+      "sha256": "d33c8561a61239918032ec9946ff88cd8d3658f8d6b263a5787981b54beb4a26",
+      "path": "Excels\\Hero.xlsx"
+    },
+    {
+      "sha256": "9b848dca77edaa2b0b12c299e43cd2301468264c4aafcf1c408be70e2383e7d9",
+      "path": "Excels\\HeroSkill.xlsx"
+    },
+    {
+      "sha256": "d454b098ae62e4cb08e2f644a5b5b16ccb7b834c6238f1055f3969f665f10ace",
+      "path": "Excels\\Initial.xlsx"
+    },
+    {
+      "sha256": "6febab50caa47c8b8c355bec097e249353f968e33eb2ce02da91027d8193a6a8",
+      "path": "Excels\\Item.xlsx"
+    },
+    {
+      "sha256": "1fd399f916b5f2337486d72581e5781b2df13ec9a299b92b20c253af91a25024",
+      "path": "Excels\\LingShan.xlsx"
+    },
+    {
+      "sha256": "9ebd6d15fb67056dc1f57b72d58a04849819c68b495c7abe0ac77d90624ff446",
+      "path": "Excels\\LostScriptures.xlsx"
+    },
+    {
+      "sha256": "86216e081b7200b52838a4275b4e784ffc9f46216d62576e1c9f20659df728ab",
+      "path": "Excels\\LunHuiXiXing.xlsx"
+    },
+    {
+      "sha256": "83904fb3ea479deba0058e83758ebe5c41436c0b060fa2f3febefedc691b241b",
+      "path": "Excels\\Mail.xlsx"
+    },
+    {
+      "sha256": "b4d679abd72dd4f34d14e15ba535b0a1e3d1185764fb74f963b7b14541fa73ba",
+      "path": "Excels\\Map.xlsx"
+    },
+    {
+      "sha256": "0f2d26046d8998488f4e4222431f2fdc4733a3698597f9289c95dd85adeab18b",
+      "path": "Excels\\Marquee.xlsx"
+    },
+    {
+      "sha256": "ae8de95ae7fdf2e8c25e92ade8dcc01d85bb60c4f8c60784880707f1cea84c75",
+      "path": "Excels\\MaterialUI.xlsx"
+    },
+    {
+      "sha256": "b4045edb6e6025d58ccb34bf4c083794206559179e2b61b76e14ba5b09ca1238",
+      "path": "Excels\\NightmareRealm.xlsx"
+    },
+    {
+      "sha256": "5bb67585971f372be209002cefb21df7ab984b79994056ae94d4a9a27c9f986f",
+      "path": "Excels\\NPC.xlsx"
+    },
+    {
+      "sha256": "4b675d46355a9e4acb60b2900d9e3a453aeb25f9177c14763a4ed15028bfcc04",
+      "path": "Excels\\Patrol.xlsx"
+    },
+    {
+      "sha256": "8f0d5aa1f1c2f219197b4ba7ec457bea1f6d947631cd8dd7a97ab54a0b0ad7e2",
+      "path": "Excels\\PatrolMountain.xlsx"
+    },
+    {
+      "sha256": "98a72ba9c1427515f19b7a33ba23e6e3c269b89b6f3f51c5c367a5e37b06d3cf",
+      "path": "Excels\\Pay.xlsx"
+    },
+    {
+      "sha256": "3e15d75c76ff2453fa3411f84ae316a7361c461869d7f14e20a1bb006f295186",
+      "path": "Excels\\Plot.xlsx"
+    },
+    {
+      "sha256": "95035a7dcde12a0994324025fd48bda1980238e6a1012a3a29d863ec7838e658",
+      "path": "Excels\\QiankunMirror.xlsx"
+    },
+    {
+      "sha256": "0512d7f02bc9ca544fbcb91028af7c206f50cf1202136adc3727dbd8a45e4a3d",
+      "path": "Excels\\Questionnaire.xlsx"
+    },
+    {
+      "sha256": "8629ee9c6fd48c948d0a286e56e7187ca5084d082995f72ff1bb66acfdeebb5d",
+      "path": "Excels\\Random.xlsx"
+    },
+    {
+      "sha256": "dcd883b023a081467f9aea5b799f6cf7a11df0623b4292d365d645b6fd33e283",
+      "path": "Excels\\Rank.xlsx"
+    },
+    {
+      "sha256": "e93721d0bda3a64629024c9115bad578984f566ffcc0840b78b105aa442db76f",
+      "path": "Excels\\RichMan.xlsx"
+    },
+    {
+      "sha256": "3865f0ac0fa98150a88a90d9f48b7e823979a2b152bd541acd9e0eb5d8d7867e",
+      "path": "Excels\\RougeTrigger.xlsx"
+    },
+    {
+      "sha256": "df6e72d72191a85d17330872ebb9b27f4e98a9c72b55fe59a4963fbf360ca352",
+      "path": "Excels\\RSGTree.xlsx"
+    },
+    {
+      "sha256": "4d2cefbb5853faf04efa659bf74b21e2d2afc4e2e441d6f0c0d75293040e1719",
+      "path": "Excels\\Secretscript.xlsx"
+    },
+    {
+      "sha256": "c7fcaf7bb0dfc1d974d0672bed25cab95ef9819c4120f8d64d1aaae1140103f1",
+      "path": "Excels\\Server.xlsx"
+    },
+    {
+      "sha256": "9d7df1d57893b1d387a42ce4815926f6762cc0d2b6c4b9f979076810d7199398",
+      "path": "Excels\\Shop.xlsx"
+    },
+    {
+      "sha256": "59975369f1f177298c23e1f0f6f5c1f2a37269aba16c090a5e622a80bc75f831",
+      "path": "Excels\\SoulPet.xlsx"
+    },
+    {
+      "sha256": "07a092ce95c43122c33ac8e2ab2811bd59be8c6b2ffdecb0ab9bf6375bdc041c",
+      "path": "Excels\\Task.xlsx"
+    },
+    {
+      "sha256": "9d84973ae95f38a651a198b62a25460a88a48aef1e488a322401410789238fcb",
+      "path": "Excels\\Text.xlsx"
+    },
+    {
+      "sha256": "d10cf8e3c9097cd5ee3486f317b49b46fb12e6eb6d5cc8894f75213938e598f8",
+      "path": "Excels\\TuJian.xlsx"
+    },
+    {
+      "sha256": "b86a4ed8203eff0cfba619e6f7b6037944d48fdb10b6e47cc77805ed63b623bd",
+      "path": "Excels\\VIP.xlsx"
+    },
+    {
+      "sha256": "2e1505f95899e97081a4d03c67a6b5525fbc80c9475093b23001f9682499e169",
+      "path": "Excels\\WelfareTypeEnum.xlsx"
+    },
+    {
+      "sha256": "4edbaa9b87af5a2cc3abc5dcfc6c617b92ff3e2a9e9327d17131388d630f9c90",
+      "path": "Excels\\WorldBossReward.xlsx"
+    },
+    {
+      "sha256": "4a3f0d7f244848012d83340d0eafd18e39e4a502f04be520a914707ff4bdaa63",
+      "path": "Excels\\XianShiLiBao.xlsx"
+    },
+    {
+      "sha256": "ee296656c260fbf57b6a1fc0a0318543434f11fade91c929824b5f5e2e22bbfb",
+      "path": "Server\\ExcelMeta.xlsx"
+    },
+    {
+      "sha256": "9f90b6517a201a9c1cfebd50da168431806f02ba01545f462faedb7e125701ca",
+      "path": "Server\\DataChecker.xlsx"
+    }
+  ]
+}

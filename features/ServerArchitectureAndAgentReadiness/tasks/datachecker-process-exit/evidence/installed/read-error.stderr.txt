@@ -1,0 +1,11 @@
+Exception in thread "main" x.util.UtilException: java.io.FileNotFoundException: D:\work-all\.tmp\datachecker-installed-20261108\read-error\Server\DataChecker.xlsx (系统找不到指定的文件。)
+	at x.dic.common.ExcelMetaData.readHeadSheet(ExcelMetaData.java:378)
+	at x.dic.check.DataChecker.check(DataChecker.java:61)
+	at x.dic.check.DataChecker.main(DataChecker.java:534)
+Caused by: java.io.FileNotFoundException: D:\work-all\.tmp\datachecker-installed-20261108\read-error\Server\DataChecker.xlsx (系统找不到指定的文件。)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:219)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:112)
+	at x.dic.common.ExcelMetaData.readHeadSheet(ExcelMetaData.java:343)
+	... 2 more
