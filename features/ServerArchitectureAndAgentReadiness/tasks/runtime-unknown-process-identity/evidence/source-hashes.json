@@ -1,0 +1,14 @@
+[
+  {
+    "sha256": "27d4a12ef0e8441ce358051c191d0f29060ceed269e0c845da6dea3d8a286867",
+    "path": "scripts/local-runtime.ps1"
+  },
+  {
+    "sha256": "f6ac3d6dd9a215be80c5d6a477be583c092dc7afebb322280b4938365736a196",
+    "path": "scripts/runtime-concurrency.tests.ps1"
+  },
+  {
+    "sha256": "3411ec30a0240d6a2b541d0d3f69dbb07cdaa32f962198105f25531c99c38085",
+    "path": "context/runtime-verification.md"
+  }
+]

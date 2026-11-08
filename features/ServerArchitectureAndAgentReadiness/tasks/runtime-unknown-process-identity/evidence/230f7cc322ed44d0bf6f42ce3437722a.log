@@ -1,0 +1,1 @@
+PASS: lifecycle concurrency and recovery; empty/blank/denied identity, vanished candidates, registered query denial, unknown foreign process, read-only Status and repeated Stop

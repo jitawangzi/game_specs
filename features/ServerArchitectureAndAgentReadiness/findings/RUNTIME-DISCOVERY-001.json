@@ -1,0 +1,54 @@
+{
+  "source": {
+    "line": 87,
+    "revision": "12661aef898ae18fb0d6d28d924d34e605fa8c8f",
+    "path": "scripts/local-runtime.ps1",
+    "repository": "ai-workspace.git"
+  },
+  "history": [
+    {
+      "reason": "用户用原函数和替身复现空命令行跳过分支；没有真实权限切换复现",
+      "status": "OPEN"
+    },
+    {
+      "reason": "未知身份与查询失败保守报告未完成，不授权终止，等待组合回归与双独立复审",
+      "status": "IN_REVIEW"
+    },
+    {
+      "reason": "6466e923修复，最终语法/组合回归/文档契约通过，两位独立复审PASS",
+      "status": "CLOSED"
+    }
+  ],
+  "severity": "P2",
+  "impact": "仍存活的进程被遗漏，Stop返回成功，误认为清理已完成",
+  "scope": [
+    ".ai-workspace/scripts/local-runtime.ps1"
+  ],
+  "title": "未登记进程身份不可读时Stop误报清理完成",
+  "id": "RUNTIME-DISCOVERY-001",
+  "status": "CLOSED",
+  "trigger": "控制器在子进程登记前退出，后续枚举到java.exe候选但命令行为空，或查询进程被拒绝",
+  "schemaVersion": "1.0",
+  "repair": {
+    "commits": [
+      "6466e923310c6a59e5dcf1302ca32be39bef82a9"
+    ],
+    "feature": "ServerArchitectureAndAgentReadiness",
+    "taskId": "runtime-unknown-process-identity",
+    "regressionRunIds": [
+      "26740eba11d149acb8ddeea89e7072d3",
+      "230f7cc322ed44d0bf6f42ce3437722a",
+      "f0f6830454f241449f12130b314d87fd"
+    ]
+  },
+  "closure": {
+    "reason": "未知身份/查询失败保守报告未完成，继续其他可核验进程，保留恢复信息，不终止未知进程；旧登记Status相同处理",
+    "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/runtime-unknown-process-identity/acceptance.md",
+    "limits": "独立pwsh和受控业务进程夹具；未做真实OS权限切换或业务JVM故障注入",
+    "reviewers": [
+      "review_rules",
+      "review_runtime"
+    ],
+    "result": "PASS"
+  }
+}
