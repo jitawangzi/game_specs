@@ -1,0 +1,3 @@
+JUNIT_REPORT_STALE:build/result.xml; the command must write a fresh report
+JUNIT_REPORT_FAILED: report contains failures/errors even if the process exited zero
+PASS: optional JUnit exact mapping, fresh reports, skipped/failing results, secure XML and log setup failure
