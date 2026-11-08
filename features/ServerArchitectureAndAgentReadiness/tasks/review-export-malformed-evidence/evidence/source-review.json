@@ -1,0 +1,22 @@
+{
+  "stage": "engine-source-publication",
+  "reviewers": [
+    {
+      "conclusion": "三文件摘要一致，语法与自动发现全部37套PASS，失败历史保留，可发布",
+      "name": "review_rules",
+      "result": "PASS",
+      "scope": "implementation, docs, regression, source hashes, full discovery/results/log bytes"
+    },
+    {
+      "conclusion": "37套与自动发现清单一致、原始日志一致、语法及三文件摘要核对通过，可发布",
+      "name": "review_runtime",
+      "result": "PASS",
+      "scope": "exception behavior, regression coverage, source hashes, full discovery/results/log bytes"
+    }
+  ],
+  "engineRevision": "a488d46382d837be8ac60125d97066d9266433fa",
+  "fullRunId": "193ed7bb687445c98ae50667f7b9796e",
+  "syntaxRunId": "70a1a3ad21da47339aff9420c8f025b7",
+  "fullResultsSha256": "a4e5409b9b4683832f1ff0658a9e135575dea7abe42a457fd02843d5c0740b7a",
+  "limits": "宿主安装后的最终复核另记；并行失败根因未证实"
+}

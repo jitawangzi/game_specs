@@ -1,0 +1,16 @@
+[WARN] GUARD_DISABLED: 人工维护已停用写前防护，本次放行不代表按 T1/T2/T3 正常执行。
+[WARN] GUARD_DISABLED: 人工维护已停用写前防护，本次放行不代表按 T1/T2/T3 正常执行。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+Exception: D:\work-all\agent-sop-quality\scripts\tests\hook-dispatcher.tests.ps1:45
+Line |
+  45 |          throw "$Message Expected '$Expected', got '$Actual'."
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Exact Owner 1.1 did not allow production FILE_EDIT. Expected 'ALLOW', got 'DENY'.

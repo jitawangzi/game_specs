@@ -1,0 +1,25 @@
+{
+  "status": "OPEN_UNATTRIBUTED",
+  "followUpId": "parallel-suite-intermittent",
+  "failedRunId": "d48691efff3548ae8840ef11b0c3f082",
+  "observations": [
+    {
+      "failure": "WORKFLOW_REGISTRY_IO_ERROR",
+      "implementation": "scripts/workflow-transaction.ps1:548",
+      "scenario": "expired",
+      "callSite": "scripts/tests/workflow-evidence-safety.tests.ps1:172",
+      "suite": "workflow-evidence-safety.tests",
+      "limit": "原日志未保留内部异常类型/HResult；此处并非WORKFLOW_LOCK_TIMEOUT，不能仅凭并行条件认定为锁等待超时"
+    },
+    {
+      "actual": "WORKFLOW_DEADLINE_EXCEEDED",
+      "callSite": "scripts/tests/workflow-task-scope.tests.ps1:192",
+      "suite": "workflow-task-scope.tests",
+      "expected": "BASELINE_MUTATION_DETECTED",
+      "limit": "早于预期基线校验退出，未证明与导出补丁有关"
+    }
+  ],
+  "nextInvestigation": "隔离重复并行复现，保留内部异常及进程时间线；不放宽生产门禁、断言或时限来制造通过",
+  "serialResult": "同一源码默认串行37/37通过；安装后完整串行复验另记",
+  "changesMade": "无生产锁/截止时间修改"
+}

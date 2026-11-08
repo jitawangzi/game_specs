@@ -1,0 +1,23 @@
+{
+  "stage": "final-installed-delivery",
+  "result": "PASS",
+  "reviewers": [
+    "review_rules",
+    "review_runtime"
+  ],
+  "engineRevision": "a488d46382d837be8ac60125d97066d9266433fa",
+  "hostRevision": "c40b9036a381ed44e8d8d55e3b6527ddff164e32",
+  "workspaceRevision": "6466e923310c6a59e5dcf1302ca32be39bef82a9",
+  "fullRunId": "e2c07e689ffa440eb1404664d6486a66",
+  "inputDigest": "cf7dfcc21284a9152c2239ead8e13ef4a70e96cdce050e0e113593abcfa32051",
+  "inputsRef": "7358ee879cf7fafff6ef2d3836aaf283f310ec57ca5788f4724efbacf8e5d500",
+  "fullResultsSha256": "cd883cf7a68b1477b5138d5a75ddb501a83cec85e64927667e17a750fb76cb7c",
+  "checks": [
+    "自动发现与执行37套一致，全部PASS，无漏套/重复",
+    "74份逐套日志和结果、9份Task日志与原始材料一致",
+    "复审时317项证据摘要匹配",
+    "最新五批PASS/stable，同一输入摘要",
+    "三文件源与安装摘要一致，宿主只有gitlink/lock修改"
+  ],
+  "limits": "并行未归因验证待办仍未关闭；不证明业务全覆盖或整机临时资源清空"
+}

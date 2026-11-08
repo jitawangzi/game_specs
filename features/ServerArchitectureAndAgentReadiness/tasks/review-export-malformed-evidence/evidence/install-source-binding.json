@@ -1,0 +1,22 @@
+{
+  "engineRevision": "a488d46382d837be8ac60125d97066d9266433fa",
+  "sourceRoot": "D:/work-all/agent-sop-quality",
+  "installedRoot": "D:/work-all/game/server/.ai-sop",
+  "files": [
+    {
+      "installedSha256": "94a6c8ff14e456ddce023aec17f8f5f086bc09b1341b1d8b0973f6626d3e8e7c",
+      "path": "scripts/export-review.ps1",
+      "sourceSha256": "94a6c8ff14e456ddce023aec17f8f5f086bc09b1341b1d8b0973f6626d3e8e7c"
+    },
+    {
+      "installedSha256": "8eb6cfe8dcafbf76490aaf44aeb835b2846ada7ca9440351863f8efc49289dad",
+      "path": "scripts/tests/review-quality.tests.ps1",
+      "sourceSha256": "8eb6cfe8dcafbf76490aaf44aeb835b2846ada7ca9440351863f8efc49289dad"
+    },
+    {
+      "installedSha256": "4dc3e72aeadf47b45be4b47ac5f5c485c2df33fc5c6f6dc20313bd4a16eb4e64",
+      "path": "docs/REVIEW_AND_FINDINGS.md",
+      "sourceSha256": "4dc3e72aeadf47b45be4b47ac5f5c485c2df33fc5c6f6dc20313bd4a16eb4e64"
+    }
+  ]
+}

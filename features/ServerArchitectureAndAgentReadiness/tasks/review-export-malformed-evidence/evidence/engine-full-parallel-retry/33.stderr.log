@@ -1,0 +1,7 @@
+Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-task-scope.tests.ps1:13
+Line |
+  13 |  бн ndition,[string]$message) { if (-not $condition) { throw $message } }
+     |                                                       ~~~~~~~~~~~~~~
+     | Legacy baseline mismatch was ignored: Exception:
+     | D:\work-all\agent-sop-quality\scripts\workflow-transaction.ps1:124 Line |  124 |          throw
+     | "WORKFLOW_DEADLINE_EXCEEDED"      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~      | WORKFLOW_DEADLINE_EXCEEDED

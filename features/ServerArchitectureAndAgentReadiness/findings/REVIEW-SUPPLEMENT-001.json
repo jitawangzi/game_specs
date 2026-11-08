@@ -1,0 +1,56 @@
+{
+  "trigger": "evidence.json为合法JSON null、数组或字符串，随后ContainsKey调用失败",
+  "title": "补充证据顶层不是对象时审查导出中断",
+  "id": "REVIEW-SUPPLEMENT-001",
+  "status": "CLOSED",
+  "severity": "P2",
+  "schemaVersion": "1.0",
+  "source": {
+    "repository": "agent-sop.git",
+    "revision": "79a84c946604aeebb96e3daff0c0fa17c2e5b9e0",
+    "path": "scripts/export-review.ps1",
+    "line": 97
+  },
+  "history": [
+    {
+      "reason": "用户临时夹具复现，源码确认未做顶层类型检查",
+      "status": "OPEN"
+    },
+    {
+      "reason": "增加顶层对象保护及七类异常形态回归，等待全量与独立复核",
+      "status": "IN_REVIEW"
+    },
+    {
+      "reason": "a488d463修复并安装；源码与安装副本完整37/37、七类异常回归和双独立最终审核PASS",
+      "status": "CLOSED"
+    }
+  ],
+  "scope": [
+    ".ai-sop/scripts/export-review.ps1"
+  ],
+  "impact": "无法输出其他有效任务历史与发现记录",
+  "repair": {
+    "commits": [
+      "a488d46382d837be8ac60125d97066d9266433fa",
+      "c40b9036a381ed44e8d8d55e3b6527ddff164e32"
+    ],
+    "feature": "ServerArchitectureAndAgentReadiness",
+    "taskId": "review-export-malformed-evidence",
+    "regressionRunIds": [
+      "193ed7bb687445c98ae50667f7b9796e",
+      "30df0680528e45a0a4571faf16043ea2",
+      "e2c07e689ffa440eb1404664d6486a66"
+    ]
+  },
+  "closure": {
+    "reviewers": [
+      "review_rules",
+      "review_runtime"
+    ],
+    "limits": "并行未归因验证待办仍未关闭；不证明业务全覆盖或整机临时资源清空",
+    "inputDigest": "cf7dfcc21284a9152c2239ead8e13ef4a70e96cdce050e0e113593abcfa32051",
+    "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/review-export-malformed-evidence/acceptance.md",
+    "result": "PASS",
+    "reason": "非对象或损坏补充证据被隔离为UNAVAILABLE，继续保留有效历史与发现，且不回写原材料"
+  }
+}

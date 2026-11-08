@@ -1,0 +1,20 @@
+diff --git a/.ai-sop b/.ai-sop
+index 79a84c94..a488d463 160000
+--- a/.ai-sop
++++ b/.ai-sop
+@@ -1 +1 @@
+-Subproject commit 79a84c946604aeebb96e3daff0c0fa17c2e5b9e0
++Subproject commit a488d46382d837be8ac60125d97066d9266433fa
+diff --git a/tools/ai-sop/ai-sop.lock.json b/tools/ai-sop/ai-sop.lock.json
+index e7e97f54..33fcde48 100644
+--- a/tools/ai-sop/ai-sop.lock.json
++++ b/tools/ai-sop/ai-sop.lock.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": "1.0",
+   "sourceUrl": "https://github.com/jitawangzi/agent-sop.git",
+-  "commit": "79a84c946604aeebb96e3daff0c0fa17c2e5b9e0",
++  "commit": "a488d46382d837be8ac60125d97066d9266433fa",
+   "manifest": {
+     "path": "distribution/project-manifest.json",
+     "blobSha256": "e634c0c8befe319fd12509f240a08e9da4c127b761b1ea35a06129ba74c7df85"

@@ -1,0 +1,63 @@
+diff --git a/docs/REVIEW_AND_FINDINGS.md b/docs/REVIEW_AND_FINDINGS.md
+index f850f19..bb9143d 100644
+--- a/docs/REVIEW_AND_FINDINGS.md
++++ b/docs/REVIEW_AND_FINDINGS.md
+@@ -29,6 +29,8 @@ Feature/taskId 替换为实际任务；省略 CheckCurrent 只展示已记录事
+ 
+ 工具默认输出 JSON，可由调用者存入本机审查目录；不修改任何权威记录。不要把输出复制成第二份手工维护的 task 状态。命令参数、环境变量和原始日志不自动打包；日志与补充证据仅输出引用及摘要，分享前仍核对资料范围。
+ 
++补充 evidence.json 必须是 JSON 对象。语法损坏或顶层为 null、数组、字符串等非对象时，仅该材料标为 UNAVAILABLE 并附 SUPPLEMENTAL_EVIDENCE_UNREADABLE 诊断；继续输出有效任务历史及发现。未能读取的清理结果、未验证范围保持 NOT_RECORDED，不据此判断通过，也不回写原材料。
++
+ ## 组合故障检查
+ 
+ 涉及进程、事务、锁、外部资源时，从实际调用链选择关键组合：主操作失败后补救是否还能失败；控制器此时退出，恢复身份是否已落盘；换一个执行者能否继续，并且不伤害其他资源。覆盖“首故障→补救再失败→退出→重新进入”中的相关边界，不枚举所有排列。
+diff --git a/scripts/export-review.ps1 b/scripts/export-review.ps1
+index 791056e..341e7bf 100644
+--- a/scripts/export-review.ps1
++++ b/scripts/export-review.ps1
+@@ -94,8 +94,18 @@ foreach($featureDir in Get-ChildItem -LiteralPath $features -Directory){
+ $evidence=FileReference ".ai-workspace/specs/features/$Feature/tasks/$TaskId/evidence.json"
+ $supplement=@{}
+ if($evidence.status -eq 'PRESENT_UNBOUND'){
+-    try {$supplement=ConvertFrom-AiSopWorkflowJson ([IO.File]::ReadAllText((Resolve-AiSopReviewChild $WorkspacePath $evidence.path))) -AsHashtable}
+-    catch {$diagnostics.Add('SUPPLEMENTAL_EVIDENCE_UNREADABLE')}
++    try {
++        $raw=[IO.File]::ReadAllText((Resolve-AiSopReviewChild $WorkspacePath $evidence.path))
++        $parsed=ConvertFrom-AiSopWorkflowJson $raw -AsHashtable
++        # PowerShell 会展开单元素数组，保留顶层对象判断，避免把对象数组当成对象。
++        if(-not $raw.TrimStart().StartsWith('{') -or $parsed -isnot [System.Collections.IDictionary]){throw 'SUPPLEMENTAL_EVIDENCE_OBJECT_REQUIRED'}
++        $supplement=$parsed
++    }
++    catch {
++        # 补充材料不可读时保留其他审查事实，不把结构异常解释为清理或验证成功。
++        $evidence.status='UNAVAILABLE'
++        $diagnostics.Add('SUPPLEMENTAL_EVIDENCE_UNREADABLE')
++    }
+ }
+ $cleanupSummary=@{}
+ if($supplement.cleanup.outcome -in @('PASSED','FAILED','UNKNOWN','NOT_RUN')){$cleanupSummary.outcome=$supplement.cleanup.outcome}
+diff --git a/scripts/tests/review-quality.tests.ps1 b/scripts/tests/review-quality.tests.ps1
+index 048facc..8951a3e 100644
+--- a/scripts/tests/review-quality.tests.ps1
++++ b/scripts/tests/review-quality.tests.ps1
+@@ -31,6 +31,20 @@ try {
+     Assert ($report.latest.Count -eq 2 -and $report.history.Count -eq 3) 'Batch histories collapsed'
+     Assert ($report.findings[0].declaredStatus -eq 'OPEN' -and $report.taskStatus -eq 'DONE') 'Task PASS closed finding'
+     Assert ($report.cleanup.value.outcome -eq 'FAILED') 'Cleanup failure hidden'
++    $evidencePath=Join-Path (Split-Path -Parent $taskPath) evidence.json
++    $originalEvidence=[IO.File]::ReadAllText($evidencePath)
++    foreach($invalid in @('null','[]','[{"cleanup":{"outcome":"PASSED"}}]','"text"','42','true','{"broken":')){
++        [IO.File]::WriteAllText($evidencePath,$invalid)
++        $invalidHash=(Get-FileHash $evidencePath).Hash
++        $partial=Export
++        Assert ($partial.diagnostics -contains 'SUPPLEMENTAL_EVIDENCE_UNREADABLE') 'Invalid supplement diagnostic missing'
++        Assert ($partial.cleanup.source.status -eq 'UNAVAILABLE' -and $partial.unverifiedScope.source.status -eq 'UNAVAILABLE') 'Invalid supplement presented as available'
++        Assert ($partial.cleanup.status -eq 'NOT_RECORDED' -and $partial.unverifiedScope.status -eq 'NOT_RECORDED' -and -not $partial.cleanup.value.outcome) 'Invalid supplement invented facts'
++        Assert ($partial.history.Count -eq 3 -and $partial.latest.Count -eq 2 -and $partial.findings[0].id -eq 'CHECK-1') 'Invalid supplement discarded other evidence'
++        Assert ((Get-FileHash $evidencePath).Hash -eq $invalidHash -and (Get-FileHash $taskPath).Hash -eq $before) 'Read-only export changed evidence'
++    }
++    [IO.File]::WriteAllText($evidencePath,$originalEvidence)
++    $report=Export
+     Assert ($report.latest[0].currentInputs -eq 'NOT_CHECKED') 'Implicit current-input claim'
+     Assert ((Export -SelectedScope 'src\child\file.java').findings.Count -eq 1) 'Windows scope separator mismatch'
+     Assert ((Export -SelectedScope 'src-other').findings.Count -eq 0) 'Same-prefix unrelated scope matched'

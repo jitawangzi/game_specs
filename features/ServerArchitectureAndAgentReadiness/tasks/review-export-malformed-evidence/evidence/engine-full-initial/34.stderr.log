@@ -1,0 +1,7 @@
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+Exception: D:\work-all\agent-sop-quality\scripts\workflow-command-grant.ps1:1279
+Line |
+1279 |                  throw "COMMAND_GRANT_OWNER_STATE_INVALID"
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | COMMAND_GRANT_OWNER_STATE_INVALID

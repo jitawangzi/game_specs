@@ -1,0 +1,7 @@
+warning: in the working copy of 'config/items.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.ai-workspace/specs/features/DirtyFeature/05_test_coverage.json', LF will be replaced by CRLF the next time Git touches it
+Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-state.tests.ps1:174
+Line |
+ 174 |          throw "svnadmin and svn are required for usable-SVN hybrid ba бн
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | svnadmin and svn are required for usable-SVN hybrid baseline tests.

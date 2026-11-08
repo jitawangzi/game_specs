@@ -1,0 +1,5 @@
+Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-evidence-safety.tests.ps1:15
+Line |
+  15 |  бн ert($condition, $message) { if (-not $condition) { throw $message } }
+     |                                                       ~~~~~~~~~~~~~~
+     | Expected WORKFLOW_OWNER_SESSION_MISMATCH; received ''

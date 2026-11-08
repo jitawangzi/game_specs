@@ -1,0 +1,9 @@
+{
+  "svnadminSha256": "284598a4ca9dae98dee11c9006abc4b290df2f863a7d53048237b3bacdfa5ea8",
+  "source": "https://www.visualsvn.com/files/Apache-Subversion-1.15.0-x64.zip",
+  "archiveSha256": "98bb798dd6c70cc875b9bdacd600594351cf88f0a39a831a5055df061c871bb5",
+  "signatureStatus": "Valid",
+  "oldPortableToolExitCode": -1073741515,
+  "scope": "仅测试子进程追加PATH；移除外层AI_SOP_INVOCATION_SESSION_ID让测试夹具自建会话；未修改系统PATH或宿主授权",
+  "svnVersion": "1.15.0"
+}

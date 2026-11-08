@@ -1,0 +1,16 @@
+{
+  "reviewers": [
+    "review_rules",
+    "review_runtime"
+  ],
+  "engineRevision": "a488d46382d837be8ac60125d97066d9266433fa",
+  "stage": "installed-identity-and-targeted-regression",
+  "result": "PASS",
+  "checked": [
+    "宿主实际差异只有gitlink与锁定commit",
+    "四项Git blob摘要匹配",
+    "三修改文件源/安装逐字节一致",
+    "Syntax24、Contract106及安装副本回归与engine-syntax均PASS/stable"
+  ],
+  "remaining": "完整串行engine-full及最终归档复审"
+}
