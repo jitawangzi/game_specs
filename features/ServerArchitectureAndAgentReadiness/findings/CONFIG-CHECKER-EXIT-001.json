@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "severity": "P3",
+  "id": "CONFIG-CHECKER-EXIT-001",
+  "scope": [
+    "doc/02_开发流程与研发规范手册.md"
+  ],
+  "history": [
+    {
+      "status": "OPEN",
+      "reason": "run0288535b96d04e088578f0a4a54e7ff1超时；临时包装调用同一检查并finally执行TaskManager.shutdown后run c68c76f3393441978703e2d915df5da8通过，尚未修改部署工具"
+    }
+  ],
+  "status": "OPEN",
+  "source": {
+    "repository": "configs部署工具文件快照",
+    "revision": "sha256:37de1cf184c793c778824e7032481b1308081d319dbddd3c563f62c98ea89012",
+    "taskId": "clean-build-doc-retry",
+    "path": "Server/dic_generate/Gen.jar!x/dic/check/DataChecker.class"
+  },
+  "trigger": "独立运行部署Gen.jar的x.dic.check.DataChecker，数据检查通过但180秒仍未退出",
+  "title": "独立DataChecker检查通过后线程池未关闭，进程驻留",
+  "impact": "直接使用手册独立引用检查入口可能超时；App主生成流程已有线程池收尾，不影响本轮完整构建"
+}

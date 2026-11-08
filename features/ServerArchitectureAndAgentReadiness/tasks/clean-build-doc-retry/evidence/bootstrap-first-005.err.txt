@@ -1,0 +1,9 @@
+GemMsg.proto:6:1: warning: Import PlayerMsg.proto is unused.
+Exception in thread "main" java.io.FileNotFoundException: D:\work-all\.tmp\clean-build-doc-retry-20261108\configs\Server\..\Proto\ProtosMessageID.ts (系统找不到指定的路径。)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:289)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:230)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:118)
+	at cn.game.protocol.tool.PbProtocolGenerator.generateClient(PbProtocolGenerator.java:523)
+	at cn.game.protocol.tool.PbProtocolGenerator.readProtos(PbProtocolGenerator.java:227)
+	at cn.game.protocol.tool.PbProtocolGenerator.main(PbProtocolGenerator.java:672)

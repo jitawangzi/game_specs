@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "6d2024f28d11a16eba144e205f52c5253559aed3e895f91f3aa4430f44083e15",
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "3a46d3398d0507fc7ebfb5e8bf1cd78ae6a160af"
+    },
+    {
+      "path": "protocol",
+      "revision": "dd038dd7b90207879ef39405924516d371669790"
+    }
+  ],
+  "command": {
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference=\"Stop\"; $env:workspace=(Get-Location).Path; $env:metafolder=Join-Path (Split-Path $env:workspace -Parent) \"configs/Server\"; [IO.Directory]::CreateDirectory($env:metafolder)|Out-Null; [IO.Directory]::CreateDirectory((Join-Path (Split-Path $env:metafolder -Parent) \"Excels\"))|Out-Null; [IO.Directory]::CreateDirectory((Join-Path (Split-Path $env:metafolder -Parent) \"Proto\"))|Out-Null; & ./protocol.bat; exit $LASTEXITCODE"
+    ],
+    "executable": "pwsh",
+    "timeoutSeconds": 900,
+    "workingDirectory": "."
+  },
+  "environmentNotes": "按更新手册4.3从两个固定提交自举；不复制生成源码或target；使用现有Java/Maven/protoc与Maven缓存；metafolder仅指隔离目录，避免枚举导表写共享配置",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

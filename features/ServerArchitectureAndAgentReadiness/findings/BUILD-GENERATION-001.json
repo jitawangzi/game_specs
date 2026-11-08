@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "id": "BUILD-GENERATION-001",
   "severity": "P2",
-  "status": "OPEN",
+  "status": "CLOSED",
   "title": "干净检出缺少可引导的协议与配置生成步骤",
   "scope": [
     "protocol",
@@ -21,6 +21,33 @@
     {
       "status": "OPEN",
       "reason": "真实干净构建失败；证据tasks/sop-quality-adoption/clean-checkout.json。后续须锁定生成工具、配置源版本和引导步骤，不能拷贝本地生成源码冒充通过。"
+    },
+    {
+      "status": "CLOSED",
+      "reason": "clean-build-doc-retry验证完整生成流程通过；首次遗漏配置准备的诊断已澄清，自举依赖由protocol dd038dd7修复"
     }
-  ]
+  ],
+  "repair": {
+    "taskId": "clean-build-doc-retry",
+    "regressionRunIds": [
+      "abf8bdab482c4372b8cb8b95af46106d",
+      "6dd64de1bd684cee99bfb9028b056b6f",
+      "bf636cbd56834ba8b70edc5b7c9524a4"
+    ],
+    "commits": [
+      "dd038dd7b90207879ef39405924516d371669790",
+      "3a46d3398d0507fc7ebfb5e8bf1cd78ae6a160af"
+    ],
+    "feature": "ServerArchitectureAndAgentReadiness"
+  },
+  "closure": {
+    "reason": "已有提交解除生成器静态依赖；按更新手册完成原始配置生成、复制与固定源码干净打包，并经两位独立审核确认",
+    "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/clean-build-doc-retry/evidence.json",
+    "reviewers": [
+      "/root/review_rules",
+      "/root/review_runtime"
+    ],
+    "limits": "只绑定两个提交与258份外部配置/工具输入hash，不证明JUnit、真实业务或完全密封构建；旧失败记录保留",
+    "result": "PASS"
+  }
 }

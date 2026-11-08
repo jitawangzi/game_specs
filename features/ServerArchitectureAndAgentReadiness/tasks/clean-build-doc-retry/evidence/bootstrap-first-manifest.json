@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "repositories": [
+    {
+      "source": "D:/work-all/game/server",
+      "revision": "3a46d3398d0507fc7ebfb5e8bf1cd78ae6a160af",
+      "path": "."
+    },
+    {
+      "source": "D:/work-all/game/server/protocol",
+      "revision": "dd038dd7b90207879ef39405924516d371669790",
+      "path": "protocol"
+    }
+  ],
+  "command": {
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference=\"Stop\"; $env:workspace=(Get-Location).Path; $env:metafolder=Join-Path (Split-Path $env:workspace -Parent) \"configs/Server\"; [IO.Directory]::CreateDirectory($env:metafolder)|Out-Null; [IO.Directory]::CreateDirectory((Join-Path (Split-Path $env:metafolder -Parent) \"Excels\"))|Out-Null; & ./protocol.bat; exit $LASTEXITCODE"
+    ],
+    "executable": "pwsh",
+    "timeoutSeconds": 900,
+    "workingDirectory": "."
+  },
+  "environmentNotes": "按更新手册4.3从两个固定提交自举；不复制生成源码或target；使用现有Java/Maven/protoc与Maven缓存；metafolder仅指隔离目录，避免枚举导表写共享配置"
+}

@@ -1,0 +1,2 @@
+����: CLEAN_CHECKOUT_BUILD_FAILED
+CLEAN_CHECKOUT_RESULT:FAILED evidence=D:\work-all\.tmp\clean-build-doc-retry-20261108\evidence\result.json

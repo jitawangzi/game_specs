@@ -1,0 +1,6 @@
+ParentContainsErrorRecordException: D:\work-all\.tmp\check-clean-build-artifacts.ps1:10
+Line |
+  10 |      $zip=[IO.Compression.ZipFile]::OpenRead($path)
+     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | ���á�OpenRead�������롰1��������ʱ�����쳣����Could not find file
+     | 'D:\work-all\.tmp\clean-build-doc-retry-20261108-r2\checkout\game\target\game-1.0.jar'.��

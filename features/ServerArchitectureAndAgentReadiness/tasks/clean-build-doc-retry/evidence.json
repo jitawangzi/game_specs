@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "serverRevision": "3a46d3398d0507fc7ebfb5e8bf1cd78ae6a160af",
+  "protocolRevision": "dd038dd7b90207879ef39405924516d371669790",
+  "document": "doc/02_开发流程与研发规范手册.md 第3.9/4.3节",
+  "sequence": [
+    "新检出执行protocol.bat，原循环依赖已消除",
+    "补齐隔离configs/Proto目录后从新检出重试自举通过",
+    "快照原始Excel/元数据/Gen.jar/lib/bin，fast=false全量生成并通过数据引用检查",
+    "copy.bat同步本轮新生成结果，copytotarget=0",
+    "mvn -B clean package -DskipTests 六模块全部SUCCESS",
+    "检查258份配置/工具输入未漂移与六模块JAR内容、摘要"
+  ],
+  "attempts": [
+    {
+      "inputsRef": "c6ab4ec0dc7f79d4a84d5645114b6de326362f2ba2a72ef545d5c2ec91ca1d1a",
+      "runId": "26e9d6e6159646d3be175d7cb8dac6b3",
+      "outcome": "FAILED",
+      "inputDigest": "6a1a41260a299998bf42c90d15e4113866ab08d85bf2fae787b18afded1e61df",
+      "batch": "protocol-clean-bootstrap",
+      "rawLogSha256": "6b11574dbbcb3a427eecc587b500075ff160479cf1ca088d82708a14cd0374e6",
+      "rawLog": "26e9d6e6159646d3be175d7cb8dac6b3.txt"
+    },
+    {
+      "inputsRef": "c6ab4ec0dc7f79d4a84d5645114b6de326362f2ba2a72ef545d5c2ec91ca1d1a",
+      "runId": "abf8bdab482c4372b8cb8b95af46106d",
+      "outcome": "PASSED",
+      "inputDigest": "6a1a41260a299998bf42c90d15e4113866ab08d85bf2fae787b18afded1e61df",
+      "batch": "protocol-clean-bootstrap",
+      "rawLogSha256": "30f2f5ad4eedb13a55344e639212367e9bd82e6ba3ac040a4bbefbccf63ab999",
+      "rawLog": "abf8bdab482c4372b8cb8b95af46106d.txt"
+    },
+    {
+      "inputsRef": "c6ab4ec0dc7f79d4a84d5645114b6de326362f2ba2a72ef545d5c2ec91ca1d1a",
+      "runId": "6dd64de1bd684cee99bfb9028b056b6f",
+      "outcome": "PASSED",
+      "inputDigest": "6a1a41260a299998bf42c90d15e4113866ab08d85bf2fae787b18afded1e61df",
+      "batch": "full-clean-build",
+      "rawLogSha256": "5e305c7f1334db87641737694f481511fbd812d2911b90bcdf27c18e804816cb",
+      "rawLog": "6dd64de1bd684cee99bfb9028b056b6f.txt"
+    },
+    {
+      "inputsRef": "c6ab4ec0dc7f79d4a84d5645114b6de326362f2ba2a72ef545d5c2ec91ca1d1a",
+      "runId": "a24e13b505054ebfbd2388c65a651b85",
+      "outcome": "FAILED",
+      "inputDigest": "6a1a41260a299998bf42c90d15e4113866ab08d85bf2fae787b18afded1e61df",
+      "batch": "clean-build-artifacts",
+      "rawLogSha256": "35de0aef1cc2903056dcf86c31f3a6258cc2008510e412994f6e237999f3d32f",
+      "rawLog": "a24e13b505054ebfbd2388c65a651b85.txt"
+    },
+    {
+      "inputsRef": "c6ab4ec0dc7f79d4a84d5645114b6de326362f2ba2a72ef545d5c2ec91ca1d1a",
+      "runId": "bf636cbd56834ba8b70edc5b7c9524a4",
+      "outcome": "PASSED",
+      "inputDigest": "6a1a41260a299998bf42c90d15e4113866ab08d85bf2fae787b18afded1e61df",
+      "batch": "clean-build-artifacts",
+      "rawLogSha256": "b78a77b5bd963d1df893c8a80aff5988428383684dd070ab7d6b5e2d32cac01c",
+      "rawLog": "bf636cbd56834ba8b70edc5b7c9524a4.txt"
+    },
+    {
+      "inputsRef": "c6ab4ec0dc7f79d4a84d5645114b6de326362f2ba2a72ef545d5c2ec91ca1d1a",
+      "runId": "21ce6679e08c46ee964287703eb97174",
+      "outcome": "FAILED",
+      "inputDigest": "6a1a41260a299998bf42c90d15e4113866ab08d85bf2fae787b18afded1e61df",
+      "batch": "config-reference-check",
+      "rawLogSha256": "e6339ae6da39800bec027702f7bfe75d6e839b967f1c5def30f9d806e5ab3710",
+      "rawLog": "21ce6679e08c46ee964287703eb97174.txt"
+    },
+    {
+      "inputsRef": "c6ab4ec0dc7f79d4a84d5645114b6de326362f2ba2a72ef545d5c2ec91ca1d1a",
+      "runId": "0288535b96d04e088578f0a4a54e7ff1",
+      "outcome": "TIMED_OUT",
+      "inputDigest": "6a1a41260a299998bf42c90d15e4113866ab08d85bf2fae787b18afded1e61df",
+      "batch": "config-reference-check",
+      "rawLogSha256": "f9b8329307a80037db5dafe81c8bc0825acc240a53ace40faefc05a65b3c241c",
+      "rawLog": "0288535b96d04e088578f0a4a54e7ff1.txt"
+    },
+    {
+      "inputsRef": "c6ab4ec0dc7f79d4a84d5645114b6de326362f2ba2a72ef545d5c2ec91ca1d1a",
+      "runId": "c68c76f3393441978703e2d915df5da8",
+      "outcome": "PASSED",
+      "inputDigest": "6a1a41260a299998bf42c90d15e4113866ab08d85bf2fae787b18afded1e61df",
+      "batch": "config-reference-check",
+      "rawLogSha256": "4ee456fb4d523844006386c4ce2383c9961d3d2408b300012eb4953837faa9c1",
+      "rawLog": "c68c76f3393441978703e2d915df5da8.txt"
+    }
+  ],
+  "limitations": [
+    "配置目录不是可识别Git仓库，以258份文件SHA256锁定本轮快照",
+    "复用本机Maven缓存与已安装Java/protoc；不是完全密封环境",
+    "按手册跳过JUnit；产物核验不等于业务行为测试",
+    "仅Windows；没有启动真实服务或访问游戏数据库"
+  ],
+  "reviewStatus": "PASS",
+  "reviews": [
+    {
+      "result": "PASS",
+      "reviewer": "/root/review_rules",
+      "scope": "固定提交自举、原App引用检查退出语义、六模块打包、输入和产物摘要"
+    },
+    {
+      "result": "PASS",
+      "reviewer": "/root/review_runtime",
+      "scope": "固定提交自举、258输入、生成结果与复制目标、六模块产物"
+    }
+  ],
+  "supplementalCheck": "独立DataChecker首次参数引号错误，修正后检查通过但线程池未关闭超时；添加与App一致的finally shutdown包装后UTF8引用检查通过且正常退出。不是修改部署工具。"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "classes": 160,
+    "module": "util",
+    "sha256": "43c618618b13c3bb07dddb6616069a9972be011309fa0d1b5b6962ad1f176a4e"
+  },
+  {
+    "classes": 3869,
+    "module": "protocol",
+    "sha256": "5679b8c92f5cc10fe6f01d8f9e9b69a03b6184cf2ef322ed11524a0f0273ddd6"
+  },
+  {
+    "classes": 414,
+    "module": "core",
+    "sha256": "b1c5d775b770ff1cb9fd72bece20785c9ff59eaa0b43f1ecbc4f43c8df117c36"
+  },
+  {
+    "classes": 740,
+    "module": "game",
+    "sha256": "b172184ee878c7a5049eff46ba38c368f6943ebc7f79cc93cdb4ff1633c8a19b"
+  },
+  {
+    "classes": 91,
+    "module": "login",
+    "sha256": "553c5a271aca6cd6a3883e01a7f24bfc7a2cf8197e48657fe8523f3e8b3679ab"
+  },
+  {
+    "classes": 343,
+    "module": "simulationclient",
+    "sha256": "05b066c071b039c792c5a6daeff82abc555c828f2fc4e3f81c67b43b6bfe02a2"
+  }
+]
