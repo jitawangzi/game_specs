@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "a1c9e6ffe78aa8d7d26dee0af6ba99c96c8c0b1bc5bdec4ac6a13fdced2922e3",
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "9a9853d3bcdf4d52ef99181032eb294350c3a36f"
+    }
+  ],
+  "command": {
+    "executable": "pwsh",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'; $env:AI_SOP_INVOCATION_SESSION_ID=$null; foreach($name in @('hidden-process-upgrade','hidden-process')){ & pwsh -NoProfile -File ('./scripts/tests/'+$name+'.tests.ps1'); if($LASTEXITCODE -ne 0){exit $LASTEXITCODE} }; exit 0"
+    ],
+    "timeoutSeconds": 300,
+    "workingDirectory": "."
+  },
+  "environmentNotes": "Windows PowerShell7/Git；独立空目录检出指定提交，夹具随交付提供，不依赖历史Git或未跟踪文件；只运行自有进程回归，不连接业务环境。",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

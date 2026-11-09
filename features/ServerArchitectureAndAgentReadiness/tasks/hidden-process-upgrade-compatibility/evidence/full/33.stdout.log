@@ -1,0 +1,8 @@
+SPEC_CHANGED_DURING_RUN: T3 requirement/design/test-definition changed
+SPEC_SNAPSHOT_UNAVAILABLE: SPEC_JSON_INVALID: C:\Users\jitaw\AppData\Local\Temp\sop-task-inputs-4bc2b05a168149ad830173c93d6d1074\workspace\.ai-workspace\specs\features\Example\05_test_coverage.json; 从 JSON 转换失败，出现错误: Unexpected end while parsing unquoted property name. Path '', line 1, position 7.
+INPUT_POLICY_CHANGED_DURING_RUN: input selection policy or fingerprint algorithm changed
+INPUT_FILE_CHANGED:DELETED:".ai-workspace/context/contract.txt"
+INPUT_FILE_CHANGED:DELETED:"build/handwritten.txt"
+INPUT_FILE_CHANGED:ADDED:"generated/output.txt"
+INPUT_SNAPSHOT_UNAVAILABLE: INPUT_POLICY_INVALID: C:\Users\jitaw\AppData\Local\Temp\sop-task-inputs-4bc2b05a168149ad830173c93d6d1074\workspace\.ai-workspace\context\verification-inputs.json; 无法分析 JSON。
+PASS: input policy, portable manifests, snapshot reuse, Start/Resume, status formats, feature paths, spec and deployment diagnostics

@@ -1,0 +1,5 @@
+Exception: C:\Users\jitaw\AppData\Local\Temp\sop-cleanup-upgrade-07c73e4249484132bbdf68a2975bc13b\primary.worker.ps1:48
+Line |
+  48 |  бн Root rescue-id.json); throw 'INJECTED_PRIMARY_BEFORE_DISPOSE'; $befor бн
+     |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | INJECTED_PRIMARY_BEFORE_DISPOSE

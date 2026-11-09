@@ -1,0 +1,5 @@
+PASS: six-argument legacy type, seven lifecycle checks, all owned processes exited
+PASS: seven-argument legacy type, seven lifecycle checks, all owned processes exited
+PASS: primary report-write failure remains a failure, preserves primary cause and cleans owned child
+PASS: report-only report-write failure remains a failure, preserves primary cause and cleans owned child
+All hidden-process tests passed.

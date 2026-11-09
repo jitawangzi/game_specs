@@ -1,0 +1,5 @@
+Exception: C:\Users\jitaw\AppData\Local\Temp\sop-cleanup-upgrade-07c73e4249484132bbdf68a2975bc13b\report-only.worker.ps1:102
+Line |
+ 102 |  бн eanupErrors -join '; ')}else{throw 'UPGRADE_FIXTURE_CLEANUP_FAILED'}}
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | UPGRADE_FIXTURE_CLEANUP_FAILED

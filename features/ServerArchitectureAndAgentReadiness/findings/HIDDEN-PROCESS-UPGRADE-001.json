@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "id": "HIDDEN-PROCESS-UPGRADE-001",
+  "severity": "P2",
+  "status": "CLOSED",
+  "title": "同进程升级后误用旧清理类型，清理失败且句柄被标记已释放",
+  "scope": [
+    ".ai-sop/scripts/hidden-process.ps1",
+    ".ai-sop/scripts/tests/hidden-process-upgrade.tests.ps1"
+  ],
+  "trigger": "同一PowerShell先加载六参AiSop.ProcessCleanup，再加载caf0420七参调用；已编译同名类型不会被重新编译。",
+  "impact": "Dispose抛重载错误、子进程仍活；旧实现在finally标Disposed=true，再次清理跳过。",
+  "source": {
+    "repository": "agent-sop.git",
+    "revision": "caf0420fd24e780b5301d429fea14c87c8c9b4a5",
+    "path": "scripts/hidden-process.ps1",
+    "line": 74,
+    "taskId": "failure-evidence-and-validation-efficiency"
+  },
+  "history": [
+    {
+      "status": "OPEN",
+      "reason": "用户审核提供复现；控制器用真实7dc脚本再次复现重载错误、两次Dispose后child仍活，并独立补救清理。"
+    },
+    {
+      "status": "IN_REVIEW",
+      "reason": "已隔离新版编译类型并修复新版句柄清理前失败重试状态；六/七ABI定向回归通过，等待全量、独立审核及安装验收。"
+    },
+    {
+      "status": "CLOSED",
+      "reason": "修复提交9a9853d及已安装回归6298984864c54a33886d5d2bea3325bc、真实热安装与双独立审核完成。保留历史失败及范围限制，未以原40/40复跑代替新增升级场景。"
+    }
+  ],
+  "repair": {
+    "commits": [
+      "9a9853d3bcdf4d52ef99181032eb294350c3a36f"
+    ],
+    "regressionRunIds": [
+      "6298984864c54a33886d5d2bea3325bc"
+    ],
+    "taskId": "hidden-process-upgrade-compatibility",
+    "feature": "ServerArchitectureAndAgentReadiness"
+  },
+  "closure": {
+    "limits": "不迁移旧对象已误置Disposed=true状态；默认500ms/8MiB起点限制仍未解决；未扩展到跨平台/跨权限或业务环境。",
+    "result": "PASS",
+    "inputDigest": "22c070482a2734fe43d2af5e5ac78ad10091a8d582a23cb9984043c1a6037192",
+    "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/hidden-process-upgrade-compatibility/validation.md",
+    "reviewers": [
+      "review_rules",
+      "review_runtime"
+    ],
+    "reason": "版本命名空间隔离旧六/七参编译类型，修复新版句柄清理前失败重试状态；真实RED、41套全量、热安装同父进程自检、干净检出及宿主三批回归闭合，两位独立最终审核PASS。"
+  }
+}

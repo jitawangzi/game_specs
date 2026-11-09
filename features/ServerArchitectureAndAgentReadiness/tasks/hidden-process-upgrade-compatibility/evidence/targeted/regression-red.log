@@ -1,0 +1,9 @@
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-cleanup-upgrade-8362fb9026c346f6a290b31c0e849d22
+Exception: D:\work-all\agent-sop-quality\scripts\tests\hidden-process-upgrade.tests.ps1:16
+Line |
+  16 |  … .confirmed){throw "Upgrade worker $mode failed; exit=$($worker.ExitCo …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Upgrade worker six failed; exit=1; stderr=ParentContainsErrorRecordException:
+     | D:\work-all\agent-sop-quality\scripts\tests\fixtures\hidden-process-upgrade-worker.ps1:38 Line |   38 |     
+     | $before.Dispose();$before.Dispose()      |      ~~~~~~~~~~~~~~~~~      |
+     | ���á�Dispose�������롰0��������ʱ�����쳣�����Ҳ�����Begin���Ĳ�������Ϊ��7�������ء���

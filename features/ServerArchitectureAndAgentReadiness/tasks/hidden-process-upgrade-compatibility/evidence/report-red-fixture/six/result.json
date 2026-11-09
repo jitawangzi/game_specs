@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "existing-handle-dispose-after-repeated-load",
+    "new-handle-dispose",
+    "normal-exit-and-output",
+    "timeout",
+    "attached-handle",
+    "failed-start-releases-output",
+    "pre-cleanup-failure-retry"
+  ],
+  "failure": "",
+  "rescueConfirmed": true,
+  "cleanupErrors": [],
+  "mode": "six"
+}

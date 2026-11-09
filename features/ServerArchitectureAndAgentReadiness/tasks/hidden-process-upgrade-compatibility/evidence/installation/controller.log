@@ -1,0 +1,1 @@
+PASS: old six-argument type retained across actual installation; same controller cleans old/new handles and verifies installed engine

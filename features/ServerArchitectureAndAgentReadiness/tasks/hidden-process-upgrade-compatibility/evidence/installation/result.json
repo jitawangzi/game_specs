@@ -1,0 +1,39 @@
+{
+  "expectedCommit": "9a9853d3bcdf4d52ef99181032eb294350c3a36f",
+  "controllerPid": 38864,
+  "legacyArityBefore": 6,
+  "preUpgradeChild": 37604,
+  "preUpgradeChildAliveAfterInstall": true,
+  "preUpgradeHandleCleaned": true,
+  "legacyArityAfter": 6,
+  "newArity": 7,
+  "newHandleCleaned": true,
+  "metadataProbeExitCode": 7,
+  "sameProcessVerified": true,
+  "handleResults": [
+    {
+      "id": 39784,
+      "failureCode": 0,
+      "exited": true,
+      "diagnostic": "",
+      "confirmed": true
+    },
+    {
+      "id": 34916,
+      "failureCode": 125,
+      "exited": true,
+      "diagnostic": "PROCESS_INTERRUPTED",
+      "confirmed": true
+    },
+    {
+      "id": 37604,
+      "failureCode": 125,
+      "exited": true,
+      "diagnostic": "PROCESS_INTERRUPTED",
+      "confirmed": true
+    }
+  ],
+  "failure": "",
+  "cleanupConfirmed": true,
+  "cleanupErrors": []
+}

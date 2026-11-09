@@ -1,0 +1,9 @@
+PASS: six-argument legacy type, seven lifecycle checks, all owned processes exited
+PASS: seven-argument legacy type, seven lifecycle checks, all owned processes exited
+PASS: primary report-write failure remains a failure, preserves primary cause and cleans owned child
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-cleanup-upgrade-07c73e4249484132bbdf68a2975bc13b
+Exception: D:\work-all\agent-sop-quality\scripts\tests\hidden-process-upgrade.tests.ps1:37
+Line |
+  37 |  … EPORT_UNAVAILABLE'){throw 'Primary/report fault classification lost'}
+     |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Primary/report fault classification lost

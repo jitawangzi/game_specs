@@ -1,0 +1,9 @@
+{
+  "disposed": true,
+  "aliveAfterRetry": true,
+  "legacyArities": [
+    6
+  ],
+  "error": "调用“Dispose”并传入“0”个参数时发生异常：“找不到“Begin”的参数计数为“7”的重载。”",
+  "aliveAfterFirst": true
+}

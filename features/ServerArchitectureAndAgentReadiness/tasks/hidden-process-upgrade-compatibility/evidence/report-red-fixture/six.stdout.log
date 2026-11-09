@@ -1,0 +1,1 @@
+PASS: same-process six-argument legacy upgrade; seven lifecycle checks; repeated loading and cleanup

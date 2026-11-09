@@ -1,0 +1,5 @@
+ParentContainsErrorRecordException: D:\work-all\agent-sop-quality\scripts\tests\fixtures\hidden-process-upgrade-worker.ps1:38
+Line |
+  38 |      $before.Dispose();$before.Dispose()
+     |      ~~~~~~~~~~~~~~~~~
+     | 调用“Dispose”并传入“0”个参数时发生异常：“找不到“Begin”的参数计数为“7”的重载。”

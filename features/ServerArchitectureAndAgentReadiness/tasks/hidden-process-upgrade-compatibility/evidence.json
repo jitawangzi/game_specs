@@ -1,0 +1,22 @@
+{
+  "cleanup": {
+    "summary": "真实热安装旧/新探针和安装进程均清理确认，所有回归按预期退出；历史故障及独立补救记录保留。",
+    "source": "evidence/installation/result.json",
+    "outcome": "PASSED"
+  },
+  "engine": {
+    "fullResults": "evidence/full/results.json",
+    "commit": "9a9853d3bcdf4d52ef99181032eb294350c3a36f",
+    "frozenSource": "evidence/source-freeze.json"
+  },
+  "hostRuns": [
+    "0d3d60e82e0140c9ba337b0d13f74fb4",
+    "9d4f3ed5ed204f6aba5bc5b36fb64d2b",
+    "6298984864c54a33886d5d2bea3325bc"
+  ],
+  "limitations": [
+    "约85MiB宿主默认8MiB起点采集不可用仍未解决；预算不变。",
+    "不迁移旧对象已有ScriptMethod或已误置Disposed=true状态。",
+    "只验证本机Windows进程，不代表Linux/macOS、跨权限或业务环境验收。"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "diagnostics": [],
+  "succeeded": false,
+  "failure": "Upgrade worker six failed; exit=1; stderr=ParentContainsErrorRecordException: D:\\work-all\\agent-sop-quality\\scripts\\tests\\fixtures\\hidden-process-upgrade-worker.ps1:38\r\nLine |\r\n  38 |      $before.Dispose();$before.Dispose()\r\n     |      ~~~~~~~~~~~~~~~~~\r\n     | ���á�Dispose�������롰0��������ʱ�����쳣�����Ҳ�����Begin���Ĳ�������Ϊ��7�������ء���\r\n",
+  "cleanupConfirmed": true
+}
