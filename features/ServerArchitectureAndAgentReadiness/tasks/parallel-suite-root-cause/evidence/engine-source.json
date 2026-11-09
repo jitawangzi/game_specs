@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "59cfdc4a3fe8571257fdea5f0ff706db7e17d5a263901a723813963b4452cfc2"
+    },
+    {
+      "path": "docs/REVIEW_AND_FINDINGS.md",
+      "sha256": "1100c20bffeef738dc24d1fb2c66b19c648dcfbe026a1ef0449929b56016f6c5"
+    },
+    {
+      "path": "scripts/export-review.ps1",
+      "sha256": "32dc13098ddcf4b7e026032bd59eae3f74ada11d139adfd25be726ffd4a49954"
+    },
+    {
+      "path": "scripts/review-delivery.ps1",
+      "sha256": "e0c6695a381ce4f26701f52c72517912adfdee476498e14352f896608f89d929"
+    },
+    {
+      "path": "scripts/tests/review-delivery.tests.ps1",
+      "sha256": "d5145050c081ebe19439ddf0696f833911490a86feabba8aec609684954c58f7"
+    },
+    {
+      "path": "scripts/tests/workflow-task-recovery.tests.ps1",
+      "sha256": "7d688597dc2e2aa09d7e36c3774c2ef4fd8ccb60e0d4a3245253036a571dbcc6"
+    },
+    {
+      "path": "scripts/workflow-transaction.ps1",
+      "sha256": "4960e92b3023346723ad43520c7e83811c79d9cfa3f8dad9cb2ae33287ad21e6"
+    }
+  ],
+  "baseRevision": "a488d46382d837be8ac60125d97066d9266433fa"
+}

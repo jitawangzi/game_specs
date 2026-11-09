@@ -1,0 +1,65 @@
+[
+  {
+    "stderr": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\1-workflow-evidence-safety.stderr.log",
+    "round": 1,
+    "name": "workflow-evidence-safety",
+    "exitCode": 0,
+    "stdout": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\1-workflow-evidence-safety.stdout.log"
+  },
+  {
+    "stderr": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\1-workflow-task-scope.stderr.log",
+    "round": 1,
+    "name": "workflow-task-scope",
+    "exitCode": 0,
+    "stdout": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\1-workflow-task-scope.stdout.log"
+  },
+  {
+    "stderr": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\1-workflow-task-recovery.stderr.log",
+    "round": 1,
+    "name": "workflow-task-recovery",
+    "exitCode": 0,
+    "stdout": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\1-workflow-task-recovery.stdout.log"
+  },
+  {
+    "stderr": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\2-workflow-evidence-safety.stderr.log",
+    "round": 2,
+    "name": "workflow-evidence-safety",
+    "exitCode": 0,
+    "stdout": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\2-workflow-evidence-safety.stdout.log"
+  },
+  {
+    "stderr": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\2-workflow-task-scope.stderr.log",
+    "round": 2,
+    "name": "workflow-task-scope",
+    "exitCode": 0,
+    "stdout": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\2-workflow-task-scope.stdout.log"
+  },
+  {
+    "stderr": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\2-workflow-task-recovery.stderr.log",
+    "round": 2,
+    "name": "workflow-task-recovery",
+    "exitCode": 0,
+    "stdout": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\2-workflow-task-recovery.stdout.log"
+  },
+  {
+    "stderr": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\3-workflow-evidence-safety.stderr.log",
+    "round": 3,
+    "name": "workflow-evidence-safety",
+    "exitCode": 0,
+    "stdout": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\3-workflow-evidence-safety.stdout.log"
+  },
+  {
+    "stderr": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\3-workflow-task-scope.stderr.log",
+    "round": 3,
+    "name": "workflow-task-scope",
+    "exitCode": 0,
+    "stdout": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\3-workflow-task-scope.stdout.log"
+  },
+  {
+    "stderr": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\3-workflow-task-recovery.stderr.log",
+    "round": 3,
+    "name": "workflow-task-recovery",
+    "exitCode": 0,
+    "stdout": "D:\\work-all\\.tmp\\parallel-root-cause\\runs-344d6e0afc72481a8f6c098fc5c1f616\\3-workflow-task-recovery.stdout.log"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "restoredStop": 0,
+    "beforeSha256": "b0ce0e798d171f5277a2d53dd9c54b11abfaa42e38b2477af8398dc5536943e1",
+    "foreignSurvived": true,
+    "deniedStop": 1,
+    "commandLineReadable": false,
+    "recordAfter": "intent-record-after.json",
+    "recordBefore": "intent-record-before.json",
+    "result": "PASSED",
+    "deniedStatus": 1,
+    "queryError": 5,
+    "mode": "intent",
+    "recordUnchanged": true,
+    "afterSha256": "b0ce0e798d171f5277a2d53dd9c54b11abfaa42e38b2477af8398dc5536943e1"
+  },
+  {
+    "restoredStop": 0,
+    "beforeSha256": "98021899d49e831caf8010ed8c0f4e892621168f8770450beb0655d97510876b",
+    "foreignSurvived": true,
+    "deniedStop": 1,
+    "commandLineReadable": false,
+    "recordAfter": "registered-record-after.json",
+    "recordBefore": "registered-record-before.json",
+    "result": "PASSED",
+    "deniedStatus": 1,
+    "queryError": 5,
+    "mode": "registered",
+    "recordUnchanged": true,
+    "afterSha256": "98021899d49e831caf8010ed8c0f4e892621168f8770450beb0655d97510876b"
+  }
+]

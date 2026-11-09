@@ -1,0 +1,1 @@
+package cn.game.login; public class LoginServer { public static void main(String[] a) throws Exception { java.nio.file.Files.writeString(java.nio.file.Path.of(a[0]), "READY"); Thread.sleep(300000); } }

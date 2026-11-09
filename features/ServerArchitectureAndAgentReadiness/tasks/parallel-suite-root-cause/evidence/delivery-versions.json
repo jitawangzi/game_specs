@@ -1,0 +1,16 @@
+{
+  "sourceFullRun": "52bfd43276ec4a8485b269b3734c3a6c",
+  "engineCommit": "c5cf6efa78fe026bcd1031a3c86e514f23fb6105",
+  "engineRemote": "https://github.com/jitawangzi/agent-sop.git",
+  "engineBranch": "main",
+  "installedSourceFilesMatch": 7,
+  "installation": "VERIFIED",
+  "sourceFullResult": "38/38",
+  "installedLock": "tools/ai-sop/ai-sop.lock.json",
+  "workspaceCommit": "0326d569dcf06ecc99963a8c56ca04e28f358777",
+  "workspaceBranch": "main",
+  "hostCommit": "2ac04bf7bd8e4aaec0a85facff25df7913527e97",
+  "hostBranch": "dev",
+  "finalFullRun": "a0b9ada5cfb4419bba71a8ddb3e14edc",
+  "taskStatus": "DONE"
+}

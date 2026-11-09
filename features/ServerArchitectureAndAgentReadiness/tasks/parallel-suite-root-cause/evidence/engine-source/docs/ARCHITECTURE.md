@@ -1,0 +1,391 @@
+# AI SOP 架构与维护指南（开发者文档）
+
+> 面向：维护这套 AI SOP 的人（架构演进、工具适配、问题排查）
+> 不面向：日常用 SOP 干活的开发者——见《AI SOP 使用指南》
+> 真源位置：`.ai-sop/`（Git submodule，远程 agent-sop）
+
+---
+
+# 第一部分：设计层面（为什么这么设计）
+
+## 一、要解决的核心问题
+
+### 问题背景
+AI 编码工具百花齐放（Claude Code、Copilot、Cursor、Antigravity、Pi、Codex…），但带来三个痛点：
+
+1. **工具绑定陷阱**：流程知识写死在某个工具的约定里（如 Claude Code 的 `.claude/`），换工具时积累的工作流清零，要重学重配。
+2. **质量不可控**：AI 直接改生产代码无门禁，易引入回归；AI 自己审自己有盲区。
+3. **跨项目/跨人不可复现**：换机器、换人、换项目时 SOP 无法可靠复现，靠人记忆和手工搬运。
+
+### 本 SOP 的设计目标
+- **工具无关**：标准流程不绑死任何工具名，换工具只换薄适配层，流程资产不变。
+- **可复现**：fresh clone + 一条命令，全套 SOP 就位，跨机/跨人一致。
+- **质量门禁**：生产编辑有归属拦截、独立审查、双人工批准、篡改检测。
+- **分层演进**：标准流程作为核心资产持续演进（git 历史干净），项目领域知识随项目漂移互不污染。
+
+每个子系统都对应这些目标的一部分，下面逐个讲"为什么需要它、解决什么问题、为什么这么设计"。
+
+---
+
+## 二、核心设计决策与原因
+
+### 决策1：标准流程与项目领域分层（为什么分两层）
+
+**问题**：早期所有 SOP 内容混在 `.claude/`——skills（标准流程）和 context（项目业务知识）、specs（需求文档）混在一个 git 历史。导致：
+- 改 skills（值得长期演进）和改 context（随项目失效）混在一起，git 历史不清晰
+- 换项目时，标准流程被项目领域知识"污染"，难以干净复用
+- 想沉淀的核心资产和一次性项目内容没界限
+
+**为什么这么设计**：按"是否值得跨项目长期演进"分层：
+- **标准流程层**（`.ai-sop` 子模块）：skills/agents/schemas/scripts 门禁/distribution——跨项目共享、git 历史要干净、持续演进。
+- **项目领域层**（`.ai-workspace` 根 Git）：context/specs/项目部署脚本——随项目更换失效、本地漂移。
+
+**考虑过的替代**：
+- 不分层（全混一个仓）：git 历史脏，核心资产被项目噪音淹没——否决。
+- 全进根 Git 不用子模块：标准流程无法跨项目共享真源——否决。
+- 两者都做子模块：项目领域知识没必要跨项目共享，徒增复杂——否决。
+
+**价值**：标准流程 git log 只含流程演进，不含"这个游戏的某功能需求"噪音；核心资产可干净复用。
+
+### 决策2：单一真源 + 投影（为什么不复制多份）
+
+**问题**：各工具的 skills 发现路径不同（Claude Code 认 `.claude/skills`、Pi/Codex 认 `.agents/skills`、Cursor 认 `.cursor/skills`）。若每工具各维护一份 skills 内容，会漂移——改了一处忘同步另一处，行为不一致。
+
+**为什么这么设计**：单一真源（`.ai-sop/skills`）+ installer 生成投影（`.claude/skills`、`.agents/skills`）。投影是生成的、gitignored、有 hash 校验——手工改投影会被 verify 拒绝。
+
+**考虑过的替代**：
+- 每工具一份独立维护：漂移、维护成本高——否决。
+- 软链代替复制投影：Windows 软链需管理员权限、跨平台不稳——否决（用复制 + hash 校验）。
+- 不投影，各工具配 path 指向 `.ai-sop/skills`：部分工具不支持自定义 skill 路径（Claude Code 固定认 `.claude/skills`）——需投影兜底。
+
+**价值**：改一处真源，installer 重新生成所有投影，全工具行为一致；fresh clone 后一条命令复现。
+
+### 决策3：`.ai-sop` 中立名 + `.claude` 退化为适配壳（为什么不叫 .claude）
+
+**问题**：原标准流程真源叫 `.claude/`（Claude Code 工具名），名字偏袒 Claude。虽然其它工具通过 `.agents/skills` 不碰 `.claude`，但"真源目录名是某工具名"本身是耦合信号，且语义混乱（`.claude` 既指"标准流程"又指"Claude Code 专属"）。
+
+**为什么这么设计**：真源改名 `.ai-sop`（中立），`.claude` 退化为 **Claude Code 专属适配壳**（和 `.agents`/`.cursor`/`.github` 同级的投影层，只含 settings + skills 投影，不含 scripts 真源）。
+
+**考虑过的替代**：
+- 直接改名不留 `.claude`：Claude Code 硬依赖 `.claude/settings.json` + `.claude/skills/`，改名会破坏它的发现机制——必须保留 `.claude` 作壳。
+- `.claude` 当真源、`.ai-sop` 不存在：名字偏 Claude，不中立——否决。
+- 合并 `.agents` 和 `.ai-sop`：破坏 Agent Skills 规范（`.agents/skills` 是规范定义的发现点，不该塞 scripts/schemas）——否决。
+
+**约束/代价**：Claude Code 仍硬依赖 `.claude/` 这个名（settings/skills 必须在那），这是工具约束改不掉；但 `.claude` 内容退化为纯适配壳，不再是真源。hooks 命令指向 `./.ai-sop/scripts/`，绕过 `.claude` 当执行路径。
+
+### 决策4：Owner/Session 双绑定（为什么功能开发要 Claim 归属）
+
+**问题**：多 AI 工具/多 session 并行开发时，谁在改什么、是否授权、是否冲突——无归属则混乱。且生产代码编辑若无归属，任何 session 都能改，无质量边界。
+
+**为什么这么设计**：
+- **Owner 1.1**：功能开发先 Claim 归属（`SUPERPOWERS/工具/ownerId`），绑定一个 session。Validate/Complete 消耗 AST 校验的 command grant（one-use）。
+- **生产编辑 guard**：编辑 `src/com|WebRoot|config` 要求 session-bound owner；非生产路径放行。
+- **双人工批准**：需求(01)+设计(06)必须人工确认 + SHA 锁定，篡改检测。
+
+**为什么用 grant 而非简单 owner 字段**：grant 绑定 AST 校验的 canonical 命令文本（不含变量/管道/重定向），one-use，10 秒过期——防止伪造归属、重放、命令注入。比"owner 字段存在就放行"安全得多。
+
+**考虑过的替代**：
+- 无归属，靠人自觉：并行时混乱、生产无边界——否决。
+- 简单 owner 标记（存 ACTIVE 即放行）：无法证明当前 session 绑定、易被任意 ACTIVE owner 放行——不安全，否决。
+- 全局单 owner：不支持多功能并行——否决。
+
+**价值**：并行开发有归属边界，生产编辑可追溯，审查隔离可证明（设计者与审查者不同 session）。
+
+### 决策5：Guard 手动开关（为什么允许绕过门禁）
+
+**问题**：guard 在某些情况（session 注册链断、迁移期、确认安全的批量编辑）会误拦，导致 AI 工具完全无法干活——门禁变成阻塞而非保护。但全局硬编码绕过又不安全。
+
+**为什么这么设计**：保留人工紧急维护的手动开关 `.ai-sop/.guard-disabled`（创建=关、删除=恢复）、兼容 env 及限定范围的一次性 token；它们是停用防护，不是正常 T1。env 优先（显式设非1 不停用），未设才看开关文件。开关文件 gitignored（本机运行时开关）；启用时明确输出 GUARD_DISABLED / GUARD_DISABLED_FOR_FEATURE，Agent 不得自行以赶工或小改为由使用。
+
+**为什么不用纯 env**：Claude Code 的 hook 是子进程，env 继承不可靠（用户级 env 要重启才生效）。开关文件是文件系统，每个 hook 子进程都能可靠读。
+
+**价值与边界**：人工处理门禁异常时可以临时维护，结束后必须恢复防护；gitignored 本身不保证恢复，也不提供安全隔离。正常 T1 仍须登记任务、按档验证和 Complete，停用提示不能冒充执行档位或完成证明。
+
+### 决策6：能力准入 STRICT/BLOCKED（为什么不让所有工具都跑 T3）
+
+**问题**：不同 AI 工具能力差异大（有无 subagent、会话恢复、独立审查证据）。若都允许跑 T3 自动流程，弱能力工具跑出来的"独立审查"实为自审，T3 的质量保证失效——但工具不会自己声明能力不足。
+
+**为什么这么设计**：`harness-capability.ps1` 探测每工具的能力并区分关键与辅助：**关键能力** = {subagent, evidence}（全满足→STRICT，任一缺失→BLOCKED）；**辅助能力** = {skillDiscovery, blockingHook, workspace, pauseResume}（记录但不 gating）。未知默认 BLOCKED（不静默降级）。T3 核心是独立审查，需要 subagent 派发独立上下文的审查者且能产出 evidence；pauseResume/blockingHook/skillDiscovery 影响体验与可用性，但不决定能否做独立审查。
+
+**为什么 evidence 是关键能力**：T3 核心是独立审查（design-reviewer 必须独立 subagent 派发，禁止内联自审）。无 subagent 的工具无法独立派发，evidence=false→BLOCKED，支持 T1/T2。
+
+**考虑过的替代**：
+- 都允许 T3，靠人自觉选工具：人会忘/图省事，T3 审查失效——否决。
+- 静默降级（弱工具自动跑 T2）：无提醒，质量隐性下降——否决（要明确输出缺口）。
+- 全局禁用某工具：太死板，工具升级后不能自动升档——否决。
+
+**价值**："Pi 支持 T1/T2"从文档约束变可查询判定；未知工具默认 BLOCKED 防止静默降级；工具能力升级后校准表即可升 STRICT。
+
+### 决策7：Installer + Lock + Manifest（为什么需要版本锁和投影校验）
+
+**问题**：fresh clone 后，`.ai-sop` 子模块可能 checkout 到任意 commit，投影可能漂移，无法保证"SOP 是预期版本且各工具投影一致"。靠人手动同步不可靠。
+
+**为什么这么设计**：
+- **Lock**（`tools/ai-sop/ai-sop.lock.json`）：pin `.ai-sop` 到哪个 commit + manifest/core/bootstrap/certification 的 blob hash。commit 必须是已发布 40 位 SHA（禁 branch/tag/latest）。
+- **Manifest**：声明 7 个单文件投影的 source/target/hash（targetSha256 = 渲染后 LF hash）。
+- **Verify**（只读）：校验 HEAD==lock.commit、manifest blob==lock 声明、各投影 target hash==manifest 声明。报告 PROJECTION_DRIFT 等。
+- **Install**：checkout lock commit + 生成投影 + hash 校验。
+
+**为什么 hash 用 git blob bytes 而非工作树文本**：工作树文本受 `core.autocrlf` 影响换行，hash 不稳；git blob bytes 是规范化的，跨机一致（DC-004）。`.gitattributes` 强制 LF 保证渲染目标 hash 可复现。
+
+**考虑过的替代**：
+- 无 lock，submodule 跟随分支：版本不可控，可能拉到未发布/不稳定 commit——否决。
+- 只 lock commit 不校验投影 hash：投影可能漂移，各工具行为不一致——不够，加 manifest hash。
+- 手动同步投影：易忘、易错——自动化。
+
+**价值**：fresh clone + Install = 确定版本 + 一致投影，跨机跨人可复现；Verify 主动报告漂移。
+
+### 决策8：Git submodule + SVN 共存（为什么不用单一 VCS）
+
+**问题**：游戏代码是 SVN 团队共享正式版本控制；SOP 是个人持续优化的核心资产，要 Git 跟踪 + push 到私有远程。两者不能合并（SVN 是团队正式、Git 是个人资产），且 SOP 不能进 SVN（每人 SOP 不同，会污染团队仓库）。
+
+**为什么这么设计**：
+- 根目录：SVN 工作副本（业务代码）+ 根 Git（跟踪 SOP 相关 + `.ai-workspace` + gitlink + lock）。
+- `.ai-sop`：Git submodule（远程 agent-sop）。
+- 根 `.gitignore`：ignore 全部业务代码，根 Git 只管 SOP。
+- installer Git 模式用 submodule update，SVN 模式用独立 clone+rename（不创建 svn:externals，不 vendor 完整 SOP）。
+
+**为什么 SOP 不进 SVN**：每人 SOP 演进不同，进 SVN 会污染团队仓库；SVN 只版本化 lock + bootstrap（DC-012），安装出的 `.ai-sop` 是 detached 到 lock commit 的独立 Git checkout。
+
+**考虑过的替代**：
+- 全迁 SVN：SOP 是个人 Git 资产，迁 SVN 失去 Git 演进能力——否决。
+- 全迁 Git（游戏代码也 Git）：游戏代码是团队 SVN 正式版本控制，不能擅改——否决。
+- SOP vendor 进 SVN：每人不同，污染团队——否决。
+
+**价值**：游戏代码（SVN 团队）和 SOP（Git 个人资产）各自用合适 VCS，互不污染；根 Git 只管 SOP，ignore 游戏；fresh clone 可复现。
+
+### 决策9：测试串行默认 + 弹窗抑制（为什么不一味追求并行快）
+
+**问题**：测试套件含时序敏感的 strong-kill 恢复测试（750ms deadline + 文件锁），并行运行曾出现截止时间、锁与提前退出异常。负载相关性不等于根因，不能直接排除真实缺陷；应保留底层异常、退出输出和失败现场，区分夹具问题、环境约束与引擎缺陷。且 hook 子进程弹窗影响开发体验。
+
+**为什么这么设计**：
+- `run-all-tests.ps1` 默认串行（时序测试安全），`-Parallel` 可选（快但可能 flake）。
+- 所有测试子进程用 `CreateNoWindow`（不要用 `Start-Process -WindowStyle Hidden`：一旦重定向 stdout，该参数会被忽略，Windows 仍会弹 pwsh 窗口）。
+- deadline 用 env 可覆盖（`SERVER_NEW_WORKFLOW_TRANSACTION_DEADLINE_MS`、`SERVER_NEW_WORKFLOW_OWNER_DEADLINE_MS`），strong-kill 子进程设宽值。
+
+**考虑过的替代**：
+- 默认全并行：同时放大调度与资源干扰，不利于失败定位——未采用。
+- 全串行无并行选项：太慢，开发体验差——保留 `-Parallel`。
+- 放宽所有 deadline：生产语义变松，掩盖真卡死——只对测试子进程放宽。
+
+**价值**：默认串行减少并发干扰，保留按需并行；任何失败都保留诊断，串行通过不证明并行可靠，也不自动关闭历史发现。开发时不被弹窗打扰。
+
+### 决策10：专家 Skill 自包含；Superpowers 只给控制器调用
+
+**问题**：曾声称专家 Skill「运行时继承」Superpowers 原生模板，或要求模型去读 `task-reviewer-prompt.md` / `implementer-prompt.md` / `code-reviewer.md`。那些文件是 **controller 派发模板**（只看 diff、别爬仓库、再派 general-purpose subagent），与本项目专家 overlay（按协议走查、编译证据、领域 checklist）冲突。模型也不会稳定去读；文档若写成「会先读上游」是假保证。
+
+**为什么这么设计**：
+- T3 **控制器**用 Skill 工具显式调用 Superpowers **流程** skill（`brainstorming`、`writing-plans`、`subagent-driven-development`、`requesting-code-review`）。
+- 专家执行单元（`implementation-engine` / `implementation-auditor` / `logic-auditor` / `design-reviewer`）**只读本仓库对应 SKILL.md**。需要的通用纪律已内联在 Skill 正文。
+- **禁止**专家 subagent 再去嗅探/阅读 Superpowers 插件目录。无 loader、无拼接脚本。插件升级不会自动进入专家审查。
+
+**价值**：一套人设，不打架；T3 编排仍用 Superpowers 流程节点。
+
+### 决策11：04 只对旧系统扩展强制（绿场 T3 不造假材料）
+
+**问题**：`VerifyCompletion` 曾对所有 T3 强制 `04_change_impact.json`。绿场（新玩法/新协议/新存储）没有 8 切面可填，AI 只能写 `N_A` 套话；证据门禁再拒套话，结果是假绿或卡死。宿主已交付功能往往没有 04，一装新 SOP 就全过不了 Complete。
+
+**为什么这么设计**：
+- 命中 `TYPE_EXTENSION` / `PUBLIC_ROUTING` 才强制完整 04（兄弟键、8 切面、表征、冷重载）——这是旧分发加类型的真防线。
+- 绿场 T3 不交 04 也可 Complete（01/06 + 覆盖矩阵照旧）。
+- 风险看不清则 fail-closed 仍要 04：`WORKSPACE_UNRESOLVED`、`VCS_ERROR`、`VCS_UNAVAILABLE`、以及 overlay git + `.svn` 但 SVN 工作副本不可用（`HYBRID_PRODUCTION_VCS_UNSCANNED`）。
+- 混合工作区（根上 overlay git 管 SOP、SVN 管 `src/`）：语义触发只扫 SVN，不用 overlay git 证明「没有类型扩展」。全数字 baseline 不当成 git SHA，避免 SVN 修订号被 git 吃掉。已有功能若只记下 overlay git SHA 且该 SHA 已不在 overlay 仓里、或根本没有 baseline，只要 SVN 工作副本可用，就按 SVN 工作副本评估风险，不因 `INVALID_BASELINE` / `BASELINE_MISSING` 中断。Git-only 或 SVN 不可用时仍 fail-closed。
+- AssessRisk 按功能收窄：只把规格里能定位到的 Class/源文件（01/06/05/04 的路径、`Class#method`、PascalCase 类型名、带扩展名的源文件）与工作区 diff 求交。小写噪声词（`false`/`stock`）和 camelCase 方法名不进定位表。脏工作副本里别人的 enum 不记到本功能头上。规格没有任何定位且工作区有生产源码 diff 时 fail-closed（`FEATURE_SCOPE_UNRESOLVED`），仍要 04。
+- 宿主存量产物兼容（读入时规范化，不改文件）：`05_test_coverage.json` 的 `COVERED`→`VERIFIED`、缺 `status`→`PLANNED`、缺 setup/assertions 的 AUTOMATED 补占位、`assertions.database` 映射到 `serverState`、`NOT_EXISTS` 等操作符别名映射到 schema 枚举；条款 ID 允许 `BR-1.3` 并与扁平写法 `BR-13` 视为同一条款，父级标题在有子条款时不要求单独覆盖。`feature-state.phase` 接受宿主常用的 `COMPLETED` / `IMPLEMENTATION_DONE`，避免 AssessRisk 回写被 schema 拒掉。
+
+**考虑过的替代**：
+- 全 T3 强制 04：绿场造假材料——否决。
+- 04 全面可选：旧系统加类型回到审查清单说说而已——否决。
+- 另做一份「轻量 04」schema：复杂度 + 假 N_A——否决。
+
+**价值**：门禁对准旧切面漏检，而不是逼绿场填空。
+
+### 决策12：当前功能早失败 + 审查/编译要证据文件（假绿收口）
+
+**问题**：覆盖缺口、缺 `00_workflow_state.json`、载体不存在往往拖到 Complete 才爆。T3 `VerifyCompletion` 不读 design-reviewer 产物，有 `build/classes` 就算编译过。AI 可以不审、不重编译，照样绿。
+
+**为什么这么设计**：
+- `LintSpecs`（`doctor.ps1 -Feature` 也会调）只扫当前功能目录：缺 00、未覆盖条款、PLAN 占位/MISSING 载体，实现中途就能修。
+- T3 Complete 必须有 `07_design_review.md`，状态 `PASS` 或 `PASS_WITH_WARNINGS`，且 `审查对象 sha256` 等于当前 `06_design_contract.md`；`NEEDS_FIX`、无文件或 SHA 漂移失败。
+- T3 编译看 `compile-evidence.json`（command + exitCode=0 + executedAt + workingTreeDigest 匹配当前工作区），不把构建目录存在当证据。
+- T2 `test-evidence.json` 可选；一旦提交就必须 exitCode=0。
+- `SyncCoverage` 从测试计划 Given/When/Then 与 `载体:` 推断字段，并打印 `MISSING:`，少留 `__TODO__` 假矩阵。
+
+**考虑过的替代**：
+- 旧功能一律豁免开关：掩盖规格债，否决。
+- 用 `build/classes` 当编译证明：过期产物假绿，否决。
+
+**价值**：假绿口从「口头说审查过/编译过」变成功能目录里的可读文件；过期证据用 digest / 06 SHA 绑死。完整分层、机器 vs 自报、明确不做的下一刀见 [`docs/QUALITY_GATES.md`](QUALITY_GATES.md)。
+
+### 决策13：设计与实现共用同一份 coding-style；SDD 必须报进度
+
+**问题**：实现/审计已强制加载 `coding-style.md`（含 Redis/Mongo 对象字段简写），`design-architect` 的 Context Strategy 却漏载该文件，`design-reviewer` 虽列入必读但专项全在协议（A6），存储键全称能进 06 并锁进 SHA。实现者按契约字面落地，审计对契约打勾。另：Superpowers SDD 要求「不要向人汇报进度」，Antigravity 等宿主在子代理 idle 后若父会话只调工具、不吐文本，主窗口会像卡死。
+
+**为什么这么设计**：
+- 设计与实现/审计引用**同一路径** `.ai-workspace/context/coding-style.md`，不在 SOP Skill 里再抄简写例子（领域中立）。
+- Controller 派发 `design-architect` / `design-reviewer` / `implementation-engine` / `implementation-auditor` / `logic-auditor` 时必须带【默认工程规范】：用 Read 打开该文件；`06` 不得违反其中硬规则（拆开「代码 vs 过期 context」与「强制规范 vs 本功能 06」两套位阶）。
+- `design-reviewer` **A2 存储选型**含对象字段简写（MAJOR）。**A6** 仍是协议核对表（BLOCKER）。
+- 实现审计 Phase 2「至少显式检查」点名 B1 字段简写，避免只把 B1 理解成类名。
+- 已批 06 仍写全称存储键时，`implementation-engine` 不得按图索骥，`implementation-auditor` 标 `[DESIGN_FLAW: plan-mandated]`。
+- adapter **覆盖** SDD 的静默连跑：每个 subagent 返回后先给用户可见进度。
+
+**价值**：简写在锁 SHA 前拦住；主会话不再用「Thinking」代替进度。
+
+---
+
+## 三、关键不变量（设计契约的核心约束）
+
+这些是整个架构必须始终成立的约束，违反就是缺陷：
+
+1. **单一真源**：`.ai-sop` 是唯一可编辑标准流程；`.claude/skills`、`.agents/skills` 是投影，手工改被 hash 校验拒绝。
+2. **生产编辑需归属**：编辑 `src/com|WebRoot|config` 必须有 session-bound owner；无归属则拦截。
+3. **独立审查隔离**：design-reviewer 必须独立 subagent 派发（不同 session/run ID），禁止内联自审。T3 Complete 必须能在功能目录读到 `07_design_review.md` 且状态为 PASS / PASS_WITH_WARNINGS，审查对象 sha256 与当前 06 一致。
+4. **已批准产物不可篡改**：01/06 批准后 SHA 锁定，改动触发 ValidateTestCoverage 拦截。
+5. **能力准入不静默降级**：未知能力默认 BLOCKED，明确输出缺口，不偷偷降级跑 T3。
+6. **lock 引用已发布 commit**：禁 branch/tag/latest/未发布 SHA，保证可复现。
+7. **分发可复现**：fresh clone + Install = lock commit + 一致投影，0 无映射 gitlink。
+8. **编译看证据文件**：T3 Complete 认 `compile-evidence.json`（exitCode=0 + 当前工作区 digest），不把构建目录存在当证明。
+
+---
+
+# 第二部分：架构与维护（怎么用/怎么改）
+
+## 一、架构总览
+
+本 SOP 采用**分层 + 单一真源 + 薄适配**架构，核心目标是换 AI 工具时低成本迁移、SOP 不随工具变。
+
+```
+项目根 (SVN 工作副本 = 游戏代码正式版本控制)
+│
+├── .ai-sop/                   【标准流程真源】Git submodule(中立名,持续演进核心资产)
+│   ├── skills/ agents/         10 领域角色 + 9 审查角色(真源)
+│   ├── scripts/                门禁/流程/capability/pi-adapter(真源)
+│   ├── schemas/                流程契约 schema(workflow-*/hook-*/harness-capability)
+│   ├── workflows/              标准流程编排
+│   ├── docs/                   ARCHITECTURE / QUALITY_GATES
+│   ├── distribution/           installer + 投影模板 + capability/certification
+│   ├── config/                 流程状态机
+│   └── settings.json           标准模板(hooks 指 .ai-sop/scripts)
+│
+├── .claude/                   【Claude Code 适配壳】根 Git 普通目录(非 submodule)
+│   ├── settings.json           适配真源(hooks -> ./.ai-sop/scripts)
+│   ├── claude.json commit.cmd Claude Code 专属配置
+│   └── skills/ agents/         投影(installer 生成,gitignored)
+│
+├── .agents/skills/            【跨工具公共投影】pi/Codex/Antigravity 认
+├── .cursor/ .github/hooks/    各工具 hooks 投影
+├── CLAUDE.md AGENTS.md ...    根 md 投影(installer 生成)
+├── .ai-workspace/             【项目领域层】根 Git(本地漂移)
+│   ├── context/                项目领域知识
+│   ├── specs/features/        所有功能需求/设计
+│   ├── scripts/                项目部署(feature-runtime/tomcat-*)
+│   └── workflows/ schemas/
+├── tools/ai-sop/               installer 根入口 + lock
+└── .gitmodules .gitattributes .gitignore
+```
+
+## 二、分层判据
+
+| 内容 | 归属 | 判据 |
+|---|---|---|
+| skills/agents/workflows-标准/schemas/scripts-门禁/distribution/config | `.ai-sop`(标准流程) | 跨项目长期演进、git 历史要干净 |
+| context/specs/tomcat 部署/parallel-development/feature-runtime | `.ai-workspace`(项目领域) | 随项目更换失效、本地漂移 |
+
+**核心原则**：`.ai-sop` 是单一可编辑真源；`.claude/skills`、`.agents/skills` 是 installer 生成的投影（gitignored，手工改会被 hash 校验拒绝）。
+
+## 三、换工具的适配方式
+
+新增 AI 工具时，按"薄适配"接入（目标 ≤5 文件、≤1 人日）：
+
+1. **skills 发现**：该工具是否认 `.agents/skills/`（pi/Codex/Antigravity）或自定义路径？若自定义，installer 加一条投影规则。
+2. **hooks**：该工具的 hook 配置入口（如 `.cursor/hooks.json`、`.github/hooks/ai-sop.json`），命令统一指向 `./.ai-sop/scripts/hook-dispatcher.ps1`。
+3. **能力准入**：在 `harness-capability.ps1` 的 known-capability 表加该工具条目，跑探测判定 STRICT/BLOCKED。
+4. **真机认证**（阶段6）：接入真机跑黄金任务，填 `harness-certification.json`。
+
+**不改**：标准流程真源（`.ai-sop`）、门禁逻辑、owner/session 流程。
+
+## 四、能力准入（STRICT/BLOCKED）
+
+`harness-capability.ps1` 对每个工具判定能跑 T3 还是支持 T1/T2：
+- **关键能力** = {subagent, evidence}（全满足→STRICT，任一缺失→BLOCKED）
+- **辅助能力** = {skillDiscovery, blockingHook, workspace, pauseResume}（记录，不 gating）
+- 全关键满足 → STRICT（可跑 T3 自动实现+独立审查）
+- 任一关键缺失/未知 → BLOCKED（支持 T1/T2，明确输出缺口，不静默降级）
+
+当前判定（`distribution/harness-capability.json`，由 `harness-capability.ps1 -All` 生成的快照；运行时以脚本探测为准）：
+- STRICT：Claude Code/CLI、Copilot/CLI、Antigravity/CLI、Cursor/CLI（均有 subagent+evidence；Copilot/Antigravity 的 pauseResume 待 P3 真机确认，但 pauseResume 是辅助能力不影响 STRICT 判定）
+- BLOCKED：Pi/CLI（核心无 subagent→无 evidence，支持 T1/T2）
+
+判定命令：`pwsh -NoProfile -File ./.ai-sop/scripts/harness-capability.ps1 -All`
+
+## 五、关键子系统
+
+### Installer（tools/ai-sop/ + .ai-sop/distribution/）
+- `Action=Install`：从 lock 指定 commit checkout `.ai-sop`，生成所有投影（根 md + hooks + .claude/skills + .agents/skills），hash 校验。
+- `Action=Verify`：只读校验 lock/commit/manifest/projections 一致性（报告 PROJECTION_DRIFT 等）。
+- Lock（`tools/ai-sop/ai-sop.lock.json`）：pin 子模块 commit + manifest/core/bootstrap/certification blob hash。
+- Manifest（`.ai-sop/distribution/project-manifest.json`）：声明 7 个单文件投影的 source/target/hash。
+
+### Owner/Session（.ai-sop/scripts/workflow-owner.ps1 等）
+- 功能归属：Claim/Validate/Complete，SUPERPOWERS + 六端（CLAUDE_CODE/COPILOT/ANTIGRAVITY/CURSOR/CODEX/PI）。
+- Owner 1.1 需 session + AST 校验的 command grant；Codex 直接使用 `CODEX_SESSION_ID`，Pi 通过项目扩展自动注册；旧 bootstrap 仅保留兼容用途。
+- 双人工批准（requirement + design）+ SHA 锁定 + 篡改检测。
+
+### Guard（.ai-sop/scripts/guard-production-edit.ps1）
+- 已接入 Hook 的工作区 FILE_EDIT 需 session-bound owner、关联的 ACTIVE task 及合法 T1/T2/T3；工作区、功能和任务身份必须一致。历史 owner-only 通过 Resume 收编，安全读取与治理专用入口保留各自路由。
+- 新任务默认 T2；T1/T3 Start 需要 UserRequest 并随任务事务保存选择依据，续做保留原档位，改档保留 tierHistory。首次修改前按登记结果回显档位来源和义务，子 Agent 继承同一任务。人工原话属于自报留痕。
+- 手动停用：`.ai-sop/.guard-disabled`、`AI_SOP_SKIP_OWNER_GUARD`（兼容 `SERVER_NEW_SKIP_OWNER_GUARD`）与一次性 token，仅用于人工明确的紧急维护；输出 GUARD_DISABLED / GUARD_DISABLED_FOR_FEATURE，不再称 T1 逃逸。
+- 写前保证限于真实接入且识别到的调用；Codex 通过 .codex/hooks.json、Pi 通过 .pi/extensions/ai-sop.js 接入；支持的客户端必须实际启用或信任适配。Complete 仍按任务档位验证，不增设阻止 Agent 正常结束回复的门禁。
+
+## 六、日常维护操作
+
+### 改标准流程
+- 编辑 `.ai-sop/`（真源），子模块 commit + push。
+- 跑 `pwsh -NoProfile -File ./.ai-sop/scripts/run-all-tests.ps1` 确认绿。
+- 跑 installer verify 确认投影一致；若改了模板，`Action=Install` 重新生成投影。
+
+### 改项目领域知识
+- 编辑 `.ai-workspace/context/`（根 Git），根仓库 commit。
+
+### 加新功能 spec
+- `.ai-workspace/specs/features/<Feature>/`（00_workflow_state + 01/06 + 05）。
+- 经 owner Claim + 双人工批准。
+
+### 测试
+- `run-all-tests.ps1`：默认串行（时序敏感测试安全），`-Parallel` 可并行，失败仍需定位，不能预先归为 flake。
+- 单套件：`run-all-tests.ps1 -Suite <name>`。
+- feature-runtime 环境敏感（需 clean Tomcat）、workflow-transaction 曾在负载下失败——定向复现用于定位，不替代完整范围验收。
+
+## 七、Git/SVN 拓扑
+
+- 根仓库：Git（本地，无 remote）+ SVN 工作副本（业务代码正式版本控制）。
+- `.ai-sop`：Git submodule（远程 agent-sop），根 Git 只跟踪 gitlink + lock。
+- `.claude`/`.agents`/`.ai-workspace`：根 Git 普通目录。
+- `.gitignore`：根 Git 只管 SOP 相关，ignore 全部游戏代码。
+- 分发：fresh clone 经 installer `Action=Install` 复现全套 SOP（projection 自动生成）。
+
+## 八、已知项
+
+- feature-runtime 聚合跑环境敏感（Tomcat JSP 500 + 负载），单独跑 PASS——既有特性。
+- workflow-transaction 负载下曾有 deadline 失败——既有观察，尚不能仅凭此排除真实缺陷。
+- `.claude` nested checkout（非 absorbed submodule），功能正常，absorbgitdirs 待 worktree 清理后。
+- harness-certification.json BLOCKED 占位，待 P3 真机认证。
+- lock commit 需在 SOP 改动后重新 finalize（installer finalize 循环）。
+
+## 九、阶段演进记录
+
+| 阶段 | 内容 |
+|---|---|
+| 1 | 修拓扑（删意外根 Git、submodule、flaky） |
+| 2 | P0 收尾（installer/manifest/lock/SVN Install） |
+| 3 | AiSopLayering（标准流程 vs 项目领域分层） |
+| 4 | AiSopRename（.claude→.ai-sop 改名 + 薄适配 + 投影生成） |
+| 5 | P1 能力准入（harness-capability） |
+| 6 | P3 真机认证（待真机环境） |
+| P4 | 中立核心抽取（不做，数据驱动） |
+
+## 十、相关文档
+- [`docs/QUALITY_GATES.md`](QUALITY_GATES.md)（质量保证分层：机器门禁 vs 自报、证据绑定、明确不做）
+- 《AI SOP 使用指南》（使用者）
+- `.ai-sop/SUPERPOWERS_MANUAL.md`（Superpowers 流程）
+- `.ai-workspace/specs/features/AiSopPortabilityP0/06_design_contract.md`（P0 完整契约 DC-001~057）

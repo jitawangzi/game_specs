@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "compile",
+    "batch": "engine-syntax",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputDigest": "35d958c4eff13247a66975034e6c5108c10e5326748157ebe3b38e632efba2c7",
+    "runId": "ce94433fc9754bff8cf4f3ab328af14c",
+    "command": "[\"pwsh\",\"-NoProfile\",\"-Command\",\"$ErrorActionPreference=\\\"Stop\\\"; foreach($file in @(\\\"scripts/export-review.ps1\\\",\\\"scripts/review-delivery.ps1\\\",\\\"scripts/tests/review-delivery.tests.ps1\\\",\\\"scripts/tests/workflow-task-recovery.tests.ps1\\\",\\\"scripts/workflow-transaction.ps1\\\")){ $tokens=$null; $errors=$null; [void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path \\\"D:/work-all/game/server/.ai-sop\\\" $file),[ref]$tokens,[ref]$errors); if($errors.Count){throw ($errors|Out-String)}; Write-Output \\\"SYNTAX_PASS:$file\\\" }\"]"
+  },
+  {
+    "kind": "compile",
+    "batch": "workspace-syntax",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputDigest": "35d958c4eff13247a66975034e6c5108c10e5326748157ebe3b38e632efba2c7",
+    "runId": "bc5caa3af52f42b3bb4c87db038d4b85",
+    "command": "[\"pwsh\",\"-NoProfile\",\"-File\",\"./.ai-workspace/scripts/check-workspace.ps1\",\"-Mode\",\"Syntax\"]"
+  },
+  {
+    "kind": "test",
+    "batch": "delivery-review",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputDigest": "35d958c4eff13247a66975034e6c5108c10e5326748157ebe3b38e632efba2c7",
+    "runId": "ae448458796f496caef45f2380236923",
+    "command": "[\"pwsh\",\"-NoProfile\",\"-File\",\"D:/work-all/game/server/.ai-sop/scripts/tests/review-delivery.tests.ps1\"]"
+  },
+  {
+    "kind": "test",
+    "batch": "parallel-full",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputDigest": "35d958c4eff13247a66975034e6c5108c10e5326748157ebe3b38e632efba2c7",
+    "runId": "a0b9ada5cfb4419bba71a8ddb3e14edc",
+    "command": "[\"pwsh\",\"-NoProfile\",\"-Command\",\"Remove-Item Env:AI_SOP_INVOCATION_SESSION_ID -ErrorAction SilentlyContinue; $env:PATH=\\\"D:/work-all/.tmp/sop-svn-1.15.0/tools/bin;\\\"+$env:PATH; & D:/work-all/game/server/.ai-sop/scripts/run-all-tests.ps1 -Parallel -MaxParallel 4; exit $LASTEXITCODE\"]"
+  },
+  {
+    "kind": "test",
+    "batch": "parallel-targeted-repeat",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputDigest": "35d958c4eff13247a66975034e6c5108c10e5326748157ebe3b38e632efba2c7",
+    "runId": "64f9bd67d3494d9d8a7df1216e6212f9",
+    "command": "[\"pwsh\",\"-NoProfile\",\"-File\",\"D:/work-all/.tmp/parallel-root-cause/repeat-installed.ps1\"]"
+  },
+  {
+    "kind": "test",
+    "batch": "real-process-permission",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputDigest": "35d958c4eff13247a66975034e6c5108c10e5326748157ebe3b38e632efba2c7",
+    "runId": "6efbe1aeab0c4f77b7741545eb05af99",
+    "command": "[\"pwsh\",\"-NoProfile\",\"-File\",\"./.ai-workspace/scripts/runtime-permission.tests.ps1\"]"
+  },
+  {
+    "kind": "test",
+    "batch": "workspace-contract",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputDigest": "35d958c4eff13247a66975034e6c5108c10e5326748157ebe3b38e632efba2c7",
+    "runId": "222edc202b2d42abb458d39578469e8a",
+    "command": "[\"pwsh\",\"-NoProfile\",\"-File\",\"./.ai-workspace/scripts/check-workspace.ps1\",\"-Mode\",\"Contract\"]"
+  }
+]

@@ -1,0 +1,135 @@
+Running 37 test suite(s), max concurrent=4; per-suite limit=900s
+Test logs: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1
+START ai-sop-installer.tests pid=18920 limit=900s
+START antigravity-finish.tests pid=26368 limit=900s
+START antigravity-read-access.tests pid=8236 limit=900s
+START command-evidence-time.tests pid=27688 limit=900s
+command-evidence-time.tests                PASSED  1961 ms
+START doc-script-contract.tests pid=28572 limit=900s
+antigravity-read-access.tests              PASSED  2684 ms
+START e2e-t2-smoke.tests pid=28504 limit=900s
+e2e-t2-smoke.tests                         PASSED  4799 ms
+START guard-production-edit.tests pid=28488 limit=900s
+doc-script-contract.tests                  PASSED  5934 ms
+START handoff-preflight.tests pid=28212 limit=900s
+guard-production-edit.tests                PASSED  5152 ms
+START harness-capability.tests pid=28172 limit=900s
+harness-capability.tests                   PASSED  1016 ms
+START harness-tool-matrix.tests pid=28484 limit=900s
+antigravity-finish.tests                   PASSED  14439 ms
+START hidden-process.tests pid=28524 limit=900s
+harness-tool-matrix.tests                  PASSED  2663 ms
+START hook-dedup.tests pid=27700 limit=900s
+ai-sop-installer.tests                     PASSED  20360 ms
+START hook-dispatcher.tests pid=27984 limit=900s
+hidden-process.tests                       PASSED  15723 ms
+START hook-event-normalizer.tests pid=9628 limit=900s
+hook-dispatcher.tests                      PASSED  13318 ms
+START input-diagnostics.tests pid=1628 limit=900s
+input-diagnostics.tests                    PASSED  3375 ms
+START junit-evidence.tests pid=12272 limit=900s
+WAIT handoff-preflight.tests pid=28212 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\7.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\7.stderr.log
+hook-event-normalizer.tests                PASSED  9702 ms
+START native-harness-adapters.tests pid=27660 limit=900s
+WAIT hook-dedup.tests pid=27700 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\11.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\11.stderr.log
+junit-evidence.tests                       PASSED  13630 ms
+START parallel-tasks.tests pid=26368 limit=900s
+WAIT handoff-preflight.tests pid=28212 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\7.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\7.stderr.log
+WAIT native-harness-adapters.tests pid=27660 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+WAIT hook-dedup.tests pid=27700 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\11.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\11.stderr.log
+WAIT parallel-tasks.tests pid=26368 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\17.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\17.stderr.log
+handoff-preflight.tests                    PASSED  78688 ms
+START read-only-shell.tests pid=17032 limit=900s
+hook-dedup.tests                           PASSED  77402 ms
+START review-quality.tests pid=26276 limit=900s
+read-only-shell.tests                      PASSED  12013 ms
+START run-all-tests.tests pid=25820 limit=900s
+WAIT native-harness-adapters.tests pid=27660 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+WAIT parallel-tasks.tests pid=26368 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\17.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\17.stderr.log
+parallel-tasks.tests                       PASSED  60823 ms
+START task-delegation.tests pid=14820 limit=900s
+review-quality.tests                       PASSED  21166 ms
+START task-entry-command.tests pid=28368 limit=900s
+task-entry-command.tests                   PASSED  1680 ms
+START verification-definition.tests pid=26576 limit=900s
+WAIT run-all-tests.tests pid=25820 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\20.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\20.stderr.log
+run-all-tests.tests                        PASSED  30486 ms
+START workflow-command-grant.tests pid=23256 limit=900s
+WAIT native-harness-adapters.tests pid=27660 elapsed=90s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+WAIT task-delegation.tests pid=14820 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\21.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\21.stderr.log
+verification-definition.tests              PASSED  27300 ms
+START workflow-evidence-safety.tests pid=27592 limit=900s
+workflow-command-grant.tests               PASSED  25012 ms
+START workflow-owner.tests pid=28332 limit=900s
+WAIT native-harness-adapters.tests pid=27660 elapsed=120s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+task-delegation.tests                      PASSED  54238 ms
+START workflow-session.tests pid=8884 limit=900s
+WAIT workflow-evidence-safety.tests pid=27592 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\25.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\25.stderr.log
+workflow-session.tests                     PASSED  9939 ms
+START workflow-state.tests pid=21824 limit=900s
+WAIT workflow-owner.tests pid=28332 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\26.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\26.stderr.log
+workflow-owner.tests                       PASSED  30802 ms
+START workflow-task-inputs.tests pid=19916 limit=900s
+WAIT native-harness-adapters.tests pid=27660 elapsed=150s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+WAIT workflow-evidence-safety.tests pid=27592 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\25.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\25.stderr.log
+WAIT workflow-state.tests pid=21824 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stderr.log
+WAIT workflow-task-inputs.tests pid=19916 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\29.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\29.stderr.log
+WAIT native-harness-adapters.tests pid=27660 elapsed=180s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+workflow-task-inputs.tests                 PASSED  42303 ms
+START workflow-task-origin.tests pid=24280 limit=900s
+WAIT workflow-evidence-safety.tests pid=27592 elapsed=90s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\25.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\25.stderr.log
+WAIT workflow-state.tests pid=21824 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stderr.log
+WAIT native-harness-adapters.tests pid=27660 elapsed=210s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+workflow-task-origin.tests                 PASSED  23042 ms
+START workflow-task-policy.tests pid=27612 limit=900s
+workflow-evidence-safety.tests             PASSED  118273 ms
+START workflow-task-recovery.tests pid=5112 limit=900s
+WAIT workflow-state.tests pid=21824 elapsed=90s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stderr.log
+WAIT native-harness-adapters.tests pid=27660 elapsed=240s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+WAIT workflow-task-policy.tests pid=27612 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\31.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\31.stderr.log
+WAIT workflow-task-recovery.tests pid=5112 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\32.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\32.stderr.log
+WAIT workflow-state.tests pid=21824 elapsed=120s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stderr.log
+workflow-task-policy.tests                 PASSED  57252 ms
+START workflow-task-scope.tests pid=27704 limit=900s
+WAIT native-harness-adapters.tests pid=27660 elapsed=270s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+workflow-task-recovery.tests               FAILED  58962 ms
+        BUILD_OK
+        TEST_OK
+        READY
+        VERIFICATION_TIMED_OUT: exceeded 1s; terminating child process tree
+        VERIFICATION_TIMED_OUT: exceeded 1s; terminating child process tree
+        PROCESS_CLEANUP_TIMED_OUT: injected; preCleanupOutcome=TIMED_OUT
+        TEST_OK
+        PROCESS_CLEANUP_TIMED_OUT: injected; preCleanupOutcome=MISSING
+        VERIFICATION_FAILED: OUTPUT_DRAIN_TIMED_OUT: child exited but inherited output pipes remained open; reparented descendant cleanup is unconfirmed
+        TEST_OK
+        Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-task-recovery.tests.ps1:13
+        Line |
+          13 |  �� ert($condition, $message) { if (-not $condition) { throw $message } }
+             |                                                       ~~~~~~~~~~~~~~
+             | Output was not streamed before exit: True
+Logs: stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\32.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\32.stderr.log
+START workflow-task.tests pid=8232 limit=900s
+WAIT workflow-state.tests pid=21824 elapsed=150s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\28.stderr.log
+WAIT workflow-task-scope.tests pid=27704 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\33.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\33.stderr.log
+WAIT native-harness-adapters.tests pid=27660 elapsed=301s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+WAIT workflow-task.tests pid=8232 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\34.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\34.stderr.log
+workflow-state.tests                       PASSED  177218 ms
+START workflow-transaction.tests pid=28520 limit=900s
+workflow-task-scope.tests                  PASSED  58576 ms
+START workflow-vcs.tests pid=27292 limit=900s
+WAIT native-harness-adapters.tests pid=27660 elapsed=331s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+workflow-vcs.tests                         PASSED  4701 ms
+WAIT workflow-task.tests pid=8232 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\34.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\34.stderr.log
+WAIT workflow-transaction.tests pid=28520 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\35.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\35.stderr.log
+workflow-task.tests                        PASSED  74804 ms
+WAIT native-harness-adapters.tests pid=27660 elapsed=361s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+WAIT workflow-transaction.tests pid=28520 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\35.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\35.stderr.log
+WAIT native-harness-adapters.tests pid=27660 elapsed=391s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+WAIT workflow-transaction.tests pid=28520 elapsed=90s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\35.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\35.stderr.log
+WAIT native-harness-adapters.tests pid=27660 elapsed=421s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+WAIT workflow-transaction.tests pid=28520 elapsed=120s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\35.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\35.stderr.log
+workflow-transaction.tests                 PASSED  122297 ms
+WAIT native-harness-adapters.tests pid=27660 elapsed=451s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\16.stderr.log
+native-harness-adapters.tests              PASSED  477011 ms
+36/37 checks passed; results: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-579b766c32a44f019bf30cc08e3e61d1\results.json

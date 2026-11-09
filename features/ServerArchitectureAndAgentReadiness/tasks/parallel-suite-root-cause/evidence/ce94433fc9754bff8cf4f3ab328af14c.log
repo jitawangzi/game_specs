@@ -1,0 +1,5 @@
+SYNTAX_PASS:scripts/export-review.ps1
+SYNTAX_PASS:scripts/review-delivery.ps1
+SYNTAX_PASS:scripts/tests/review-delivery.tests.ps1
+SYNTAX_PASS:scripts/tests/workflow-task-recovery.tests.ps1
+SYNTAX_PASS:scripts/workflow-transaction.ps1

@@ -1,0 +1,5 @@
+Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-task-recovery.tests.ps1:13
+Line |
+  13 |  … ert($condition, $message) { if (-not $condition) { throw $message } }
+     |                                                       ~~~~~~~~~~~~~~
+     | Output was not streamed before exit: True

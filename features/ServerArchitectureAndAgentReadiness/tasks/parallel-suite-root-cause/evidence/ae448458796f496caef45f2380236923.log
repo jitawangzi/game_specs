@@ -1,0 +1,2 @@
+DELIVERY_GIT_CLEANUP_UNCONFIRMED
+PASS: explicit delivery manifest, raw committed bytes, local/index distinction, nested roots, normalization, no filters, partial errors, read-only export
