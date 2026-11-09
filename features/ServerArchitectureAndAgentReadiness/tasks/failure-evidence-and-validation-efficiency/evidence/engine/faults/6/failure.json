@@ -1,0 +1,6 @@
+{
+  "diagnostics": [],
+  "succeeded": false,
+  "failure": "Child survived completed runner before test cleanup\r\n位于 Assert，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-3a855169a2004e0984cc35f7af335cac\\scripts\\tests\\workflow-evidence-safety.tests.ps1: 行 17\r\n位于 <ScriptBlock>，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-3a855169a2004e0984cc35f7af335cac\\scripts\\tests\\workflow-evidence-safety.tests.ps1: 行 233",
+  "cleanupConfirmed": true
+}

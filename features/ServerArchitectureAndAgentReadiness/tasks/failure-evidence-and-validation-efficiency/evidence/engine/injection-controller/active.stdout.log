@@ -1,0 +1,4 @@
+警告: SVN_CLI_MISSING: verification will continue without a revision annotation
+Evidence safety scenario: lease
+位于 <ScriptBlock>，C:\Users\jitaw\AppData\Local\Temp\retained-fixture-3a855169a2004e0984cc35f7af335cac\scripts\tests\workflow-evidence-safety.tests.ps1: 行 188
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-eb82883c22664716b6f922a715785d11

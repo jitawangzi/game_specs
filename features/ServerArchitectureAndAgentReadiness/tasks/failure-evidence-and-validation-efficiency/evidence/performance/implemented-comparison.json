@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "pathResolutionMilliseconds": null,
+      "mode": "installed-baseline",
+      "operation": "full-with-diagnostics",
+      "files": 3188,
+      "hashedFiles": 3188,
+      "digest": "481f747d546f7c35426ff204bf60773be71242df07c8ad7792eb3dc177363544",
+      "hashMilliseconds": null,
+      "ms": 4279.7589,
+      "scannedEntries": 3797,
+      "readBytes": 89358100
+    },
+    {
+      "sourceHashAfter": "de4582e4c008e3cf2ac00260e795c9f777d3c303ef16329865cd4e1896dc1680",
+      "mode": "installed-baseline",
+      "sourceHashBefore": "de4582e4c008e3cf2ac00260e795c9f777d3c303ef16329865cd4e1896dc1680",
+      "unchanged": true
+    },
+    {
+      "pathResolutionMilliseconds": 587.8669000000001,
+      "mode": "modified-source",
+      "operation": "full-with-diagnostics",
+      "files": 3188,
+      "hashedFiles": 3188,
+      "digest": "481f747d546f7c35426ff204bf60773be71242df07c8ad7792eb3dc177363544",
+      "hashMilliseconds": 571.7470999999995,
+      "ms": 1840.5093,
+      "scannedEntries": 3797,
+      "readBytes": 89358100
+    },
+    {
+      "operation": "bounded-production-budget",
+      "mode": "modified-source",
+      "reason": "INPUT_CAPTURE_BUDGET_EXCEEDED: bytes",
+      "success": false,
+      "iteration": 1,
+      "ms": 307.4374
+    },
+    {
+      "operation": "bounded-production-budget",
+      "mode": "modified-source",
+      "reason": "INPUT_CAPTURE_BUDGET_EXCEEDED: bytes",
+      "success": false,
+      "iteration": 2,
+      "ms": 302.3613
+    },
+    {
+      "operation": "bounded-production-budget",
+      "mode": "modified-source",
+      "reason": "INPUT_CAPTURE_BUDGET_EXCEEDED: bytes",
+      "success": false,
+      "iteration": 3,
+      "ms": 283.9573
+    },
+    {
+      "sourceHashAfter": "d01c2253362975e49988889fd1ad9a2d2a4597404faae27d5092109920e4c699",
+      "mode": "modified-source",
+      "sourceHashBefore": "d01c2253362975e49988889fd1ad9a2d2a4597404faae27d5092109920e4c699",
+      "unchanged": true
+    }
+  ],
+  "notes": [
+    "No source, task or registry writes; diagnostic probe output only.",
+    "Bounded production calls keep 500ms and 8MiB; full default diagnostic captures do not constitute Start acceptance."
+  ],
+  "comparison": {
+    "algorithmEqual": true,
+    "digestEqual": true,
+    "changedCount": 0,
+    "policyEqual": true,
+    "changedFiles": []
+  },
+  "generatedAt": "2026-11-09T16:59:17.7090763+00:00"
+}

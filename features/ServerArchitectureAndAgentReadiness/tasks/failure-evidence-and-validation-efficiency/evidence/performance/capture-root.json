@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-11-09T16:57:41.4914783+00:00",
+  "variantBounded": {
+    "reason": "INPUT_CAPTURE_BUDGET_EXCEEDED: bytes",
+    "ms": 390.9408
+  },
+  "sourceHash": "de4582e4c008e3cf2ac00260e795c9f777d3c303ef16329865cd4e1896dc1680",
+  "notes": [
+    "Variant modifies only an in-memory copy in this probe process; all policy, file selection, per-file physical resolution, source reads, hashes, and budget checks are unchanged.",
+    "Capture root is canonicalized once, prefix/OS comparison computed once, and each enumerated file still calls original Resolve-PhysicalPathIdentity before hashing.",
+    "Normal default full capture timings are diagnostic only, not Start acceptance; variant has no security regression-test claim."
+  ],
+  "results": [
+    {
+      "ms": 4527.6224,
+      "files": 3188,
+      "digest": "481f747d546f7c35426ff204bf60773be71242df07c8ad7792eb3dc177363544",
+      "mode": "original",
+      "matchesOriginal": true
+    },
+    {
+      "ms": 1726.1097,
+      "files": 3188,
+      "digest": "481f747d546f7c35426ff204bf60773be71242df07c8ad7792eb3dc177363544",
+      "mode": "capture-root-reused",
+      "matchesOriginal": true
+    },
+    {
+      "ms": 3102.8472,
+      "files": 3188,
+      "digest": "481f747d546f7c35426ff204bf60773be71242df07c8ad7792eb3dc177363544",
+      "mode": "original",
+      "matchesOriginal": true
+    },
+    {
+      "ms": 1725.03,
+      "files": 3188,
+      "digest": "481f747d546f7c35426ff204bf60773be71242df07c8ad7792eb3dc177363544",
+      "mode": "capture-root-reused",
+      "matchesOriginal": true
+    }
+  ]
+}

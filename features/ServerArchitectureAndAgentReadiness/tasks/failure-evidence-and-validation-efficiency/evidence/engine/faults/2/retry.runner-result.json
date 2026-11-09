@@ -1,0 +1,13 @@
+{
+  "rawExitCode": 1,
+  "diagnostic": "INJECTED_CLEANUP_UNKNOWN",
+  "cleanup": {
+    "confirmed": false,
+    "pendingIncomplete": false,
+    "diagnostic": "",
+    "exited": true,
+    "exitCode": 1
+  },
+  "failureCode": 125,
+  "exitCode": 125
+}

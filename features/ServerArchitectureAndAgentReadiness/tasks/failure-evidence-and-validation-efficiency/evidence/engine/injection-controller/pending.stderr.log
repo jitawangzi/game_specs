@@ -1,0 +1,5 @@
+Exception: C:\Users\jitaw\AppData\Local\Temp\retained-fixture-3a855169a2004e0984cc35f7af335cac\scripts\tests\workflow-evidence-safety.tests.ps1:17
+Line |
+  17 |  бн ert($condition, $message) { if (-not $condition) { throw $message } }
+     |                                                       ~~~~~~~~~~~~~~
+     | RUNNER_CAPTURE_OR_CLEANUP_UNCONFIRMED: PROCESS_CLEANUP_TIMED_OUT: injected unfinished task

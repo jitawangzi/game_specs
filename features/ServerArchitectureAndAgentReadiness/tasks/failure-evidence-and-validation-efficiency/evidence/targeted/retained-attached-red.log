@@ -1,0 +1,9 @@
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-41f859815c5f432bbf0a2ade54ecc93d
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-1a69c88b732c4951b6c61ddd8c2abebb
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-324ce43b3ebb406e8c0570eb8d8f2020
+PASS: failure preservation, independent cleanup, failed compensation, capture failure and success deletion
+Exception: D:\work-all\agent-sop-quality\scripts\tests\retained-fixture.tests.ps1:4
+Line |
+   4 |  function Assert($ok,$message){if(-not $ok){throw $message}}
+     |                                             ~~~~~~~~~~~~~~
+     | Real suite lost original error or failed cleanup

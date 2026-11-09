@@ -1,0 +1,1 @@
+[IO.File]::WriteAllText('C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-eb82883c22664716b6f922a715785d11\workspace\.ai-workspace\lease.ready','once'); while (-not [IO.File]::Exists('C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-eb82883c22664716b6f922a715785d11\workspace\.ai-workspace\lease.finish')) { Start-Sleep -Milliseconds 50 }; exit 0

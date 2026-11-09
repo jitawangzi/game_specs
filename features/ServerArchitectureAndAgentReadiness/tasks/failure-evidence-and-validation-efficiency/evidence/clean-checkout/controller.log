@@ -1,0 +1,8 @@
+WAIT clean-checkout-003 pid=21296 elapsed=30s limit=900s stdout=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.out.log stderr=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.err.log
+WAIT clean-checkout-003 pid=21296 elapsed=60s limit=900s stdout=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.out.log stderr=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.err.log
+WAIT clean-checkout-003 pid=21296 elapsed=90s limit=900s stdout=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.out.log stderr=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.err.log
+WAIT clean-checkout-003 pid=21296 elapsed=120s limit=900s stdout=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.out.log stderr=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.err.log
+WAIT clean-checkout-003 pid=21296 elapsed=150s limit=900s stdout=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.out.log stderr=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.err.log
+WAIT clean-checkout-003 pid=21296 elapsed=180s limit=900s stdout=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.out.log stderr=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.err.log
+WAIT clean-checkout-003 pid=21296 elapsed=210s limit=900s stdout=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.out.log stderr=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\003.err.log
+CLEAN_CHECKOUT_RESULT:PASSED evidence=D:\work-all\.tmp\efficiency-clean-caf0420\evidence\result.json

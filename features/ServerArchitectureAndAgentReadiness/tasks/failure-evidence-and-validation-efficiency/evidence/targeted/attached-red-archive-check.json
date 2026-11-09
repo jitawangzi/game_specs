@@ -1,0 +1,6 @@
+{
+  "sourceFixture": "C:/Users/jitaw/AppData/Local/Temp/sop-evidence-safety-b2f9e5538af141d4aaa82639a25a3fc3",
+  "reason": "Archive long synthetic fixture paths without requiring long-path Git checkout",
+  "files": 239,
+  "allBytesMatched": true
+}

@@ -1,0 +1,84 @@
+{
+  "inputBytes": 89358100,
+  "engine": "D:/work-all/game/server/.ai-sop",
+  "generatedAt": "2026-11-09T16:55:37.4747820+00:00",
+  "sourceAfter": {
+    "verification-inputs.ps1": "de4582e4c008e3cf2ac00260e795c9f777d3c303ef16329865cd4e1896dc1680",
+    "workflow-transaction.ps1": "78308a64046232378879219c37643345b05dea4bd9f95bfe945ab7572fe12ab9",
+    "path-identity.ps1": "51d676b5de043c818a03593ee435eb18fa4ac1da34ae1fd1dc3142d84028e5ff"
+  },
+  "notes": [
+    "Only original bounded calls use production 500ms/8MB budget; unbounded default captures and separate path/hash passes are diagnostics, not Start acceptance.",
+    "File selection remains original; optimized variants are isolated read-only cost probes, not validated production changes.",
+    "No task/registry or source writes; results saved only in probe directory."
+  ],
+  "workspace": "D:/work-all/game/server",
+  "results": [
+    {
+      "success": false,
+      "ms": 526.285,
+      "mode": "original-bounded",
+      "iteration": 1,
+      "error": "INPUT_CAPTURE_BUDGET_EXCEEDED: time"
+    },
+    {
+      "success": false,
+      "ms": 502.3044,
+      "mode": "original-bounded",
+      "iteration": 2,
+      "error": "INPUT_CAPTURE_BUDGET_EXCEEDED: time"
+    },
+    {
+      "success": false,
+      "ms": 500.9618,
+      "mode": "original-bounded",
+      "iteration": 3,
+      "error": "INPUT_CAPTURE_BUDGET_EXCEEDED: time"
+    },
+    {
+      "digest": "481f747d546f7c35426ff204bf60773be71242df07c8ad7792eb3dc177363544",
+      "ms": 3608.9517,
+      "mode": "original-default-unbounded-diagnostic-only",
+      "iteration": 1,
+      "files": 3188
+    },
+    {
+      "digest": "481f747d546f7c35426ff204bf60773be71242df07c8ad7792eb3dc177363544",
+      "ms": 2418.9124,
+      "mode": "original-default-unbounded-diagnostic-only",
+      "iteration": 2,
+      "files": 3188
+    },
+    {
+      "ms": 1086.5397,
+      "mode": "workspace-child-original",
+      "files": 3188
+    },
+    {
+      "ms": 379.5199,
+      "mode": "canonical-root-original-file-resolver",
+      "files": 3188
+    },
+    {
+      "ms": 140.5065,
+      "mode": "canonical-root-native-existing-file-resolver",
+      "files": 3188
+    },
+    {
+      "ms": 272.799,
+      "mode": "content-hash-only",
+      "files": 3188
+    },
+    {
+      "ms": 6.2865,
+      "mode": "policy-only-warm"
+    }
+  ],
+  "inputFiles": 3188,
+  "source": {
+    "verification-inputs.ps1": "de4582e4c008e3cf2ac00260e795c9f777d3c303ef16329865cd4e1896dc1680",
+    "workflow-transaction.ps1": "78308a64046232378879219c37643345b05dea4bd9f95bfe945ab7572fe12ab9",
+    "path-identity.ps1": "51d676b5de043c818a03593ee435eb18fa4ac1da34ae1fd1dc3142d84028e5ff"
+  },
+  "loadMs": 544.0439
+}

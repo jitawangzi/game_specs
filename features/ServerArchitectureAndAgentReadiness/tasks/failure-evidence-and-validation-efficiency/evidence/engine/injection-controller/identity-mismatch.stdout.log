@@ -1,0 +1,5 @@
+警告: SVN_CLI_MISSING: verification will continue without a revision annotation
+Evidence safety scenario: retry
+位于 Assert，C:\Users\jitaw\AppData\Local\Temp\retained-fixture-3a855169a2004e0984cc35f7af335cac\scripts\tests\workflow-evidence-safety.tests.ps1: 行 17
+位于 <ScriptBlock>，C:\Users\jitaw\AppData\Local\Temp\retained-fixture-3a855169a2004e0984cc35f7af335cac\scripts\tests\workflow-evidence-safety.tests.ps1: 行 184
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-ed110434c57746ebb6a7bc67792950da

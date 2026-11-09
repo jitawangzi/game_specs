@@ -1,0 +1,11 @@
+{
+  "revision": "caf0420fd24e780b5301d429fea14c87c8c9b4a5",
+  "checkedFiles": 216,
+  "mismatches": [
+    {
+      "path": "commit.cmd",
+      "reason": "content mismatch"
+    }
+  ],
+  "method": "raw installed bytes versus committed Git blob object IDs; no text conversion"
+}

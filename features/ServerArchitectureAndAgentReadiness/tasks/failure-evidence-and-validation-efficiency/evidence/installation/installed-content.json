@@ -1,0 +1,15 @@
+{
+  "revision": "caf0420fd24e780b5301d429fea14c87c8c9b4a5",
+  "checkedFiles": 216,
+  "rawEqualFiles": 215,
+  "mismatches": [],
+  "declaredLineEndings": [
+    {
+      "path": "commit.cmd",
+      "attribute": "commit.cmd: eol: crlf",
+      "rawBytesEqual": false,
+      "onlyDeclaredCrLfConversion": true
+    }
+  ],
+  "method": "raw installed bytes versus committed Git blob IDs; unequal bytes separately checked against explicit eol=crlf and full blob conversion"
+}

@@ -1,0 +1,24 @@
+{
+  "hostRuns": [
+    "90ae2ce32cf144e98ff0f889cd36578c",
+    "625edba97d244c69b2cc0ceaca9754d6",
+    "6c44e816020a4777b9f4b1a04b35f23b"
+  ],
+  "cleanup": {
+    "source": "evidence/engine/fixture-index.json",
+    "summary": "最终全量与干净检出正常退出；主动故障子进程和独立控制器清理经断言确认；模拟未知结果保留，不解释为实际清理成功。",
+    "outcome": "PASSED"
+  },
+  "limitations": [
+    "本轮未运行游戏服、Apollo或业务数据库。",
+    "故障中的清理未知使用受控注入；未切换真实系统权限。",
+    "Linux/macOS及其他文件系统未实测；性能为本机同输入单次对照。",
+    "归档夹具范围见fixture-index.json，完整临时夹具未自动上传。"
+  ],
+  "cleanCheckout": "evidence/clean-checkout/result.json",
+  "engine": {
+    "commit": "caf0420fd24e780b5301d429fea14c87c8c9b4a5",
+    "fullResults": "evidence/engine/full/results.json",
+    "sourceFreeze": "evidence/engine/source-freeze.json"
+  }
+}

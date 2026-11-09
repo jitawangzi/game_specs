@@ -1,0 +1,13 @@
+{
+  "rawExitCode": 1,
+  "exitCode": 125,
+  "cleanup": {
+    "diagnostic": "",
+    "pendingIncomplete": false,
+    "exited": true,
+    "confirmed": true,
+    "exitCode": 1
+  },
+  "diagnostic": "OUTPUT_DRAIN_TIMED_OUT: injected unknown descendant cleanup",
+  "failureCode": 125
+}

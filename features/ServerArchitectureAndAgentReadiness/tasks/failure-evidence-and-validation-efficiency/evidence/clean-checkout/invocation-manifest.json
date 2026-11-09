@@ -1,0 +1,21 @@
+{
+  "command": {
+    "executable": "pwsh",
+    "workingDirectory": ".",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'; $env:AI_SOP_INVOCATION_SESSION_ID=$null; foreach($test in @('input-diagnostics','review-quality','retained-fixture')){ & pwsh -NoProfile -File ('./scripts/tests/'+$test+'.tests.ps1'); if($LASTEXITCODE -ne 0){exit $LASTEXITCODE} }; exit 0"
+    ],
+    "timeoutSeconds": 900
+  },
+  "schemaVersion": "1.0",
+  "repositories": [
+    {
+      "revision": "caf0420fd24e780b5301d429fea14c87c8c9b4a5",
+      "path": ".",
+      "source": "D:/work-all/agent-sop-quality"
+    }
+  ],
+  "environmentNotes": "Windows本机PowerShell7/Git，提供现有svn工具PATH；从明确Git提交干净检出，不复制未跟踪源码或产物；运行输入、导出和真实故障回归，不连接业务存储。"
+}
