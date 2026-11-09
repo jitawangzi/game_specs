@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "compile",
+    "batch": "workspace-syntax",
+    "runId": "f62fa10e4bc14833a0aefbe4b995b4ac",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputsRef": "0bd7a08065e5a46b5e148c7f09c57934d115563d727f1830f505f3fb405b5eaf",
+    "inputDigest": "2f3a0dd486a39919262e7d174c1368c11965df202396b53ebbdeb2fd4fca72b7"
+  },
+  {
+    "kind": "test",
+    "batch": "corrected-parallel-repeat",
+    "runId": "04edbdc5e026490a8b81b1e3cc868e35",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputsRef": "0bd7a08065e5a46b5e148c7f09c57934d115563d727f1830f505f3fb405b5eaf",
+    "inputDigest": "2f3a0dd486a39919262e7d174c1368c11965df202396b53ebbdeb2fd4fca72b7"
+  },
+  {
+    "kind": "test",
+    "batch": "repeat-runner-regression",
+    "runId": "fc56d8da3837410bb3080072a5c117ca",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputsRef": "0bd7a08065e5a46b5e148c7f09c57934d115563d727f1830f505f3fb405b5eaf",
+    "inputDigest": "2f3a0dd486a39919262e7d174c1368c11965df202396b53ebbdeb2fd4fca72b7"
+  },
+  {
+    "kind": "test",
+    "batch": "workspace-contract",
+    "runId": "88412441f444414cbc22afe02df3bf5e",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputsRef": "0bd7a08065e5a46b5e148c7f09c57934d115563d727f1830f505f3fb405b5eaf",
+    "inputDigest": "2f3a0dd486a39919262e7d174c1368c11965df202396b53ebbdeb2fd4fca72b7"
+  }
+]

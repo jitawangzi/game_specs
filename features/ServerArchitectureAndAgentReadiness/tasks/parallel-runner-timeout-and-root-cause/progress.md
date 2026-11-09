@@ -17,3 +17,5 @@
 进一步核对历史原版本a488d463：scope套件父进程确实已预加载task-context，但历史断言Legacy baseline mismatch was ignored对应的调用是新pwsh -NoProfile -File子进程，并不继承父进程已编译类型。冷加载计入预算适用于这条特定失败链；仍缺当次阶段时间与checkpoint，不能据此判定根因。
 
 最终冻结版本：语法28项f47e7c0943054be59d1bd125b07de058、故障回归0b1b0283df194fcbb459d91598084bce、契约106项0526dd852ca44c8fb8cfac508e70380e、修正后重复9/9 c3e1a51b8b9a4c5282c9ff48c5b32ded均PASSED且输入稳定。九次进程均Poll完成、最终退出0且清理确认。本轮未再现历史三类错误，不能关闭根因发现；本任务保持ACTIVE。
+
+相对路径定向复审发现的新P2另见[path-fix.md](path-fix.md)。原入口修复提交a9dad991并不覆盖此后发现的路径基准缺陷，本次重新修复并使用原四批次验收。

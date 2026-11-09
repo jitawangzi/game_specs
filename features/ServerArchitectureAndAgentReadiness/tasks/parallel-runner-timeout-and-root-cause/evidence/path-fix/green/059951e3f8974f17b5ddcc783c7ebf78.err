@@ -1,0 +1,5 @@
+Exception: D:\work-all\game\server\.ai-workspace\scripts\run-sop-repeat.ps1:41
+Line |
+  41 |       try {if(-not $job.handle.Poll()){$pending=$true}elseif(-not $job …
+     |               ~~~~~~~~~~~~~~~~~~~~~~~
+     | 调用“Poll”并传入“0”个参数时发生异常：“INJECTED_POLL_FAILURE”

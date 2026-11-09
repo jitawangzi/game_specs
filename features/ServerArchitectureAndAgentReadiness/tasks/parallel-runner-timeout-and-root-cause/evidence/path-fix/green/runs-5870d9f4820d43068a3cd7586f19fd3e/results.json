@@ -1,0 +1,38 @@
+[
+  {
+    "round": 1,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-5870d9f4820d43068a3cd7586f19fd3e\\1-one.stderr.log",
+    "handleCleanupConfirmed": false,
+    "executionState": "RUNNING",
+    "cleanupConfirmed": false,
+    "exitCode": 125,
+    "completedAt": null,
+    "name": "one",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-5870d9f4820d43068a3cd7586f19fd3e\\1-one.stdout.log",
+    "diagnostic": "INJECTED_CLEANUP_FAILURE"
+  },
+  {
+    "round": 1,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-5870d9f4820d43068a3cd7586f19fd3e\\1-two.stderr.log",
+    "handleCleanupConfirmed": false,
+    "executionState": "START_FAILED",
+    "cleanupConfirmed": false,
+    "exitCode": 125,
+    "completedAt": null,
+    "name": "two",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-5870d9f4820d43068a3cd7586f19fd3e\\1-two.stdout.log",
+    "diagnostic": "INJECTED_START_FAILURE"
+  },
+  {
+    "round": 1,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-5870d9f4820d43068a3cd7586f19fd3e\\1-three.stderr.log",
+    "handleCleanupConfirmed": false,
+    "executionState": "NOT_STARTED",
+    "cleanupConfirmed": false,
+    "exitCode": 125,
+    "completedAt": null,
+    "name": "three",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-5870d9f4820d43068a3cd7586f19fd3e\\1-three.stdout.log",
+    "diagnostic": ""
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "round": 1,
+    "handleCleanupConfirmed": true,
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\caller location\\logs\\runs-8a3b922c2a1649b4810145594a64950d\\1-location.stdout.log",
+    "completedAt": "2026-11-09T09:14:48.4524401+00:00",
+    "exitCode": 23,
+    "cleanupConfirmed": true,
+    "name": "location",
+    "executionState": "COMPLETED",
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\caller location\\logs\\runs-8a3b922c2a1649b4810145594a64950d\\1-location.stderr.log",
+    "diagnostic": ""
+  }
+]

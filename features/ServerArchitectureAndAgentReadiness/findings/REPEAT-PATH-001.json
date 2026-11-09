@@ -1,0 +1,53 @@
+{
+  "severity": "P2",
+  "title": "复跑入口相对路径基准不一致导致测试目录错误",
+  "status": "CLOSED",
+  "source": {
+    "revision": "a9dad9913ef4d2961269c9da6c056ffdf42654f6",
+    "line": 26,
+    "repository": "ai-workspace.git",
+    "path": "scripts/run-sop-repeat.ps1"
+  },
+  "impact": "helper与测试路径使用不同基准，目标测试23被另一目录同名测试0替代，可能误报成功",
+  "history": [
+    {
+      "status": "OPEN",
+      "reason": "用户隔离复现；本轮双目录反例再次复现错误exit0且cleanupConfirmed=true"
+    },
+    {
+      "status": "IN_REVIEW",
+      "reason": "入口按调用者PowerShell位置统一解析绝对FileSystem路径，两个日志模式反例通过；最终四批验证进行中"
+    },
+    {
+      "reason": "c66c597修复，双目录反例/原四批稳定通过，两位最终复核PASS",
+      "status": "CLOSED"
+    }
+  ],
+  "schemaVersion": "1.0",
+  "id": "REPEAT-PATH-001",
+  "trigger": "PowerShell位置与Environment.CurrentDirectory不同，传入相对EngineRoot或LogRoot",
+  "scope": [
+    ".ai-workspace/scripts/run-sop-repeat.ps1"
+  ],
+  "repair": {
+    "taskId": "parallel-runner-timeout-and-root-cause",
+    "feature": "ServerArchitectureAndAgentReadiness",
+    "commits": [
+      "c66c5972425d25b0ff17637cf553a6b229488f9f"
+    ],
+    "regressionRunIds": [
+      "fc56d8da3837410bb3080072a5c117ca",
+      "04edbdc5e026490a8b81b1e3cc868e35"
+    ]
+  },
+  "closure": {
+    "limits": "不关闭历史根因",
+    "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/parallel-runner-timeout-and-root-cause/path-fix.md",
+    "reason": "辅助脚本、测试进程与日志统一采用调用者PS位置解析的绝对路径",
+    "result": "PASS",
+    "reviewers": [
+      "review_rules",
+      "review_runtime"
+    ]
+  }
+}

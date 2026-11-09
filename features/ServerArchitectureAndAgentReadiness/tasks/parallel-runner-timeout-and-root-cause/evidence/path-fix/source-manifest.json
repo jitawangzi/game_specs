@@ -1,0 +1,14 @@
+[
+  {
+    "path": "scripts/run-sop-repeat.ps1",
+    "sha256": "53a4f31c8a7ee709bae7e0e7b5faa355f544c2a593b59e5282175052c0b3f2ed"
+  },
+  {
+    "path": "scripts/sop-repeat.tests.ps1",
+    "sha256": "54217c4aeed0b036f140758c4a6ca30e47257dc0e03a9145a688423d77b801cc"
+  },
+  {
+    "path": "context/verification-effects.md",
+    "sha256": "26f1e802151d7be2bd664800f45b72f05bb2dc13f9912bd840e278d2acf0d757"
+  }
+]

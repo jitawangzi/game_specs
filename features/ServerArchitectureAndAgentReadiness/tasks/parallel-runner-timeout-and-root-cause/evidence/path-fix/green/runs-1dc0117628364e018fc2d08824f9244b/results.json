@@ -1,0 +1,26 @@
+[
+  {
+    "exitCode": 0,
+    "diagnostic": "",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-1dc0117628364e018fc2d08824f9244b\\1-good.stdout.log",
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-1dc0117628364e018fc2d08824f9244b\\1-good.stderr.log",
+    "cleanupConfirmed": true,
+    "round": 1,
+    "name": "good",
+    "completedAt": "2026-11-09T09:14:49.5737659+00:00",
+    "executionState": "COMPLETED",
+    "handleCleanupConfirmed": true
+  },
+  {
+    "exitCode": 0,
+    "diagnostic": "",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-1dc0117628364e018fc2d08824f9244b\\2-good.stdout.log",
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-534b085c14ac46758edb1e823f440ecc\\runs-1dc0117628364e018fc2d08824f9244b\\2-good.stderr.log",
+    "cleanupConfirmed": true,
+    "round": 2,
+    "name": "good",
+    "completedAt": "2026-11-09T09:14:49.8695360+00:00",
+    "executionState": "COMPLETED",
+    "handleCleanupConfirmed": true
+  }
+]
