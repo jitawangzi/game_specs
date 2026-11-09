@@ -1,0 +1,38 @@
+[
+  {
+    "name": "one",
+    "completedAt": "2026-11-09T07:49:05.0754946+00:00",
+    "round": 1,
+    "exitCode": 0,
+    "handleCleanupConfirmed": true,
+    "executionState": "COMPLETED",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-d43e91808385449e95646e7d0556729d\\runs-4b31006ecb104cffb1cc65ff7dadbe1c\\1-one.stdout.log",
+    "diagnostic": "",
+    "cleanupConfirmed": true,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-d43e91808385449e95646e7d0556729d\\runs-4b31006ecb104cffb1cc65ff7dadbe1c\\1-one.stderr.log"
+  },
+  {
+    "name": "two",
+    "completedAt": null,
+    "round": 1,
+    "exitCode": 125,
+    "handleCleanupConfirmed": false,
+    "executionState": "POLL_FAILED",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-d43e91808385449e95646e7d0556729d\\runs-4b31006ecb104cffb1cc65ff7dadbe1c\\1-two.stdout.log",
+    "diagnostic": "调用“Poll”并传入“0”个参数时发生异常：“INJECTED_SECOND_POLL_FAILURE”; INJECTED_CLEANUP_FAILURE",
+    "cleanupConfirmed": false,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-d43e91808385449e95646e7d0556729d\\runs-4b31006ecb104cffb1cc65ff7dadbe1c\\1-two.stderr.log"
+  },
+  {
+    "name": "three",
+    "completedAt": "2026-11-09T07:49:05.0779058+00:00",
+    "round": 1,
+    "exitCode": 0,
+    "handleCleanupConfirmed": true,
+    "executionState": "COMPLETED",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-d43e91808385449e95646e7d0556729d\\runs-4b31006ecb104cffb1cc65ff7dadbe1c\\1-three.stdout.log",
+    "diagnostic": "",
+    "cleanupConfirmed": true,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-d43e91808385449e95646e7d0556729d\\runs-4b31006ecb104cffb1cc65ff7dadbe1c\\1-three.stderr.log"
+  }
+]

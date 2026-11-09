@@ -1,0 +1,27 @@
+{
+  "id": "PARALLEL-ROOT-CAUSE-001",
+  "source": {
+    "taskId": "parallel-suite-root-cause",
+    "revision": "427f2ada1ab7352b3ce551f0859baf3507af46e1",
+    "repository": "game_specs.git",
+    "path": "features/ServerArchitectureAndAgentReadiness/tasks/parallel-suite-root-cause/progress.md"
+  },
+  "title": "历史并行锁IO、deadline和runner提前退出根因验收未完成",
+  "status": "OPEN",
+  "schemaVersion": "1.0",
+  "trigger": "并行套件历史失败，旧日志缺底层异常或runner退出输出；后续通过未能解释历史原因",
+  "impact": "原始三类异常可能再次出现，不能宣称诊断增强和复测等同根因修复",
+  "history": [
+    {
+      "status": "OPEN",
+      "reason": "审核确认原根因目标尚未完成；续办parallel-runner-timeout-and-root-cause保持ACTIVE。关闭需证实因果、对应修复和回归，不以复跑成功替代。"
+    }
+  ],
+  "scope": [
+    ".ai-sop/scripts/workflow-transaction.ps1",
+    ".ai-sop/scripts/tests/workflow-evidence-safety.tests.ps1",
+    ".ai-sop/scripts/tests/workflow-task-scope.tests.ps1",
+    ".ai-sop/scripts/tests/workflow-task-recovery.tests.ps1"
+  ],
+  "severity": "P2"
+}

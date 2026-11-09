@@ -1,0 +1,1 @@
+& 'D:\work-all\game\server\.ai-workspace\scripts\run-sop-repeat.ps1' -EngineRoot 'C:\Users\jitaw\AppData\Local\Temp\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967\engine' -Suites @('sleep','good') -Rounds 1 -TimeoutSeconds 1 -DrainTimeoutSeconds 1 -LogRoot 'C:\Users\jitaw\AppData\Local\Temp\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967'; exit $LASTEXITCODE

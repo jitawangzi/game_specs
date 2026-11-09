@@ -1,0 +1,5 @@
+Exception: C:\Users\jitaw\AppData\Local\Temp\sop-repeat-regression-d43e91808385449e95646e7d0556729d\engine\scripts\hidden-process.ps1:4
+Line |
+   4 |  бн -eq 'start' -and $script:count -eq 2){throw 'INJECTED_START_FAILURE'}
+     |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | INJECTED_START_FAILURE

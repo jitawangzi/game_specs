@@ -1,0 +1,1 @@
+PASS: normal output, real timeout, inherited pipes, late cleanup failure, cleanup exception, partial start; fixtures=C:\Users\jitaw\AppData\Local\Temp\sop-repeat-regression-ef706d4dcc2b43a18b8944cc097f7279

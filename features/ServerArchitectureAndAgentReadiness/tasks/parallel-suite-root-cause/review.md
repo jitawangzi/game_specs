@@ -1,5 +1,7 @@
 # 独立审核记录
 
+> 2026-11-09 更正：下文为当时历史审核结论。旧repeat包装未驱动Poll，故撤回其中9/9对完整超时、输出和清理成功的证明；原始日志不修改。历史DONE不表示根因修复完成，根因仍OPEN，续办parallel-runner-timeout-and-root-cause保持ACTIVE。权限、交付及使用Poll的全量入口不受该包装器缺陷影响。
+
 审核者 review_rules、review_runtime 独立只读审查，controller 统一修改和验证；未委派任务所有权。
 
 ## 最终源码

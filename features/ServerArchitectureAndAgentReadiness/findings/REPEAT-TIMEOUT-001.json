@@ -1,0 +1,54 @@
+{
+  "id": "REPEAT-TIMEOUT-001",
+  "source": {
+    "taskId": "parallel-suite-root-cause",
+    "revision": "427f2ada1ab7352b3ce551f0859baf3507af46e1",
+    "line": 19,
+    "repository": "game_specs.git",
+    "path": "features/ServerArchitectureAndAgentReadiness/tasks/parallel-suite-root-cause/evidence/repeat.ps1"
+  },
+  "title": "复跑入口未Poll导致超时不生效和清理前误记成功",
+  "status": "CLOSED",
+  "schemaVersion": "1.0",
+  "trigger": "旧repeat只等HasExited，未执行超时与输出收尾；随后Dispose的失败未写入先前结果",
+  "impact": "卡住的套件不受900秒约束，原生exit0被提前视为完整成功",
+  "history": [
+    {
+      "status": "OPEN",
+      "reason": "用户隔离复现1秒预算后超过2秒仍存活；源码确认"
+    },
+    {
+      "status": "IN_REVIEW",
+      "reason": "修复持久入口及两个临时包装，最终行为回归和两位复审进行中"
+    },
+    {
+      "reason": "a9dad991修复最终回归及修正后9/9通过，两位独立复核PASS；仅关闭复跑器bug，根因发现仍OPEN",
+      "status": "CLOSED"
+    }
+  ],
+  "scope": [
+    ".ai-workspace/scripts/run-sop-repeat.ps1"
+  ],
+  "severity": "P2",
+  "repair": {
+    "commits": [
+      "a9dad9913ef4d2961269c9da6c056ffdf42654f6"
+    ],
+    "regressionRunIds": [
+      "0b1b0283df194fcbb459d91598084bce",
+      "c3e1a51b8b9a4c5282c9ff48c5b32ded"
+    ],
+    "taskId": "parallel-runner-timeout-and-root-cause",
+    "feature": "ServerArchitectureAndAgentReadiness"
+  },
+  "closure": {
+    "reviewers": [
+      "review_rules",
+      "review_runtime"
+    ],
+    "limits": "不关闭历史锁IO、deadline或runner提前退出根因",
+    "result": "PASS",
+    "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/parallel-runner-timeout-and-root-cause/review.md",
+    "reason": "持续Poll驱动timeout/drain，逐句柄清理后记录最终结果，保留原错误及独立结果，未知后代不报已清理"
+  }
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "cleanupConfirmed": true,
+    "name": "workflow-evidence-safety",
+    "round": 1,
+    "executionState": "COMPLETED",
+    "diagnostic": "",
+    "exitCode": 0,
+    "stderr": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\1-workflow-evidence-safety.stderr.log",
+    "stdout": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\1-workflow-evidence-safety.stdout.log",
+    "completedAt": "2026-11-09T07:44:28.8923600+00:00"
+  },
+  {
+    "cleanupConfirmed": true,
+    "name": "workflow-task-scope",
+    "round": 1,
+    "executionState": "COMPLETED",
+    "diagnostic": "",
+    "exitCode": 0,
+    "stderr": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\1-workflow-task-scope.stderr.log",
+    "stdout": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\1-workflow-task-scope.stdout.log",
+    "completedAt": "2026-11-09T07:43:29.8282010+00:00"
+  },
+  {
+    "cleanupConfirmed": true,
+    "name": "workflow-task-recovery",
+    "round": 1,
+    "executionState": "COMPLETED",
+    "diagnostic": "",
+    "exitCode": 0,
+    "stderr": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\1-workflow-task-recovery.stderr.log",
+    "stdout": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\1-workflow-task-recovery.stdout.log",
+    "completedAt": "2026-11-09T07:43:37.5930951+00:00"
+  },
+  {
+    "cleanupConfirmed": true,
+    "name": "workflow-evidence-safety",
+    "round": 2,
+    "executionState": "COMPLETED",
+    "diagnostic": "",
+    "exitCode": 0,
+    "stderr": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\2-workflow-evidence-safety.stderr.log",
+    "stdout": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\2-workflow-evidence-safety.stdout.log",
+    "completedAt": "2026-11-09T07:46:11.3549016+00:00"
+  },
+  {
+    "cleanupConfirmed": true,
+    "name": "workflow-task-scope",
+    "round": 2,
+    "executionState": "COMPLETED",
+    "diagnostic": "",
+    "exitCode": 0,
+    "stderr": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\2-workflow-task-scope.stderr.log",
+    "stdout": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\2-workflow-task-scope.stdout.log",
+    "completedAt": "2026-11-09T07:45:14.2139214+00:00"
+  },
+  {
+    "cleanupConfirmed": true,
+    "name": "workflow-task-recovery",
+    "round": 2,
+    "executionState": "COMPLETED",
+    "diagnostic": "",
+    "exitCode": 0,
+    "stderr": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\2-workflow-task-recovery.stderr.log",
+    "stdout": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\2-workflow-task-recovery.stdout.log",
+    "completedAt": "2026-11-09T07:45:20.6567284+00:00"
+  },
+  {
+    "cleanupConfirmed": true,
+    "name": "workflow-evidence-safety",
+    "round": 3,
+    "executionState": "COMPLETED",
+    "diagnostic": "",
+    "exitCode": 0,
+    "stderr": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\3-workflow-evidence-safety.stderr.log",
+    "stdout": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\3-workflow-evidence-safety.stdout.log",
+    "completedAt": "2026-11-09T07:47:54.9775292+00:00"
+  },
+  {
+    "cleanupConfirmed": true,
+    "name": "workflow-task-scope",
+    "round": 3,
+    "executionState": "COMPLETED",
+    "diagnostic": "",
+    "exitCode": 0,
+    "stderr": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\3-workflow-task-scope.stderr.log",
+    "stdout": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\3-workflow-task-scope.stdout.log",
+    "completedAt": "2026-11-09T07:46:54.7507466+00:00"
+  },
+  {
+    "cleanupConfirmed": true,
+    "name": "workflow-task-recovery",
+    "round": 3,
+    "executionState": "COMPLETED",
+    "diagnostic": "",
+    "exitCode": 0,
+    "stderr": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\3-workflow-task-recovery.stderr.log",
+    "stdout": "D:\\work-all\\game\\server\\.ai-workspace\\.runtime\\sop-repeat\\runs-63be5d404f63484786c4645062bb57b5\\3-workflow-task-recovery.stdout.log",
+    "completedAt": "2026-11-09T07:47:02.1573706+00:00"
+  }
+]

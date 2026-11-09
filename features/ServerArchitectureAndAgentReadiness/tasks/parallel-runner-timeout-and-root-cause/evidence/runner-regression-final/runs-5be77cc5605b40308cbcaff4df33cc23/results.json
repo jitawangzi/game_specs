@@ -1,0 +1,14 @@
+[
+  {
+    "exitCode": 125,
+    "handleCleanupConfirmed": true,
+    "diagnostic": "OUTPUT_DRAIN_TIMED_OUT: child exited but inherited output pipes remained open; reparented descendant cleanup is unconfirmed",
+    "executionState": "COMPLETED",
+    "round": 1,
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-d43e91808385449e95646e7d0556729d\\runs-5be77cc5605b40308cbcaff4df33cc23\\1-pipe.stdout.log",
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-d43e91808385449e95646e7d0556729d\\runs-5be77cc5605b40308cbcaff4df33cc23\\1-pipe.stderr.log",
+    "completedAt": "2026-11-09T07:48:57.2137537+00:00",
+    "cleanupConfirmed": false,
+    "name": "pipe"
+  }
+]

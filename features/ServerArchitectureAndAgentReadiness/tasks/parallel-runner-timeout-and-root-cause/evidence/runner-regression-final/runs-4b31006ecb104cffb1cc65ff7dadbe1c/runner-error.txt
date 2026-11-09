@@ -1,0 +1,1 @@
+调用“Poll”并传入“0”个参数时发生异常：“INJECTED_SECOND_POLL_FAILURE”

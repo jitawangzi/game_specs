@@ -1,0 +1,24 @@
+[
+  {
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967\\runs-b694718a8533401db3c3d80d40895198\\1-one.stderr.log",
+    "cleanupConfirmed": false,
+    "executionState": "RUNNING",
+    "completedAt": null,
+    "diagnostic": "INJECTED_CLEANUP_FAILURE; INJECTED_START_FAILURE",
+    "name": "one",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967\\runs-b694718a8533401db3c3d80d40895198\\1-one.stdout.log",
+    "round": 1,
+    "exitCode": 125
+  },
+  {
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967\\runs-b694718a8533401db3c3d80d40895198\\1-two.stderr.log",
+    "cleanupConfirmed": false,
+    "executionState": "START_FAILED",
+    "completedAt": null,
+    "diagnostic": "INJECTED_START_FAILURE; INJECTED_START_FAILURE",
+    "name": "two",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967\\runs-b694718a8533401db3c3d80d40895198\\1-two.stdout.log",
+    "round": 1,
+    "exitCode": 125
+  }
+]

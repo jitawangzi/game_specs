@@ -1,0 +1,24 @@
+[
+  {
+    "diagnostic": "INJECTED_CLEANUP_FAILURE; 调用“Dispose”并传入“0”个参数时发生异常：“INJECTED_DISPOSE_THROW”",
+    "executionState": "COMPLETED",
+    "cleanupConfirmed": false,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967\\runs-4b4457bba33b4352bfa33f20b66382cc\\1-one.stderr.log",
+    "completedAt": "2026-11-09T07:42:28.9550237+00:00",
+    "name": "one",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967\\runs-4b4457bba33b4352bfa33f20b66382cc\\1-one.stdout.log",
+    "round": 1,
+    "exitCode": 125
+  },
+  {
+    "diagnostic": "INJECTED_CLEANUP_FAILURE",
+    "executionState": "COMPLETED",
+    "cleanupConfirmed": false,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967\\runs-4b4457bba33b4352bfa33f20b66382cc\\1-two.stderr.log",
+    "completedAt": "2026-11-09T07:42:28.9566129+00:00",
+    "name": "two",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-repeat-regression-ed5dbd60f3144556ba74abee8ac43967\\runs-4b4457bba33b4352bfa33f20b66382cc\\1-two.stdout.log",
+    "round": 1,
+    "exitCode": 125
+  }
+]
