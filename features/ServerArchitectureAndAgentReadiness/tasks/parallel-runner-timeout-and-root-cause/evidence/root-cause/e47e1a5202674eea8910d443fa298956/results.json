@@ -1,0 +1,20 @@
+[
+  {
+    "unlink": true,
+    "success": 67302,
+    "sharing": 74238,
+    "denied": 16722,
+    "removeFail": 52784,
+    "sample": "System.UnauthorizedAccessException 0x80070005 Access to the path 'D:\\work-all\\.tmp\\root-cause-probes\\e47e1a5202674eea8910d443fa298956\\deleted.lock' is denied.",
+    "elapsed": 10.0005035
+  },
+  {
+    "unlink": false,
+    "success": 88466,
+    "sharing": 111942,
+    "denied": 0,
+    "removeFail": 0,
+    "sample": null,
+    "elapsed": 10.0002248
+  }
+]

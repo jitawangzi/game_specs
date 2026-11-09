@@ -1,0 +1,6 @@
+WORKFLOW_DEADLINE_DIAGNOSTIC: deadline=2026-11-09T11:17:49.3597358+00:00 observed=2026-11-09T11:17:49.3753983+00:00 stack=Assert-AiSopWorkflowDeadline:128>Invoke-WithMutationOwnership:865><ScriptBlock>:4800
+Exception: C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-92de181420c54b54a194a6c01295e461\deadline-engine\scripts\workflow-transaction.ps1:130
+Line |
+ 130 |          throw "WORKFLOW_DEADLINE_EXCEEDED"
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | WORKFLOW_DEADLINE_EXCEEDED

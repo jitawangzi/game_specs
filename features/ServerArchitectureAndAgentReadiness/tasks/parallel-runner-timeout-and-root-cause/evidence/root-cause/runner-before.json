@@ -1,0 +1,9 @@
+{
+  "stderr": "Exception: D:\\work-all\\.tmp\\root-cause-probes\\baseline\\scripts\\workflow-transaction.ps1:381\r\nLine |\r\n 381 |          throw \"WORKFLOW_REGISTRY_IO_ERROR\"\r\n     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | WORKFLOW_REGISTRY_IO_ERROR\r\n",
+  "engine": "D:/work-all/.tmp/root-cause-probes/baseline",
+  "ready": false,
+  "fixture": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\runner-read-barrier-6d1f09e3041a4c5abe4a3df6bbda62af",
+  "sharedDelete": false,
+  "stdout": "",
+  "exitCode": 1
+}

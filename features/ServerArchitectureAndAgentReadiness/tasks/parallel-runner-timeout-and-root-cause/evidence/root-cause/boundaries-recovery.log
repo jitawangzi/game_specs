@@ -1,0 +1,14 @@
+WORKFLOW_LOCK_OPEN_DIAGNOSTIC: type=System.UnauthorizedAccessException hresult=0x80070005
+WORKFLOW_ATOMIC_WRITE_DIAGNOSTIC: type=System.IO.IOException hresult=0x80070499
+WORKFLOW_ATOMIC_WRITE_RECOVERY: target=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220\partial-False.json temporary=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220\partial-False.json.ea54da38ccda4f81ac85638b040f9893.tmp backup=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220\partial-False.json.ea54da38ccda4f81ac85638b040f9893.tmp.recovery
+WORKFLOW_ATOMIC_WRITE_DIAGNOSTIC: type=System.IO.IOException hresult=0x80070499
+WORKFLOW_ATOMIC_WRITE_RECOVERY: target=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220\partial-True.json temporary=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220\partial-True.json.f559b83bb3aa44f7ab4ed7a26fa6a8ec.tmp backup=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220\partial-True.json.f559b83bb3aa44f7ab4ed7a26fa6a8ec.tmp.recovery
+WORKFLOW_ATOMIC_WRITE_DIAGNOSTIC: type=System.IO.IOException hresult=0x80070020
+WORKFLOW_ATOMIC_WRITE_RECOVERY: target=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220\denied.json temporary=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220\denied.json.a2ef27da507b4cd39028c34a4f2662cb.tmp backup=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220\denied.json.a2ef27da507b4cd39028c34a4f2662cb.tmp.recovery
+WORKFLOW_DEADLINE_DIAGNOSTIC: deadline=2026-11-09T10:24:34.1296940+00:00 observed=2026-11-09T10:24:34.1324747+00:00 stack=Assert-AiSopWorkflowDeadline:126><ScriptBlock>:79
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-88e2ea022eef474bbf78f10860d0b220
+Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-concurrency-boundaries.tests.ps1:11
+Line |
+  11 |  function Assert($ok,$message){if(-not $ok){throw $message}}
+     |                                             ~~~~~~~~~~~~~~
+     | Concurrent first creation failed

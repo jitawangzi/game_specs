@@ -1,3 +1,7 @@
+# 分阶段审核记录
+
+原有超时及相对路径审核属于历史阶段，其未完成、不Complete和无引擎改动表述只适用于该阶段。本轮结论从下方本轮引擎根因修复独立审核开始，最终宿主审核及Complete另行追加；旧证据不改写。
+
 # 独立审核及验收范围
 
 review_rules、review_runtime 均独立只读审核最终三文件：run-sop-repeat.ps1、sop-repeat.tests.ps1、verification-effects.md。前述身份恢复、句柄归属、独立结果、原错误码、未启动项和未知后代清理问题已修正，最终静态复审PASS。
@@ -9,3 +13,13 @@ review_rules、review_runtime 均独立只读审核最终三文件：run-sop-rep
 根因验收仍未完成：PARALLEL-ROOT-CAUSE-001保持OPEN；当前任务保持ACTIVE，不Complete。后续需捕获实际锁IO底层异常/调用时序、有效deadline来源和失败checkpoint，或runner实时输出与退出码，再验证因果及修复。
 
 最终证据复核：两位审核者均PASS；19份复跑、61份故障夹具及四批原始日志与现场逐字节一致，源码摘要匹配。修复提交a9dad9913ef4d2961269c9da6c056ffdf42654f6，关闭REPEAT-TIMEOUT-001；PARALLEL-ROOT-CAUSE-001继续OPEN，任务继续ACTIVE。
+
+## 本轮引擎根因修复独立审核
+
+review_rules与review_runtime均为只读独立审核。发现并要求修正的中间问题包括：权威读入口遗漏、Replace部分失败及瞬时缺失、过宽Write共享、镜像无共同锁、原型UTF-16尾零/长路径、新辅助依赖缺失时的降级入口。全部处理后，两者均于最终全量复核给出PASS（仅引擎）。
+
+两者独立核对：39/39与自动发现一致，192个冻结文件均匹配，25个改动均覆盖；冻结清单SHA256为1439c523c673c657ee62c687894298ffe06cdcd6ba65e842b4553ce95d78ad03。源码树940adee15d2590908d32d8ed7b3ea722863c695c提交为7dc0e9c545d5b50b44e520ffe3a5d4c5c9f3b344并推送main。历史单次事故不可逐次还原、非Windows平台与其他文件系统未实测均保持明示。
+
+## 当前最终状态
+
+修复任务已由正式Complete置为DONE，两项相关历史verification FollowUp已由正式接口置为RESOLVED。PARALLEL-ROOT-CAUSE-001按已证实机制修复范围关闭；不声称逐次还原历史现场。两位独立审核者对引擎及宿主最终证据均PASS，918份新材料、167/115份旧材料均核对摘要一致。安装192文件与7dc0e9c对应Git blob逐字节相同；原开发工作树其中6文件的CRLF在Git检出时转为LF，不混称二者原始字节完全相等。文档和仓库推送收尾由root-cause-delivery-records承担，状态以其task.json为准。

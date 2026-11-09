@@ -1,0 +1,2 @@
+WORKFLOW_LOCK_OPEN_DIAGNOSTIC: type=System.UnauthorizedAccessException hresult=0x80070005
+WORKFLOW_DEADLINE_DIAGNOSTIC: deadline=2026-11-09T10:23:43.6681159+00:00 observed=2026-11-09T10:23:43.6706347+00:00 stack=Assert-AiSopWorkflowDeadline:126><ScriptBlock>:51

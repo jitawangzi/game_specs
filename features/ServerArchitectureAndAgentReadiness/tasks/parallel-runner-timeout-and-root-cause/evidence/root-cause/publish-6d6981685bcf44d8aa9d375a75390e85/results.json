@@ -1,0 +1,21 @@
+[
+  {
+    "replace": false,
+    "missing": 0,
+    "opens": 84906,
+    "writes": 532,
+    "errors": {
+      "write:UnauthorizedAccessException:80070005": 4468
+    }
+  },
+  {
+    "replace": true,
+    "missing": 215784,
+    "opens": 387755,
+    "writes": 5000,
+    "errors": {
+      "read:FileNotFoundException:80070002": 214488,
+      "read:IOException:80070020": 15023
+    }
+  }
+]

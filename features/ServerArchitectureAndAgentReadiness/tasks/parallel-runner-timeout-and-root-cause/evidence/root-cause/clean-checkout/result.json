@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "32b0b35fb917bc7ce152fc2633390d33e56e176817d552451d3cb0613e683384",
+  "repositories": [
+    {
+      "revision": "7dc0e9c545d5b50b44e520ffe3a5d4c5c9f3b344",
+      "path": "."
+    }
+  ],
+  "command": {
+    "executable": "pwsh",
+    "workingDirectory": ".",
+    "timeoutSeconds": 180,
+    "arguments": [
+      "-NoProfile",
+      "-File",
+      "scripts/tests/workflow-concurrency-boundaries.tests.ps1"
+    ]
+  },
+  "environmentNotes": "Windows本机工具链；从具体提交干净检出验证新增源码和夹具；不连接业务存储。",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

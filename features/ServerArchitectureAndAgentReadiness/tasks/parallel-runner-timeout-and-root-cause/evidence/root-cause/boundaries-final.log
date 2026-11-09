@@ -1,0 +1,3 @@
+WORKFLOW_LOCK_OPEN_DIAGNOSTIC: type=System.UnauthorizedAccessException hresult=0x80070005
+WORKFLOW_DEADLINE_DIAGNOSTIC: deadline=2026-11-09T10:19:49.9090990+00:00 observed=2026-11-09T10:19:49.9114366+00:00 stack=Assert-AiSopWorkflowDeadline:126><ScriptBlock>:51
+PASS: stable lock sentinel, exclusion, permission denial, atomic read/write, cold deadline, concurrent reuse, runner READY; evidence=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-8c45e30cb7654495b8239dc843ec8dae

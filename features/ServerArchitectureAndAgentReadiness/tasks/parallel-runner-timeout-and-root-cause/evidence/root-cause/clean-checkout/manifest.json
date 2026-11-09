@@ -1,0 +1,21 @@
+{
+  "command": {
+    "executable": "pwsh",
+    "workingDirectory": ".",
+    "timeoutSeconds": 180,
+    "arguments": [
+      "-NoProfile",
+      "-File",
+      "scripts/tests/workflow-concurrency-boundaries.tests.ps1"
+    ]
+  },
+  "environmentNotes": "Windows本机工具链；从具体提交干净检出验证新增源码和夹具；不连接业务存储。",
+  "schemaVersion": "1.0",
+  "repositories": [
+    {
+      "path": ".",
+      "source": "D:/work-all/agent-sop-quality",
+      "revision": "7dc0e9c545d5b50b44e520ffe3a5d4c5c9f3b344"
+    }
+  ]
+}

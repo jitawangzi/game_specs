@@ -1,0 +1,7 @@
+ANTIGRAVITY task lifecycle adapter passed
+CURSOR task lifecycle adapter passed
+PI task lifecycle adapter passed
+CLAUDE_CODE task lifecycle adapter passed
+CODEX task lifecycle adapter passed
+Pi extension: native event wiring, deny, invalid JSON, process error, timeout and environment restoration passed
+PASS: real wrapper processes, UTF-8/BOM/Chinese, Cursor T3 parent/child readonly isolation and path rejection, Pi/Codex task lifecycle, safe readonly command replay and write rejection

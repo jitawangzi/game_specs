@@ -1,0 +1,5 @@
+Exception: D:\work-all\.tmp\root-cause-probes\baseline\scripts\workflow-transaction.ps1:381
+Line |
+ 381 |          throw "WORKFLOW_REGISTRY_IO_ERROR"
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | WORKFLOW_REGISTRY_IO_ERROR

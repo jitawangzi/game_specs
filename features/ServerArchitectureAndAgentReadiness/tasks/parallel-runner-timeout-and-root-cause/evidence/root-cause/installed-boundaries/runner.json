@@ -1,0 +1,9 @@
+{
+  "sharedDelete": true,
+  "fixture": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\runner-read-barrier-eceb462c6592457c8be21b68a5c16d54",
+  "stdout": "READY\r\nRUN_RESULT:PASSED exit=0 log=C:\\Users\\jitaw\\AppData\\Local\\Temp\\runner-read-barrier-eceb462c6592457c8be21b68a5c16d54\\workspace\\.ai-workspace\\.runtime\\verification\\Example\\barrier\\8b6e59f4a6774ff4a30304a88239a9a2.log\r\n",
+  "exitCode": 0,
+  "engine": "D:\\work-all\\game\\server\\.ai-sop",
+  "ready": true,
+  "stderr": ""
+}

@@ -1,0 +1,7 @@
+警告: SVN_CLI_MISSING: verification will continue without a revision annotation
+Evidence safety scenario: lease
+Evidence safety scenario: contention
+位于 Read-AiSopWorkflowSessionRecord，D:\work-all\agent-sop-quality\scripts\workflow-session.ps1: 行 92
+位于 <ScriptBlock>，D:\work-all\agent-sop-quality\scripts\tests\workflow-evidence-safety.tests.ps1: 行 193
+位于 Wait-Until，D:\work-all\agent-sop-quality\scripts\tests\workflow-evidence-safety.tests.ps1: 行 39
+位于 <ScriptBlock>，D:\work-all\agent-sop-quality\scripts\tests\workflow-evidence-safety.tests.ps1: 行 193

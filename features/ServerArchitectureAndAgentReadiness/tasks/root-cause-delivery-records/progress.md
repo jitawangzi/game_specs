@@ -1,0 +1,13 @@
+# 根因修复交付收尾（T2）
+
+主修复任务 parallel-runner-timeout-and-root-cause 已正式DONE，双独立审核引擎及宿主验收PASS；本任务仅补发现关闭、最终记录和仓库交付，不修改实现或用例，也不新增门禁。主修复全部证据及范围见 ../parallel-runner-timeout-and-root-cause/root-cause.md。
+
+PARALLEL-ROOT-CAUSE-001已按受控证实并修复的三类机制关闭，两条对应历史FollowUp已由正式接口RESOLVED。保留历史缺少原始诊断而不能逐次唯一归因的限制，以及本机Windows NTFS之外未实测范围。原始失败不改写。原文档旧阶段已明确标历史。
+
+提交版本：引擎main 7dc0e9c545d5b50b44e520ffe3a5d4c5c9f3b344；宿主dev 964ad76f3094c40f362a425ce45388abaeccefc0；上下文main 267f77505434f08c1eb6768c8fc47d4f52d50515。规格与本交付记录使用所在Git提交，最终以各远端分支核对为准。
+
+引擎39/39、干净检出、安装五批及9/9完整清理已经审核。本收尾只修正文档末尾空行及记录状态；没有沿用旧输入伪造当前通过。重新执行Syntax 28（dde3aff617b74553a25e6302f35b2f6e）与Contract 106（f08f4e554fa24609b5b103c0f86b627b），均PASSED且inputsStable，统一摘要481f747d546f7c35426ff204bf60773be71242df07c8ad7792eb3dc177363544。安装再次VERIFIED且changedProjections为空。原修复五批摘要6a618e...保留为当时实际输入。
+
+原工作树192项冻结摘要与安装的6项差异仅Git CRLF转LF；安装全部192项已按7dc提交原始blob核对一致，不能混称两份工作树原始字节全一致。主修复918份清单及原有167/115份清单均通过字节核对。本任务两份原始日志独立保存在evidence，不修改主修复已审核清单。
+
+当前任务状态与Complete结果以task.json为准，审核结论见review.md。只提交本轮路径，保留原有4项已暂存内容及其他不相关工作树改动。

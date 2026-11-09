@@ -1,0 +1,37 @@
+
+=== 1. Antigravity Native Tool Matrix ===
+  PASS  [ANTIGRAVITY] write_to_file -> FILE_EDIT (write_to_file with PascalCase args)
+  PASS  [ANTIGRAVITY] WriteToFile -> FILE_EDIT (WriteToFile with PascalCase args)
+  PASS  [ANTIGRAVITY] Create -> FILE_EDIT (Create with ArtifactMetadata)
+  PASS  [ANTIGRAVITY] replace_file_content -> FILE_EDIT (replace_file_content with TargetContent/ReplacementContent)
+  PASS  [ANTIGRAVITY] ReplaceFileContent -> FILE_EDIT (ReplaceFileContent PascalCase)
+  PASS  [ANTIGRAVITY] Edit -> FILE_EDIT (Edit PascalCase)
+  PASS  [ANTIGRAVITY] finish -> SAFE_NON_EDIT (native structured-output transport)
+  PASS  [ANTIGRAVITY] view_file -> SAFE_NON_EDIT (view_file with AbsolutePath)
+  PASS  [ANTIGRAVITY] ViewFile -> SAFE_NON_EDIT (ViewFile PascalCase)
+  PASS  [ANTIGRAVITY] list_dir -> SAFE_NON_EDIT (list_dir with DirectoryPath)
+  PASS  [ANTIGRAVITY] ListDir -> SAFE_NON_EDIT (ListDir PascalCase)
+  PASS  [ANTIGRAVITY] find_by_name -> SAFE_NON_EDIT (find_by_name)
+  PASS  [ANTIGRAVITY] find_by_name -> SAFE_NON_EDIT (find_by_name path+pattern)
+  PASS  [ANTIGRAVITY] grep_search -> SAFE_NON_EDIT (grep_search)
+  PASS  [ANTIGRAVITY] ask_question -> SAFE_NON_EDIT (ask_question)
+  PASS  [ANTIGRAVITY] AskQuestion -> SAFE_NON_EDIT (AskQuestion PascalCase)
+  PASS  [ANTIGRAVITY] invoke_subagent -> OWNER_REQUIRED (invoke_subagent)
+  PASS  [ANTIGRAVITY] Read -> SAFE_NON_EDIT (Read PascalCase)
+  PASS  [ANTIGRAVITY] Find -> SAFE_NON_EDIT (Find PascalCase)
+  PASS  [ANTIGRAVITY] Agent -> OWNER_REQUIRED (Agent PascalCase)
+
+=== 2. Claude Code Native Tool Matrix ===
+  PASS  [CLAUDE_CODE] Write -> FILE_EDIT
+
+=== 3. Cursor Native Tool Matrix ===
+  PASS  [CURSOR] write_file -> FILE_EDIT
+
+=== 4. Copilot Native Tool Matrix ===
+  PASS  [COPILOT] edit -> FILE_EDIT
+
+=== 5. EXACT tool names unique per nativeShape ===
+  PASS  no duplicate EXACT (nativeShape, name) pairs
+
+==========================================
+Tool Matrix Tests: 24 passed, 0 failed

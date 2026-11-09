@@ -1,0 +1,5 @@
+Exception: D:\work-all\agent-sop-quality\scripts\workflow-session.ps1:92
+Line |
+  92 |          throw "SESSION_NOT_FOUND"
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~
+     | SESSION_NOT_FOUND

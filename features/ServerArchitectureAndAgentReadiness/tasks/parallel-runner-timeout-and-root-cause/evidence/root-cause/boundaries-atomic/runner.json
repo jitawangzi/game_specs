@@ -1,0 +1,9 @@
+{
+  "engine": "D:\\work-all\\agent-sop-quality",
+  "fixture": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\runner-read-barrier-1f76143a62664d7da05d5d5cb8aeeb41",
+  "stdout": "READY\r\nRUN_RESULT:PASSED exit=0 log=C:\\Users\\jitaw\\AppData\\Local\\Temp\\runner-read-barrier-1f76143a62664d7da05d5d5cb8aeeb41\\workspace\\.ai-workspace\\.runtime\\verification\\Example\\barrier\\5969fb21f2f4448f800ace3ab8b81ba9.log\r\n",
+  "exitCode": 0,
+  "stderr": "",
+  "ready": true,
+  "sharedDelete": true
+}

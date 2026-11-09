@@ -7,7 +7,7 @@
     "path": "features/ServerArchitectureAndAgentReadiness/tasks/parallel-suite-root-cause/progress.md"
   },
   "title": "历史并行锁IO、deadline和runner提前退出根因验收未完成",
-  "status": "OPEN",
+  "status": "CLOSED",
   "schemaVersion": "1.0",
   "trigger": "并行套件历史失败，旧日志缺底层异常或runner退出输出；后续通过未能解释历史原因",
   "impact": "原始三类异常可能再次出现，不能宣称诊断增强和复测等同根因修复",
@@ -15,6 +15,14 @@
     {
       "status": "OPEN",
       "reason": "审核确认原根因目标尚未完成；续办parallel-runner-timeout-and-root-cause保持ACTIVE。关闭需证实因果、对应修复和回归，不以复跑成功替代。"
+    },
+    {
+      "reason": "已分别受控复现锁删除0x80070005、冷加载操作预算与runner初始记录读写冲突并实施修复；最终全量/安装回归及独立审核未完成前不关闭。详见续办root-cause.md，历史单次现场仍不可完整还原。",
+      "status": "IN_REVIEW"
+    },
+    {
+      "status": "CLOSED",
+      "reason": "修复及最终回归、双独立审核均闭合，保留全部历史失败与未测边界；文档交付收尾由root-cause-delivery-records登记。"
     }
   ],
   "scope": [
@@ -23,5 +31,30 @@
     ".ai-sop/scripts/tests/workflow-task-scope.tests.ps1",
     ".ai-sop/scripts/tests/workflow-task-recovery.tests.ps1"
   ],
-  "severity": "P2"
+  "severity": "P2",
+  "repair": {
+    "regressionRunIds": [
+      "e6331828b2f946e883b92b2bc2468046",
+      "040013adc49d4455bf5a2f1b2e9dee4f",
+      "3be96831a22047c687055321cd006cc7",
+      "90e1ff6cdf33464abc060e371af9a6a0",
+      "69d2144d0da546e0ac4c18cdb02c8f0f"
+    ],
+    "commits": [
+      "7dc0e9c545d5b50b44e520ffe3a5d4c5c9f3b344"
+    ],
+    "taskId": "parallel-runner-timeout-and-root-cause",
+    "feature": "ServerArchitectureAndAgentReadiness"
+  },
+  "closure": {
+    "reviewers": [
+      "review_rules",
+      "review_runtime"
+    ],
+    "inputDigest": "6a618efafbc817e16f771ae562553218f9bcd4b79130ee4e806a36e913b98499",
+    "reason": "通过受控对照证明并修复锁文件删除竞争、冷进程初始化消耗操作预算、runner初始状态发布与读取冲突。最终39/39、干净检出、安装五批及9/9清理均通过；双独立审核PASS，修复任务Complete成功。",
+    "limits": "关闭范围是已受控证实并修复的三类机制；历史缺少原始底层日志，不能逐次唯一归因；本机Windows NTFS验收，不扩大到Linux/macOS、32位、UNC或其他文件系统。",
+    "result": "PASS",
+    "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/parallel-runner-timeout-and-root-cause/root-cause.md"
+  }
 }

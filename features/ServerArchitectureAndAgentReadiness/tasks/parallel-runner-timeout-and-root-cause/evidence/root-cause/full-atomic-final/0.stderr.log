@@ -1,0 +1,2 @@
+WAIT installer git clone pid=8340 elapsed=1s limit=2s stdout=C:\Users\jitaw\AppData\Local\Temp\aisop-git-bounds-99ccb3250aaa478c8497df7b9e3a30d1\logs\clone-6d220992.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\aisop-git-bounds-99ccb3250aaa478c8497df7b9e3a30d1\logs\clone-6d220992.stderr.log
+warning: in the working copy of 'distribution/project-manifest.json', CRLF will be replaced by LF the next time Git touches it
