@@ -1,0 +1,17 @@
+RUN: review-incremental
+PASS: read-only incremental commit comparison, worktree limits, invalid/missing references and optional use
+RUN: review-quality
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-1a3ddd24c29f4b288a7df43643a4672e\success\evidence\result.json
+����: CLEAN_CHECKOUT_BUILD_FAILED
+CLEAN_CHECKOUT_RESULT:FAILED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-1a3ddd24c29f4b288a7df43643a4672e\failure\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-1a3ddd24c29f4b288a7df43643a4672e\bound\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-1a3ddd24c29f4b288a7df43643a4672e\gitlink\evidence\result.json
+PASS: derived review histories, stale/corrupt inputs, nonblocking findings, readonly boundary, fresh committed checkout and missing dependency detection
+RUN: pack-review-evidence
+PASS: original baseline, missing references, index manifest, immutable task and existing-output rejection
+RUN: run-all-tests
+All run-all-tests tests passed.
+RUN: doc-script-contract
+All doc-script contract tests passed (15 legacy and 34 Task commands verified).
+PASS: runtime copy preserves required files, excludes tests, waits for failed preparation writers
+PASS: five consumer/contract suites and runtime-copy regression

@@ -1,0 +1,12 @@
+RUN: review-incremental
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\incremental-review-1a86c1921348430d9cef5d55aef8a193
+Exception: D:\work-all\agent-sop-quality\scripts\workflow-transaction.ps1:352
+Line |
+ 352 |              throw "WORKFLOW_SCHEMA_INVALID:$SchemaId"
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | WORKFLOW_SCHEMA_INVALID:TASK
+Exception: D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\boundary-incremental-slow-tests\evidence\run-targeted.ps1:8
+Line |
+   8 |  …    if($LASTEXITCODE -ne 0){throw "FAILED: $suite exit=$LASTEXITCODE"}
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | FAILED: review-incremental exit=1

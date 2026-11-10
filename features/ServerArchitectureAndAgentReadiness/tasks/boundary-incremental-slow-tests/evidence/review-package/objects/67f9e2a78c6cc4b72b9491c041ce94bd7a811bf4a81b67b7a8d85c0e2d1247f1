@@ -1,0 +1,11 @@
+{
+  "powershell": "7.6.9",
+  "sourceFreeze": "evidence/source-freeze.json",
+  "fullLogRoot": "C:/Users/jitaw/AppData/Local/Temp/ai-sop-tests-4d50111c47d749b5b044e43b4c679258",
+  "platform": "Microsoft Windows NT 10.0.19045.0",
+  "benchmarkNotes": "development sample before full suite; frozen sample during four-worker full suite. Neither is a whole-suite speed comparison.",
+  "fullCommand": "pwsh -NoProfile -File scripts/run-all-tests.ps1 -Parallel -MaxParallel 4 -DurationReport <previous task>/evidence/engine-full/results.json",
+  "node": "v22.21.1",
+  "git": "git version 2.43.0.windows.1",
+  "interruptedLog": "evidence/engine-full-interrupted"
+}

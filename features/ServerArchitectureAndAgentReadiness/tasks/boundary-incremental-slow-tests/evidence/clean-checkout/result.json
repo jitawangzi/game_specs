@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "b10c31ebf1585b444022ce464e5d64fc29b2e78b902c11fa6160f9b891c790b8",
+  "repositories": [
+    {
+      "revision": "3f35220cdc419fb03f89bf93b58664b03e59ef96",
+      "path": "."
+    }
+  ],
+  "command": {
+    "workingDirectory": ".",
+    "timeoutSeconds": 300,
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'; foreach($name in @('review-incremental','pack-review-evidence','doc-script-contract')){& pwsh -NoProfile -File scripts/tests/$name.tests.ps1;if($LASTEXITCODE -ne 0){throw \"FAILED: $name\"}}; & node scripts/tests/runtime-copy.test.mjs; if($LASTEXITCODE -ne 0){throw 'Runtime copy failed'}"
+    ],
+    "executable": "pwsh"
+  },
+  "environmentNotes": "Windows PowerShell 7, Node and Git; fresh committed source; no local untracked source or old build output copied; no business environment",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

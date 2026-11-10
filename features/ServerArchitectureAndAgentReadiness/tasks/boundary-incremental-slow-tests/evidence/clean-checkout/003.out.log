@@ -1,0 +1,4 @@
+PASS: read-only incremental commit comparison, worktree limits, invalid/missing references and optional use
+PASS: original baseline, missing references, index manifest, immutable task and existing-output rejection
+All doc-script contract tests passed (15 legacy and 34 Task commands verified).
+PASS: runtime copy preserves required files, excludes tests, waits for failed preparation writers

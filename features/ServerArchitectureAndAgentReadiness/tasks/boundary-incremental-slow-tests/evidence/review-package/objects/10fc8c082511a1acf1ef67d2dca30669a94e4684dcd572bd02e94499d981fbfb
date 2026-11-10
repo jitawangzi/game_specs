@@ -1,0 +1,75 @@
+{
+  "scope": "preparation-only; same current source; alternating order; runtime byte comparison passed",
+  "rows": [
+    {
+      "round": 0,
+      "mode": "original",
+      "elapsedMs": 336.6481,
+      "files": 168,
+      "bytes": 2549566
+    },
+    {
+      "round": 0,
+      "mode": "optimized",
+      "elapsedMs": 77.4873,
+      "files": 74,
+      "bytes": 1252200
+    },
+    {
+      "round": 1,
+      "mode": "optimized",
+      "elapsedMs": 85.66050000000007,
+      "files": 74,
+      "bytes": 1252200
+    },
+    {
+      "round": 1,
+      "mode": "original",
+      "elapsedMs": 349.8312000000001,
+      "files": 168,
+      "bytes": 2549566
+    },
+    {
+      "round": 2,
+      "mode": "original",
+      "elapsedMs": 438.8645999999999,
+      "files": 168,
+      "bytes": 2549566
+    },
+    {
+      "round": 2,
+      "mode": "optimized",
+      "elapsedMs": 86.96429999999987,
+      "files": 74,
+      "bytes": 1252200
+    },
+    {
+      "round": 3,
+      "mode": "optimized",
+      "elapsedMs": 149.18489999999997,
+      "files": 74,
+      "bytes": 1252200
+    },
+    {
+      "round": 3,
+      "mode": "original",
+      "elapsedMs": 761.3482999999999,
+      "files": 168,
+      "bytes": 2549566
+    },
+    {
+      "round": 4,
+      "mode": "original",
+      "elapsedMs": 460.7070999999996,
+      "files": 168,
+      "bytes": 2549566
+    },
+    {
+      "round": 4,
+      "mode": "optimized",
+      "elapsedMs": 131.58849999999984,
+      "files": 74,
+      "bytes": 1252200
+    }
+  ]
+}

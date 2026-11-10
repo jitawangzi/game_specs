@@ -1,0 +1,44 @@
+{
+  "limits": [
+    "Development and frozen samples have different machine load; compare paired modes within a sample only.",
+    "No claim of whole-suite speedup.",
+    "Each pair verified identical runtime file bytes."
+  ],
+  "samples": [
+    {
+      "groups": {
+        "original": {
+          "medianMs": 160.7438,
+          "samples": 5,
+          "files": 168,
+          "bytes": 2548483
+        },
+        "optimized": {
+          "medianMs": 44.97960000000003,
+          "samples": 5,
+          "files": 74,
+          "bytes": 1252200
+        }
+      },
+      "sample": "development-before-full"
+    },
+    {
+      "groups": {
+        "original": {
+          "medianMs": 438.8645999999999,
+          "samples": 5,
+          "files": 168,
+          "bytes": 2549566
+        },
+        "optimized": {
+          "medianMs": 86.96429999999987,
+          "samples": 5,
+          "files": 74,
+          "bytes": 1252200
+        }
+      },
+      "sample": "frozen-during-full"
+    }
+  ],
+  "scope": "preparation-only"
+}

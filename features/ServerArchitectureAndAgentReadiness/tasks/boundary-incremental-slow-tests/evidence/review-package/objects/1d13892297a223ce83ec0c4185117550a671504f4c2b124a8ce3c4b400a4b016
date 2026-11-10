@@ -1,0 +1,9 @@
+{
+  "sourceTree": "f26cead223f357fc02940feadf4b6a98264b5f81",
+  "completedPassed": 19,
+  "reason": "User restarted Codex; controller and test processes exited before full summary",
+  "completedSuites": 19,
+  "outcome": "INTERRUPTED",
+  "nextAction": "Fresh complete 46-suite run; interrupted results preserved, not substituted for final acceptance",
+  "expectedSuites": 46
+}

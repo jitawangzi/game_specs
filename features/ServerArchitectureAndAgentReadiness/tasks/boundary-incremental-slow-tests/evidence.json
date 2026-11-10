@@ -1,0 +1,69 @@
+{
+  "scope": [
+    "Reusable JSON/path boundaries in real consumers",
+    "Read-only incremental review",
+    "Runtime preparation IO and phase metrics"
+  ],
+  "cleanup": {
+    "interruptedAttempt": "Previous attempt interrupted by application restart; partial results retained separately",
+    "basis": "Completed full lifecycle/owned-process regressions; no business environment started",
+    "outcome": "PASSED"
+  },
+  "fullSuite": {
+    "total": 46,
+    "passed": 46,
+    "elapsedMs": 550993,
+    "report": "evidence/engine-full/results.json"
+  },
+  "limitations": [
+    "Windows actual execution only; Linux/macOS not run",
+    "Previous review references do not prove prior approval; dirty worktree history bytes unavailable",
+    "Preparation gain does not prove whole-suite speedup",
+    "Package is a pre-Complete derived snapshot; outer task.json is authoritative"
+  ],
+  "engineCommit": "3f35220cdc419fb03f89bf93b58664b03e59ef96",
+  "relatedRuns": [
+    {
+      "batch": "engine-syntax",
+      "runId": "fa72abb79729429182d243b6db7d5284",
+      "outcome": "PASSED",
+      "inputDigest": "e6453f341f55922f62fccd4f967d202c6679486998a2c0264c3858ba199089a6",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "9b7230b8bcd34ed398ee1ad8d1db2e96",
+      "outcome": "PASSED",
+      "inputDigest": "e6453f341f55922f62fccd4f967d202c6679486998a2c0264c3858ba199089a6",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-syntax",
+      "runId": "740c9adf593940ca8854f487fda15b00",
+      "outcome": "PASSED",
+      "inputDigest": "027e03cec75beaffaff0bd3fc6cc91ecac27a1b06c1e6beafb8e630c2fd482f2",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "f726a52cb6f545b0b357af7322fd040f",
+      "outcome": "PASSED",
+      "inputDigest": "027e03cec75beaffaff0bd3fc6cc91ecac27a1b06c1e6beafb8e630c2fd482f2",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-contract",
+      "runId": "82e3afbc823a47c28cb12f4e6f8941ef",
+      "outcome": "PASSED",
+      "inputDigest": "027e03cec75beaffaff0bd3fc6cc91ecac27a1b06c1e6beafb8e630c2fd482f2",
+      "inputsStable": true
+    },
+    {
+      "batch": "boundary-incremental-regression",
+      "runId": "1aca232421ac42e399525fb6f16e9826",
+      "outcome": "PASSED",
+      "inputDigest": "027e03cec75beaffaff0bd3fc6cc91ecac27a1b06c1e6beafb8e630c2fd482f2",
+      "inputsStable": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+RUN: review-incremental
+PASS: read-only incremental commit comparison, worktree limits, invalid/missing references and optional use
+RUN: review-quality
+Exception: D:\work-all\agent-sop-quality\scripts\tests\review-quality.tests.ps1:9
+Line |
+   9 |  … ert($Condition,[string]$Message){if(-not $Condition){throw $Message}}
+     |                                                         ~~~~~~~~~~~~~~
+     | Current input comparison missing
+Exception: D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\boundary-incremental-slow-tests\evidence\run-targeted.ps1:8
+Line |
+   8 |  …    if($LASTEXITCODE -ne 0){throw "FAILED: $suite exit=$LASTEXITCODE"}
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | FAILED: review-quality exit=1

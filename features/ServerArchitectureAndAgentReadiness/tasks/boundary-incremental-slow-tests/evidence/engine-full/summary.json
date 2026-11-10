@@ -1,0 +1,9 @@
+{
+  "executed": 46,
+  "discovered": 46,
+  "elapsedMs": 550993,
+  "failed": 0,
+  "maxParallel": 4,
+  "passed": 46,
+  "schedule": "LONGEST_FIRST"
+}
