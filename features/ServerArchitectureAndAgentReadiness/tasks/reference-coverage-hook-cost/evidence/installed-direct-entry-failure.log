@@ -1,0 +1,33 @@
+RUN: review-finalization
+PASS: optional finalization facts, missing references, example exclusion and honest incomplete delivery
+RUN: review-quality
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-8418177988b441739b12ed621d99855b\success\evidence\result.json
+����: CLEAN_CHECKOUT_BUILD_FAILED
+CLEAN_CHECKOUT_RESULT:FAILED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-8418177988b441739b12ed621d99855b\failure\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-8418177988b441739b12ed621d99855b\bound\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-8418177988b441739b12ed621d99855b\gitlink\evidence\result.json
+PASS: derived review histories, stale/corrupt inputs, nonblocking findings, readonly boundary, fresh committed checkout and missing dependency detection
+RUN: native-types
+PASS: literal bracket/space source paths, one cold compilation, partial preloading, repeat imports and physical/atomic behavior
+RUN: hook-dispatcher
+[WARN] GUARD_DISABLED: �˹�ά����ͣ��дǰ���������η��в������� T1/T2/T3 ����ִ�С�
+[WARN] GUARD_DISABLED: �˹�ά����ͣ��дǰ���������η��в������� T1/T2/T3 ����ִ�С�
+[WARN] SESSION_BINDING_INVALID: дǰ������Ȩδͨ����
+[WARN] SESSION_BINDING_INVALID: дǰ������Ȩδͨ����
+[WARN] SESSION_BINDING_INVALID: дǰ������Ȩδͨ����
+[WARN] SESSION_BINDING_INVALID: дǰ������Ȩδͨ����
+[WARN] SESSION_BINDING_INVALID: дǰ������Ȩδͨ����
+[WARN] SESSION_BINDING_INVALID: дǰ������Ȩδͨ����
+[WARN] SESSION_BINDING_INVALID: дǰ������Ȩδͨ����
+[WARN] SESSION_BINDING_INVALID: дǰ������Ȩδͨ����
+[WARN] SESSION_BINDING_INVALID: дǰ������Ȩδͨ����
+Exception: D:\work-all\game\server\.ai-sop\scripts\tests\hook-dispatcher.tests.ps1:45
+Line |
+  45 |          throw "$Message Expected '$Expected', got '$Actual'."
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Exact Owner 1.1 did not allow production FILE_EDIT. Expected 'ALLOW', got 'DENY'.
+Exception: D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\reference-coverage-hook-cost\evidence\run-targeted.ps1:7
+Line |
+   7 |      if($LASTEXITCODE -ne 0){throw "FAILED: $name"}
+     |                              ~~~~~~~~~~~~~~~~~~~~~
+     | FAILED: hook-dispatcher

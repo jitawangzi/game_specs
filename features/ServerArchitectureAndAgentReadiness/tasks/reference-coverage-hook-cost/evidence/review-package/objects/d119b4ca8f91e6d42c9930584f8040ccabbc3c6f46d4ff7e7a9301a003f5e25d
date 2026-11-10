@@ -1,0 +1,14 @@
+[
+  {
+    "type": "PhysicalPath",
+    "sha256": "54dab989380182bcaba50599180b735ba1106ed864e263edad97f1b196b5bffd",
+    "sourceUnchanged": true,
+    "baseline": "87a2445c1344a73359f46a25eb7f7a534d7c004a"
+  },
+  {
+    "type": "AtomicFile",
+    "sha256": "0038a79bff2e156caecd9e2df5af3033f8bfbfa6666fa15affc34e8b8ecfae3e",
+    "sourceUnchanged": true,
+    "baseline": "87a2445c1344a73359f46a25eb7f7a534d7c004a"
+  }
+]

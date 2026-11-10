@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "review-quality.tests",
+    "File": "D:\\work-all\\game\\server\\.ai-sop\\scripts\\tests\\review-quality.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 16313,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-6425cc90645a4b41a86648c621fe8bfc\\0.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-6425cc90645a4b41a86648c621fe8bfc\\0.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-6425cc90645a4b41a86648c621fe8bfc\\0.failure.json"
+  }
+]

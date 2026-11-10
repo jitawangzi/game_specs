@@ -1,0 +1,9 @@
+{
+  "diagnostic": "",
+  "policy": "NAME",
+  "maxParallel": 1,
+  "suiteTimeoutSeconds": 900,
+  "files": [
+    "D:\\work-all\\game\\server\\.ai-sop\\scripts\\tests\\review-finalization.tests.ps1"
+  ]
+}

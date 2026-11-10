@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "hook-dispatcher.tests",
+    "File": "D:\\work-all\\game\\server\\.ai-sop\\scripts\\tests\\hook-dispatcher.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 13910,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4702c06aa7f7487c8ab70a2786df36e4\\0.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4702c06aa7f7487c8ab70a2786df36e4\\0.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4702c06aa7f7487c8ab70a2786df36e4\\0.failure.json"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "files": [
+    "D:\\work-all\\agent-sop-quality\\scripts\\tests\\native-lifecycle-adapters.tests.ps1"
+  ],
+  "suiteTimeoutSeconds": 900,
+  "maxParallel": 1,
+  "policy": "NAME",
+  "diagnostic": ""
+}

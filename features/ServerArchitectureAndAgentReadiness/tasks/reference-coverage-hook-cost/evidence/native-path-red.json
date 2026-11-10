@@ -1,0 +1,7 @@
+{
+  "reason": "Stopped owned test tree before fixing literal native source paths; partial output is not acceptance.",
+  "interruptedRun": "4c3d19609c9643aa988bd7338dbf06e8",
+  "path": "D:/work-all/.tmp/native-[probe-d5a251cdbb0e42c391b3b6c36d299c48] source",
+  "expected": "nonzero",
+  "exitCode": 0
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "Name": "workflow-transaction.tests",
+    "File": "D:\\work-all\\agent-sop-quality\\scripts\\tests\\workflow-transaction.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 140584,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\3.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\3.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\3.failure.json"
+  },
+  {
+    "Name": "workflow-state.tests",
+    "File": "D:\\work-all\\agent-sop-quality\\scripts\\tests\\workflow-state.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 172584,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\2.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\2.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\2.failure.json"
+  },
+  {
+    "Name": "handoff-preflight.tests",
+    "File": "D:\\work-all\\agent-sop-quality\\scripts\\tests\\handoff-preflight.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 76896,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\5.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\5.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\5.failure.json"
+  },
+  {
+    "Name": "workflow-evidence-safety.tests",
+    "File": "D:\\work-all\\agent-sop-quality\\scripts\\tests\\workflow-evidence-safety.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 111839,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\4.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\4.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\4.failure.json"
+  },
+  {
+    "Name": "retained-fixture.tests",
+    "File": "D:\\work-all\\agent-sop-quality\\scripts\\tests\\retained-fixture.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 257478,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\1.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\1.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-4c3d19609c9643aa988bd7338dbf06e8\\1.failure.json"
+  }
+]

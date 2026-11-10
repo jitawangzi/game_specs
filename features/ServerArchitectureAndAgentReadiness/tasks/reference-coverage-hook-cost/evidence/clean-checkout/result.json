@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "f5fab369d399a4bbbf52db0b10e617555ab158d508f230feaec614c6b496910d",
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "b68b4668505be9c9f5eddd6b3767160a9f78cc1d"
+    }
+  ],
+  "command": {
+    "executable": "pwsh",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'; foreach($name in @('native-types','review-finalization','doc-script-contract')){ & pwsh -NoProfile -File ('scripts/tests/'+$name+'.tests.ps1'); if($LASTEXITCODE -ne 0){exit $LASTEXITCODE} }; exit 0"
+    ],
+    "workingDirectory": ".",
+    "timeoutSeconds": 300
+  },
+  "environmentNotes": "Windows PowerShell 7.6.9 and Git from this machine; fresh committed engine sources, no copied binaries. Three targeted suites prove new native sources and review helpers are shipped; this is not a second full suite or cross-platform runtime acceptance.",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

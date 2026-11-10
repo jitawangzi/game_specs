@@ -1,0 +1,5 @@
+Add-Type: D:\work-all\.tmp\native-[probe-d5a251cdbb0e42c391b3b6c36d299c48] source\native-types.ps1:8
+Line |
+   8 |      if($sources.Count){Add-Type -Path $sources}
+     |                                        ~~~~~~~~
+     | 无法将参数 'Path' 绑定到目标。设置“Path”时出现异常：“指定的通配符模式无效: native-[probe-d5a251cdbb0e42c391b3b6c36d299c48] source”

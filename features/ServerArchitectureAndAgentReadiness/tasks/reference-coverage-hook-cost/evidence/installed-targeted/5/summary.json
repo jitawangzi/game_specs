@@ -1,0 +1,9 @@
+{
+  "executed": 1,
+  "schedule": "NAME",
+  "failed": 0,
+  "elapsedMs": 3130,
+  "discovered": 1,
+  "passed": 1,
+  "maxParallel": 1
+}

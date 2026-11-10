@@ -1,0 +1,9 @@
+{
+  "files": [
+    "D:\\work-all\\game\\server\\.ai-sop\\scripts\\tests\\hook-dispatcher.tests.ps1"
+  ],
+  "policy": "NAME",
+  "suiteTimeoutSeconds": 900,
+  "diagnostic": "",
+  "maxParallel": 1
+}

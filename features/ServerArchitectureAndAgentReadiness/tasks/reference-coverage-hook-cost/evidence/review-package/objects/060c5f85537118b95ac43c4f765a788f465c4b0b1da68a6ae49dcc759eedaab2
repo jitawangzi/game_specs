@@ -1,0 +1,90 @@
+{
+  "engineCommit": "b68b4668505be9c9f5eddd6b3767160a9f78cc1d",
+  "sourceFreeze": "evidence/source-freeze.json",
+  "scope": [
+    "Equivalent local link inputs",
+    "Read-only Markdown reference coverage",
+    "Repeated Hook parsing and native compilation"
+  ],
+  "relatedRuns": [
+    {
+      "batch": "engine-syntax",
+      "runId": "09dd3f0d2846464da9affba12c5aeb70",
+      "outcome": "PASSED",
+      "inputDigest": "40f6965e5f3e4e49fbae8426b62dc11bda3e1b6a6fc15af649e058da04110b40",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "6413a6db511149459389548dd4b4137a",
+      "outcome": "PASSED",
+      "inputDigest": "3d05046d83e68a2e120178993ecc22459fe3b359bb1e9aa048330ab83c03fc35",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "e7b664b624a042c186b02f2830e53535",
+      "outcome": "PASSED",
+      "inputDigest": "3d05046d83e68a2e120178993ecc22459fe3b359bb1e9aa048330ab83c03fc35",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-syntax",
+      "runId": "f8c73ed32b404d83b5ab432a90ceed74",
+      "outcome": "PASSED",
+      "inputDigest": "9c45b4e916c02da7d619def1a52ce085e7f27b85a70269dd9bcd9a6d2fbc3181",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "167744a71f8d455988a296f871101621",
+      "outcome": "PASSED",
+      "inputDigest": "9c45b4e916c02da7d619def1a52ce085e7f27b85a70269dd9bcd9a6d2fbc3181",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-contract",
+      "runId": "ca11438b9e6044509cf32d0e1049e6a6",
+      "outcome": "PASSED",
+      "inputDigest": "9c45b4e916c02da7d619def1a52ce085e7f27b85a70269dd9bcd9a6d2fbc3181",
+      "inputsStable": true
+    },
+    {
+      "batch": "reference-coverage-hook-regression",
+      "runId": "7c0daa12dbcd49e58ffa10362d988f0e",
+      "outcome": "FAILED",
+      "inputDigest": "9c45b4e916c02da7d619def1a52ce085e7f27b85a70269dd9bcd9a6d2fbc3181",
+      "inputsStable": true
+    },
+    {
+      "batch": "reference-coverage-hook-regression",
+      "runId": "7e196fb01462404d961bbcce0f72e2d4",
+      "outcome": "PASSED",
+      "inputDigest": "9c45b4e916c02da7d619def1a52ce085e7f27b85a70269dd9bcd9a6d2fbc3181",
+      "inputsStable": true
+    }
+  ],
+  "fullSuite": {
+    "elapsedMs": 540826,
+    "total": 49,
+    "passed": 49,
+    "report": "evidence/engine-full/results.json"
+  },
+  "cleanCheckout": {
+    "scope": "Three suites from exact committed sources",
+    "outcome": "PASSED",
+    "report": "evidence/clean-checkout/result.json"
+  },
+  "cleanup": {
+    "basis": "Final full suite and five targeted suites completed through bounded standard runner; isolated fixtures clean on success. RED source directory and failed profiling fixtures intentionally retained for diagnosis; no business environment started.",
+    "outcome": "PASSED"
+  },
+  "limitations": [
+    "Windows execution only; Linux/macOS not run",
+    "Finite recognized Markdown syntax only; zero supported links is not complete reference validation",
+    "Single full-run timing observation; no stable speedup percentage claim",
+    "Partial pre-fix full run and failed profiling samples are not acceptance",
+    "Direct targeted entry failed due inherited controller identity; failed run retained and fixed runner entry verified",
+    "Package is a pre-Complete derived snapshot"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "limits": [
+    "Pre-native-compilation candidate, not final implementation",
+    "Two alternating samples each; no general speed guarantee"
+  ],
+  "provenance": "Parent elapsed values restored from the original tool output after a report filename bug; original four child JSON reports were never overwritten.",
+  "rounds": [
+    {
+      "decision": "ALLOW",
+      "dispatchMs": 458.0941,
+      "kind": "baseline",
+      "reason": "SAFE_NON_EDIT",
+      "processElapsedMs": 1391.4405,
+      "loadMs": 402.3066,
+      "report": "hook-pair-1.json"
+    },
+    {
+      "decision": "ALLOW",
+      "dispatchMs": 512.7521,
+      "kind": "candidate",
+      "reason": "SAFE_NON_EDIT",
+      "processElapsedMs": 1379.4941,
+      "loadMs": 428.6601,
+      "report": "hook-pair-2.json"
+    },
+    {
+      "decision": "ALLOW",
+      "dispatchMs": 533.8037,
+      "kind": "candidate",
+      "reason": "SAFE_NON_EDIT",
+      "processElapsedMs": 1447.7302,
+      "loadMs": 497.1296,
+      "report": "hook-pair-3.json"
+    },
+    {
+      "decision": "ALLOW",
+      "dispatchMs": 478.172,
+      "kind": "baseline",
+      "reason": "SAFE_NON_EDIT",
+      "processElapsedMs": 1369.6294,
+      "loadMs": 414.6131,
+      "report": "hook-pair-4.json"
+    }
+  ]
+}

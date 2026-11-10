@@ -1,0 +1,50 @@
+{
+  "loadMs": 619.5207,
+  "phases": [
+    {
+      "milliseconds": 5.0323,
+      "name": "ConvertFrom-AiSopJson"
+    },
+    {
+      "milliseconds": 0.3608,
+      "name": "ConvertFrom-AiSopJson"
+    },
+    {
+      "milliseconds": 9.0358,
+      "name": "Resolve-PhysicalPathIdentity"
+    },
+    {
+      "milliseconds": 0.8944,
+      "name": "Resolve-PhysicalPathIdentity"
+    },
+    {
+      "milliseconds": 0.8368,
+      "name": "Resolve-PhysicalPathIdentity"
+    },
+    {
+      "milliseconds": 103.0133,
+      "name": "Get-AiSopToolPolicy"
+    },
+    {
+      "milliseconds": 0.4104,
+      "name": "Resolve-PhysicalPathIdentity"
+    },
+    {
+      "milliseconds": 352.328,
+      "name": "ConvertTo-AiSopHookEvent"
+    },
+    {
+      "milliseconds": 0.262,
+      "name": "ConvertFrom-AiSopJson"
+    },
+    {
+      "milliseconds": 3.6784,
+      "name": "Get-AiSopToolPolicy"
+    }
+  ],
+  "dispatchMs": 418.3427,
+  "tool": "Read",
+  "decision": "ALLOW",
+  "reason": "SAFE_NON_EDIT",
+  "limits": "Instrumented function timings overlap; not additive or an end-to-end benchmark"
+}

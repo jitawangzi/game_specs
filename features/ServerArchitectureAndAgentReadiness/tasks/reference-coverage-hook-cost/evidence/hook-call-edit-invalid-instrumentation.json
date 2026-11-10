@@ -1,0 +1,18 @@
+{
+  "decision": "DENY",
+  "limits": "Instrumented function timings overlap; not additive or an end-to-end benchmark",
+  "phases": [
+    {
+      "milliseconds": 0.5527,
+      "name": "ConvertFrom-AiSopJson"
+    },
+    {
+      "milliseconds": 0.0055,
+      "name": "ConvertTo-AiSopHookEvent"
+    }
+  ],
+  "loadMs": 604.3599,
+  "dispatchMs": 64.43,
+  "tool": "Edit",
+  "reason": "PAYLOAD_AGENT_MISMATCH"
+}

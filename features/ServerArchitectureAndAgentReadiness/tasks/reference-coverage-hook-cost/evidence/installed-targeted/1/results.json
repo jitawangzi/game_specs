@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "review-finalization.tests",
+    "File": "D:\\work-all\\game\\server\\.ai-sop\\scripts\\tests\\review-finalization.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 2052,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-827f1867027548cf9b4a86f5fdd8ad5e\\0.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-827f1867027548cf9b4a86f5fdd8ad5e\\0.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-827f1867027548cf9b4a86f5fdd8ad5e\\0.failure.json"
+  }
+]

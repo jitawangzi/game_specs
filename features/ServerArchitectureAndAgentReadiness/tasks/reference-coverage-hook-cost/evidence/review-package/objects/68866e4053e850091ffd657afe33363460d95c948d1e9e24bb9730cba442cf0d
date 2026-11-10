@@ -1,0 +1,130 @@
+{
+  "dependencyLookups": [
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 24.9584
+    },
+    {
+      "name": [
+        "Get-AiSopHookSessionKey"
+      ],
+      "milliseconds": 0.2838
+    },
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 0.1132
+    },
+    {
+      "name": [
+        "Get-AiSopWorkflowSha256"
+      ],
+      "milliseconds": 0.1253
+    },
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 0.0648
+    },
+    {
+      "name": [
+        "Get-AiSopWorkflowSha256"
+      ],
+      "milliseconds": 0.1232
+    },
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 0.07
+    },
+    {
+      "name": [
+        "Read-AiSopWorkflowSessionRecord"
+      ],
+      "milliseconds": 0.064
+    },
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 0.141
+    },
+    {
+      "name": [
+        "Get-AiSopWorkflowSha256"
+      ],
+      "milliseconds": 0.0928
+    },
+    {
+      "name": [
+        "Get-AiSopWorkflowSessionKey"
+      ],
+      "milliseconds": 0.0732
+    }
+  ],
+  "dependencies": [
+    {
+      "dependency": "hook-event-normalizer.ps1",
+      "milliseconds": 567.888
+    },
+    {
+      "dependency": "hook-dedup.ps1",
+      "milliseconds": 12.0354
+    },
+    {
+      "dependency": "workflow-transaction.ps1",
+      "milliseconds": 36.8468
+    },
+    {
+      "dependency": "workflow-session.ps1",
+      "milliseconds": 4.8543
+    },
+    {
+      "dependency": "workflow-command-grant.ps1",
+      "milliseconds": 19.0658
+    },
+    {
+      "dependency": "task-entry-command.ps1",
+      "milliseconds": 3.3694
+    },
+    {
+      "dependency": "read-only-shell.ps1",
+      "milliseconds": 3.6477
+    },
+    {
+      "dependency": "task-execution.ps1",
+      "milliseconds": 2.2034
+    },
+    {
+      "dependency": "guard-production-edit.ps1",
+      "milliseconds": 8.6803
+    }
+  ],
+  "discovery": [
+    {
+      "milliseconds": 718.576,
+      "mode": "normal",
+      "count": 20
+    },
+    {
+      "milliseconds": 2.6364,
+      "mode": "function-provider",
+      "count": 20
+    },
+    {
+      "milliseconds": 726.8444,
+      "mode": "normal",
+      "count": 20
+    },
+    {
+      "milliseconds": 0.8447,
+      "mode": "function-provider",
+      "count": 20
+    }
+  ]
+}

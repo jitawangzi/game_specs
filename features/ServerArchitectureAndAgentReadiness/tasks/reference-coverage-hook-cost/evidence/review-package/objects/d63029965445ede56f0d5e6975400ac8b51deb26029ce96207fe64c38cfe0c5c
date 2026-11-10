@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "id": "NATIVE-SOURCE-LITERAL-PATH-001",
+  "severity": "P2",
+  "status": "CLOSED",
+  "title": "新原生辅助源码加载将安装目录方括号当作通配符",
+  "scope": [
+    ".ai-sop/scripts/native-types.ps1",
+    ".ai-sop/scripts/tests/native-types.tests.ps1"
+  ],
+  "trigger": "冷进程从包含方括号和空格的安装目录加载原生辅助源码",
+  "impact": "Add-Type路径解析报错，辅助类型不能加载；非终止错误入口还可能exit0",
+  "source": {
+    "repository": "agent-sop.git",
+    "revision": "d1e37f05740ea9ae92ba6e828a3fb11872fa93b4",
+    "path": "scripts/native-types.ps1",
+    "line": 8,
+    "taskId": "reference-coverage-hook-cost"
+  },
+  "history": [
+    {
+      "status": "OPEN",
+      "reason": "独立审核发现；revision为修复前暂存树而非已发布提交，见source-freeze-before-native-path-fix.json及native-path-red-source.txt；真实严格模式RED exit1"
+    },
+    {
+      "status": "IN_REVIEW",
+      "reason": "已改LiteralPath，真实特殊目录冷/部分/重复加载回归通过，源码独立复审通过；等待最终全量和安装回归绑定提交"
+    },
+    {
+      "reason": "修复提交b68b466及正式安装后回归7e196fb01462404d961bbcce0f72e2d4对应；不自动关闭其他历史发现",
+      "status": "CLOSED"
+    }
+  ],
+  "repair": {
+    "feature": "ServerArchitectureAndAgentReadiness",
+    "commits": [
+      "b68b4668505be9c9f5eddd6b3767160a9f78cc1d"
+    ],
+    "regressionRunIds": [
+      "7e196fb01462404d961bbcce0f72e2d4"
+    ],
+    "taskId": "reference-coverage-hook-cost"
+  },
+  "closure": {
+    "reviewers": [
+      "review_cleanup",
+      "review_baseline_delivery"
+    ],
+    "result": "PASS",
+    "limits": "Windows实跑；Linux/macOS未实跑",
+    "inputDigest": "9c45b4e916c02da7d619def1a52ce085e7f27b85a70269dd9bcd9a6d2fbc3181",
+    "reason": "真实严格RED复现，LiteralPath及特殊目录回归修复，49/49全量、精确提交干净检出及安装后五套通过，两位独立源码复审PASS",
+    "evidence": "tasks/reference-coverage-hook-cost/validation.md"
+  }
+}

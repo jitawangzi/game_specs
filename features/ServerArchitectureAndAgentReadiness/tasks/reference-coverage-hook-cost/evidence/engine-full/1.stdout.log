@@ -1,0 +1,18 @@
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-55bf15008b0b46449cc94ceb1dc7484f
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-83ff9cca94584a509e19c7cf8b8b19bc
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-a7ed405dad9442d69dd9a69bb5d07745
+¾¯¸æ: FIXTURE_PATH_UNAVAILABLE: Unsafe test cleanup path
+PASS: failure preservation, independent cleanup, failed compensation, capture failure and success deletion
+INJECTED_ACTIVE_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-f008303cbdaa402a9f0187cc7524da26
+INJECTION_CONTROLLER_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-146ffe9931f7446c834214169361a558
+PASS: real child-ready failure retained state and streamed output, terminated owned child and preserved primary error
+INJECTED_WRAPPER-EXITED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-93e4b16cad2b4272a123efb38d24b881
+INJECTION_CONTROLLER_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-146ffe9931f7446c834214169361a558
+PASS: real child-ready failure retained state and streamed output, terminated owned child and preserved primary error
+COMPLETED_CLEANUP_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-579e4aee2e9543b4b379d98b8d0793d3
+COMPLETED_DRAIN_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-3e0b7e5ecc9d471899fad749662d7ac3
+COMPLETED_PENDING_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-28b783bd239246a0a737a807587760e1
+PASS: expected nonzero business result cannot hide completed runner cleanup failure or output-drain uncertainty
+INJECTED_IDENTITY-MISMATCH_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-8239a76b4e0c4d5aa1d5b90d57278acf
+INJECTED_SURVIVOR_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-cd35ff08b448457e98fba8bd962a4b48
+PASS: mismatched child identity stays untouched; live child fails before compensation then is cleaned

@@ -1,0 +1,9 @@
+{
+  "platform": "Microsoft Windows NT 10.0.19045.0",
+  "sourceFreeze": "evidence/source-freeze.json",
+  "limits": "Windows actual execution; original combined native suite timeout retained",
+  "powershell": "7.6.9",
+  "git": "git version 2.43.0.windows.1",
+  "fullLogRoot": "C:/Users/jitaw/AppData/Local/Temp/ai-sop-tests-7840378431bd42d1a291150bc957d915",
+  "fullCommand": "pwsh -NoProfile -File scripts/run-all-tests.ps1 -Parallel -MaxParallel 4 -DurationReport <previous task>/evidence/engine-full/results.json"
+}

@@ -1,0 +1,9 @@
+{
+  "diagnostic": "",
+  "maxParallel": 1,
+  "files": [
+    "D:\\work-all\\game\\server\\.ai-sop\\scripts\\tests\\doc-script-contract.tests.ps1"
+  ],
+  "suiteTimeoutSeconds": 900,
+  "policy": "NAME"
+}

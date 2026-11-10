@@ -1,0 +1,13 @@
+PASS: runtime copy preserves required files, excludes tests, waits for failed preparation writers
+ANTIGRAVITY task lifecycle adapter passed
+STAGE_MS ANTIGRAVITY 6109
+CURSOR task lifecycle adapter passed
+STAGE_MS CURSOR 6830
+PI task lifecycle adapter passed
+STAGE_MS PI 7654
+CLAUDE_CODE task lifecycle adapter passed
+STAGE_MS CLAUDE_CODE 7516
+CODEX task lifecycle adapter passed
+STAGE_MS CODEX 7042
+Pi extension: native event wiring, deny, invalid JSON, process error, timeout and environment restoration passed
+STAGE_MS pi-extension 1941

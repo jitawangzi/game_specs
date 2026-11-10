@@ -1,0 +1,7 @@
+{
+  "limits": "Development freeze hashes are development working-tree bytes. Existing project-manifest.json has mixed newlines in development and LF after clean checkout; normalized content and Git trees agree. Installation Verify checks committed distribution hashes.",
+  "frozenTree": "47be5b0030d36a9629c948e5eef2f68a635920be",
+  "engineCommit": "b68b4668505be9c9f5eddd6b3767160a9f78cc1d",
+  "installedTree": "47be5b0030d36a9629c948e5eef2f68a635920be",
+  "installedTrackedChanges": []
+}

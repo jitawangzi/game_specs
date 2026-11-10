@@ -1,0 +1,13 @@
+[WARN] GUARD_DISABLED: 人工维护已停用写前防护，本次放行不代表按 T1/T2/T3 正常执行。
+[WARN] GUARD_DISABLED: 人工维护已停用写前防护，本次放行不代表按 T1/T2/T3 正常执行。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] TASK_INACTIVE: 写前任务授权未通过。
+[WARN] TASK_INACTIVE: 写前任务授权未通过。
+All hook dispatcher tests passed. normalPathMaxMs=200 matrixRows=16

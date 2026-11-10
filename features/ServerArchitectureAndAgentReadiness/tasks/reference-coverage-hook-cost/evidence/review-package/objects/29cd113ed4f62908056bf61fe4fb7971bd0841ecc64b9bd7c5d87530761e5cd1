@@ -1,0 +1,7 @@
+{
+  "initialNonterminatingExitCode": 0,
+  "initialError": "Add-Type Path interpreted brackets as wildcard",
+  "path": "D:/work-all/.tmp/native-[probe-d5a251cdbb0e42c391b3b6c36d299c48] source",
+  "expected": "nonzero with ErrorActionPreference Stop",
+  "exitCode": 1
+}

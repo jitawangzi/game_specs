@@ -1,0 +1,62 @@
+{
+  "dependencies": [
+    {
+      "dependency": "hook-event-normalizer.ps1",
+      "milliseconds": 511.4202
+    },
+    {
+      "dependency": "hook-dedup.ps1",
+      "milliseconds": 13.0055
+    },
+    {
+      "dependency": "workflow-transaction.ps1",
+      "milliseconds": 62.7548
+    },
+    {
+      "dependency": "workflow-session.ps1",
+      "milliseconds": 5.0159
+    },
+    {
+      "dependency": "workflow-command-grant.ps1",
+      "milliseconds": 18.9074
+    },
+    {
+      "dependency": "task-entry-command.ps1",
+      "milliseconds": 4.3461
+    },
+    {
+      "dependency": "read-only-shell.ps1",
+      "milliseconds": 3.7705
+    },
+    {
+      "dependency": "task-execution.ps1",
+      "milliseconds": 2.1131
+    },
+    {
+      "dependency": "guard-production-edit.ps1",
+      "milliseconds": 8.4475
+    }
+  ],
+  "discovery": [
+    {
+      "count": 20,
+      "mode": "normal",
+      "milliseconds": 700.688
+    },
+    {
+      "count": 20,
+      "mode": "imported",
+      "milliseconds": 696.1482
+    },
+    {
+      "count": 20,
+      "mode": "normal",
+      "milliseconds": 716.2285
+    },
+    {
+      "count": 20,
+      "mode": "imported",
+      "milliseconds": 669.8699
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "suiteTimeoutSeconds": 900,
+  "files": [
+    "D:\\work-all\\game\\server\\.ai-sop\\scripts\\tests\\native-types.tests.ps1"
+  ],
+  "policy": "NAME",
+  "maxParallel": 1,
+  "diagnostic": ""
+}

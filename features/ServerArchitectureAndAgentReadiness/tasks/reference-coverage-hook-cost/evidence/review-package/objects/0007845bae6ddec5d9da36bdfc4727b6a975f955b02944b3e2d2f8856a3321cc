@@ -1,0 +1,130 @@
+{
+  "dependencies": [
+    {
+      "milliseconds": 507.5985,
+      "dependency": "hook-event-normalizer.ps1"
+    },
+    {
+      "milliseconds": 13.6115,
+      "dependency": "hook-dedup.ps1"
+    },
+    {
+      "milliseconds": 61.7319,
+      "dependency": "workflow-transaction.ps1"
+    },
+    {
+      "milliseconds": 5.1479,
+      "dependency": "workflow-session.ps1"
+    },
+    {
+      "milliseconds": 18.6374,
+      "dependency": "workflow-command-grant.ps1"
+    },
+    {
+      "milliseconds": 3.5567,
+      "dependency": "task-entry-command.ps1"
+    },
+    {
+      "milliseconds": 3.5279,
+      "dependency": "read-only-shell.ps1"
+    },
+    {
+      "milliseconds": 2.0879,
+      "dependency": "task-execution.ps1"
+    },
+    {
+      "milliseconds": 9.211,
+      "dependency": "guard-production-edit.ps1"
+    }
+  ],
+  "dependencyLookups": [
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 26.0207
+    },
+    {
+      "name": [
+        "Get-AiSopHookSessionKey"
+      ],
+      "milliseconds": 0.2996
+    },
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 0.1185
+    },
+    {
+      "name": [
+        "Get-AiSopWorkflowSha256"
+      ],
+      "milliseconds": 0.1145
+    },
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 0.0677
+    },
+    {
+      "name": [
+        "Get-AiSopWorkflowSha256"
+      ],
+      "milliseconds": 0.1254
+    },
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 0.116
+    },
+    {
+      "name": [
+        "Read-AiSopWorkflowSessionRecord"
+      ],
+      "milliseconds": 0.0693
+    },
+    {
+      "name": [
+        "Resolve-PhysicalPathIdentity"
+      ],
+      "milliseconds": 0.1623
+    },
+    {
+      "name": [
+        "Get-AiSopWorkflowSha256"
+      ],
+      "milliseconds": 0.1042
+    },
+    {
+      "name": [
+        "Get-AiSopWorkflowSessionKey"
+      ],
+      "milliseconds": 0.0733
+    }
+  ],
+  "discovery": [
+    {
+      "mode": "normal",
+      "milliseconds": 703.0412,
+      "count": 20
+    },
+    {
+      "mode": "function-provider",
+      "milliseconds": 2.6439,
+      "count": 20
+    },
+    {
+      "mode": "normal",
+      "milliseconds": 690.7371,
+      "count": 20
+    },
+    {
+      "mode": "function-provider",
+      "milliseconds": 0.7926,
+      "count": 20
+    }
+  ]
+}

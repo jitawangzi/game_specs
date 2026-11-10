@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "doc-script-contract.tests",
+    "File": "D:\\work-all\\game\\server\\.ai-sop\\scripts\\tests\\doc-script-contract.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 3030,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-5e9be0165eea460e9d9473d4cd6f7652\\0.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-5e9be0165eea460e9d9473d4cd6f7652\\0.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-5e9be0165eea460e9d9473d4cd6f7652\\0.failure.json"
+  }
+]

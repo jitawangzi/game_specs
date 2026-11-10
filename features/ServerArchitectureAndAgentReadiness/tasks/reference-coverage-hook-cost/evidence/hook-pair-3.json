@@ -1,0 +1,9 @@
+{
+  "loadMs": 497.1296,
+  "phases": [],
+  "tool": "Read",
+  "decision": "ALLOW",
+  "dispatchMs": 533.8037,
+  "limits": "Instrumented function timings overlap; not additive or an end-to-end benchmark",
+  "reason": "SAFE_NON_EDIT"
+}

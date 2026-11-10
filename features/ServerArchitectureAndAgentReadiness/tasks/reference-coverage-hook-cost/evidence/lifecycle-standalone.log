@@ -1,0 +1,39 @@
+PASS: runtime copy preserves required files, excludes tests, waits for failed preparation writers
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+ANTIGRAVITY task lifecycle adapter passed
+STAGE_MS ANTIGRAVITY 5850
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+CURSOR task lifecycle adapter passed
+STAGE_MS CURSOR 6638
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] Hook 内部检查失败：从 JSON 转换失败，出现错误: Unexpected end when reading JSON. Path '', line 1, position 1.
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+PI task lifecycle adapter passed
+STAGE_MS PI 7531
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+CLAUDE_CODE task lifecycle adapter passed
+STAGE_MS CLAUDE_CODE 6629
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] Hook 内部检查失败：从 JSON 转换失败，出现错误: Unexpected end when reading JSON. Path '', line 1, position 1.
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+CODEX task lifecycle adapter passed
+STAGE_MS CODEX 6983
+[AI SOP] Unexpected token 'o', "not json
+" is not valid JSON
+[AI SOP] AI_SOP_HOOK_FAILED: exit=7; 
+Pi extension: native event wiring, deny, invalid JSON, process error, timeout and environment restoration passed
+STAGE_MS pi-extension 2019

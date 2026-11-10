@@ -1,0 +1,45 @@
+{
+  "rounds": [
+    {
+      "decision": "ALLOW",
+      "processElapsedMs": 1499.7542,
+      "dispatchMs": 415.3839,
+      "loadMs": 603.9127,
+      "reason": "SAFE_NON_EDIT",
+      "kind": "baseline",
+      "report": "combined-native-pair-1.json"
+    },
+    {
+      "decision": "ALLOW",
+      "processElapsedMs": 1256.0813,
+      "dispatchMs": 426.873,
+      "loadMs": 410.379,
+      "reason": "SAFE_NON_EDIT",
+      "kind": "candidate",
+      "report": "combined-native-pair-2.json"
+    },
+    {
+      "decision": "ALLOW",
+      "processElapsedMs": 1183.5036,
+      "dispatchMs": 386.8447,
+      "loadMs": 386.1666,
+      "reason": "SAFE_NON_EDIT",
+      "kind": "candidate",
+      "report": "combined-native-pair-3.json"
+    },
+    {
+      "decision": "ALLOW",
+      "processElapsedMs": 1242.4602,
+      "dispatchMs": 408.744,
+      "loadMs": 392.873,
+      "reason": "SAFE_NON_EDIT",
+      "kind": "baseline",
+      "report": "combined-native-pair-4.json"
+    }
+  ],
+  "limits": [
+    "Two alternating samples each; process includes fixture preparation and cleanup.",
+    "Instrumented baseline/candidate profiles explain call counts separately.",
+    "This is a synthetic stateless read, not a full suite speed guarantee."
+  ]
+}

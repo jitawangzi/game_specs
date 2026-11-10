@@ -1,0 +1,31 @@
+RUN: review-finalization
+Running 1 test suite(s), max concurrent=1; per-suite limit=900s
+Test logs: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-827f1867027548cf9b4a86f5fdd8ad5e
+START review-finalization.tests pid=26680 limit=900s
+review-finalization.tests                  PASSED  2052 ms
+1/1 checks passed; results: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-827f1867027548cf9b4a86f5fdd8ad5e\results.json
+RUN: review-quality
+Running 1 test suite(s), max concurrent=1; per-suite limit=900s
+Test logs: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-6425cc90645a4b41a86648c621fe8bfc
+START review-quality.tests pid=31140 limit=900s
+review-quality.tests                       PASSED  16313 ms
+1/1 checks passed; results: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-6425cc90645a4b41a86648c621fe8bfc\results.json
+RUN: native-types
+Running 1 test suite(s), max concurrent=1; per-suite limit=900s
+Test logs: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-f3c47dbde1d641c98b150b2a03255619
+START native-types.tests pid=32024 limit=900s
+native-types.tests                         PASSED  3261 ms
+1/1 checks passed; results: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-f3c47dbde1d641c98b150b2a03255619\results.json
+RUN: hook-dispatcher
+Running 1 test suite(s), max concurrent=1; per-suite limit=900s
+Test logs: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-4702c06aa7f7487c8ab70a2786df36e4
+START hook-dispatcher.tests pid=31648 limit=900s
+hook-dispatcher.tests                      PASSED  13910 ms
+1/1 checks passed; results: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-4702c06aa7f7487c8ab70a2786df36e4\results.json
+RUN: doc-script-contract
+Running 1 test suite(s), max concurrent=1; per-suite limit=900s
+Test logs: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-5e9be0165eea460e9d9473d4cd6f7652
+START doc-script-contract.tests pid=13056 limit=900s
+doc-script-contract.tests                  PASSED  3030 ms
+1/1 checks passed; results: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-5e9be0165eea460e9d9473d4cd6f7652\results.json
+PASS: equivalent links, coverage export, literal native loading, Hook recovery and document contracts

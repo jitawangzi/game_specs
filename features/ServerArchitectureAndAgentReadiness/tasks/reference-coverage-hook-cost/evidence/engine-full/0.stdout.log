@@ -1,0 +1,16 @@
+PASS: runtime copy preserves required files, excludes tests, waits for failed preparation writers
+ANTIGRAVITY task lifecycle adapter passed
+STAGE_MS ANTIGRAVITY 9035
+CURSOR task lifecycle adapter passed
+STAGE_MS CURSOR 10261
+PI task lifecycle adapter passed
+STAGE_MS PI 11934
+CLAUDE_CODE task lifecycle adapter passed
+STAGE_MS CLAUDE_CODE 9718
+CODEX task lifecycle adapter passed
+STAGE_MS CODEX 9319
+Pi extension: native event wiring, deny, invalid JSON, process error, timeout and environment restoration passed
+STAGE_MS pi-extension 2623
+PASS: real wrapper processes, UTF-8/BOM/Chinese, Cursor T3 parent/child readonly isolation and path rejection, Pi/Codex task lifecycle, safe readonly command replay and write rejection
+HOOK_PROCESS_METRICS:{"preparationMs":107.20179999999999,"cleanupMs":152.2900999999838,"calls":{"hook":{"count":189,"elapsedMs":346289.5318},"command":{"count":7,"elapsedMs":2756.1261000000377},"task":{"count":28,"elapsedMs":79169.4647000001}}}
+STAGE_MS hook-process 428714

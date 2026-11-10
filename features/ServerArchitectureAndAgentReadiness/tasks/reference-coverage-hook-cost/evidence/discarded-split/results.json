@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "native-lifecycle-adapters.tests",
+    "File": "D:\\work-all\\agent-sop-quality\\scripts\\tests\\native-lifecycle-adapters.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 37581,
+    "TimeoutSeconds": 900,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-fa4d43f2d8e64e5bbce6a97cdcfc3e84\\0.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-fa4d43f2d8e64e5bbce6a97cdcfc3e84\\0.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-fa4d43f2d8e64e5bbce6a97cdcfc3e84\\0.failure.json"
+  }
+]
