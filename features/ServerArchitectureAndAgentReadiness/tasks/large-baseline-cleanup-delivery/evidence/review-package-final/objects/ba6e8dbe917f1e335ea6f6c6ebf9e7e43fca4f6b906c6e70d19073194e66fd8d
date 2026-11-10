@@ -1,0 +1,18 @@
+{
+  "limitations": [
+    "Windows local acceptance only",
+    "No business database or payment platform changes",
+    "Package is a pre-Complete snapshot; final task state is task.json"
+  ],
+  "engineCommit": "0b3ac03bc0b6b472111f7f9d14898557034acc70",
+  "fullSuite": {
+    "total": 44,
+    "passed": 44,
+    "report": "evidence/engine-full-final/results.json",
+    "runId": "eb9364ff5aec4c479ea07dcba2180bb8"
+  },
+  "cleanup": {
+    "basis": "Current lifecycle regressions and bounded runner cleanup; unrelated processes outside scope",
+    "outcome": "PASSED"
+  }
+}

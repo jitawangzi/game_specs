@@ -1,0 +1,61 @@
+hook-dispatcher.tests                      FAILED  9479 ms
+        ?????
+        [WARN] SESSION_BINDING_INVALID: ��????????��?????
+        Exception: D:\work-all\agent-sop-quality\scripts\tests\hook-dispatcher.tests.ps1:45
+        Line |
+          45 |          throw "$Message Expected '$Expected', got '$Actual'."
+             |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             | Exact Owner 1.1 did not allow production FILE_EDIT. Expected 'ALLOW', got 'DENY'.
+Logs: stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\13.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\13.stderr.log
+retained-fixture.tests                     FAILED  26966 ms
+        RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-170d0bb7eb374a8bb4eeb3adcc4fa17e
+        RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-1749c388c32d48faba5ef8c24efc6e35
+        RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-aee0d6910c1d4eeaa13992f11f51fd3b
+        ????: FIXTURE_PATH_UNAVAILABLE: Unsafe test cleanup path
+        PASS: failure preservation, independent cleanup, failed compensation, capture failure and success deletion
+        Exception: D:\work-all\agent-sop-quality\scripts\tests\retained-fixture.tests.ps1:4
+        Line |
+           4 |  function Assert($ok,$message){if(-not $ok){throw $message}}
+             |                                             ~~~~~~~~~~~~~~
+             | Real suite lost original error or failed cleanup
+Logs: stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\22.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\22.stderr.log
+workflow-evidence-safety.tests             FAILED  21932 ms
+        ��?? Assert??D:\work-all\agent-sop-quality\scripts\tests\workflow-evidence-safety.tests.ps1: ?? 17
+        ��?? Fails??D:\work-all\agent-sop-quality\scripts\tests\workflow-evidence-safety.tests.ps1: ?? 21
+        ��?? <ScriptBlock>??D:\work-all\agent-sop-quality\scripts\tests\workflow-evidence-safety.tests.ps1: ?? 129
+        RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-7231821ff28841c59e1704e51764c571
+        Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-evidence-safety.tests.ps1:17
+        Line |
+          17 |  ?? ert($condition, $message) { if (-not $condition) { throw $message } }
+             |                                                       ~~~~~~~~~~~~~~
+             | Expected WORKFLOW_OWNER_SESSION_MISMATCH; received ''
+Logs: stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\32.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\32.stderr.log
+workflow-owner.tests                       FAILED  13655 ms
+        Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-owner.tests.ps1:40
+        Line |
+          40 |          throw "$Message Expected '$Expected', got '$Actual'."
+             |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             | Codex direct Claim did not use CODEX_SESSION_ID. Expected
+             | 'a02f8f39e2f8070e4f79596ccbb5e4a8e73095faa5696fe62855e518f7629335', got
+             | 'a2656ae1c020c46a947acc7595d257bcf4853a0d7567d94734228b1d7698f903'.
+Logs: stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\33.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\33.stderr.log
+workflow-task-recovery.tests               FAILED  18683 ms
+        RECOVERY_FAILURE_STACK:λ�� Invoke-AiSopWorkflowSession��D:\work-all\agent-sop-quality\scripts\workflow-session.ps1: �� 422
+        λ�� <ScriptBlock>��D:\work-all\agent-sop-quality\scripts\tests\workflow-task-recovery.tests.ps1: �� 183
+        RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-task-recovery-46a025bdb85d43b7ba3ba48eff03465b
+        Exception: D:\work-all\agent-sop-quality\scripts\workflow-session.ps1:422
+        Line |
+         422 |                  throw "SESSION_NOT_FOUND"
+             |                  ~~~~~~~~~~~~~~~~~~~~~~~~~
+             | SESSION_NOT_FOUND
+Logs: stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\39.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\39.stderr.log
+workflow-task.tests                        FAILED  6429 ms
+        warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+        warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+        Exception: D:\work-all\agent-sop-quality\scripts\workflow-command-grant.ps1:1279
+        Line |
+        1279 |                  throw "COMMAND_GRANT_OWNER_STATE_INVALID"
+             |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             | COMMAND_GRANT_OWNER_STATE_INVALID
+Logs: stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\41.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\41.stderr.log
+38/44 checks passed; results: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-496334c0c19844bebe7883392d6b1601\results.json

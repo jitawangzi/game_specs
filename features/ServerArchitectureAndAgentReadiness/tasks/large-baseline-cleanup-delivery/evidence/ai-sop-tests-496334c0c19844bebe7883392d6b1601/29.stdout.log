@@ -1,0 +1,3 @@
+STALE_PROFILE_EVIDENCE:compile:mutate:mutate; rerun the selected profile
+STALE_JUNIT_MAP_EVIDENCE:test:main:.ai-workspace/context/custom-map.json; rerun with the current mapping
+verification-definition.tests PASS

@@ -1,0 +1,21 @@
+{
+  "environmentNotes": "PowerShell 7 and Git; isolated committed checkout; no business services",
+  "repositories": [
+    {
+      "source": "D:/work-all/agent-sop-quality",
+      "path": ".",
+      "revision": "fceac6c7401912b65385d253c7c7b6f32c196948"
+    }
+  ],
+  "command": {
+    "workingDirectory": ".",
+    "executable": "pwsh",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "foreach($suite in @(\"start-input-budget\",\"owned-process\",\"pack-review-evidence\",\"hidden-process-upgrade\")){& pwsh -NoProfile -File (\"scripts/tests/\"+$suite+\".tests.ps1\");if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}}"
+    ],
+    "timeoutSeconds": 180
+  },
+  "schemaVersion": "1.0"
+}

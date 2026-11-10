@@ -1,0 +1,26 @@
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] Hook 内部检查失败：从 JSON 转换失败，出现错误: Unexpected end when reading JSON. Path '', line 1, position 1.
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[WARN] Hook 内部检查失败：从 JSON 转换失败，出现错误: Unexpected end when reading JSON. Path '', line 1, position 1.
+[WARN] SESSION_BINDING_INVALID: 写前任务授权未通过。
+[AI SOP] Unexpected token 'o', "not json
+" is not valid JSON
+[AI SOP] AI_SOP_HOOK_FAILED: exit=7; 

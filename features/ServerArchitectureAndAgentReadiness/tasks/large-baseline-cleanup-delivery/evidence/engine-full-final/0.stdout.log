@@ -1,0 +1,22 @@
+  PASS  Resolve-AiSopMode Auto->Git without .svn
+  PASS  Resolve-AiSopMode Auto->Svn with .svn
+  PASS  Resolve-AiSopMode explicit Git/Svn pass-through
+  PASS  New-AiSopInstallResult has exact fixed fields
+  PASS  Lock rejects branch/tag/short SHA
+  PASS  Lock accepts valid 40-char SHA
+  PASS  Invoke-AiSopVerifyProjections detects drift
+  PASS  Projection target hash is CRLF-normalized
+  PASS  Invoke-AiSopVerify reports LOCK_MISSING without lock
+  PASS  Install transaction journal rejects bad phase
+  PASS  Root bootstrap reports BOOTSTRAP_MISSING without .claude
+  PASS  Get-AiSopGitBlobSha256 hashes real blob bytes
+  PASS  Invoke-AiSopSvnInstall clones+renames .claude and writes PREPARED journal
+  PASS  Invoke-AiSopSvnRollback restores .claude from backup
+  PASS  project-manifest.json validates and settings hash matches
+  PASS  project-manifest projection and blob hashes match source files
+  PASS  json-hooks-merge preserves extra JSON keys and injects SOP hooks
+  PASS  Complete-AiSopSvnTransaction marks COMMITTED + writes marker
+  PASS  Installer Git failures and timeouts retain logs and preserve checkout
+  PASS  SVN upgrade verifies before commit and isolates its pending transaction
+
+20 installer tests passed, 0 failed

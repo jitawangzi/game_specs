@@ -1,0 +1,7 @@
+PASS: default, project budget, changed content, invalid config and exhaustion
+PASS: real child rescue, duplicate registration, registration failure, failed rescue and retry
+PASS: original baseline, missing references, index manifest, immutable task and existing-output rejection
+PASS: six-argument legacy type, seven lifecycle checks, all owned processes exited
+PASS: seven-argument legacy type, seven lifecycle checks, all owned processes exited
+PASS: primary report-write failure remains a failure, preserves primary cause and cleans owned child
+PASS: report-only report-write failure remains a failure, preserves primary cause and cleans owned child

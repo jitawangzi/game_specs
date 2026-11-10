@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "9e94e1102f3217bc5e5e3a77e47598ac70f38bcd620f0c67d5099ea631a1ba22",
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "0b3ac03bc0b6b472111f7f9d14898557034acc70"
+    }
+  ],
+  "command": {
+    "workingDirectory": ".",
+    "executable": "pwsh",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "foreach($suite in @(\"start-input-budget\",\"owned-process\",\"pack-review-evidence\",\"hidden-process-upgrade\")){& pwsh -NoProfile -File (\"scripts/tests/\"+$suite+\".tests.ps1\");if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}}"
+    ],
+    "timeoutSeconds": 180
+  },
+  "environmentNotes": "PowerShell 7 and Git; isolated committed checkout; no business services",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

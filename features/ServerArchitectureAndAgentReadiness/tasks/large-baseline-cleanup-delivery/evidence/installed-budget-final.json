@@ -1,0 +1,19 @@
+{
+  "method": "Independent acceptance; original task baseline retained",
+  "startInputs": {
+    "createdAt": "2026-11-10T02:55:29.5322406+00:00",
+    "transactionId": "claim-e26eb04d89814578a341c929a28d0e13",
+    "status": "CAPTURED",
+    "mode": "BOUNDED",
+    "feature": "Example",
+    "inputDigest": "1777619a26360c941ad1d2756d8e88830cc969a371e30664c5694a51f319708e",
+    "inputsRef": "47cc5e68fe2de7b4f68c3e5e5a365d5965f5063478529f75c7bd5aad91029bdd",
+    "budget": {
+      "BudgetMilliseconds": 15000,
+      "MaxBytes": 134217728
+    },
+    "taskId": "final-budget-acceptance"
+  },
+  "elapsedMilliseconds": 5143,
+  "engine": "0b3ac03bc0b6b472111f7f9d14898557034acc70"
+}

@@ -1,0 +1,19 @@
+{
+  "method": "Installed Initialize-AiSopTaskStart on real host; does not replace task baseline",
+  "elapsedMilliseconds": 4560,
+  "startInputs": {
+    "inputDigest": "377e559837dc4cff6073e1269d54d1dc5221fbff0fd60b2082461bd72b76e9ae",
+    "feature": "Example",
+    "status": "CAPTURED",
+    "createdAt": "2026-11-10T02:32:15.8783090+00:00",
+    "inputsRef": "10bb0fd40bc9ca294575fcf0ce1319a414544b197c9c4e7ef0ac4b261ee295ce",
+    "taskId": "installed-budget-acceptance",
+    "transactionId": "claim-169744092e9d44f680ecf4d03a21c742",
+    "budget": {
+      "MaxBytes": 134217728,
+      "BudgetMilliseconds": 15000
+    },
+    "mode": "BOUNDED"
+  },
+  "engine": "fceac6c7401912b65385d253c7c7b6f32c196948"
+}

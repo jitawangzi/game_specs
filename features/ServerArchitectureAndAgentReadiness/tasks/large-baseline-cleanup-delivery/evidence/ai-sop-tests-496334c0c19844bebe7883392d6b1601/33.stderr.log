@@ -1,0 +1,7 @@
+Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-owner.tests.ps1:40
+Line |
+  40 |          throw "$Message Expected '$Expected', got '$Actual'."
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Codex direct Claim did not use CODEX_SESSION_ID. Expected
+     | 'a02f8f39e2f8070e4f79596ccbb5e4a8e73095faa5696fe62855e518f7629335', got
+     | 'a2656ae1c020c46a947acc7595d257bcf4853a0d7567d94734228b1d7698f903'.

@@ -1,0 +1,9 @@
+{
+  "method": "Initialize-AiSopTaskStart against real host; separate acceptance record, not current task baseline",
+  "budgetMilliseconds": 15000,
+  "inputDigest": "385f0b1d6b1a1b0fb5b4d6e55fc9e0bfb5ce0b0a0ef2ce8a7e4e653d7290aabc",
+  "outcome": "CAPTURED",
+  "inputsRef": "1ec4a45b819a7a0d291e88ce2d89db3acf9d56b5b82f41f12721a894d707b358",
+  "maxBytes": 134217728,
+  "elapsedMilliseconds": 4895
+}

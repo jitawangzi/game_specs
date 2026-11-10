@@ -1,0 +1,3 @@
+RECOVERY_FAILURE_STACK:位于 Invoke-AiSopWorkflowSession，D:\work-all\agent-sop-quality\scripts\workflow-session.ps1: 行 422
+位于 <ScriptBlock>，D:\work-all\agent-sop-quality\scripts\tests\workflow-task-recovery.tests.ps1: 行 183
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-task-recovery-46a025bdb85d43b7ba3ba48eff03465b

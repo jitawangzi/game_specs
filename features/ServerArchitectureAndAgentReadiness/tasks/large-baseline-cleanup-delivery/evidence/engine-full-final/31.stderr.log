@@ -1,0 +1,4 @@
+WORKFLOW_LOCK_OPEN_DIAGNOSTIC: type=System.UnauthorizedAccessException hresult=0x80070005
+WORKFLOW_ATOMIC_WRITE_DIAGNOSTIC: type=System.ComponentModel.Win32Exception hresult=0x80004005 detail=ATOMIC_RENAME_PUBLISH_FAILED: native=5
+WORKFLOW_ATOMIC_WRITE_RECOVERY: target=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-7ababd51fbfe4632824dd1ae7501a199\denied.json temporary=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-7ababd51fbfe4632824dd1ae7501a199\denied.json.b41bd8d8056241cebb3cb2f3fed009ee.tmp
+WORKFLOW_DEADLINE_DIAGNOSTIC: deadline=2026-11-10T02:56:45.8031613+00:00 observed=2026-11-10T02:56:45.8057161+00:00 stack=Assert-AiSopWorkflowDeadline:128><ScriptBlock>:88
