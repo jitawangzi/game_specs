@@ -1,0 +1,56 @@
+{
+  "cleanCheckout": "evidence/clean-checkout/result.json",
+  "relatedRuns": [
+    {
+      "batch": "engine-syntax",
+      "runId": "15eb0193d21142b88ba43408b00df190",
+      "outcome": "PASSED",
+      "inputDigest": "d76086ba34adbacdf0eb7eaf9ddc094cf4d6ef2299f11efef771c9950313203d",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-syntax",
+      "runId": "a00e41922fa4498486faba2490df0758",
+      "outcome": "PASSED",
+      "inputDigest": "d66496cba635f8443a7ae2405605333a57f7537ac798b5eef282b6febb50eef8",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "cfec61c34590413abcfda7b368b791ca",
+      "outcome": "PASSED",
+      "inputDigest": "d66496cba635f8443a7ae2405605333a57f7537ac798b5eef282b6febb50eef8",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-contract",
+      "runId": "7bdc465c7e8c4da8be36a5828cf4e177",
+      "outcome": "PASSED",
+      "inputDigest": "d66496cba635f8443a7ae2405605333a57f7537ac798b5eef282b6febb50eef8",
+      "inputsStable": true
+    },
+    {
+      "batch": "review-boundaries",
+      "runId": "efa777b4a2814e98944bc887b137af8e",
+      "outcome": "PASSED",
+      "inputDigest": "d66496cba635f8443a7ae2405605333a57f7537ac798b5eef282b6febb50eef8",
+      "inputsStable": true
+    }
+  ],
+  "fullSuite": {
+    "tree": "6e387350d7bc6629c07421bc1a4f0ab9028cde87",
+    "total": 45,
+    "report": "evidence/engine-full/results.json",
+    "passed": 45
+  },
+  "limitations": [
+    "Windows path mapping for case sensitivity; Linux not run",
+    "No business database or real OS permission-denial acceptance",
+    "Package is pre-Complete derived snapshot; task.json is authoritative"
+  ],
+  "cleanup": {
+    "outcome": "PASSED",
+    "basis": "Live-grandchild uncertainty retained and trusted independent probe rescue; injected secondary error preserves primary failure"
+  },
+  "engineCommit": "be86dc07a1b03780745aa84d0095dbc3a9d67793"
+}

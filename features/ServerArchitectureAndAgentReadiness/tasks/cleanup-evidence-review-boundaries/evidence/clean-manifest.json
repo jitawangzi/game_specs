@@ -1,0 +1,21 @@
+{
+  "command": {
+    "executable": "pwsh",
+    "workingDirectory": ".",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'\nforeach($name in @('owned-process','owned-process-drain','pack-review-evidence','hidden-process-upgrade')) { & pwsh -NoProfile -File \"scripts/tests/$name.tests.ps1\"; if($LASTEXITCODE -ne 0){throw \"SUITE_FAILED: $name\"} }"
+    ],
+    "timeoutSeconds": 300
+  },
+  "environmentNotes": "Windows PowerShell 7 and local Git; fresh committed engine sources only, no business services or database. Four affected suites including new source.",
+  "repositories": [
+    {
+      "source": "D:/work-all/agent-sop-quality",
+      "path": ".",
+      "revision": "be86dc07a1b03780745aa84d0095dbc3a9d67793"
+    }
+  ],
+  "schemaVersion": "1.0"
+}

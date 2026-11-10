@@ -1,0 +1,6 @@
+{
+  "caseMapping": 1,
+  "document": 1,
+  "scope": "New regression against original HEAD files in isolated copies",
+  "cleanup": 1
+}

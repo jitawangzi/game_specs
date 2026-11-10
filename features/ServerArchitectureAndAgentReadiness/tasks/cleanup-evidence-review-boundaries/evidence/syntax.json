@@ -1,0 +1,6 @@
+{
+  "command": "Parser::ParseFile for scripts/**/*.ps1",
+  "tree": "6e387350d7bc6629c07421bc1a4f0ab9028cde87",
+  "exitCode": 0,
+  "count": 94
+}

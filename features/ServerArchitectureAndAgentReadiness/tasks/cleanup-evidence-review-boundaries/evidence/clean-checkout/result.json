@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "d255872f630e652bd4f92b6792562fcd9d5da92fc3c03b54da7b39808a668e66",
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "be86dc07a1b03780745aa84d0095dbc3a9d67793"
+    }
+  ],
+  "command": {
+    "executable": "pwsh",
+    "workingDirectory": ".",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'\nforeach($name in @('owned-process','owned-process-drain','pack-review-evidence','hidden-process-upgrade')) { & pwsh -NoProfile -File \"scripts/tests/$name.tests.ps1\"; if($LASTEXITCODE -ne 0){throw \"SUITE_FAILED: $name\"} }"
+    ],
+    "timeoutSeconds": 300
+  },
+  "environmentNotes": "Windows PowerShell 7 and local Git; fresh committed engine sources only, no business services or database. Four affected suites including new source.",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

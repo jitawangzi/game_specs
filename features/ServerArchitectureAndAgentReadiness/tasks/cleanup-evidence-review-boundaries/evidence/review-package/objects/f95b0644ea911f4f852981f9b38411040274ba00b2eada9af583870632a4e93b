@@ -1,0 +1,13 @@
+RUN: owned-process
+PASS: real child rescue, duplicate registration, registration failure, failed rescue and retry
+PASS: primary failure plus rescue failure retains both and continues output-handle cleanup
+RUN: owned-process-drain
+PASS: live descendant with local cleanup confirmed remains unknown, before/after Poll and repeated cleanup; independently rescued
+RUN: pack-review-evidence
+PASS: original baseline, missing references, index manifest, immutable task and existing-output rejection
+RUN: hidden-process-upgrade
+PASS: six-argument legacy type, seven lifecycle checks, all owned processes exited
+PASS: seven-argument legacy type, seven lifecycle checks, all owned processes exited
+PASS: primary report-write failure remains a failure, preserves primary cause and cleans owned child
+PASS: report-only report-write failure remains a failure, preserves primary cause and cleans owned child
+PASS: 4 installed/clean-checkout boundary suites

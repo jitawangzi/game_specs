@@ -1,0 +1,13 @@
+BUILD_OK
+TEST_OK
+READY
+VERIFICATION_TIMED_OUT: exceeded 1s; terminating child process tree
+READY
+VERIFICATION_TIMED_OUT: exceeded 1s; terminating child process tree
+PROCESS_CLEANUP_TIMED_OUT: injected; preCleanupOutcome=TIMED_OUT
+TEST_OK
+PROCESS_CLEANUP_TIMED_OUT: injected; preCleanupOutcome=MISSING
+VERIFICATION_FAILED: OUTPUT_DRAIN_TIMED_OUT: child exited but inherited output pipes remained open; reparented descendant cleanup is unconfirmed
+TEST_OK
+TEST_OK
+PASS: recovery, status consistency, project profiles, timeout, streaming, abrupt termination

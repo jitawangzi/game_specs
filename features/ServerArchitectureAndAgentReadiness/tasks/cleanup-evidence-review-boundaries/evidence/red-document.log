@@ -1,0 +1,6 @@
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\pack-evidence-894eeaa40cff4cb8b7c4388ce6f745f5
+Exception: D:\work-all\.tmp\cleanup-boundary-red-a2ba97f0f9a1470cbdee5e51cf12ea7d\scripts\tests\pack-review-evidence.tests.ps1:10
+Line |
+  10 |  function Assert($ok,$message){if(-not $ok){throw $message}}
+     |                                             ~~~~~~~~~~~~~~
+     | Documented packaging invalidated verification inputs

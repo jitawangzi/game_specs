@@ -1,0 +1,6 @@
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\pack-evidence-16e54b3e282340cd9ef1da089b8c5543
+Exception: D:\work-all\.tmp\cleanup-boundary-red-a2ba97f0f9a1470cbdee5e51cf12ea7d\scripts\tests\pack-review-evidence.tests.ps1:10
+Line |
+  10 |  function Assert($ok,$message){if(-not $ok){throw $message}}
+     |                                             ~~~~~~~~~~~~~~
+     | Case-sensitive source observations collided

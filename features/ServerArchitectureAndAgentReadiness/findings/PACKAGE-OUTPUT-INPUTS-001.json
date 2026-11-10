@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "status": "CLOSED",
+  "id": "PACKAGE-OUTPUT-INPUTS-001",
+  "trigger": "按示例在项目根创建review-package",
+  "title": "交付包示例进入输入扫描导致验证过期",
+  "impact": "验证输入从MATCH变为STALE，收尾被迫重跑",
+  "scope": [
+    ".ai-sop/docs/BASELINE_AND_DELIVERY.md"
+  ],
+  "history": [
+    {
+      "status": "OPEN",
+      "reason": "用户审查提供反例，控制器用原版本文件再次复现并保留RED报告。"
+    },
+    {
+      "status": "IN_REVIEW",
+      "reason": "修复及新回归已通过定向与两位源码复审，等待全量和安装验收。"
+    },
+    {
+      "reason": "be86dc07 修复，回归 efa777b4a2814e98944bc887b137af8e，独立终审 PASS；详见关联任务。",
+      "status": "CLOSED"
+    }
+  ],
+  "source": {
+    "path": "docs/BASELINE_AND_DELIVERY.md",
+    "line": 12,
+    "repository": "agent-sop.git",
+    "revision": "0b3ac03bc0b6b472111f7f9d14898557034acc70"
+  },
+  "severity": "P2",
+  "repair": {
+    "taskId": "cleanup-evidence-review-boundaries",
+    "regressionRunIds": [
+      "efa777b4a2814e98944bc887b137af8e"
+    ],
+    "commits": [
+      "be86dc07a1b03780745aa84d0095dbc3a9d67793"
+    ],
+    "feature": "ServerArchitectureAndAgentReadiness"
+  },
+  "closure": {
+    "result": "PASS",
+    "inputDigest": "d66496cba635f8443a7ae2405605333a57f7537ac798b5eef282b6febb50eef8",
+    "limits": "Windows真实孙进程及路径映射替身；未实跑Linux大小写敏感环境，未实测OS拒绝Kill；包及远端交付另行核对。",
+    "reviewers": [
+      "review_cleanup",
+      "review_baseline_delivery"
+    ],
+    "evidence": "tasks/cleanup-evidence-review-boundaries/validation.md",
+    "reason": "原版本反例复现，修复后全量45/45、安装后四套及干净检出通过，两位独立审核通过。"
+  }
+}
