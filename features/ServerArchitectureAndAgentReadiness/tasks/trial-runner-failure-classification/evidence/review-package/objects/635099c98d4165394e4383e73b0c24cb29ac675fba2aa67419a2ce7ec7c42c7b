@@ -1,0 +1,8 @@
+WAIT baseline pid=34448 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\trial-runner-failure-classification\evidence\baseline\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\trial-runner-failure-classification\evidence\baseline\stderr.log
+TRIAL_PASS baseline exit=0 methods=5
+WAIT early-proof pid=22396 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\trial-runner-failure-classification\evidence\early-proof\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\trial-runner-failure-classification\evidence\early-proof\stderr.log
+TRIAL_PASS early-proof exit=1 methods=5
+WAIT wrong-identity pid=27908 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\trial-runner-failure-classification\evidence\wrong-identity\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\trial-runner-failure-classification\evidence\wrong-identity\stderr.log
+TRIAL_PASS wrong-identity exit=1 methods=5
+WAIT restored pid=29804 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\trial-runner-failure-classification\evidence\restored\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\trial-runner-failure-classification\evidence\restored\stderr.log
+TRIAL_PASS restored exit=0 methods=5

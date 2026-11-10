@@ -1,0 +1,111 @@
+{
+  "baselineAndRestoredZeroAccepted": true,
+  "retainedFixture": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\trial-result-e9935fd29dd948ef93b017aade322e76",
+  "limits": "Six real children; ten terminal-state substitutes; no business environment",
+  "cases": [
+    {
+      "oldAccepted": true,
+      "newAccepted": true,
+      "case": "assertion-exit-1",
+      "fixtureCleanupConfirmed": true,
+      "exitCode": 1,
+      "diagnostic": "",
+      "rejection": ""
+    },
+    {
+      "oldAccepted": false,
+      "newAccepted": false,
+      "case": "exit-0-with-failures",
+      "fixtureCleanupConfirmed": true,
+      "exitCode": 0,
+      "diagnostic": "",
+      "rejection": "TRIAL_UNEXPECTED_EXIT: early-proof expected=1 actual=0"
+    },
+    {
+      "oldAccepted": true,
+      "newAccepted": false,
+      "case": "unrelated-exit-2",
+      "fixtureCleanupConfirmed": true,
+      "exitCode": 2,
+      "diagnostic": "",
+      "rejection": "TRIAL_UNEXPECTED_EXIT: early-proof expected=1 actual=2"
+    },
+    {
+      "oldAccepted": true,
+      "newAccepted": false,
+      "case": "raw-exit-124",
+      "fixtureCleanupConfirmed": true,
+      "exitCode": 124,
+      "diagnostic": "",
+      "rejection": "TRIAL_UNEXPECTED_EXIT: early-proof expected=1 actual=124"
+    },
+    {
+      "oldAccepted": true,
+      "newAccepted": false,
+      "case": "raw-exit-125",
+      "fixtureCleanupConfirmed": true,
+      "exitCode": 125,
+      "diagnostic": "",
+      "rejection": "TRIAL_UNEXPECTED_EXIT: early-proof expected=1 actual=125"
+    },
+    {
+      "oldAccepted": true,
+      "newAccepted": false,
+      "case": "report-then-timeout",
+      "fixtureCleanupConfirmed": true,
+      "exitCode": 124,
+      "diagnostic": "PROCESS_TIMED_OUT: exceeded 2s; terminating child process tree",
+      "rejection": "TRIAL_RUNNER_FAILED: early-proof exit=124 diagnostic=PROCESS_TIMED_OUT: exceeded 2s; terminating child process tree"
+    },
+    {
+      "case": "cleanup-unknown",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    },
+    {
+      "case": "cleanup-diagnostic",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    },
+    {
+      "case": "drain-timeout",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    },
+    {
+      "case": "capture-failed",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    },
+    {
+      "case": "incomplete",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    },
+    {
+      "case": "undisposed",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    },
+    {
+      "case": "exit-unknown",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    },
+    {
+      "case": "failure-code",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    },
+    {
+      "case": "raw-mismatch",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    },
+    {
+      "case": "cleanup-exit-mismatch",
+      "newAccepted": false,
+      "fixture": "terminal-state substitute"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "oldAccepted": true,
+      "diagnostic": "",
+      "exitCode": 1,
+      "rejection": "",
+      "newAccepted": true,
+      "case": "assertion-exit-1"
+    },
+    {
+      "oldAccepted": false,
+      "diagnostic": "",
+      "exitCode": 0,
+      "rejection": "TRIAL_UNEXPECTED_EXIT: early-proof expected=1 actual=0",
+      "newAccepted": false,
+      "case": "exit-0-with-failures"
+    },
+    {
+      "oldAccepted": true,
+      "diagnostic": "",
+      "exitCode": 2,
+      "rejection": "TRIAL_UNEXPECTED_EXIT: early-proof expected=1 actual=2",
+      "newAccepted": false,
+      "case": "unrelated-exit-2"
+    },
+    {
+      "oldAccepted": true,
+      "diagnostic": "",
+      "exitCode": 124,
+      "rejection": "TRIAL_UNEXPECTED_EXIT: early-proof expected=1 actual=124",
+      "newAccepted": false,
+      "case": "raw-exit-124"
+    },
+    {
+      "oldAccepted": true,
+      "diagnostic": "",
+      "exitCode": 125,
+      "rejection": "TRIAL_UNEXPECTED_EXIT: early-proof expected=1 actual=125",
+      "newAccepted": false,
+      "case": "raw-exit-125"
+    },
+    {
+      "oldAccepted": true,
+      "diagnostic": "PROCESS_TIMED_OUT: exceeded 2s; terminating child process tree",
+      "exitCode": 124,
+      "rejection": "TRIAL_RUNNER_FAILED: early-proof exit=124 diagnostic=PROCESS_TIMED_OUT: exceeded 2s; terminating child process tree",
+      "newAccepted": false,
+      "case": "report-then-timeout"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "cleanup-unknown"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "cleanup-diagnostic"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "drain-timeout"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "capture-failed"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "incomplete"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "undisposed"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "exit-unknown"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "failure-code"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "raw-mismatch"
+    },
+    {
+      "newAccepted": false,
+      "fixture": "terminal-state substitute",
+      "case": "cleanup-exit-mismatch"
+    }
+  ],
+  "baselineAndRestoredZeroAccepted": true,
+  "retainedFixture": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\trial-result-fdd5a24a0f2843afa8468f32bfc19f00",
+  "limits": "Six real children; ten terminal-state substitutes; no business environment"
+}

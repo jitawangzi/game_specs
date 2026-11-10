@@ -1,0 +1,18 @@
+[
+  {
+    "path": "parse-trial.ps1",
+    "sha256": "fd12d0ed117a7529265d14fc81d922a7f6fadb9a2250730c89076716679962ea"
+  },
+  {
+    "path": "result-classification.tests.ps1",
+    "sha256": "27209916046b377e825dd6417dd32a3e37c2aaa6187fed6b722f41575bb31762"
+  },
+  {
+    "path": "run-trial.ps1",
+    "sha256": "b60c510096b8180fe01e033266b610f01c55b5c3893042b0d418477dff0b4419"
+  },
+  {
+    "path": "trial-process-result.ps1",
+    "sha256": "f32cbc7c4a63056acf83cf387c774cb16de430e28f09c8aef5532f3fbf08bbb9"
+  }
+]

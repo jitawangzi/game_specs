@@ -1,0 +1,61 @@
+{
+  "classification": "evidence/classification-results.json",
+  "limitations": [
+    "Windows only",
+    "Ten terminal-state substitutes are not actual IO fault injections",
+    "FirstCharge reward/storage substitutes; no real business database or payment platform",
+    "Engine unchanged; no new full engine suite"
+  ],
+  "businessTrial": "evidence/trial-results.json",
+  "cleanup": {
+    "basis": "Six real regression fixtures checked confirmed/exited; four Maven stages record healthy terminal state after Dispose; sources restored; directories retained intentionally",
+    "outcome": "PASSED"
+  },
+  "restoration": "evidence/restoration.json",
+  "scope": "Trial result classification only",
+  "repairCommit": "8192bbfd4415c06a90e64306faf42c149b4c36b7",
+  "relatedRuns": [
+    {
+      "batch": "runner-classification",
+      "runId": "89cf83b6d9234bb68e50d4b749ad495a",
+      "outcome": "PASSED",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true
+    },
+    {
+      "batch": "trial-syntax",
+      "runId": "f4b7bc628b8c45eca207bd52d66ba8f9",
+      "outcome": "PASSED",
+      "inputDigest": "91c8a4a691ee6899b8fe04a863aacb55bf41979d4b59539eeb40d98a17a5e80f",
+      "inputsStable": true
+    },
+    {
+      "batch": "payment-sensitivity",
+      "runId": "309e3e7ccb464167ab3251edd5a77216",
+      "outcome": "PASSED",
+      "inputDigest": "91c8a4a691ee6899b8fe04a863aacb55bf41979d4b59539eeb40d98a17a5e80f",
+      "inputsStable": true
+    },
+    {
+      "batch": "trial-syntax",
+      "runId": "11504658faa844c88693c89d3dfdc1da",
+      "outcome": "PASSED",
+      "inputDigest": "91c8a4a691ee6899b8fe04a863aacb55bf41979d4b59539eeb40d98a17a5e80f",
+      "inputsStable": true
+    },
+    {
+      "batch": "runner-classification",
+      "runId": "7696e0071b924131a5053b59b2822bd2",
+      "outcome": "PASSED",
+      "inputDigest": "91c8a4a691ee6899b8fe04a863aacb55bf41979d4b59539eeb40d98a17a5e80f",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-contract",
+      "runId": "8eb679506216434db95aea4b9123a648",
+      "outcome": "PASSED",
+      "inputDigest": "91c8a4a691ee6899b8fe04a863aacb55bf41979d4b59539eeb40d98a17a5e80f",
+      "inputsStable": true
+    }
+  ]
+}
