@@ -1,0 +1,8 @@
+{
+  "rootPid": 40368,
+  "cleanupConfirmed": true,
+  "outcome": "INTERRUPTED",
+  "remaining": [],
+  "reason": "独立复审发现串行额度回归遗漏；停止旧冻结运行以验证最终修正",
+  "ownedProcessCount": 20
+}

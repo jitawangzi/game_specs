@@ -1,0 +1,10 @@
+{
+  "phase": "INSTALLED_BEFORE_DELIVERY_COMMITS",
+  "versions": {
+    "engine": "48bb6905ddec562045e0a4b7b5f23f61cf7f1194",
+    "installed": "48bb6905ddec562045e0a4b7b5f23f61cf7f1194",
+    "host": "026e4ebec990849ec620c1aace9ad302cc5a85e8",
+    "workspace": "5db14a3057207ec2c5e5990ea60bb4ab4809b8cb",
+    "specs": "629a1a9849014800f94f1a25cfc0af7c6ffbae90"
+  }
+}

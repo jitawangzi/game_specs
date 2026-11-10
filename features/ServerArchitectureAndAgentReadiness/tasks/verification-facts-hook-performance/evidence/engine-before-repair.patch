@@ -1,0 +1,414 @@
+diff --git a/docs/BASELINE_AND_DELIVERY.md b/docs/BASELINE_AND_DELIVERY.md
+index 8e5a38f..f53fd79 100644
+--- a/docs/BASELINE_AND_DELIVERY.md
++++ b/docs/BASELINE_AND_DELIVERY.md
+@@ -35,3 +35,13 @@ T1/T2 Start 默认仍为 500ms、8MiB。项目可在 `.ai-workspace/context/star
+ 真实 Hook 测试的隔离运行目录只复制运行所需 scripts/schemas/config，排除 scripts/tests 源码。三个独立目录复制并发执行，任何复制失败均等待其余写入结束再抛原错误，避免与清理竞争；不增加测试子进程并发。HOOK_PROCESS_METRICS 输出准备、清理及 hook/task/其他命令调用次数和累计耗时。所有真实 pwsh 进程、断言、每个调用25秒及整套900秒预算保留；准备优化只减少复制/删除成本，不能解释为整个慢套件都会显著提速。衡量时分别报告准备阶段和全套耗时，注明单次观测与负载差异。
+ 
+ 原客户端探针与Hook进程链仍保留在同一native-harness-adapters套件，共享原900秒外层限制，单次Hook仍为25秒。可信AgentHint存在时只省去会被其覆盖的身份猜测，完整载荷、身份一致性及权限检查保持。Windows的PhysicalPath和AtomicFile原生代码移入scripts/native，源码逻辑不变，冷进程中一次编译；已有其中一个类型时只编译缺少部分，Unix不加载Win32代码。不持久化编译制品、不跨进程缓存状态；部分安装缺少原生文件时仍拒绝写入并允许修复会话。减少编译/解析次数不等于已经证明整套耗时缩短，必须结合本机测量及负载限制报告。
++
++### 测试依赖环境与只读 Hook 并行
++
++已有工具未在 PATH 时，可在原入口传 `-ToolDirectory <本机已有工具目录>`；多个目录在 PowerShell 内以参数数组传入。相对目录按调用者 PowerShell 位置解析，带空格目录也作为单独参数传递。入口固定当前 pwsh 所在目录，再加入显式目录和原 PATH，传给套件及其子进程，不安装工具、不下载、不修改机器或调用者的 PATH。
++
++结果目录的 `environment.json` 记录 pwsh/git/node/rg/svn/svnadmin 的实际路径和版本观察。默认测试目录探测版本；自定义夹具目录仅解析路径，版本标 NOT_OBSERVED。找不到工具标 MISSING，版本读取失败标 UNAVAILABLE；解析或版本成功都不代表依赖功能已经验收。Git 安装用例及 SVN 起点用例缺依赖会真实失败，不再静默跳过。清单仅含这些工具的路径和版本，不采集其他环境变量；本机路径随证据归档前仍须核对范围。
++
++慢套件 native-harness-adapters 在并行入口中最多预留两个现有执行名额，其他套件每套一个；总名额不超过 MaxParallel。默认串行和 MaxParallel=1 仍逐项执行。仅只读搜索、读取、安全命令归一化中的独立反例可重叠，重复调用仍先后执行，任务启停/授权/委派及快照检查顺序不变。每例仍启动真实冷进程，保留全部断言及25秒/900秒原限制；不缓存权限或复用业务进程。任一并行回调失败，调度器等待该批回调结束后再抛原错误，已有错误不变为成功。
++
++HOOK_PROCESS_METRICS 增加 workers 与 peakCalls；results.json 记录套件预留 Workers。比较性能时核对原 hook/task/command 调用次数和断言保留，再分别报告阶段与总耗时。预留额度可能减少其他套件的重叠，负载差异也影响耗时；不能把单次总耗时变化全部归因于此优化。
+diff --git a/docs/REVIEW_AND_FINDINGS.md b/docs/REVIEW_AND_FINDINGS.md
+index f0ac1a7..b57e449 100644
+--- a/docs/REVIEW_AND_FINDINGS.md
++++ b/docs/REVIEW_AND_FINDINGS.md
+@@ -142,3 +142,9 @@ T2 在现有验收说明或受影响规格中，用少量条目说明正式入
+ 已有独立审核按“规则依据→测试入口与断言→实现与报告”阅读，先形成预期再核对实现者总结；不额外增加审查人数或轮次。复审聚焦原发现、修复影响与直接相关同类分支，复用现有增量材料，不能仅凭改动行少省略受影响上下文。
+ 
+ 验证优先复用宿主现有Profile和运行器，临时组合入口不自行重写进程清理、身份隔离、新鲜报告或失败判定。先核对参数、测试身份隔离、超时归属、清理及报告位置。只有合成测试子进程按运行器约定隔离父身份，不能清除真实业务命令的授权上下文；不新增通用运行框架或重复证据账本。
++
++### 一致的验证记录事实
++
++准备提示、测试摘要和统一关注项复用 `verification-facts.ps1` 对 outcome、整数 exitCode、布尔 inputsStable 的解释：只有 PASSED、0、true 同时成立才是记录通过。缺字段、类型错误和互相矛盾的字段不能变成记录通过。测试摘要仍只看 test；关注项逐一引用所有 kind 的最新批次；历史失败不覆盖后来的同批通过。输入是否仍匹配、原始报告是否可用、发现是否解决分别显示，不能由这个记录事实推导整体 PASS。
++
++共用边界夹具由调用者声明预期，真实 export 同时检查准备提示、测试摘要、关注项和原记录引用；另保留空记录、类型异常、同批恢复与多批异常。此辅助解释器只供只读导出，不替代运行证据协议、发现关闭依据或任务完成规则；默认 T2 和非阻断提示保持。
+diff --git a/scripts/export-review.ps1 b/scripts/export-review.ps1
+index 9e35d47..8d2be8d 100644
+--- a/scripts/export-review.ps1
++++ b/scripts/export-review.ps1
+@@ -128,7 +128,7 @@ $hints=[Collections.Generic.List[string]]::new()
+ if(-not $CheckCurrent){$hints.Add('CHECK_CURRENT_INPUTS_BEFORE_SELECTING_VERIFICATION')}
+ elseif(-not $current){$hints.Add('CURRENT_INPUTS_UNAVAILABLE')}
+ if(@($latest|Where-Object currentInputs -eq 'STALE').Count){$hints.Add('STALE_BATCHES_REQUIRE_REVIEW')}
+-if(@($latest|Where-Object {$_.outcome -ne 'PASSED' -or -not $_.inputsStable}).Count){$hints.Add('LATEST_FAILED_OR_UNSTABLE_BATCHES_REMAIN_VISIBLE')}
++if(@($latest|Where-Object {-not (Get-AiSopVerificationFacts $_).recordedPass}).Count){$hints.Add('LATEST_FAILED_OR_UNSTABLE_BATCHES_REMAIN_VISIBLE')}
+ if(-not $task.syncReview){$hints.Add('RECORD_DOCUMENTATION_AND_TEST_SYNC_BEFORE_COMPLETE')}
+ if($task.status -eq 'ACTIVE'){$hints.Add('FINISH_DOCUMENTATION_FINDINGS_AND_REVIEW_RECORDS_BEFORE_COMPLETE')}
+ if(@($repositories|Where-Object status -ne 'AVAILABLE').Count){$hints.Add('REPOSITORY_INVENTORY_INCOMPLETE')}
+diff --git a/scripts/review-finalization.ps1 b/scripts/review-finalization.ps1
+index 1aaa0a9..8ac6558 100644
+--- a/scripts/review-finalization.ps1
++++ b/scripts/review-finalization.ps1
+@@ -1,9 +1,10 @@
+ . (Join-Path $PSScriptRoot 'review-links.ps1')
++. (Join-Path $PSScriptRoot 'verification-facts.ps1')
+ # 收尾仅派生观察事实；清单复用打包附件清单，不形成第二份任务状态。
+ function Get-AiSopFinalizationReview([string]$Workspace,[string]$AttachmentsManifest,$Latest,$Delivery) {
+     $tests=@($Latest|Where-Object kind -eq 'test')
+     $result=@{derived=$true;blocking=$false;references=@();diagnostics=@();documents='NOT_REQUESTED';
+-        tests=if(-not $tests.Count){'NOT_RECORDED'}elseif(@($tests|Where-Object {$_.outcome -ne 'PASSED' -or -not $_.inputsStable}).Count){'NEEDS_REVIEW'}else{'RECORDED_PASSES'};
++        tests=if(-not $tests.Count){'NOT_RECORDED'}elseif(@($tests|Where-Object {-not (Get-AiSopVerificationFacts $_).recordedPass}).Count){'NEEDS_REVIEW'}else{'RECORDED_PASSES'};
+         currentInputs=if(@($Latest).Count -and -not @($Latest|Where-Object currentInputs -ne MATCH).Count){'MATCH'}else{'NOT_CONFIRMED'};
+         committedBytes=if($Delivery.coverage -eq 'COMPLETE' -and @($Delivery.items).Count -and -not @($Delivery.items|Where-Object status -ne COMMITTED).Count){'OBSERVED_MATCH'}else{'NOT_CONFIRMED'};
+         package='NOT_CHECKED';remote='NOT_CHECKED';
+@@ -87,7 +88,7 @@ function Get-AiSopReviewAttention($Report) {
+     # tests 字段只概括测试；逐一引用所有最新批次，避免编译失败被测试 PASS 掩盖。
+     for($i=0;$i -lt @($Report.latest).Count;$i++){
+         $run=$Report.latest[$i]
+-        if($run.outcome -ne 'PASSED' -or $run.exitCode -ne 0 -or $run.inputsStable -ne $true){
++        if(-not (Get-AiSopVerificationFacts $run).recordedPass){
+             AddAttention 'ATTENTION' 'LATEST_VERIFICATION_NEEDS_REVIEW' "latest[$i]" 'CONSULT_SOURCE'
+         }
+     }
+diff --git a/scripts/run-all-tests.ps1 b/scripts/run-all-tests.ps1
+index d7f07a1..17016ef 100644
+--- a/scripts/run-all-tests.ps1
++++ b/scripts/run-all-tests.ps1
+@@ -9,6 +9,7 @@ param(
+     [switch]$Serial,
+     [switch]$Parallel,
+     [string]$DurationReport='',
++    [string[]]$ToolDirectory=@(),
+     [ValidateRange(0,64)][int]$MaxParallel=0,
+     [ValidateRange(1,86400)][int]$SuiteTimeoutSeconds=900,
+     [ValidateRange(1,86400)][int]$CompileTimeoutSeconds=1800,
+@@ -16,19 +17,22 @@ param(
+ )
+ $ErrorActionPreference='Stop'
+ . (Join-Path $PSScriptRoot 'hidden-process.ps1')
++. (Join-Path $PSScriptRoot 'test-execution-environment.ps1')
+ if ($Serial -and $Parallel) { throw 'Specify either -Serial or -Parallel, not both.' }
+ 
+ function Start-Suite {
+     param([string]$File, [string]$Name, [string[]]$ExtraArguments=@(), [int]$Limit=$SuiteTimeoutSeconds)
++    $workers=Get-AiSopSuiteWorkers $File (Join-Path $PSScriptRoot 'tests/native-harness-adapters.tests.ps1') $capacity
++    $environment=$testEnvironment.environment.Clone();$environment.AI_SOP_TEST_WORKERS=[string]$workers
+     $index=$script:NextIndex; $script:NextIndex++
+     $outFile=Join-Path $script:LogRoot "$index.stdout.log"
+     $errFile=Join-Path $script:LogRoot "$index.stderr.log"
+     $failureFile=Join-Path $script:LogRoot "$index.failure.json"
+-    $job=[pscustomobject]@{name=$Name;file=$File;process=$null;outFile=$outFile;errFile=$errFile;failureFile=$failureFile;diagnostic='';limit=$Limit}
++    $job=[pscustomobject]@{name=$Name;file=$File;process=$null;outFile=$outFile;errFile=$errFile;failureFile=$failureFile;diagnostic='';limit=$Limit;workers=$workers}
+     try {
+         $heartbeat=if ($Quiet) { 0 } else { $HeartbeatSeconds }
+         # 每套夹具自行建立会话；父任务临时注入的调用标识不能覆盖夹具身份。
+-        $job.process=Start-AiSopHiddenProcess -FilePath (Get-Process -Id $PID).Path -ArgumentList (@('-NoProfile','-File',$File)+$ExtraArguments) -Environment @{AI_SOP_INVOCATION_SESSION_ID=$null} -RedirectStandardOutput $outFile -RedirectStandardError $errFile -FailurePath $failureFile -TimeoutSeconds $Limit -HeartbeatSeconds $heartbeat -Label $Name -CloseStandardInput -PassThru
++        $job.process=Start-AiSopHiddenProcess -FilePath (Get-Process -Id $PID).Path -ArgumentList (@('-NoProfile','-File',$File)+$ExtraArguments) -Environment $environment -RedirectStandardOutput $outFile -RedirectStandardError $errFile -FailurePath $failureFile -TimeoutSeconds $Limit -HeartbeatSeconds $heartbeat -Label $Name -CloseStandardInput -PassThru
+         if (-not $Quiet) { Write-Host "START $Name pid=$($job.process.Id) limit=$($Limit)s" -ForegroundColor Cyan }
+     } catch { $job.diagnostic="PROCESS_START_FAILED: $($_.Exception.Message)" }
+     return $job
+@@ -44,7 +48,7 @@ function Complete-Suite {
+     $outcome=if ($code -eq 0) { 'PASSED' } elseif ($code -eq 124 -and $diagnostic -like 'PROCESS_TIMED_OUT:*') { 'TIMED_OUT' } else { 'FAILED' }
+     $result=[pscustomobject]@{
+         Name=$Job.name; File=$Job.file; ExitCode=$code; Passed=($code -eq 0); Outcome=$outcome
+-        DurationMs=$duration; TimeoutSeconds=$Job.limit; Diagnostic=$diagnostic; OutFile=$Job.outFile; ErrFile=$Job.errFile; FailureFile=$Job.failureFile
++        DurationMs=$duration; TimeoutSeconds=$Job.limit; Workers=$Job.workers; Diagnostic=$diagnostic; OutFile=$Job.outFile; ErrFile=$Job.errFile; FailureFile=$Job.failureFile
+     }
+     if ($Job.process) { $Job.process.Dispose() }
+     $script:Results.Add($result)
+@@ -127,6 +131,9 @@ $jobs=[Collections.Generic.List[object]]::new()
+ $queue=[Collections.Generic.Queue[object]]::new()
+ foreach ($file in $allFiles) { $queue.Enqueue($file) }
+ $capacity=if (-not $Parallel) { 1 } elseif ($MaxParallel -gt 0) { $MaxParallel } else { 4 }
++# 全量默认入口探测版本；显式夹具目录只解析路径，避免嵌套运行器重复启动版本进程。
++$testEnvironment=Get-AiSopTestEnvironment -ToolDirectory $ToolDirectory -ReportDirectory $script:LogRoot -ReadVersions:($TestsRoot -eq $defaultTestRoot)
++@{tools=$testEnvironment.tools;limits=$testEnvironment.limits}|ConvertTo-Json -Depth 6|Set-Content (Join-Path $script:LogRoot environment.json)
+ @{policy=$schedule;diagnostic=$scheduleDiagnostic;maxParallel=$capacity;suiteTimeoutSeconds=$SuiteTimeoutSeconds;files=@($allFiles.FullName)}|ConvertTo-Json -Depth 5|Set-Content (Join-Path $script:LogRoot schedule.json)
+ if (-not $Quiet) {
+     Write-Host "Running $($allFiles.Count) test suite(s), max concurrent=$capacity; per-suite limit=$($SuiteTimeoutSeconds)s" -ForegroundColor Cyan
+@@ -134,7 +141,10 @@ if (-not $Quiet) {
+ }
+ try {
+     while ($queue.Count -or $jobs.Count) {
+-        while ($queue.Count -and $jobs.Count -lt $capacity) {
++        while ($queue.Count) {
++            $used=0;foreach($active in $jobs){$used+=$active.workers}
++            $required=Get-AiSopSuiteWorkers $queue.Peek().FullName (Join-Path $PSScriptRoot 'tests/native-harness-adapters.tests.ps1') $capacity
++            if($used+$required -gt $capacity){break}
+             $file=$queue.Dequeue()
+             $jobs.Add((Start-Suite -File $file.FullName -Name $file.BaseName))
+         }
+diff --git a/scripts/tests/ai-sop-installer.tests.ps1 b/scripts/tests/ai-sop-installer.tests.ps1
+index 8f201be..12dff11 100644
+--- a/scripts/tests/ai-sop-installer.tests.ps1
++++ b/scripts/tests/ai-sop-installer.tests.ps1
+@@ -190,7 +190,7 @@ Invoke-Test "Root bootstrap reports BOOTSTRAP_MISSING without .claude" {
+ 
+ # --- Git blob hash via real local bare repo (DC-004) ---
+ Invoke-Test "Get-AiSopGitBlobSha256 hashes real blob bytes" {
+-    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { return }
++    if (-not (Get-Command git -CommandType Application -ErrorAction SilentlyContinue)) { throw 'TEST_DEPENDENCY_MISSING:git' }
+     $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("aisop-blob-" + [guid]::NewGuid().ToString("N").Substring(0,8))
+     New-Item -ItemType Directory -Path $tmp | Out-Null
+     try {
+@@ -216,7 +216,7 @@ Invoke-Test "Get-AiSopGitBlobSha256 hashes real blob bytes" {
+ 
+ # --- SVN Install algorithm (DC-012): clone + rename + transaction ---
+ Invoke-Test "Invoke-AiSopSvnInstall clones+renames .claude and writes PREPARED journal" {
+-    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { return }
++    if (-not (Get-Command git -CommandType Application -ErrorAction SilentlyContinue)) { throw 'TEST_DEPENDENCY_MISSING:git' }
+     $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("aisop-svn-" + [guid]::NewGuid().ToString("N").Substring(0,8))
+     New-Item -ItemType Directory -Path $tmp | Out-Null
+     try {
+@@ -253,7 +253,7 @@ Invoke-Test "Invoke-AiSopSvnInstall clones+renames .claude and writes PREPARED j
+ }
+ 
+ Invoke-Test "Invoke-AiSopSvnRollback restores .claude from backup" {
+-    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { return }
++    if (-not (Get-Command git -CommandType Application -ErrorAction SilentlyContinue)) { throw 'TEST_DEPENDENCY_MISSING:git' }
+     $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("aisop-rb-" + [guid]::NewGuid().ToString("N").Substring(0,8))
+     New-Item -ItemType Directory -Path $tmp | Out-Null
+     try {
+diff --git a/scripts/tests/fixtures/boundary-cases.ps1 b/scripts/tests/fixtures/boundary-cases.ps1
+index 1da069e..1e23438 100644
+--- a/scripts/tests/fixtures/boundary-cases.ps1
++++ b/scripts/tests/fixtures/boundary-cases.ps1
+@@ -47,3 +47,16 @@ function Get-AiSopEquivalentLocalLinkCases {
+     }
+     [pscustomobject]@{id='file-uri';target=([Uri]::new($target,[UriKind]::Absolute)).AbsoluteUri.Replace('(','%28').Replace(')','%29')}
+ }
++
++# 声明预期，不调用生产解释器；所有消费者复用同一组记录反例。
++function Get-AiSopVerificationRecordCases {
++    @(
++        @{id='passed';outcome='PASSED';exitCode=0;inputsStable=$true;expectedPass=$true},
++        @{id='failed';outcome='FAILED';exitCode=1;inputsStable=$true;expectedPass=$false},
++        @{id='timeout';outcome='TIMED_OUT';exitCode=124;inputsStable=$true;expectedPass=$false},
++        @{id='interrupted';outcome='INTERRUPTED';exitCode=130;inputsStable=$true;expectedPass=$false},
++        @{id='running';outcome='RUNNING';exitCode=-2;inputsStable=$false;expectedPass=$false},
++        @{id='unstable';outcome='PASSED';exitCode=0;inputsStable=$false;expectedPass=$false},
++        @{id='nonzero';outcome='PASSED';exitCode=1;inputsStable=$true;expectedPass=$false}
++    )
++}
+diff --git a/scripts/tests/hook-process.test.mjs b/scripts/tests/hook-process.test.mjs
+index 6c850e5..2805044 100644
+--- a/scripts/tests/hook-process.test.mjs
++++ b/scripts/tests/hook-process.test.mjs
+@@ -6,6 +6,10 @@ import { join, dirname } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { performance } from 'node:perf_hooks';
+ import { copyRuntime } from './fixtures/runtime-copy.mjs';
++import { boundedMap } from './fixtures/bounded-map.mjs';
++const workers = Number(process.env.AI_SOP_TEST_WORKERS || '1');
++assert([1, 2].includes(workers), 'Invalid reserved worker count');
++const readCases = (items, action) => boundedMap(items, workers, action);
+ 
+ const source = fileURLToPath(new URL('../../', import.meta.url));
+ const root = await mkdtemp(join(tmpdir(), 'sop-hook-process-'));
+@@ -17,9 +21,11 @@ env.SERVER_NEW_HOOK_DEDUP_REGISTRY = join(root, 'dedup');
+ env.SERVER_NEW_HOOK_CORRELATION_REGISTRY = join(root, 'correlation');
+ const session = 'real-process-fixture';
+ const utf8 = new TextDecoder('utf-8', { fatal: true });
+-const metrics = { preparationMs: 0, cleanupMs: 0, calls: {} };
++const metrics = { preparationMs: 0, cleanupMs: 0, workers, peakCalls: 0, calls: {} };
++let activeCalls = 0;
+ function run(args, input = Buffer.alloc(0), kind = 'command') {
+   const started = performance.now();
++  metrics.peakCalls = Math.max(metrics.peakCalls, ++activeCalls);
+   return new Promise((resolve, reject) => {
+     const p = spawn('pwsh', args, { cwd: workspace, env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
+     const stdout = [], stderr = [];
+@@ -34,6 +40,7 @@ function run(args, input = Buffer.alloc(0), kind = 'command') {
+     });
+     p.stdin.end(input);
+   }).finally(() => {
++    activeCalls--;
+     const value = metrics.calls[kind] ??= { count: 0, elapsedMs: 0 };
+     value.count++; value.elapsedMs += performance.now() - started;
+   });
+@@ -116,24 +123,24 @@ try {
+   assert.equal(imported.value.user_message, denied.value.user_message);
+   const read = await hook('.cursor', 'PRE_TOOL_USE', cursor('Read', { file_path: file }, { cwd: '' }));
+   assert.equal(read.value.permission, 'allow', JSON.stringify(read));
+-  for (const input of [
++  await readCases([
+     { pattern: '', file_path: workspace, glob: '**/*.txt', output_mode: 'files_with_matches' },
+     { pattern: 'BEFORE', file_path: file, output_mode: 'content' },
+     { pattern: 'BEFORE', path: file }
+-  ]) {
++  ], async input => {
+     const search = await hook('.cursor', 'PRE_TOOL_USE', cursor('Grep', input));
+     assert.equal(search.value.permission, 'allow', JSON.stringify(search));
+-  }
+-  for (const input of [
++  });
++  await readCases([
+     { pattern: 'BEFORE', file_path: root },
+     { pattern: 'BEFORE', file_path: file, path: file },
+     { pattern: 'BEFORE', file_path: 42 },
+     { pattern: null, file_path: file },
+     { pattern: 'BEFORE', file_path: file, command: 'unrecognized' }
+-  ]) {
++  ], async input => {
+     const search = await hook('.cursor', 'PRE_TOOL_USE', cursor('Grep', input));
+     assert.equal(search.value.permission, 'deny', JSON.stringify(search));
+-  }
++  });
+   assert.equal((await hook('.cursor', 'PRE_TOOL_USE', cursor('UnrecognizedSearch', { pattern: '', file_path: file }))).value.permission, 'deny');
+   const conflict = await hook('.cursor', 'PRE_TOOL_USE', cursor('Read', { file_path: file }, { session_id: 'foreign-session' }));
+   assert.equal(conflict.value.permission, 'deny');
+@@ -159,7 +166,7 @@ try {
+       await task('Suspend', 'ANTIGRAVITY', agReadSession);
+     }
+     const beforeRead = await authoritySnapshot();
+-    for (const action of ['Verify','Doctor','Status -Feature Probe -Json','Inputs -ExplainOnly -InputPath src -Json','Preflight -Feature Probe -Json','Help']) {
++    await readCases(['Verify','Doctor','Status -Feature Probe -Json','Inputs -ExplainOnly -InputPath src -Json','Preflight -Feature Probe -Json','Help'], async action => {
+       const payload=agTool('run_command',{CommandLine:`pwsh -NoProfile -File ./ai-sop.ps1 ${action}`,IsDaemon:false});
+       for (let replay=0;replay<2;replay++) {
+         const result=await hook('.agents','PRE_TOOL_USE',payload);
+@@ -167,15 +174,15 @@ try {
+         assert.equal(result.value.overwrite.Cwd,workspace);
+         assert.equal(result.value.permissionOverrides,undefined);
+       }
+-    }
+-    for (const args of readInputs) {
++    });
++    await readCases(readInputs, async args => {
+       const result = await hook('.agents', 'PRE_TOOL_USE', agTool('read_file', args), true);
+       assert.equal(result.code, 0, JSON.stringify(result));
+       assert.equal(result.value.decision, 'allow', JSON.stringify(result));
+-    }
+-    for (const path of [join(appData, 'builtin/skills/probe/SKILL.md'), join(appData, 'brain', agReadSession, 'upload.png')]) {
++    });
++    await readCases([join(appData, 'builtin/skills/probe/SKILL.md'), join(appData, 'brain', agReadSession, 'upload.png')], async path => {
+       assert.equal((await hook('.agents', 'PRE_TOOL_USE', agTool('read_file', { Path: path }))).value.decision, 'allow');
+-    }
++    });
+     const shellPayload = agTool('run_command', { CommandLine: listCommand, WaitMsBeforeAsync: 1000, toolSummary: '列目录', IsDaemon: false });
+     for (let replay = 0; replay < 2; replay++) {
+       const result = await hook('.agents', 'PRE_TOOL_USE', shellPayload);
+@@ -189,11 +196,11 @@ try {
+       assert.equal(executed.code, 0, executed.stderr);
+       assert.match(executed.stdout, /中文.txt/);
+     }
+-    for (const command of ['rg -n BEFORE src', 'git -C .ai-workspace status --short', 'git remote -v', 'git branch --show-current']) {
++    await readCases(['rg -n BEFORE src', 'git -C .ai-workspace status --short', 'git remote -v', 'git branch --show-current'], async command => {
+       const result = await hook('.agents', 'PRE_TOOL_USE', agTool('run_command', { CommandLine: command, Cwd: workspace, WaitMsBeforeAsync: 1000 }));
+       assert.equal(result.value.decision, 'allow', JSON.stringify(result));
+       assert.match(result.value.overwrite.CommandLine, /--no-config|--no-optional-locks/);
+-    }
++    });
+     assert.deepEqual(await authoritySnapshot(), beforeRead, `${phase} 读取不能登记、续租、恢复或接管权限`);
+   }
+   for (const args of [
+diff --git a/scripts/tests/native-harness-adapters.tests.ps1 b/scripts/tests/native-harness-adapters.tests.ps1
+index 5c5c116..3424ff4 100644
+--- a/scripts/tests/native-harness-adapters.tests.ps1
++++ b/scripts/tests/native-harness-adapters.tests.ps1
+@@ -1,6 +1,8 @@
+ #requires -Version 7.0
+ $ErrorActionPreference='Stop'
+ $root=Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
++& node (Join-Path $PSScriptRoot 'bounded-map.test.mjs')
++if ($LASTEXITCODE -ne 0) { throw 'Bounded scheduling regression failed' }
+ & node (Join-Path $PSScriptRoot 'runtime-copy.test.mjs')
+ if ($LASTEXITCODE -ne 0) { throw 'Runtime preparation regression failed' }
+ $claude=Get-Content -LiteralPath (Join-Path $root 'distribution/templates/hooks/claude-settings.json') -Raw | ConvertFrom-Json
+diff --git a/scripts/tests/review-finalization.tests.ps1 b/scripts/tests/review-finalization.tests.ps1
+index b7af93e..cb374c1 100644
+--- a/scripts/tests/review-finalization.tests.ps1
++++ b/scripts/tests/review-finalization.tests.ps1
+@@ -11,9 +11,18 @@ $root=Join-Path ([IO.Path]::GetTempPath()) ('finalization-review-'+[guid]::NewGu
+ [IO.Directory]::CreateDirectory($root)|Out-Null
+ $ok=$false;$failure=''
+ try{
+-    $latest=@(@{kind='test';outcome='PASSED';inputsStable=$true;currentInputs='MATCH'})
++    $latest=@(@{kind='test';outcome='PASSED';exitCode=0;inputsStable=$true;currentInputs='MATCH'})
+     Assert ((Get-AiSopFinalizationReview $root '' @() @{}).tests -eq 'NOT_RECORDED') 'Empty test history became PASS'
+-    Assert ((Get-AiSopFinalizationReview $root '' @(@{kind='compile';outcome='PASSED';inputsStable=$true}) @{}).tests -eq 'NOT_RECORDED') 'Compile-only history became test evidence'
++    Assert ((Get-AiSopFinalizationReview $root '' @(@{kind='compile';outcome='PASSED';exitCode=0;inputsStable=$true}) @{}).tests -eq 'NOT_RECORDED') 'Compile-only history became test evidence'
++    foreach($case in Get-AiSopVerificationRecordCases){
++        $record=$case.Clone();$record.kind='test'
++        $expected=if($case.expectedPass){'RECORDED_PASSES'}else{'NEEDS_REVIEW'}
++        Assert ((Get-AiSopFinalizationReview $root '' @($record) @{}).tests -eq $expected) "Record case lost: $($case.id)"
++    }
++    foreach($override in @(@{exitCode=$null},@{exitCode=$false},@{exitCode='0'},@{inputsStable='true'},@{inputsStable=1},@{outcome='passed'})){
++        $record=$latest[0].Clone();foreach($key in $override.Keys){$record[$key]=$override[$key]}
++        Assert ((Get-AiSopFinalizationReview $root '' @($record) @{}).tests -eq 'NEEDS_REVIEW') 'Malformed fields became recorded pass'
++    }
+     $doc=@'
+ [required](final-review.md)
+ [external](https://example.invalid)
+diff --git a/scripts/tests/review-quality.tests.ps1 b/scripts/tests/review-quality.tests.ps1
+index 11fa301..e480265 100644
+--- a/scripts/tests/review-quality.tests.ps1
++++ b/scripts/tests/review-quality.tests.ps1
+@@ -81,29 +81,28 @@ try {
+     $originalSupplement=[IO.File]::ReadAllText($evidencePath)
+     try{
+         JsonFile $evidencePath @{limitations=@('fixture');cleanup=@{outcome='PASSED'}}
+-        $cases=@(
+-            @{kind='compile';outcome='FAILED';exitCode=1;stable=$true},
+-            @{kind='compile';outcome='TIMED_OUT';exitCode=124;stable=$true},
+-            @{kind='compile';outcome='INTERRUPTED';exitCode=130;stable=$true},
+-            @{kind='compile';outcome='PASSED';exitCode=0;stable=$false},
+-            @{kind='compile';outcome='PASSED';exitCode=1;stable=$true},
+-            @{kind='test';outcome='FAILED';exitCode=1;stable=$true}
+-        )
+-        foreach($case in $cases){
+-            $bad=$compile.Clone();$bad.kind=$case.kind;$bad.batch='affected';$bad.runId='4'*32
+-            $bad.outcome=$case.outcome;$bad.exitCode=$case.exitCode;$bad.inputsStable=$case.stable
++        foreach($kind in @('compile','test')){
++        foreach($case in Get-AiSopVerificationRecordCases){
++            $bad=$compile.Clone();$bad.kind=$kind;$bad.batch='affected';$bad.runId='4'*32
++            $bad.outcome=$case.outcome;$bad.exitCode=$case.exitCode;$bad.inputsStable=$case.inputsStable
+             $task.verifications=@($run,$pass,$compile,$bad)
+             JsonFile $taskPath $task
+             $hash=(Get-FileHash $taskPath).Hash
+             $attentionReport=Export -Current -SelectedScope unrelated
+             Assert ($attentionReport.finalization.currentInputs -eq 'MATCH') 'Failure fixture inputs must match'
+-            if($case.kind -eq 'compile'){Assert ($attentionReport.finalization.tests -eq 'RECORDED_PASSES') 'Compile fixture must retain passing tests'}
++            $expectedTests=if($kind -eq 'compile' -or $case.expectedPass){'RECORDED_PASSES'}else{'NEEDS_REVIEW'}
++            Assert ($attentionReport.finalization.tests -eq $expectedTests) "Test summary disagrees: $kind/$($case.id)"
++            $hint=$attentionReport.preparation.hints -contains 'LATEST_FAILED_OR_UNSTABLE_BATCHES_REMAIN_VISIBLE'
++            Assert ($hint -eq (-not $case.expectedPass)) "Preparation disagrees: $kind/$($case.id)"
+             $items=@($attentionReport.finalization.attention.items|Where-Object code -eq 'LATEST_VERIFICATION_NEEDS_REVIEW')
+-            Assert ($items.Count -eq 1 -and $attentionReport.finalization.attention.attentionCount -gt 0) 'Latest abnormal verification missing from attention summary'
+-            Assert ($items[0].source -match '^latest\[(\d+)\]$') 'Attention lacks an exact original batch reference'
+-            Assert ($attentionReport.latest[[int]$Matches[1]].runId -eq $bad.runId) 'Attention points at the wrong batch'
++            Assert ($items.Count -eq [int](-not $case.expectedPass)) "Attention disagrees: $kind/$($case.id)"
++            if(-not $case.expectedPass){
++                Assert ($items[0].source -match '^latest\[(\d+)\]$') 'Attention lacks an exact original batch reference'
++                Assert ($attentionReport.latest[[int]$Matches[1]].runId -eq $bad.runId) 'Attention points at the wrong batch'
++            }
+             Assert (-not $attentionReport.finalization.attention.blocking -and $attentionReport.history.Count -eq 4 -and (Get-FileHash $taskPath).Hash -eq $hash) 'Attention changed state, history or blocking policy'
+         }
++        }
+         # 同一批次后来恢复成功：旧失败保留在 history，不把它误当最新失败。
+         $bad=$compile.Clone();$bad.runId='5'*32;$bad.outcome='FAILED';$bad.exitCode=1
+         $task.verifications=@($bad,$run,$pass,$compile)
+diff --git a/scripts/tests/run-all-tests.tests.ps1 b/scripts/tests/run-all-tests.tests.ps1
+index fb4052d..58e6340 100644
+--- a/scripts/tests/run-all-tests.tests.ps1
++++ b/scripts/tests/run-all-tests.tests.ps1
+@@ -206,7 +206,7 @@ try {
+         $hostRoot=Join-Path $TestRoot 'compile host'
+         $installed=Join-Path $hostRoot '.ai-sop/scripts'
+         [IO.Directory]::CreateDirectory($installed) | Out-Null
+-        Copy-Item -LiteralPath $RunnerScript,(Join-Path $ScriptsRoot 'hidden-process.ps1') -Destination $installed
++        Copy-Item -LiteralPath $RunnerScript,(Join-Path $ScriptsRoot 'hidden-process.ps1'),(Join-Path $ScriptsRoot 'test-execution-environment.ps1') -Destination $installed
+         [IO.File]::WriteAllText((Join-Path $hostRoot 'gradlew.bat'), "@echo off`r`npwsh -NoProfile -Command `"Write-Output compile-start; Start-Sleep 60`"`r`nexit /b %ERRORLEVEL%`r`n")
+         $observed=Invoke-ObservedRunner -Entry (Join-Path $installed 'run-all-tests.ps1') -Extra @('-IncludeCompile','-CompileTimeoutSeconds','3','-Quiet')
+         if ($observed.exitCode -eq 0 -or $observed.records.Count -ne 1 -or $observed.records[0].Name -ne 'compileJava' -or $observed.records[0].Outcome -ne 'TIMED_OUT') { throw 'Optional compile escaped deadline/failure summary' }
+diff --git a/scripts/tests/workflow-task-scope.tests.ps1 b/scripts/tests/workflow-task-scope.tests.ps1
+index 769e06e..097bae7 100644
+--- a/scripts/tests/workflow-task-scope.tests.ps1
++++ b/scripts/tests/workflow-task-scope.tests.ps1
+@@ -55,7 +55,8 @@ try {
+     & git -C $unborn init -b main --quiet
+     $emptyBaseline=New-AiSopTaskBaseline $unborn
+     Assert ($emptyBaseline.vcs -eq 'git' -and $emptyBaseline.revision -eq '0') 'Legitimate unborn repository was treated as a probe failure'
+-    if (Get-Command svn -CommandType Application -ErrorAction SilentlyContinue) {
++    if (-not (Get-Command svn -CommandType Application -ErrorAction SilentlyContinue)) { throw 'TEST_DEPENDENCY_MISSING:svn' }
++    & {
+         $svnFixture=Join-Path $workspace '.svn'
+         [IO.Directory]::CreateDirectory($svnFixture) | Out-Null
+         try {

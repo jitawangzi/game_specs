@@ -1,0 +1,14 @@
+{
+  "severity": "P3",
+  "title": "合法数值零被摘要误报为失败",
+  "scope": [
+    ".ai-sop/scripts/verification-facts.ps1"
+  ],
+  "trigger": "JSON Schema integer接受的exitCode 0.0/0e0/-0.0解析成浮点零",
+  "impact": "只读摘要产生不必要异常提示，不影响完成规则",
+  "source": {
+    "repository": "agent-sop-quality",
+    "revision": "working-tree-on-411bf9d",
+    "path": "scripts/verification-facts.ps1"
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "workflow-state.tests",
+    "File": "D:\\work-all\\agent-sop-quality\\scripts\\tests\\workflow-state.tests.ps1",
+    "ExitCode": 0,
+    "Passed": true,
+    "Outcome": "PASSED",
+    "DurationMs": 178856,
+    "TimeoutSeconds": 900,
+    "Workers": 1,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-d1f3ffc434fb492e9c72947a975ea593\\2.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-d1f3ffc434fb492e9c72947a975ea593\\2.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-d1f3ffc434fb492e9c72947a975ea593\\2.failure.json"
+  }
+]

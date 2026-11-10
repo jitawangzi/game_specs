@@ -1,0 +1,13 @@
+{
+  "closure": {
+    "reason": "合法数值零与类型拒绝经真实Schema到导出回归确认，两位最终独立审核PASS",
+    "evidence": "tasks/verification-facts-hook-performance/validation.md",
+    "reviewers": [
+      "calibration_business_review",
+      "calibration_failure_review"
+    ],
+    "result": "PASS",
+    "inputDigest": "b1676797e6638e11de785909a1840e0c1fab5b632c06df38bf6e22960240ff45",
+    "limits": "Windows实跑；Linux/macOS未实跑。引擎51套与安装后定向回归通过，不代表业务验收或全量加速。"
+  }
+}

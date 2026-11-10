@@ -1,0 +1,15 @@
+{
+  "severity": "P2",
+  "title": "Hook异常提前释放并发名额",
+  "scope": [
+    ".ai-sop/scripts/tests/hook-process.test.mjs",
+    ".ai-sop/scripts/tests/fixtures/bounded-map.mjs"
+  ],
+  "trigger": "Hook调用超时或stdin错误，kill后未等close即拒绝，调度器继续取下一项",
+  "impact": "进程存活数可能超过预留额度，异常结算可能与夹具删除竞争",
+  "source": {
+    "repository": "agent-sop-quality",
+    "revision": "working-tree-on-411bf9d",
+    "path": "scripts/tests/hook-process.test.mjs"
+  }
+}

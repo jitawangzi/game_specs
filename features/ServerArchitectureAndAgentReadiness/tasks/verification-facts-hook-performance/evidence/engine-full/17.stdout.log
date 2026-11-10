@@ -1,0 +1,2 @@
+¾¯¸æ: SPEC_HAS_DESIGN_ARTIFACTS: this legacy owner still uses feature-level approval gates. Use Task Resume to adopt it, or Start an independent task after releasing it; do not create another feature merely to select T1/T2.
+All workflow owner tests passed.

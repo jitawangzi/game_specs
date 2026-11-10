@@ -1,0 +1,74 @@
+[
+  {
+    "path": "docs/BASELINE_AND_DELIVERY.md",
+    "sha256": "f8c3b0877cbc0984f8e533f43c20cfccc9b682bed4f9cef66c4d37bd068595b5"
+  },
+  {
+    "path": "docs/REVIEW_AND_FINDINGS.md",
+    "sha256": "cec6af70d83728d67bddba8fc64c6731e0e65bc8987026ea54e2f22fb3021aa9"
+  },
+  {
+    "path": "scripts/export-review.ps1",
+    "sha256": "e68ca02423eeac32de03bb70be2a10c87493ec13cf4355611e0a4982c0094b2b"
+  },
+  {
+    "path": "scripts/review-finalization.ps1",
+    "sha256": "0e2a49889c617998d4bbf3b111656e69ac21a2e36e0dfc1ba92bc50c778e67b9"
+  },
+  {
+    "path": "scripts/run-all-tests.ps1",
+    "sha256": "be34c1bac36baf53f9cf283fc311cb069612441c02feed85d0ab1b2e57ae51ee"
+  },
+  {
+    "path": "scripts/test-execution-environment.ps1",
+    "sha256": "56aa87a898107304a2616a29edd144e127634b17233e331211297508bac3e100"
+  },
+  {
+    "path": "scripts/tests/ai-sop-installer.tests.ps1",
+    "sha256": "8d3a589039cb738abdfd5c5b92a25b65fa7c98007803f9341e541f6e0da05aa2"
+  },
+  {
+    "path": "scripts/tests/bounded-map.test.mjs",
+    "sha256": "822929c13fd3864c01f2250ca9ad508307661ec028614c4ab408b21006c57503"
+  },
+  {
+    "path": "scripts/tests/fixtures/boundary-cases.ps1",
+    "sha256": "cd1cf5f6dc642a371181cf4e69d9f840f7f21393b221591972be0df57b126f29"
+  },
+  {
+    "path": "scripts/tests/fixtures/bounded-map.mjs",
+    "sha256": "c1ae30a130c5b5051ad85b495b83bd3085e36bbf7a5d6f45c1b9365e566d52af"
+  },
+  {
+    "path": "scripts/tests/hook-process.test.mjs",
+    "sha256": "8b7a7d6a3a9ccd10a223df0fab6630b46edb6d22159db733362b73ae301e0db1"
+  },
+  {
+    "path": "scripts/tests/native-harness-adapters.tests.ps1",
+    "sha256": "7b6b577d6d6e367b00004aa0090f2b0bce74e40ddadcb430cbd1a60aaa74392a"
+  },
+  {
+    "path": "scripts/tests/review-finalization.tests.ps1",
+    "sha256": "13be8f9006f7e9ee9cf1ac00366ea4dfc6c774f937d66a4abf852445e2ea9f20"
+  },
+  {
+    "path": "scripts/tests/review-quality.tests.ps1",
+    "sha256": "7fa9ca490cddab1bed47ca85f154246187e923400182a8956bc41ca49bd6e96e"
+  },
+  {
+    "path": "scripts/tests/run-all-tests.tests.ps1",
+    "sha256": "c3504705c594e86df2a1a5bce1526d62faa2d75ba26986e658705f53d2984ee9"
+  },
+  {
+    "path": "scripts/tests/test-execution-environment.tests.ps1",
+    "sha256": "5a5362dd135cf2a7005db570930dd28201eb788bf86488aeaa437ada3d341396"
+  },
+  {
+    "path": "scripts/tests/workflow-task-scope.tests.ps1",
+    "sha256": "192dad493d15da2b0d4659b697e6e4edf33a24adf914fc6d274beeed7b1c8a51"
+  },
+  {
+    "path": "scripts/verification-facts.ps1",
+    "sha256": "18f87ab92d45f361a409fefefcda884e2c0fae8b698d8665c0e318116efabbc2"
+  }
+]

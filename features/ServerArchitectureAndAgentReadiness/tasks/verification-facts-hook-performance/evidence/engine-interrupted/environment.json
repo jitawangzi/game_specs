@@ -1,0 +1,51 @@
+{
+  "limits": [
+    "Resolution and version observations only; no installation, downloads or machine environment changes.",
+    "Missing tools are not successful tests; dependent suites retain their failures.",
+    "Custom test roots do not run version probes."
+  ],
+  "tools": [
+    {
+      "version": "PowerShell 7.6.9",
+      "path": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "versionStatus": "OBSERVED",
+      "status": "RESOLVED",
+      "name": "pwsh"
+    },
+    {
+      "version": "git version 2.43.0.windows.1",
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "versionStatus": "OBSERVED",
+      "status": "RESOLVED",
+      "name": "git"
+    },
+    {
+      "version": "v22.21.1",
+      "path": "D:\\Program Files\\nodejs\\node.exe",
+      "versionStatus": "OBSERVED",
+      "status": "RESOLVED",
+      "name": "node"
+    },
+    {
+      "version": "ripgrep 15.2.0",
+      "path": "C:\\Users\\jitaw\\AppData\\Local\\OpenAI\\Codex\\bin\\a7d4c4900eafc659\\rg.exe",
+      "versionStatus": "OBSERVED",
+      "status": "RESOLVED",
+      "name": "rg"
+    },
+    {
+      "version": "1.15.0",
+      "path": "D:\\work-all\\.tmp\\sop-svn-1.15.0\\tools\\bin\\svn.exe",
+      "versionStatus": "OBSERVED",
+      "status": "RESOLVED",
+      "name": "svn"
+    },
+    {
+      "version": "1.15.0",
+      "path": "D:\\work-all\\.tmp\\sop-svn-1.15.0\\tools\\bin\\svnadmin.exe",
+      "versionStatus": "OBSERVED",
+      "status": "RESOLVED",
+      "name": "svnadmin"
+    }
+  ]
+}

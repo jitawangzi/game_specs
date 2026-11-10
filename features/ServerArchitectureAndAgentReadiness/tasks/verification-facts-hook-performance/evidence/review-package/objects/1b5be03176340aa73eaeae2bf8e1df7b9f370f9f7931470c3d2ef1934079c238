@@ -1,0 +1,1 @@
+PASS: task bootstrap entry, recovery/read-only routing, identity/path binding and command injection rejection

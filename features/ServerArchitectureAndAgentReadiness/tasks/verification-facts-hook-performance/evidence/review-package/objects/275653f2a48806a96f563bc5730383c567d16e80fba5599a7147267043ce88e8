@@ -1,0 +1,75 @@
+{
+  "baselineEngine": "411bf9dbd411cb4743b1e9197eae6e168d5402a5",
+  "before": {
+    "fullMs": 568309,
+    "suites": 50,
+    "nativeSuiteMs": 506057,
+    "hookStageMs": 449333
+  },
+  "firstAttempt": {
+    "fullMs": 646835,
+    "suites": 51,
+    "nativeSuiteMs": 426441,
+    "hookStageMs": 375175
+  },
+  "final": {
+    "fullMs": 607466,
+    "suites": 51,
+    "nativeSuiteMs": 345746,
+    "hookStageMs": 295664,
+    "calls": {
+      "hook": 189,
+      "task": 28,
+      "command": 7
+    },
+    "groups": [
+      {
+        "preparationMs": 102.52790000000002,
+        "cleanupMs": 59.358600000006845,
+        "group": "cursor",
+        "peakCalls": 1,
+        "unconfirmedProcesses": [],
+        "calls": {
+          "hook": {
+            "count": 63,
+            "elapsedMs": 121083.03819999997
+          },
+          "task": {
+            "count": 8,
+            "elapsedMs": 26207.151700000028
+          },
+          "command": {
+            "count": 1,
+            "elapsedMs": 370.90959999999905
+          }
+        }
+      },
+      {
+        "preparationMs": 105.0512,
+        "cleanupMs": 82.92599999997765,
+        "group": "other",
+        "peakCalls": 1,
+        "unconfirmedProcesses": [],
+        "calls": {
+          "hook": {
+            "count": 126,
+            "elapsedMs": 239173.48939999976
+          },
+          "command": {
+            "count": 6,
+            "elapsedMs": 2396.936799999996
+          },
+          "task": {
+            "count": 20,
+            "elapsedMs": 53618.706799999956
+          }
+        }
+      }
+    ]
+  },
+  "limits": [
+    "单次本机观察；不是相同源码严格A/B",
+    "新增环境套件、版本观察及故障回归，负载不同；不把全量差异全部归因于分组",
+    "原调用25秒、套件900秒及全部场景保留；清理最多额外2秒仅用于失败收尾"
+  ]
+}

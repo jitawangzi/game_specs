@@ -1,0 +1,7 @@
+{
+  "scope": [
+    ".ai-sop/scripts/tests/hook-process.test.mjs",
+    ".ai-sop/scripts/tests/fixtures/bounded-map.mjs",
+    ".ai-sop/scripts/tests/hook-command.test.mjs"
+  ]
+}

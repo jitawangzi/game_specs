@@ -1,0 +1,128 @@
+[
+  {
+    "path": "docs/BASELINE_AND_DELIVERY.md",
+    "gitBlobSha256": "381cb5837239d583dd49ba84e9a57ea5f5e0cf53cb1d2a455cd3537a7acc5e22",
+    "installedSha256": "381cb5837239d583dd49ba84e9a57ea5f5e0cf53cb1d2a455cd3537a7acc5e22",
+    "match": true
+  },
+  {
+    "path": "docs/REVIEW_AND_FINDINGS.md",
+    "gitBlobSha256": "b7b024c5fed9a8f5cf26a3293302e66068b9673e5e85c85e52f3c75488c50654",
+    "installedSha256": "b7b024c5fed9a8f5cf26a3293302e66068b9673e5e85c85e52f3c75488c50654",
+    "match": true
+  },
+  {
+    "path": "scripts/export-review.ps1",
+    "gitBlobSha256": "2db908e0a29434c1c5bdbb67c923a30f9e376a2c1df8baec3346117a8a9a24a3",
+    "installedSha256": "2db908e0a29434c1c5bdbb67c923a30f9e376a2c1df8baec3346117a8a9a24a3",
+    "match": true
+  },
+  {
+    "path": "scripts/review-finalization.ps1",
+    "gitBlobSha256": "ece878e31257f5a766456d63664d1185f5615407f3ac13967d9db969bf7a1698",
+    "installedSha256": "ece878e31257f5a766456d63664d1185f5615407f3ac13967d9db969bf7a1698",
+    "match": true
+  },
+  {
+    "path": "scripts/run-all-tests.ps1",
+    "gitBlobSha256": "625f5a8f2ba390cd590817f5318d8c89e454889048636b2d8ea42f8d77b1d1b3",
+    "installedSha256": "625f5a8f2ba390cd590817f5318d8c89e454889048636b2d8ea42f8d77b1d1b3",
+    "match": true
+  },
+  {
+    "path": "scripts/test-execution-environment.ps1",
+    "gitBlobSha256": "4668a82b5188529f05529ce6ed568eebb61ea58ee8abdde47a6df66cd24af8ee",
+    "installedSha256": "4668a82b5188529f05529ce6ed568eebb61ea58ee8abdde47a6df66cd24af8ee",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/ai-sop-installer.tests.ps1",
+    "gitBlobSha256": "d3048e2f3d11ecf0e38887a2796e3f88ac8274feae6ddbd9ce31a045b7d5d7ed",
+    "installedSha256": "d3048e2f3d11ecf0e38887a2796e3f88ac8274feae6ddbd9ce31a045b7d5d7ed",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/bounded-map.test.mjs",
+    "gitBlobSha256": "10baa31f1bd5d6726224b928d40202e179029c7945e07cace4433fcfde307626",
+    "installedSha256": "10baa31f1bd5d6726224b928d40202e179029c7945e07cace4433fcfde307626",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/fixtures/boundary-cases.ps1",
+    "gitBlobSha256": "6d4cb72a85bc544ea7b18df8348501fe9962948333733c3265d9daacd6b2f38a",
+    "installedSha256": "6d4cb72a85bc544ea7b18df8348501fe9962948333733c3265d9daacd6b2f38a",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/fixtures/bounded-map.mjs",
+    "gitBlobSha256": "e80dba0bc524205ba2ee649bebe01f1d2114a7896eb10e86a80d489e1877501a",
+    "installedSha256": "e80dba0bc524205ba2ee649bebe01f1d2114a7896eb10e86a80d489e1877501a",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/fixtures/hook-command.mjs",
+    "gitBlobSha256": "f8538ed0c3fc1014797a243c27d4be3bb17feec13d6c0c48bf00f47d6fb7df23",
+    "installedSha256": "f8538ed0c3fc1014797a243c27d4be3bb17feec13d6c0c48bf00f47d6fb7df23",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/hook-command.test.mjs",
+    "gitBlobSha256": "a67c5ecda1c89d19ec41a6de69ce22789ac250b3446fcf50939da8e756d75e59",
+    "installedSha256": "a67c5ecda1c89d19ec41a6de69ce22789ac250b3446fcf50939da8e756d75e59",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/hook-process.test.mjs",
+    "gitBlobSha256": "211992cb24b961f242b8cccbe7dd4f16483c005d0a500131da368fa5d3d2d623",
+    "installedSha256": "211992cb24b961f242b8cccbe7dd4f16483c005d0a500131da368fa5d3d2d623",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/native-harness-adapters.tests.ps1",
+    "gitBlobSha256": "393e354b227c4ca132139aced32fa139e0f5f2680037a0745221c5fb92d74f8d",
+    "installedSha256": "393e354b227c4ca132139aced32fa139e0f5f2680037a0745221c5fb92d74f8d",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/review-finalization.tests.ps1",
+    "gitBlobSha256": "b929b6793ba8a780f731f6b713e040731a0c575ebde6985a9101a5cd5655c004",
+    "installedSha256": "b929b6793ba8a780f731f6b713e040731a0c575ebde6985a9101a5cd5655c004",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/review-quality.tests.ps1",
+    "gitBlobSha256": "e09bc585c0cc25f62d7fa9feecc83d0bf33417b256aa50d63fd366d9ff20dbb6",
+    "installedSha256": "e09bc585c0cc25f62d7fa9feecc83d0bf33417b256aa50d63fd366d9ff20dbb6",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/run-all-tests.tests.ps1",
+    "gitBlobSha256": "a80290e751aad983bd32161e52a43f94d0f147fde95786f0034e9be4c76b49ea",
+    "installedSha256": "a80290e751aad983bd32161e52a43f94d0f147fde95786f0034e9be4c76b49ea",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/run-hook-process.mjs",
+    "gitBlobSha256": "c6e1202949921b33d6123ef9fbb2d76ab7cfa239390786a07bb7dc2e590e89c4",
+    "installedSha256": "c6e1202949921b33d6123ef9fbb2d76ab7cfa239390786a07bb7dc2e590e89c4",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/test-execution-environment.tests.ps1",
+    "gitBlobSha256": "5a5362dd135cf2a7005db570930dd28201eb788bf86488aeaa437ada3d341396",
+    "installedSha256": "5a5362dd135cf2a7005db570930dd28201eb788bf86488aeaa437ada3d341396",
+    "match": true
+  },
+  {
+    "path": "scripts/tests/workflow-task-scope.tests.ps1",
+    "gitBlobSha256": "04f1c8c809f18fec87c7186037be2d0591f34862e0f13d2d27651ab441146930",
+    "installedSha256": "04f1c8c809f18fec87c7186037be2d0591f34862e0f13d2d27651ab441146930",
+    "match": true
+  },
+  {
+    "path": "scripts/verification-facts.ps1",
+    "gitBlobSha256": "7f9710cfffd98dfe772945eedcf56f2c4377bb6c1604d2bbc37c09799adbde0a",
+    "installedSha256": "7f9710cfffd98dfe772945eedcf56f2c4377bb6c1604d2bbc37c09799adbde0a",
+    "match": true
+  }
+]

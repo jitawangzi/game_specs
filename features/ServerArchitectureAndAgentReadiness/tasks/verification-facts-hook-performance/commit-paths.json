@@ -1,0 +1,9 @@
+[
+  "features/ServerArchitectureAndAgentReadiness/tasks/verification-facts-hook-performance",
+  "features/ServerArchitectureAndAgentReadiness/findings/HOOK-WORKER-EXIT-001.json",
+  "features/ServerArchitectureAndAgentReadiness/findings/VERIFICATION-NUMERIC-ZERO-001.json",
+  ".artifacts/inputs/067a34c369b53c4d092fb3b13ba8d5a16dac6cefce7a39661918acd4d4c4fa47.json",
+  ".artifacts/inputs/09e391f2dd7c0664ff38a968783081c51349820b3ceedebeee3d14f5bc74c9a0.json",
+  ".artifacts/inputs/bdf8486443271aff29a0b25dd2ee135f52dcdeb2d478018fa1f5266299eb200a.json",
+  ".artifacts/inputs/f6ce8328a9332aa02df2fc4142816839e5a4ad8af19b7505fba60d893bf7e1d0.json"
+]

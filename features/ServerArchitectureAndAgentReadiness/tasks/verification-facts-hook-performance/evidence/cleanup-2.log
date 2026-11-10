@@ -1,0 +1,2 @@
+HOOK_CLEANUP_WORKERS:2
+PASS: real command success/failure, delayed timeout/stdin cleanup, unknown termination and independent recovery
