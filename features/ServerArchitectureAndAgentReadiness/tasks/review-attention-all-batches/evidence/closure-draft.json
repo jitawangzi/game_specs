@@ -1,0 +1,13 @@
+{
+  "closure": {
+    "reason": "全部最新验证批次异常均已汇总，原反例及相关边界回归通过，两位独立审核PASS",
+    "evidence": "tasks/review-attention-all-batches/validation.md",
+    "reviewers": [
+      "calibration_business_review",
+      "calibration_failure_review"
+    ],
+    "result": "PASS",
+    "inputDigest": "6609e72a496fdbc3ce495fc1a161d6ba46c14fa7c68dc3a6eca9bc9fcefa4fe4",
+    "limits": "Windows实跑；Linux/macOS未实跑。完整引擎50套通过，安装后定向导出和宿主检查通过，不声称再次全量或业务验收。"
+  }
+}

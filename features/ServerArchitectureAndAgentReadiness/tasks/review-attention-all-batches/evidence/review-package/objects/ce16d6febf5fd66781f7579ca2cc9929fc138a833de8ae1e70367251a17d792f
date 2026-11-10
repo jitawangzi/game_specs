@@ -1,0 +1,5 @@
+Exception: D:\work-all\agent-sop-quality\scripts\tests\review-quality.tests.ps1:9
+Line |
+   9 |  … ert($Condition,[string]$Message){if(-not $Condition){throw $Message}}
+     |                                                         ~~~~~~~~~~~~~~
+     | Latest abnormal verification missing from attention summary

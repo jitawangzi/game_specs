@@ -1,0 +1,14 @@
+[
+  {
+    "path": "scripts/review-finalization.ps1",
+    "sha256": "db7266d55690680ee983255a936fcbd53558aa7b860362e62de01c9804170ba4"
+  },
+  {
+    "path": "scripts/tests/review-quality.tests.ps1",
+    "sha256": "89a7d38e75d673e306170b8f289c7e47044b514f8b6834c1b45b2dc3fe8deece"
+  },
+  {
+    "path": "docs/REVIEW_AND_FINDINGS.md",
+    "sha256": "ecf76c55425197a36bdd621aa997267fa5060882e4bb3262062be06ed243ad65"
+  }
+]

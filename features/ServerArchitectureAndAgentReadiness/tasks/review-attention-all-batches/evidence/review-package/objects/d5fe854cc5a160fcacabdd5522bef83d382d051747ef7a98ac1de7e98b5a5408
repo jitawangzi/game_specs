@@ -1,0 +1,87 @@
+diff --git a/docs/REVIEW_AND_FINDINGS.md b/docs/REVIEW_AND_FINDINGS.md
+index 808e565..f0ac1a7 100644
+--- a/docs/REVIEW_AND_FINDINGS.md
++++ b/docs/REVIEW_AND_FINDINGS.md
+@@ -69,7 +69,7 @@ Feature/taskId 替换为实际任务；省略 CheckCurrent 只展示已记录事
+ 
+ 定稿前可给现有 `export-review.ps1` 加 `-AttachmentsManifest <工作区相对附件清单>`，复用打包所需的JSON文件路径数组。finalization只派生最新验证记录、当前输入是否已确认、所声明材料是否观察到提交字节匹配，以及显式文件/简单Markdown本地链接是否缺失。正文内联链接会检查，代码示例、外部链接、引用式链接和复杂Markdown不作为完整扫描范围；单份Markdown超过1MiB记为不可检查。缺失或异常逐项提示，不中断完整审查导出、不新增Complete门禁，也不把文档存在当作审核批准。
+ 
+-`finalization.attention` 从本次导出的现有字段统一汇总：发现覆盖不完整/不可读、相关未关闭发现、清理失败或未知、补充材料缺失、验证证据缺失、交付未确认等。每项给 code 和原字段 source；ATTENTION 表示需检查的观察结果，UNVERIFIED 表示尚未核实或未请求，计数不合成为整体 PASS。即使 tests=RECORDED_PASSES、currentInputs=MATCH，也必须保留 FINDING_UNREADABLE 等诊断。package/remote 未检查仍为未检查，不把可选检查变成必做项；无关历史发现不阻塞当前任务。这个汇总不回写记录，不证明读到的证据内容正确。
++`finalization.attention` 从本次导出的现有字段统一汇总：发现覆盖不完整/不可读、相关未关闭发现、清理失败或未知、补充材料缺失、验证证据缺失、交付未确认等。每项给 code 和原字段 source；ATTENTION 表示需检查的观察结果，UNVERIFIED 表示尚未核实或未请求，计数不合成为整体 PASS。即使 tests=RECORDED_PASSES、currentInputs=MATCH，也必须保留 FINDING_UNREADABLE 等诊断。逐一核对 `latest` 中所有验证批次，编译和测试均适用：非 PASSED、非零退出码或输入不稳定时加入 `LATEST_VERIFICATION_NEEDS_REVIEW`，source 精确指向 `latest[序号]` 的原始批次。`tests` 仍只表示测试结果，不能解释成编译通过；同批后续成功时，旧失败保留在 history，不再当作最新失败提示。package/remote 未检查仍为未检查，不把可选检查变成必做项；无关历史发现不阻塞当前任务。这个汇总不回写记录，不证明读到的证据内容正确。
+ 
+ 本地链接包括相对路径、本机绝对路径及无主机名的本地 `file:///` URI；Windows 的 `C:/...`、`C:\...` 和 `/C:/...` 不作为网址跳过。相对路径以文档所在目录为基准，绝对路径直接解析，仍只检查工作区内且不经过链接后代的目标。缺失记 MISSING，越界、网络共享、带主机名的file URI（包括localhost）和非 Windows 上的 Windows 绝对路径记 UNAVAILABLE；不访问网络共享。路径中的空格等字符须按链接语法编码。网页协议与锚点继续跳过，提示仍非阻断。这不扩展为完整 Markdown 语法或跨平台实跑承诺。
+ 
+diff --git a/scripts/review-finalization.ps1 b/scripts/review-finalization.ps1
+index 7ffd3f8..1aaa0a9 100644
+--- a/scripts/review-finalization.ps1
++++ b/scripts/review-finalization.ps1
+@@ -84,6 +84,13 @@ function Get-AiSopReviewAttention($Report) {
+     if($Report.cleanup.source.status -ne 'PRESENT_UNBOUND'){AddAttention 'UNVERIFIED' 'SUPPLEMENTAL_EVIDENCE_UNAVAILABLE' 'cleanup.source' 'NOT_CONFIRMED'}
+     if($Report.unverifiedScope.status -eq 'NOT_RECORDED'){AddAttention 'UNVERIFIED' 'LIMITATIONS_NOT_RECORDED' 'unverifiedScope' 'NOT_RECORDED'}
+     if($Report.finalization.tests -ne 'RECORDED_PASSES'){AddAttention 'ATTENTION' 'TEST_RECORDS_NEED_REVIEW' 'finalization.tests' $Report.finalization.tests}
++    # tests 字段只概括测试；逐一引用所有最新批次，避免编译失败被测试 PASS 掩盖。
++    for($i=0;$i -lt @($Report.latest).Count;$i++){
++        $run=$Report.latest[$i]
++        if($run.outcome -ne 'PASSED' -or $run.exitCode -ne 0 -or $run.inputsStable -ne $true){
++            AddAttention 'ATTENTION' 'LATEST_VERIFICATION_NEEDS_REVIEW' "latest[$i]" 'CONSULT_SOURCE'
++        }
++    }
+     if($Report.currentInputCheck -eq 'NOT_REQUESTED'){AddAttention 'UNVERIFIED' 'CURRENT_INPUTS_NOT_CHECKED' 'currentInputCheck' 'NOT_REQUESTED'}
+     elseif($Report.finalization.currentInputs -ne 'MATCH'){AddAttention 'ATTENTION' 'CURRENT_INPUTS_NOT_CONFIRMED' 'latest' 'NOT_CONFIRMED'}
+     if(@($Report.latest|Where-Object inputIntegrity -eq 'UNAVAILABLE').Count){AddAttention 'ATTENTION' 'INPUT_EVIDENCE_UNAVAILABLE' 'latest' 'UNAVAILABLE'}
+diff --git a/scripts/tests/review-quality.tests.ps1 b/scripts/tests/review-quality.tests.ps1
+index 88fdc03..11fa301 100644
+--- a/scripts/tests/review-quality.tests.ps1
++++ b/scripts/tests/review-quality.tests.ps1
+@@ -76,6 +76,51 @@ try {
+     $report=Export -Current
+     Assert (@($report.latest|Where-Object currentInputs -ne MATCH).Count -eq 0) 'Current input comparison missing'
+     Assert ($report.preparation.observedInputDigest -eq $report.latest[0].inputDigest) 'Observed input digest lost'
++    # 隔离其他关注项，真实导出必须显示所有最新批次异常，不能由测试 PASS 掩盖编译失败。
++    $originalTask=[IO.File]::ReadAllText($taskPath)
++    $originalSupplement=[IO.File]::ReadAllText($evidencePath)
++    try{
++        JsonFile $evidencePath @{limitations=@('fixture');cleanup=@{outcome='PASSED'}}
++        $cases=@(
++            @{kind='compile';outcome='FAILED';exitCode=1;stable=$true},
++            @{kind='compile';outcome='TIMED_OUT';exitCode=124;stable=$true},
++            @{kind='compile';outcome='INTERRUPTED';exitCode=130;stable=$true},
++            @{kind='compile';outcome='PASSED';exitCode=0;stable=$false},
++            @{kind='compile';outcome='PASSED';exitCode=1;stable=$true},
++            @{kind='test';outcome='FAILED';exitCode=1;stable=$true}
++        )
++        foreach($case in $cases){
++            $bad=$compile.Clone();$bad.kind=$case.kind;$bad.batch='affected';$bad.runId='4'*32
++            $bad.outcome=$case.outcome;$bad.exitCode=$case.exitCode;$bad.inputsStable=$case.stable
++            $task.verifications=@($run,$pass,$compile,$bad)
++            JsonFile $taskPath $task
++            $hash=(Get-FileHash $taskPath).Hash
++            $attentionReport=Export -Current -SelectedScope unrelated
++            Assert ($attentionReport.finalization.currentInputs -eq 'MATCH') 'Failure fixture inputs must match'
++            if($case.kind -eq 'compile'){Assert ($attentionReport.finalization.tests -eq 'RECORDED_PASSES') 'Compile fixture must retain passing tests'}
++            $items=@($attentionReport.finalization.attention.items|Where-Object code -eq 'LATEST_VERIFICATION_NEEDS_REVIEW')
++            Assert ($items.Count -eq 1 -and $attentionReport.finalization.attention.attentionCount -gt 0) 'Latest abnormal verification missing from attention summary'
++            Assert ($items[0].source -match '^latest\[(\d+)\]$') 'Attention lacks an exact original batch reference'
++            Assert ($attentionReport.latest[[int]$Matches[1]].runId -eq $bad.runId) 'Attention points at the wrong batch'
++            Assert (-not $attentionReport.finalization.attention.blocking -and $attentionReport.history.Count -eq 4 -and (Get-FileHash $taskPath).Hash -eq $hash) 'Attention changed state, history or blocking policy'
++        }
++        # 同一批次后来恢复成功：旧失败保留在 history，不把它误当最新失败。
++        $bad=$compile.Clone();$bad.runId='5'*32;$bad.outcome='FAILED';$bad.exitCode=1
++        $task.verifications=@($bad,$run,$pass,$compile)
++        JsonFile $taskPath $task
++        $recovered=Export -Current -SelectedScope unrelated
++        Assert ($recovered.finalization.attention.attentionCount -eq 0 -and $recovered.history.Count -eq 4) 'Historical failure treated as latest failure or history lost'
++        # 两个不同失败批次均须可定位，不能只保留一个聚合成功状态。
++        $other=$bad.Clone();$other.runId='6'*32;$other.batch='second-compile'
++        $task.verifications=@($run,$pass,$bad,$other)
++        JsonFile $taskPath $task
++        $multiple=Export -Current -SelectedScope unrelated
++        Assert (@($multiple.finalization.attention.items|Where-Object code -eq 'LATEST_VERIFICATION_NEEDS_REVIEW').Count -eq 2) 'Independent latest failed batches collapsed'
++    }finally{
++        [IO.File]::WriteAllText($taskPath,$originalTask)
++        [IO.File]::WriteAllText($evidencePath,$originalSupplement)
++        $task=ConvertFrom-AiSopWorkflowJson $originalTask -AsHashtable
++    }
+     [IO.File]::WriteAllText((Join-Path $workspace 'src/input.txt'),'after')
+     $report=Export -Current
+     Assert (@($report.latest|Where-Object currentInputs -ne STALE).Count -eq 0) 'Stale input not detected'

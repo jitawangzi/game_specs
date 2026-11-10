@@ -1,0 +1,15 @@
+{
+  "severity": "P2",
+  "title": "统一摘要遗漏最新编译失败",
+  "scope": [
+    ".ai-sop/scripts/review-finalization.ps1"
+  ],
+  "trigger": "最新编译FAILED且退出1，测试PASSED、输入MATCH，attentionCount仍为0",
+  "impact": "汇总材料漏报编译异常，可能被误读为无验证问题",
+  "source": {
+    "repository": "https://github.com/jitawangzi/agent-sop.git",
+    "revision": "91528600f3a89a05dbe856a4a65206bb2af47354",
+    "path": "scripts/review-finalization.ps1",
+    "line": 86
+  }
+}

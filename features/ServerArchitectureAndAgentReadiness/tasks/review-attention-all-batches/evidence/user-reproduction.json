@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.0",
+  "derived": true,
+  "blocking": false,
+  "feature": "Example",
+  "taskId": "change",
+  "objective": "attention review fixture",
+  "tier": "T2",
+  "taskStatus": "ACTIVE",
+  "delivery": {
+    "status": "NOT_REQUESTED",
+    "blocking": false,
+    "manifest": null,
+    "coverage": "NOT_REQUESTED",
+    "items": [],
+    "diagnostics": [],
+    "limits": [
+      "Only explicitly declared materials are checked.",
+      "COMMITTED means matching bytes in the observed local commit; it does not prove push, remote availability, test semantics or completion."
+    ]
+  },
+  "currentInputCheck": "PERFORMED",
+  "repositories": [],
+  "latest": [
+    {
+      "runId": "22222222222222222222222222222222",
+      "kind": "compile",
+      "batch": "compile",
+      "outcome": "FAILED",
+      "exitCode": 1,
+      "executedAt": "2026-01-01T00:00:00Z",
+      "executable": null,
+      "profile": null,
+      "caseIds": [],
+      "inputsRef": "214ce24a2e6f8ddf85c0fa89f99aedcddac9c0decba50dc878457769ecad31e2",
+      "inputDigest": "3031f19696f6ed78dcc2227927e3471cb26300eb79dc8f48de2c4ec2431cc725",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\specs\\features\\Example\\tasks\\change\\run.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "5f91d9e783654b68b2b3d5a7716c1345982df4220b48f62f7b06e8d27298b4db"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "code": null,
+        "specs": null,
+        "context": null
+      }
+    },
+    {
+      "runId": "11111111111111111111111111111111",
+      "kind": "test",
+      "batch": "behavior",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-01-01T00:00:00Z",
+      "executable": null,
+      "profile": null,
+      "caseIds": [],
+      "inputsRef": "214ce24a2e6f8ddf85c0fa89f99aedcddac9c0decba50dc878457769ecad31e2",
+      "inputDigest": "3031f19696f6ed78dcc2227927e3471cb26300eb79dc8f48de2c4ec2431cc725",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\specs\\features\\Example\\tasks\\change\\run.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "5f91d9e783654b68b2b3d5a7716c1345982df4220b48f62f7b06e8d27298b4db"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "code": null,
+        "specs": null,
+        "context": null
+      }
+    }
+  ],
+  "history": [
+    {
+      "runId": "11111111111111111111111111111111",
+      "kind": "test",
+      "batch": "behavior",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-01-01T00:00:00Z",
+      "executable": null,
+      "profile": null,
+      "caseIds": [],
+      "inputsRef": "214ce24a2e6f8ddf85c0fa89f99aedcddac9c0decba50dc878457769ecad31e2",
+      "inputDigest": "3031f19696f6ed78dcc2227927e3471cb26300eb79dc8f48de2c4ec2431cc725",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\specs\\features\\Example\\tasks\\change\\run.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "5f91d9e783654b68b2b3d5a7716c1345982df4220b48f62f7b06e8d27298b4db"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "code": null,
+        "specs": null,
+        "context": null
+      }
+    },
+    {
+      "runId": "22222222222222222222222222222222",
+      "kind": "compile",
+      "batch": "compile",
+      "outcome": "FAILED",
+      "exitCode": 1,
+      "executedAt": "2026-01-01T00:00:00Z",
+      "executable": null,
+      "profile": null,
+      "caseIds": [],
+      "inputsRef": "214ce24a2e6f8ddf85c0fa89f99aedcddac9c0decba50dc878457769ecad31e2",
+      "inputDigest": "3031f19696f6ed78dcc2227927e3471cb26300eb79dc8f48de2c4ec2431cc725",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\specs\\features\\Example\\tasks\\change\\run.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "5f91d9e783654b68b2b3d5a7716c1345982df4220b48f62f7b06e8d27298b4db"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "code": null,
+        "specs": null,
+        "context": null
+      }
+    }
+  ],
+  "findings": [],
+  "findingCoverage": "DECLARED_PATH_SCOPE_ONLY",
+  "unverifiedScope": {
+    "source": {
+      "path": ".ai-workspace/specs/features/Example/tasks/change/evidence.json",
+      "status": "PRESENT_UNBOUND",
+      "sha256": "f21b4a42fdb74fa47a4b698720f4c2dd7736893d26a2f02f742a557e81b21b4a"
+    },
+    "status": "CONSULT_SOURCE"
+  },
+  "cleanup": {
+    "status": "RECORDED_NOT_REVIEWED",
+    "value": {
+      "outcome": "PASSED"
+    },
+    "source": {
+      "path": ".ai-workspace/specs/features/Example/tasks/change/evidence.json",
+      "status": "PRESENT_UNBOUND",
+      "sha256": "f21b4a42fdb74fa47a4b698720f4c2dd7736893d26a2f02f742a557e81b21b4a"
+    }
+  },
+  "diagnostics": [],
+  "limits": [
+    "No task, owner, finding or evidence state is changed.",
+    "Digest equality does not prove test semantics or review approval.",
+    "Commands, environment values and raw logs are not copied.",
+    "Nested repositories without a recorded baseline are not presented as a complete task diff.",
+    "Missing supplementary cleanup/scope facts remain unknown; inspect the source evidence."
+  ],
+  "preparation": {
+    "derived": true,
+    "blocking": false,
+    "observedAt": "2026-11-10T16:32:13.7424178+00:00",
+    "observedInputDigest": "3031f19696f6ed78dcc2227927e3471cb26300eb79dc8f48de2c4ec2431cc725",
+    "latestRunIds": [
+      "22222222222222222222222222222222",
+      "11111111111111111111111111111111"
+    ],
+    "hints": [
+      "LATEST_FAILED_OR_UNSTABLE_BATCHES_REMAIN_VISIBLE",
+      "RECORD_DOCUMENTATION_AND_TEST_SYNC_BEFORE_COMPLETE",
+      "FINISH_DOCUMENTATION_FINDINGS_AND_REVIEW_RECORDS_BEFORE_COMPLETE"
+    ],
+    "sequence": [
+      "Finish targeted regressions, static review and documentation before full verification.",
+      "Observe the final inputs and repository differences; any later input change must remain visible.",
+      "Record findings, review and evidence references before Complete.",
+      "After Complete, use the task record, Git commits and read-only delivery checks; do not rewrite historical evidence."
+    ],
+    "limits": [
+      "An observed digest is not a filesystem lock.",
+      "This section neither authorizes reruns nor reuses old results.",
+      "Input equality does not check command definitions, case scope or test semantics.",
+      "Repository changes include unrelated work; this is not an automatic staging list."
+    ]
+  },
+  "incremental": {
+    "limits": [
+      "Selected report is a comparison reference, not proof of approval.",
+      "Commit differences do not capture prior dirty or untracked bytes.",
+      "Changed paths do not automatically determine test coverage or invalidate review conclusions."
+    ],
+    "latestRunIds": [
+      "22222222222222222222222222222222",
+      "11111111111111111111111111111111"
+    ],
+    "previousReport": null,
+    "blocking": false,
+    "repositories": [],
+    "status": "NOT_REQUESTED"
+  },
+  "finalization": {
+    "currentInputs": "MATCH",
+    "package": "NOT_CHECKED",
+    "attention": {
+      "limits": [
+        "Counts summarize this export only; zero does not mean acceptance or approval.",
+        "Unresolved findings are selected by declared path scope; unknown coverage remains explicit.",
+        "Unavailable or unrequested checks do not create completion requirements.",
+        "Inspect referenced original records; this section is not a new authority."
+      ],
+      "unverifiedCount": 4,
+      "items": [
+        {
+          "code": "DOCUMENTS_NOT_CONFIRMED",
+          "source": "finalization.documents",
+          "observation": "NOT_REQUESTED",
+          "category": "UNVERIFIED"
+        },
+        {
+          "code": "COMMITTEDBYTES_NOT_CONFIRMED",
+          "source": "finalization.committedBytes",
+          "observation": "NOT_CONFIRMED",
+          "category": "UNVERIFIED"
+        },
+        {
+          "code": "PACKAGE_NOT_CONFIRMED",
+          "source": "finalization.package",
+          "observation": "NOT_CHECKED",
+          "category": "UNVERIFIED"
+        },
+        {
+          "code": "REMOTE_NOT_CONFIRMED",
+          "source": "finalization.remote",
+          "observation": "NOT_CHECKED",
+          "category": "UNVERIFIED"
+        }
+      ],
+      "derived": true,
+      "blocking": false,
+      "attentionCount": 0
+    },
+    "remote": "NOT_CHECKED",
+    "references": [],
+    "sequence": [
+      "Finalize documentation and review records.",
+      "Inspect explicit attachments and local links, then pack once.",
+      "After actual commit, check committed bytes; verify remote separately."
+    ],
+    "diagnostics": [],
+    "limits": [
+      "Hints only; no task changes or extra completion gate.",
+      "Declared files and simple inline local Markdown links only; not a full Markdown parser.",
+      "Existing documents are not proof of review approval; recorded passes are not proof of test semantics.",
+      "This export neither creates/verifies a package nor contacts remotes."
+    ],
+    "derived": true,
+    "committedBytes": "NOT_CONFIRMED",
+    "blocking": false,
+    "documents": "NOT_REQUESTED",
+    "tests": "RECORDED_PASSES"
+  }
+}

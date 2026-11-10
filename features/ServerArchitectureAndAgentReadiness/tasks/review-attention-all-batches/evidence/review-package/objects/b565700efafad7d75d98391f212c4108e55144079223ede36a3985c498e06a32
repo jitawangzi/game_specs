@@ -1,0 +1,20 @@
+[
+  {
+    "path": "scripts/review-finalization.ps1",
+    "normalizedTextMatch": true,
+    "engineSha256": "db7266d55690680ee983255a936fcbd53558aa7b860362e62de01c9804170ba4",
+    "installedSha256": "faa56f37fe013440109fcffe2f9b6917d6ca3b4883d81024f36b7bc36a1f9fe4"
+  },
+  {
+    "path": "scripts/tests/review-quality.tests.ps1",
+    "normalizedTextMatch": true,
+    "engineSha256": "89a7d38e75d673e306170b8f289c7e47044b514f8b6834c1b45b2dc3fe8deece",
+    "installedSha256": "b523f344e7ba66de38379f507554aff63391c5238660c507ec6ab77efe6ed719"
+  },
+  {
+    "path": "docs/REVIEW_AND_FINDINGS.md",
+    "normalizedTextMatch": true,
+    "engineSha256": "ecf76c55425197a36bdd621aa997267fa5060882e4bb3262062be06ed243ad65",
+    "installedSha256": "d0798e2b2a2d47daf9a73f18357813624380491ce7d0fbed860ad380d4ec6f74"
+  }
+]

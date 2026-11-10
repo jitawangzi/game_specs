@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "cleanup": {
+    "outcome": "PASSED",
+    "scope": "本轮控制器与夹具已登记资源",
+    "basis": "全量50/50、退出0且无运行器诊断，安装后定向回归正常退出。"
+  },
+  "limitations": [
+    "Windows实跑，Linux/macOS未实跑。",
+    "完整引擎与安装后定向检查范围分别见validation.md。",
+    "不代表业务服务或数据库验收。"
+  ],
+  "review": "review.md"
+}
