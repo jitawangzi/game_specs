@@ -1,0 +1,30 @@
+[
+  {
+    "path": "docs/BASELINE_AND_DELIVERY.md",
+    "sha256": "8ede4cad5c0ac0709445cfbef74c1d3fa57c2a1c62a826f34728f4bf40478ca8"
+  },
+  {
+    "path": "scripts/hidden-process.ps1",
+    "sha256": "77f4123d757cf9c5c6d95dcbe5d4ce58720181c4f5df399f6ea8cdb4af180e5b"
+  },
+  {
+    "path": "scripts/run-all-tests.ps1",
+    "sha256": "70155f6d86e0b15f9b0795e8b3141edf2ae07f889b36447355fbd3b6a7349677"
+  },
+  {
+    "path": "scripts/test-execution-environment.ps1",
+    "sha256": "b5ac589710c5ceb3a355f7f1ba72e947b7d0bc6879d99eebc932c58ff5b327b7"
+  },
+  {
+    "path": "scripts/tests/test-execution-environment.tests.ps1",
+    "sha256": "84d12f69af965561afd37f27a0052e1ca7d1b5aea574836ecf05563eb8d1a18a"
+  },
+  {
+    "path": "scripts/tests/fixtures/version-probe.cs",
+    "sha256": "3afe5b34a16e7acff15259b0be3602c5579ba63a76ad5dfaba0b5a7c2fa82cda"
+  },
+  {
+    "path": "scripts/tests/fixtures/version-probe.ps1",
+    "sha256": "90094c026b54adad746d0888333bc4aae2171f38c67f7342af5bfa29c6b970f5"
+  }
+]

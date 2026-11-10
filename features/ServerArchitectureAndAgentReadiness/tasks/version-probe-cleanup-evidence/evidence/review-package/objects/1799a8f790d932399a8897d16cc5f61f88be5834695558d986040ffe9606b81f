@@ -1,0 +1,18 @@
+{
+  "scope": [
+    ".ai-sop/scripts/test-execution-environment.ps1",
+    ".ai-sop/scripts/run-all-tests.ps1",
+    ".ai-sop/scripts/hidden-process.ps1"
+  ],
+  "closure": {
+    "result": "PASS",
+    "reviewers": [
+      "calibration_business_review",
+      "calibration_failure_review"
+    ],
+    "reason": "真实后代持管道、启动异常事实及清理组合故障回归通过；最终源码双独立复审通过，全量与安装验证对应同一提交",
+    "evidence": "tasks/version-probe-cleanup-evidence/validation.md",
+    "inputDigest": "b32db1c6164767bffe6c14d83093f56d224e35d1af9df19eaea05b1c4cdb94e4",
+    "limits": "Windows实跑；Linux/macOS未实跑；未连接业务数据库"
+  }
+}

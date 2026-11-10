@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "cleanup": {
+    "outcome": "PASSED",
+    "scope": "本任务回归已登记夹具及版本探测；未知身份不自动终止",
+    "basis": "真实orphan在验证未知状态后按PID+启动时间独立回收，外层pending等待结束；早期夹具身份只读核对已退出；最终51/51原生退出0且无诊断，准备阶段未知0，安装后五批通过"
+  },
+  "limitations": [
+    "仅Windows实跑，Linux/macOS未实跑",
+    "全量属于外部冻结引擎提交；安装后为定向与宿主检查",
+    "启动后清理事实和Dispose迟发异常含精确替身，只证明相应分类与传播",
+    "材料打包于Complete前，包内任务记录为当时观察；最终状态以task.json和Git为准",
+    "不代表业务、数据库或全系统资源验收"
+  ],
+  "review": "evidence/review-rounds.md"
+}

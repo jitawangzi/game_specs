@@ -1,0 +1,9 @@
+{
+  "sources": 202,
+  "copied": 202,
+  "unavailable": 0,
+  "observationMismatch": 0,
+  "manifestEntries": 133,
+  "allManifestHashesMatch": true,
+  "limits": "Package is a read-only pre-Complete snapshot; byte equality does not prove semantics or remote push."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "startedTicks": 639299364711173161,
+    "identityFile": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\version-probe-cleanup-evidence\\evidence\\initial-fixture-failures\\execution-environment-a604ea00cf7e4b459cead7d307380358\\owned-descendant.json",
+    "state": "EXITED",
+    "pid": 35480
+  },
+  {
+    "startedTicks": 639299365479784697,
+    "identityFile": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\version-probe-cleanup-evidence\\evidence\\initial-fixture-failures\\execution-environment-c2ed9ea1d2094a5eb36f7861314640b7\\owned-descendant.json",
+    "state": "EXITED",
+    "pid": 42336
+  }
+]

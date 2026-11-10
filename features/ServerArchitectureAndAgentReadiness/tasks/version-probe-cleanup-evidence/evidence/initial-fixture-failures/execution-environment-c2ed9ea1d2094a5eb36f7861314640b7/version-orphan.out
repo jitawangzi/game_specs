@@ -1,0 +1,2 @@
+1/1 checks passed; results: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-643c32f9676f465e90395e9d5e13ffaa\results.json
+ENVIRONMENT_CLEANUP_UNCONFIRMED: 1 version probe(s); run FAILED despite individual suite outcomes. Inspect C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-643c32f9676f465e90395e9d5e13ffaa\environment.json

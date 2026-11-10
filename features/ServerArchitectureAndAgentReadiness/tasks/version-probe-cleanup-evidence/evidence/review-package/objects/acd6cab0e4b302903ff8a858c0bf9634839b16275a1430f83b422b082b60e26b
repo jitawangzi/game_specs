@@ -1,0 +1,22 @@
+{
+  "version": "v22.21.1",
+  "versionStatus": "OBSERVED",
+  "tool": "node",
+  "probe": {
+    "cleanupDiagnostic": "",
+    "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\node.version.failure.json",
+    "pid": 41276,
+    "rawExitCode": 0,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\node.version.stderr.log",
+    "error": "",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\node.version.stdout.log",
+    "executable": "D:\\Program Files\\nodejs\\node.exe",
+    "identityStatus": "PID_AND_START_TIME",
+    "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\node.version.probe.json",
+    "cleanupStatus": "CONFIRMED",
+    "startedAt": "2026-11-10T19:58:36.6159829Z",
+    "diagnostic": "",
+    "exitCode": 0,
+    "failureRecorded": false
+  }
+}

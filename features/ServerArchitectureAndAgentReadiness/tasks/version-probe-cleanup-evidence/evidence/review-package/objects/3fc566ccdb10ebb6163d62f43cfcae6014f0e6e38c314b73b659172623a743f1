@@ -1,0 +1,30 @@
+[
+  {
+    "sha256": "8ede4cad5c0ac0709445cfbef74c1d3fa57c2a1c62a826f34728f4bf40478ca8",
+    "path": "docs/BASELINE_AND_DELIVERY.md"
+  },
+  {
+    "sha256": "674c87afd675c697f29e1b7599b8bf27d45b7959160daa3e74d4972f9e579f22",
+    "path": "scripts/hidden-process.ps1"
+  },
+  {
+    "sha256": "70155f6d86e0b15f9b0795e8b3141edf2ae07f889b36447355fbd3b6a7349677",
+    "path": "scripts/run-all-tests.ps1"
+  },
+  {
+    "sha256": "b5ac589710c5ceb3a355f7f1ba72e947b7d0bc6879d99eebc932c58ff5b327b7",
+    "path": "scripts/test-execution-environment.ps1"
+  },
+  {
+    "sha256": "447463d73eae7294b363614db55edcb2c701f1d782f269f6d0964e376a1afcd0",
+    "path": "scripts/tests/test-execution-environment.tests.ps1"
+  },
+  {
+    "sha256": "3afe5b34a16e7acff15259b0be3602c5579ba63a76ad5dfaba0b5a7c2fa82cda",
+    "path": "scripts/tests/fixtures/version-probe.cs"
+  },
+  {
+    "sha256": "90094c026b54adad746d0888333bc4aae2171f38c67f7342af5bfa29c6b970f5",
+    "path": "scripts/tests/fixtures/version-probe.ps1"
+  }
+]

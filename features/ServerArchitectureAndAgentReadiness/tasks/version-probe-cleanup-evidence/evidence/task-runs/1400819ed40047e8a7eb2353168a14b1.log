@@ -1,0 +1,8 @@
+VERSION_CASE mode=normal rawRunnerExit=0 probeCleanup=CONFIRMED outerDiagnostic=
+VERSION_CASE mode=empty rawRunnerExit=0 probeCleanup=CONFIRMED outerDiagnostic=
+VERSION_CASE mode=nonzero rawRunnerExit=0 probeCleanup=CONFIRMED outerDiagnostic=
+VERSION_CASE mode=orphan rawRunnerExit=1 probeCleanup=UNCONFIRMED outerDiagnostic=OUTPUT_DRAIN_TIMED_OUT: child exited but inherited output pipes remained open; reparented descendant cleanup is unconfirmed
+PASS: real version success/empty/nonzero and inherited-pipe descendant, overall failure, retained identity/diagnosis and independent cleanup
+PASS: real failed launch confirmed clean; post-start confirmed/unknown and absent facts remain distinct
+PASS: post-disposal failure and cleanup exception remain unavailable and unconfirmed
+PASS: explicit relative tools, observed versions, missing dependencies, child PATH and shared worker reservation

@@ -1,0 +1,26 @@
+[
+  {
+    "path": "docs/BASELINE_AND_DELIVERY.md",
+    "sha256": "90f320ef51c0c8dd1a29dd2e13bad20c40a141b216963c45e0c22ec5961dc2b5"
+  },
+  {
+    "path": "scripts/run-all-tests.ps1",
+    "sha256": "70155f6d86e0b15f9b0795e8b3141edf2ae07f889b36447355fbd3b6a7349677"
+  },
+  {
+    "path": "scripts/test-execution-environment.ps1",
+    "sha256": "2b5dd6a48e2f08f32a934b135f7064e43a4a35026be514fd78320af27d51fc7c"
+  },
+  {
+    "path": "scripts/tests/test-execution-environment.tests.ps1",
+    "sha256": "45a0e0839a00bf8334238f415c3020e251e6c08da5ad7bc4411d5ef77834cdd4"
+  },
+  {
+    "path": "scripts/tests/fixtures/version-probe.cs",
+    "sha256": "3afe5b34a16e7acff15259b0be3602c5579ba63a76ad5dfaba0b5a7c2fa82cda"
+  },
+  {
+    "path": "scripts/tests/fixtures/version-probe.ps1",
+    "sha256": "90094c026b54adad746d0888333bc4aae2171f38c67f7342af5bfa29c6b970f5"
+  }
+]

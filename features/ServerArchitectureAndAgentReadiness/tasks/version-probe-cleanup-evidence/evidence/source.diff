@@ -1,0 +1,369 @@
+diff --git a/docs/BASELINE_AND_DELIVERY.md b/docs/BASELINE_AND_DELIVERY.md
+index dce80c5..67c7f5c 100644
+--- a/docs/BASELINE_AND_DELIVERY.md
++++ b/docs/BASELINE_AND_DELIVERY.md
+@@ -42,6 +42,10 @@ T1/T2 Start 默认仍为 500ms、8MiB。项目可在 `.ai-workspace/context/star
+ 
+ 结果目录的 `environment.json` 记录 pwsh/git/node/rg/svn/svnadmin 的实际路径和版本观察。默认测试目录探测版本；自定义夹具目录仅解析路径，版本标 NOT_OBSERVED。找不到工具标 MISSING，版本读取失败标 UNAVAILABLE；解析或版本成功都不代表依赖功能已经验收。Git 安装用例及 SVN 起点用例缺依赖会真实失败，不再静默跳过。清单仅含这些工具的路径和版本，不采集其他环境变量；本机路径随证据归档前仍须核对范围。
+ 
++版本探测沿用每次10秒执行及原输出排空/清理预算。`environment.json` 的每个已执行探测保留最终有效退出码、父进程原始退出码、原始诊断、PID、尽力采集的启动时间及输出路径；另存 `<工具>.version.probe.json`，原生失败记录保留在 `<工具>.version.failure.json`，不以摘要覆盖。身份采集不完整会明确标记，不能按裸 PID 或工具名称终止未知进程。最终观察在 Dispose 之后生成，收尾抛错或输出排空超时都保留为清理未确认，即使父进程退出0或 Cleanup.confirmed 为真。
++
++启动异常附带是否已启动、可得身份及最终清理事实；未启动或已确认清理的启动失败仍仅记版本 UNAVAILABLE，缺少清理事实不能推断安全。普通非零退出、空版本且清理已确认时，仍仅记版本 UNAVAILABLE；缺少工具继续由实际依赖测试判断。清理未确认是本次运行器执行失败：仍运行全部发现的套件，`results.json` 及 summary 的 passed/failed 保留真实套件结果，summary 的 `outcome=FAILED`、`environmentCleanupUnconfirmed` 和运行器退出1单独表达准备阶段未收尾。Quiet 模式也输出此诊断及报告路径。套件全通过不能覆盖准备阶段清理未知；这不增加 T2 完成门禁、不自动安装工具或终止身份未知的后代。
++
+ 慢套件 native-harness-adapters 在并行入口中最多预留两个现有执行名额，其他套件每套一个；总名额不超过 MaxParallel。默认串行和 MaxParallel=1 仍逐项执行。Hook用例分为Cursor链与其余客户端链两组，每组使用独立临时目录及全部独立注册表，各组内部保持串行、重放及生命周期顺序。默认串行仍使用原all链顺序；并行时两组不共享权限、文件或任务状态。每例仍启动真实冷进程，保留全部断言及25秒/900秒原限制；不缓存权限或复用业务进程。任一并行回调失败便停止领取排队项，等待已启动回调结束后抛原错误。Hook超时或stdin故障先请求终止，再等待close才报告收尾确认；最多额外2秒仅用于清理，不延长25秒执行限制。清理无法确认时报告原故障、PID和未知状态，不再派发、不删除夹具，并尝试保存cleanup-unconfirmed.json供恢复；已有错误不变为成功。
+ 
+ HOOK_PROCESS_METRICS 增加 group 与 peakCalls，HOOK_GROUPS_COMPLETE 记录实际分组与 workers；results.json 记录套件预留 Workers。比较性能时核对原 hook/task/command 调用次数和断言保留，再分别报告阶段与总耗时。预留额度可能减少其他套件的重叠，负载差异也影响耗时；不能把单次总耗时变化全部归因于此优化。
+diff --git a/scripts/hidden-process.ps1 b/scripts/hidden-process.ps1
+index 7b370fe..1d955d3 100644
+--- a/scripts/hidden-process.ps1
++++ b/scripts/hidden-process.ps1
+@@ -195,9 +195,25 @@ function Start-AiSopHiddenProcess {
+         if ($outStream) { $copies.Add($proc.StandardOutput.BaseStream.CopyToAsync($outStream, 81920, $cancellation.Token)) }
+         if ($errStream) { $copies.Add($proc.StandardError.BaseStream.CopyToAsync($errStream, 81920, $cancellation.Token)) }
+     } catch {
+-        $cleanup=Invoke-AiSopProcessCleanup -Process $proc -Started $started -Cancellation $cancellation -Copies $copies.ToArray() -Resources $streams.ToArray() -BudgetMilliseconds $CleanupTimeoutMilliseconds
+-        if ($cleanup.diagnostic) { Write-Warning $cleanup.diagnostic }
+-        throw
++        $startError=$_
++        $observation=@{started=$started;pid=$null;startedAt=$null;cleanupConfirmed=$false;diagnostic='PROCESS_START_FAILED: '+$startError.Exception.Message;cleanupDiagnostic='';rawExitCode=$null}
++        if($started){
++            try{$observation.pid=$proc.Id;$observation.startedAt=$proc.StartTime.ToUniversalTime().ToString('o')}catch{}
++        }
++        # Preserve the original failure before cleanup; attach facts even when no handle can be returned.
++        $failureHandle=@{FailurePath=$FailurePath;FailureCode=125;ProcessId=$observation.pid;Diagnostic=$observation.diagnostic}
++        Write-AiSopHiddenProcessFailure $failureHandle
++        try{
++            $cleanup=Invoke-AiSopProcessCleanup -Process $proc -Started $started -Cancellation $cancellation -Copies $copies.ToArray() -Resources $streams.ToArray() -BudgetMilliseconds $CleanupTimeoutMilliseconds
++            $observation.cleanupConfirmed=($cleanup.confirmed -eq $true -and (-not $started -or $cleanup.exited -eq $true))
++            $observation.cleanupDiagnostic=$cleanup.diagnostic;$observation.rawExitCode=$cleanup.exitCode
++        }catch{$observation.cleanupDiagnostic='PROCESS_CLEANUP_FAILED: '+$_.Exception.Message}
++        if($observation.cleanupDiagnostic){Write-Warning $observation.cleanupDiagnostic -WarningAction Continue}
++        $failureHandle.Diagnostic=(@($failureHandle.Diagnostic,$observation.cleanupDiagnostic)|Where-Object {$_}) -join '; '
++        Write-AiSopHiddenProcessFailure $failureHandle
++        $observation.diagnostic=$failureHandle.Diagnostic
++        $startError.Exception.Data['AiSop.ProcessStartObservation']=$observation
++        $PSCmdlet.ThrowTerminatingError($startError)
+     }
+     $handle=[pscustomobject]@{
+         PSTypeName='AiSopHiddenProcess'; Inner=$proc; CopyTasks=$copies; Streams=$streams; CopyCancellation=$cancellation
+diff --git a/scripts/run-all-tests.ps1 b/scripts/run-all-tests.ps1
+index 17016ef..e77d2e5 100644
+--- a/scripts/run-all-tests.ps1
++++ b/scripts/run-all-tests.ps1
+@@ -133,7 +133,7 @@ foreach ($file in $allFiles) { $queue.Enqueue($file) }
+ $capacity=if (-not $Parallel) { 1 } elseif ($MaxParallel -gt 0) { $MaxParallel } else { 4 }
+ # 全量默认入口探测版本；显式夹具目录只解析路径，避免嵌套运行器重复启动版本进程。
+ $testEnvironment=Get-AiSopTestEnvironment -ToolDirectory $ToolDirectory -ReportDirectory $script:LogRoot -ReadVersions:($TestsRoot -eq $defaultTestRoot)
+-@{tools=$testEnvironment.tools;limits=$testEnvironment.limits}|ConvertTo-Json -Depth 6|Set-Content (Join-Path $script:LogRoot environment.json)
++@{tools=$testEnvironment.tools;cleanupUnconfirmed=$testEnvironment.cleanupUnconfirmed;limits=$testEnvironment.limits}|ConvertTo-Json -Depth 6|Set-Content (Join-Path $script:LogRoot environment.json)
+ @{policy=$schedule;diagnostic=$scheduleDiagnostic;maxParallel=$capacity;suiteTimeoutSeconds=$SuiteTimeoutSeconds;files=@($allFiles.FullName)}|ConvertTo-Json -Depth 5|Set-Content (Join-Path $script:LogRoot schedule.json)
+ if (-not $Quiet) {
+     Write-Host "Running $($allFiles.Count) test suite(s), max concurrent=$capacity; per-suite limit=$($SuiteTimeoutSeconds)s" -ForegroundColor Cyan
+@@ -177,10 +177,14 @@ try {
+     # Also runs on interruption/runner error; Dispose never waits indefinitely.
+     foreach ($job in $jobs) { if ($job.process) { $job.process.Dispose() } }
+ }
++$environmentFailed=$testEnvironment.cleanupUnconfirmed -gt 0
+ $failed=@($script:Results | Where-Object { -not $_.Passed }).Count
+ $passed=$script:Results.Count - $failed
+-@{elapsedMs=$wallClock.ElapsedMilliseconds;discovered=$allFiles.Count;executed=$script:Results.Count;passed=$passed;failed=$failed;schedule=$schedule;maxParallel=$capacity}|ConvertTo-Json|Set-Content (Join-Path $script:LogRoot summary.json)
+-if (-not $Quiet -or $failed) {
++@{outcome=if($failed -or $environmentFailed){'FAILED'}else{'PASSED'};environmentCleanupUnconfirmed=$testEnvironment.cleanupUnconfirmed;environmentReport=(Join-Path $script:LogRoot environment.json);elapsedMs=$wallClock.ElapsedMilliseconds;discovered=$allFiles.Count;executed=$script:Results.Count;passed=$passed;failed=$failed;schedule=$schedule;maxParallel=$capacity}|ConvertTo-Json|Set-Content (Join-Path $script:LogRoot summary.json)
++if (-not $Quiet -or $failed -or $environmentFailed) {
+     Write-Host "$passed/$($script:Results.Count) checks passed; results: $(Join-Path $script:LogRoot 'results.json')"
+ }
+-if ($failed) { exit 1 } else { exit 0 }
++if($environmentFailed){
++    Write-Host "ENVIRONMENT_CLEANUP_UNCONFIRMED: $($testEnvironment.cleanupUnconfirmed) version probe(s); run FAILED despite individual suite outcomes. Inspect $(Join-Path $script:LogRoot environment.json)" -ForegroundColor Red
++}
++if ($failed -or $environmentFailed) { exit 1 } else { exit 0 }
+diff --git a/scripts/test-execution-environment.ps1 b/scripts/test-execution-environment.ps1
+index e675f42..eb89788 100644
+--- a/scripts/test-execution-environment.ps1
++++ b/scripts/test-execution-environment.ps1
+@@ -22,21 +22,62 @@ function Get-AiSopTestEnvironment {
+                     $out=Join-Path $ReportDirectory ($name+'.version.stdout.log')
+                     $err=Join-Path $ReportDirectory ($name+'.version.stderr.log')
+                     $arguments=if($name -in @('svn','svnadmin')){@('--version','--quiet')}else{@('--version')}
+-                    $process=$null
++                    $failure=Join-Path $ReportDirectory ($name+'.version.failure.json')
++                    $probeFile=Join-Path $ReportDirectory ($name+'.version.probe.json')
++                    $process=$null;$candidate=$null;$disposeError=''
++                    $probe=@{pid=$null;startedAt=$null;identityStatus='UNAVAILABLE';executable=$command.Source;
++                        exitCode=$null;rawExitCode=$null;diagnostic='';error='';cleanupStatus='UNCONFIRMED';
++                        cleanupDiagnostic='';stdout=$out;stderr=$err;failureFile=$failure;recordFile=$probeFile}
+                     try{
+-                        $process=Start-AiSopHiddenProcess -FilePath $command.Source -ArgumentList $arguments -Environment @{PATH=$searchPath} -TimeoutSeconds 10 -RedirectStandardOutput $out -RedirectStandardError $err -CloseStandardInput -PassThru
++                        $process=Start-AiSopHiddenProcess -FilePath $command.Source -ArgumentList $arguments -Environment @{PATH=$searchPath} -TimeoutSeconds 10 -RedirectStandardOutput $out -RedirectStandardError $err -FailurePath $failure -CloseStandardInput -PassThru
++                        $probe.pid=$process.Id;$probe.identityStatus='PID_ONLY'
++                        try{$probe.startedAt=$process.Inner.StartTime.ToUniversalTime().ToString('o');$probe.identityStatus='PID_AND_START_TIME'}catch{}
+                         $process.WaitForExit()
+-                        if($process.ExitCode -ne 0){throw 'VERSION_PROBE_FAILED'}
+-                        $version=[IO.File]::ReadAllText($out).Trim()
+-                        if(-not $version){throw 'VERSION_EMPTY'}
+-                        $record.version=($version -split '\r?\n')[0];$record.versionStatus='OBSERVED'
+-                    }catch{$record.versionStatus='UNAVAILABLE'}finally{if($process){$process.Dispose()}}
++                        if($process.ExitCode -ne 0 -or $process.Diagnostic){throw 'VERSION_PROBE_FAILED'}
++                        $candidate=[IO.File]::ReadAllText($out).Trim()
++                        if(-not $candidate){throw 'VERSION_EMPTY'}
++                    }catch{
++                        $probe.error=$_.Exception.Message
++                        $failureException=$_.Exception;$startObservation=$null
++                        while($failureException){
++                            if($failureException.Data.Contains('AiSop.ProcessStartObservation')){$startObservation=$failureException.Data['AiSop.ProcessStartObservation'];break}
++                            $failureException=$failureException.InnerException
++                        }
++                        if(-not $process -and $startObservation){
++                            $probe.pid=$startObservation.pid;$probe.startedAt=$startObservation.startedAt
++                            $probe.identityStatus=if($probe.startedAt){'PID_AND_START_TIME'}elseif($probe.pid){'PID_ONLY'}elseif(-not $startObservation.started){'NOT_STARTED'}else{'UNAVAILABLE'}
++                            $probe.exitCode=125;$probe.rawExitCode=$startObservation.rawExitCode
++                            $probe.diagnostic=$startObservation.diagnostic;$probe.cleanupDiagnostic=$startObservation.cleanupDiagnostic
++                            if($startObservation.cleanupConfirmed -eq $true){$probe.cleanupStatus='CONFIRMED'}
++                        }
++                    }
++                    finally{
++                        if($process){try{$process.Dispose()}catch{$disposeError=$_.Exception.Message}}
++                    }
++                    # 只在最终收尾后采集结果；父进程退出不等于持管道的后代已经退出。
++                    if($process){
++                        try{$probe.exitCode=$process.ExitCode}catch{$probe.error=(@($probe.error,('RESULT_UNAVAILABLE: '+$_.Exception.Message))|Where-Object {$_}) -join '; '}
++                        $probe.rawExitCode=$process.RawExitCode
++                        $probe.diagnostic=$process.Diagnostic;$probe.cleanupDiagnostic=$process.Cleanup.diagnostic
++                        if($process.Completed -and $process.Disposed -and $process.Cleanup.confirmed -eq $true -and
++                            $process.Diagnostic -notmatch 'OUTPUT_DRAIN_TIMED_OUT|PROCESS_CLEANUP_' -and -not $disposeError){$probe.cleanupStatus='CONFIRMED'}
++                    }
++                    if($disposeError){$probe.cleanupDiagnostic=(@($probe.cleanupDiagnostic,$disposeError)|Where-Object {$_}) -join '; '}
++                    $record.versionStatus='UNAVAILABLE'
++                    if($candidate -and -not $probe.error -and $probe.exitCode -eq 0 -and -not $probe.diagnostic -and $probe.cleanupStatus -eq 'CONFIRMED'){
++                        $record.version=($candidate -split '\r?\n')[0];$record.versionStatus='OBSERVED'
++                    }
++                    $probe.failureRecorded=[IO.File]::Exists($failure)
++                    $record.probe=$probe
++                    # 原生失败记录保留原貌；另存带身份的最终观察，普通非零/空输出也可追溯。
++                    [IO.File]::WriteAllText($probeFile,(@{tool=$name;versionStatus=$record.versionStatus;version=$record.version;probe=$probe}|ConvertTo-Json -Depth 8))
+                 }
+             }
+             $records.Add($record)
+         }
+     }finally{$env:PATH=$previous}
+     return @{environment=@{PATH=$searchPath;AI_SOP_INVOCATION_SESSION_ID=$null};tools=$records.ToArray();
++        cleanupUnconfirmed=@($records|Where-Object {$_.probe -and $_.probe.cleanupStatus -ne 'CONFIRMED'}).Count;
+         limits=@('Resolution and version observations only; no installation, downloads or machine environment changes.','Missing tools are not successful tests; dependent suites retain their failures.','Custom test roots do not run version probes.')}
+ }
+ 
+diff --git a/scripts/tests/fixtures/version-probe.cs b/scripts/tests/fixtures/version-probe.cs
+new file mode 100644
+index 0000000..7d5e5c0
+--- /dev/null
++++ b/scripts/tests/fixtures/version-probe.cs
+@@ -0,0 +1,22 @@
++using System;
++using System.Diagnostics;
++using System.IO;
++using System.Threading;
++
++// 仅供隔离测试：父进程正常退出，后代保留继承的输出句柄。
++class VersionProbeFixture {
++    static int Main(string[] args) {
++        if (args.Length > 0 && args[0] == "child") { Thread.Sleep(60000); return 0; }
++        string root = AppDomain.CurrentDomain.BaseDirectory;
++        string mode = File.ReadAllText(Path.Combine(root, "mode.txt")).Trim();
++        if (mode == "nonzero") { Console.Error.WriteLine("fixture-version-failure"); return 23; }
++        if (mode == "empty") return 0;
++        if (mode == "orphan") {
++            var info = new ProcessStartInfo(Process.GetCurrentProcess().MainModule.FileName, "child");
++            info.UseShellExecute = false; info.CreateNoWindow = true;
++            var child = Process.Start(info);
++            File.WriteAllText(Path.Combine(root, "identity.json"), "{\"pid\":" + child.Id + ",\"startedTicks\":" + child.StartTime.ToUniversalTime().Ticks + "}");
++        }
++        Console.WriteLine("fixture-1.0"); return 0;
++    }
++}
+diff --git a/scripts/tests/fixtures/version-probe.ps1 b/scripts/tests/fixtures/version-probe.ps1
+new file mode 100644
+index 0000000..a8b66ed
+--- /dev/null
++++ b/scripts/tests/fixtures/version-probe.ps1
+@@ -0,0 +1,14 @@
++$ErrorActionPreference='Stop'
++if($args -contains 'child'){Start-Sleep 60;exit 0}
++$mode=[IO.File]::ReadAllText((Join-Path $PSScriptRoot mode.txt)).Trim()
++if($mode -eq 'nonzero'){[Console]::Error.WriteLine('fixture-version-failure');exit 23}
++if($mode -eq 'empty'){exit 0}
++if($mode -eq 'orphan'){
++    $info=[Diagnostics.ProcessStartInfo]::new((Get-Process -Id $PID).Path)
++    $info.UseShellExecute=$false;$info.CreateNoWindow=$true
++    foreach($arg in @('-NoProfile','-File',$PSCommandPath,'child')){[void]$info.ArgumentList.Add($arg)}
++    $child=[Diagnostics.Process]::Start($info)
++    @{pid=$child.Id;startedTicks=$child.StartTime.ToUniversalTime().Ticks}|ConvertTo-Json|Set-Content (Join-Path $PSScriptRoot identity.json)
++}
++[Console]::WriteLine('fixture-1.0')
++exit 0
+diff --git a/scripts/tests/test-execution-environment.tests.ps1 b/scripts/tests/test-execution-environment.tests.ps1
+index 0de234d..34f919d 100644
+--- a/scripts/tests/test-execution-environment.tests.ps1
++++ b/scripts/tests/test-execution-environment.tests.ps1
+@@ -56,6 +56,163 @@ Write-Output ("END_AT="+[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())
+         $inventory=Get-Content (Join-Path (Split-Path $report) environment.json) -Raw|ConvertFrom-Json
+         Assert (@($inventory.tools|Where-Object { $_.name -eq 'node' -and $_.path -eq $tool }).Count -eq 1) 'Environment report lost chosen tool'
+     }
++    # 默认入口真实探测：父工具退出，后代占用输出，运行器不能把测试通过当成整体成功。
++    $versionScripts=Join-Path $root 'version/scripts';$versionTests=Join-Path $versionScripts tests
++    $versionTools=Join-Path $root 'version/tools'
++    [IO.Directory]::CreateDirectory($versionTests)|Out-Null;[IO.Directory]::CreateDirectory($versionTools)|Out-Null
++    foreach($name in @('run-all-tests.ps1','hidden-process.ps1','test-execution-environment.ps1')){Copy-Item (Join-Path $scripts $name) $versionScripts}
++    [IO.File]::WriteAllText((Join-Path $versionTests 'probe-consumer.tests.ps1'),'if(7*6 -ne 42){throw "fixture failed"};Write-Output "fixture suite executed"')
++    if([OperatingSystem]::IsWindows()){
++        $compiler=Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
++        if(-not [IO.File]::Exists($compiler)){throw 'FIXTURE_COMPILER_MISSING: .NET Framework csc'}
++        & $compiler /nologo /target:exe ("/out:"+(Join-Path $versionTools svn.exe)) (Join-Path $PSScriptRoot fixtures/version-probe.cs)
++        if($LASTEXITCODE -ne 0){throw 'FIXTURE_COMPILE_FAILED'}
++    }else{
++        Copy-Item (Join-Path $PSScriptRoot fixtures/version-probe.ps1) (Join-Path $versionTools svn.ps1)
++        [IO.File]::WriteAllText((Join-Path $versionTools svn),"#!/bin/sh`nexec pwsh -NoProfile -File `"`$0.ps1`" `"`$@`"`n")
++        & chmod +x (Join-Path $versionTools svn)
++        if($LASTEXITCODE -ne 0){throw 'FIXTURE_EXECUTABLE_FAILED'}
++    }
++    foreach($mode in @('normal','empty','nonzero','orphan')){
++        [IO.File]::WriteAllText((Join-Path $versionTools mode.txt),$mode)
++        $identity=$null;$versionRunner=$null
++        try{
++            $out=Join-Path $root "version-$mode.out";$err=Join-Path $root "version-$mode.err"
++            $arguments=@('-NoProfile','-File',(Join-Path $versionScripts run-all-tests.ps1),'-ToolDirectory',$versionTools)
++            if($mode -eq 'orphan'){$arguments+='-Quiet'}
++            $versionRunner=Start-AiSopHiddenProcess -FilePath (Get-Process -Id $PID).Path -ArgumentList $arguments -RedirectStandardOutput $out -RedirectStandardError $err -TimeoutSeconds 40 -PassThru
++            $versionRunner.WaitForExit();$versionRunner.Dispose()
++            if($mode -ne 'orphan'){Assert (-not $versionRunner.Diagnostic) 'Fixture runner itself did not exit cleanly'}
++            elseif($versionRunner.Diagnostic){Assert ($versionRunner.Diagnostic -match 'OUTPUT_DRAIN_TIMED_OUT' -and $versionRunner.ExitKnown) 'Unexpected outer runner failure'}
++            $text=[IO.File]::ReadAllText($out)+[IO.File]::ReadAllText($err)
++            Assert ($text -match 'results: ([^\r\n]+results.json)') 'Version runner did not expose its exact report'
++            $reportRoot=Split-Path $Matches[1]
++            $inventory=Get-Content (Join-Path $reportRoot environment.json) -Raw|ConvertFrom-Json
++            $summary=Get-Content (Join-Path $reportRoot summary.json) -Raw|ConvertFrom-Json
++            $results=@(Get-Content (Join-Path $reportRoot results.json) -Raw|ConvertFrom-Json)
++            $probe=($inventory.tools|Where-Object name -eq svn).probe
++            $svn=$inventory.tools|Where-Object name -eq svn
++            Assert ($results.Count -eq 1 -and $results[0].Passed -and $summary.passed -eq 1 -and $summary.failed -eq 0) 'Preparation changed actual test outcomes or skipped suite'
++            Assert ($probe.pid -gt 0 -and $probe.startedAt -and $probe.executable -eq $svn.path) 'Probe identity was not retained'
++            Assert ([IO.File]::Exists($probe.recordFile)) 'Final probe record missing'
++            if($mode -eq 'orphan'){
++                $identity=Get-Content (Join-Path $versionTools identity.json) -Raw|ConvertFrom-Json
++                $live=Get-Process -Id $identity.pid
++                try{Assert (-not $live.HasExited -and $live.StartTime.ToUniversalTime().Ticks -eq $identity.startedTicks) 'Orphan fixture did not retain a live descendant'}finally{$live.Dispose()}
++                Assert ($versionRunner.RawExitCode -eq 1 -and $summary.outcome -eq 'FAILED' -and $summary.environmentCleanupUnconfirmed -eq 1) 'Unknown cleanup became overall success'
++                Assert ($text -match 'ENVIRONMENT_CLEANUP_UNCONFIRMED' -and $probe.cleanupStatus -eq 'UNCONFIRMED' -and $probe.diagnostic -match 'OUTPUT_DRAIN_TIMED_OUT') 'Quiet mode or inventory hid cleanup uncertainty'
++                Assert ($probe.exitCode -eq 125 -and $probe.rawExitCode -eq 0 -and $probe.failureRecorded) 'Effective failure collapsed to raw exit zero'
++                $nativeFailure=Get-Content $probe.failureFile -Raw|ConvertFrom-Json
++                Assert ($nativeFailure.pid -eq $probe.pid -and $nativeFailure.diagnostic -match 'OUTPUT_DRAIN_TIMED_OUT') 'Original native failure record lost'
++            }else{
++                Assert ($versionRunner.ExitCode -eq 0 -and $summary.outcome -eq 'PASSED' -and $summary.environmentCleanupUnconfirmed -eq 0 -and $probe.cleanupStatus -eq 'CONFIRMED') 'Ordinary version unavailability became a new blocking condition'
++                if($mode -eq 'normal'){Assert ($svn.version -eq 'fixture-1.0' -and $svn.versionStatus -eq 'OBSERVED') 'Normal version not observed'}
++                else{Assert ($svn.versionStatus -eq 'UNAVAILABLE' -and $probe.error) 'Ordinary unavailable version lacks reason'}
++                if($mode -eq 'nonzero'){Assert ($probe.exitCode -eq 23) 'Version native exit code lost'}
++            }
++            Write-Output "VERSION_CASE mode=$mode rawRunnerExit=$($versionRunner.RawExitCode) probeCleanup=$($probe.cleanupStatus) outerDiagnostic=$($versionRunner.Diagnostic)"
++        }finally{
++            if($versionRunner){$versionRunner.Dispose()}
++            $identityPath=Join-Path $versionTools identity.json
++            if(-not $identity -and [IO.File]::Exists($identityPath)){$identity=Get-Content $identityPath -Raw|ConvertFrom-Json}
++            if($identity){
++                $owned=Get-Process -Id $identity.pid -ErrorAction SilentlyContinue
++                if($owned){try{if($owned.StartTime.ToUniversalTime().Ticks -ne $identity.startedTicks){throw 'FIXTURE_PROCESS_IDENTITY_CHANGED'};$owned.Kill($true);Assert ($owned.WaitForExit(5000)) 'Fixture orphan cleanup failed'}finally{$owned.Dispose()}}
++            }
++            if($versionRunner -and $versionRunner.Cleanup.pending){Assert ($versionRunner.Cleanup.pending.Wait(5000)) 'Outer fixture cleanup still pending after independent recovery'}
++        }
++    }
++    Write-Output 'PASS: real version success/empty/nonzero and inherited-pipe descendant, overall failure, retained identity/diagnosis and independent cleanup'
++    # 真实启动失败：路径已解析但启动前丢失，不应把已确认清理误计为未知。
++    $originalStart=(Get-Item Function:\Start-AiSopHiddenProcess).ScriptBlock
++    try{
++        function Start-AiSopHiddenProcess {
++            param($FilePath,$ArgumentList,$Environment,$TimeoutSeconds,$RedirectStandardOutput,$RedirectStandardError,$FailurePath,[switch]$CloseStandardInput,[switch]$PassThru)
++            & $originalStart -FilePath (Join-Path $root 'missing-executable') -RedirectStandardOutput $RedirectStandardOutput -RedirectStandardError $RedirectStandardError -FailurePath $FailurePath -PassThru
++        }
++        $startDir=Join-Path $root 'start-missing';[IO.Directory]::CreateDirectory($startDir)|Out-Null
++        $missingStart=Get-AiSopTestEnvironment -ReportDirectory $startDir -ReadVersions
++        $tested=@($missingStart.tools|Where-Object probe)
++        Assert ($tested.Count -gt 0 -and $missingStart.cleanupUnconfirmed -eq 0) 'Confirmed failed launch became cleanup unknown'
++        foreach($record in $tested){
++            Assert ($record.versionStatus -eq 'UNAVAILABLE' -and $record.probe.identityStatus -eq 'NOT_STARTED' -and $record.probe.cleanupStatus -eq 'CONFIRMED' -and $record.probe.failureRecorded) 'Real launch failure facts not retained'
++            Assert ($record.probe.error -match 'missing-executable' -and $record.probe.diagnostic -match 'PROCESS_START_FAILED') 'Original launch error lost'
++        }
++        # 原函数组合故障：启动失败、清理失败/抛错、WarningAction Stop不能替换原错。
++        $originalCleanup=(Get-Item Function:\Invoke-AiSopProcessCleanup).ScriptBlock
++        try{
++            function Invoke-AiSopProcessCleanup {
++                param($Process,$Started,$Cancellation,$Copies,$Resources,$BudgetMilliseconds)
++                $real=& $originalCleanup -Process $Process -Started $Started -Cancellation $Cancellation -Copies $Copies -Resources $Resources -BudgetMilliseconds $BudgetMilliseconds
++                if(-not $real.confirmed){throw 'Fixture resource cleanup failed'}
++                if($script:cleanupProbeFault -eq 'throws'){throw 'injected cleanup exception'}
++                $real.confirmed=$false;$real.diagnostic='PROCESS_CLEANUP_FAILED: injected cleanup diagnosis'
++                return $real
++            }
++            foreach($script:cleanupProbeFault in @('diagnostic','throws')){
++                $caught=$null;$failure=Join-Path $root ('start-cleanup-'+$script:cleanupProbeFault+'.json')
++                try{& $originalStart -FilePath (Join-Path $root 'missing-executable') -RedirectStandardOutput (Join-Path $root 'start-cleanup.out') -FailurePath $failure -WarningAction Stop -PassThru|Out-Null}
++                catch{$caught=$_}
++                Assert ($caught -and $caught.Exception.Message -match 'missing-executable') 'Cleanup warning replaced original launch error'
++                $facts=$caught.Exception.Data['AiSop.ProcessStartObservation']
++                Assert ($facts -and -not $facts.started -and -not $facts.cleanupConfirmed -and $facts.cleanupDiagnostic -match 'injected cleanup') 'Compound launch failure lost cleanup facts'
++                $saved=Get-Content $failure -Raw|ConvertFrom-Json
++                Assert ($saved.diagnostic -match 'PROCESS_START_FAILED' -and $saved.diagnostic -match 'injected cleanup') 'Compound launch failure not persisted'
++            }
++        }finally{Set-Item Function:\Invoke-AiSopProcessCleanup -Value $originalCleanup}
++        # 精确异常载荷补充启动后未返回句柄的分支；缺少事实也不能假定安全。
++        function Start-AiSopHiddenProcess {
++            param($FilePath,$ArgumentList,$Environment,$TimeoutSeconds,$RedirectStandardOutput,$RedirectStandardError,$FailurePath,[switch]$CloseStandardInput,[switch]$PassThru)
++            $error=[InvalidOperationException]::new('injected launch setup failure')
++            if($script:launchFault -ne 'absent'){
++                $error.Data['AiSop.ProcessStartObservation']=@{started=$true;pid=123;startedAt='2026-01-01T00:00:00Z';cleanupConfirmed=($script:launchFault -eq 'confirmed');diagnostic='PROCESS_START_FAILED: injected';cleanupDiagnostic='fixture cleanup observation';rawExitCode=$null}
++            }
++            throw $error
++        }
++        foreach($script:launchFault in @('confirmed','unknown','absent')){
++            $dir=Join-Path $root ('start-'+$script:launchFault);[IO.Directory]::CreateDirectory($dir)|Out-Null
++            $observedStart=Get-AiSopTestEnvironment -ReportDirectory $dir -ReadVersions
++            $tested=@($observedStart.tools|Where-Object probe)
++            $unknown=if($script:launchFault -eq 'confirmed'){0}else{$tested.Count}
++            Assert ($tested.Count -gt 0 -and $observedStart.cleanupUnconfirmed -eq $unknown) 'Start failure cleanup observation collapsed'
++            foreach($record in $tested){
++                Assert ($record.versionStatus -eq 'UNAVAILABLE' -and $record.probe.error -match 'injected launch setup failure') 'Failed start became version success'
++                if($script:launchFault -ne 'absent'){Assert ($record.probe.pid -eq 123 -and $record.probe.startedAt -and $record.probe.diagnostic -match 'PROCESS_START_FAILED') 'Failed start lost captured identity'}
++            }
++        }
++    }finally{Set-Item Function:\Start-AiSopHiddenProcess -Value $originalStart}
++    Write-Output 'PASS: real failed launch confirmed clean; post-start confirmed/unknown and absent facts remain distinct'
++    # 精确替身补充Dispose后才发生的失败；不能在Dispose前读取成功状态。
++    $originalStart=(Get-Item Function:\Start-AiSopHiddenProcess).ScriptBlock
++    try{
++        function Start-AiSopHiddenProcess {
++            param($FilePath,$ArgumentList,$Environment,$TimeoutSeconds,$RedirectStandardOutput,$RedirectStandardError,$FailurePath,[switch]$CloseStandardInput,[switch]$PassThru)
++            [IO.File]::WriteAllText($RedirectStandardOutput,'fixture-1.0')
++            [IO.File]::WriteAllText($RedirectStandardError,'')
++            $fake=[pscustomobject]@{Id=123;Inner=@{StartTime=[DateTime]::UtcNow};ExitCode=0;RawExitCode=0;Completed=$true;Disposed=$false;Diagnostic='';Cleanup=@{confirmed=$true;diagnostic=''}}
++            Add-Member -InputObject $fake -MemberType ScriptMethod -Name WaitForExit -Value {}
++            Add-Member -InputObject $fake -MemberType ScriptMethod -Name Dispose -Value {
++                if($script:versionProbeFault -eq 'throws'){throw 'injected disposal failure'}
++                $this.Disposed=$true;$this.ExitCode=125;$this.Diagnostic='PROCESS_CLEANUP_TIMED_OUT: injected late failure'
++                $this.Cleanup=@{confirmed=$false;diagnostic='injected late cleanup'}
++            }
++            return $fake
++        }
++        foreach($script:versionProbeFault in @('late','throws')){
++            $lateDir=Join-Path $root ('dispose-'+$script:versionProbeFault);[IO.Directory]::CreateDirectory($lateDir)|Out-Null
++            $late=Get-AiSopTestEnvironment -ReportDirectory $lateDir -ReadVersions
++            $tested=@($late.tools|Where-Object probe)
++            Assert ($tested.Count -gt 0 -and $late.cleanupUnconfirmed -eq $tested.Count) 'Late cleanup failure not aggregated'
++            foreach($record in $tested){
++                Assert ($record.versionStatus -eq 'UNAVAILABLE' -and -not $record.version -and $record.probe.cleanupStatus -eq 'UNCONFIRMED') 'Pre-disposal success escaped final probe state'
++                $saved=Get-Content $record.probe.recordFile -Raw|ConvertFrom-Json
++                Assert ($saved.probe.cleanupStatus -eq 'UNCONFIRMED' -and $saved.probe.pid -eq 123) 'Late failure snapshot lost identity'
++                if($script:versionProbeFault -eq 'throws'){Assert ($saved.probe.cleanupDiagnostic -match 'injected disposal failure') 'Dispose exception replaced or lost'}
++                else{Assert ($saved.probe.exitCode -eq 125 -and $saved.probe.diagnostic -match 'PROCESS_CLEANUP_TIMED_OUT') 'Post-disposal effective result lost'}
++            }
++        }
++    }finally{Set-Item Function:\Start-AiSopHiddenProcess -Value $originalStart}
++    Write-Output 'PASS: post-disposal failure and cleanup exception remain unavailable and unconfirmed'
+     Assert ($env:PATH -ceq $originalPath) 'Runner changed caller PATH'
+     $passed=$true
+     Write-Output 'PASS: explicit relative tools, observed versions, missing dependencies, child PATH and shared worker reservation'

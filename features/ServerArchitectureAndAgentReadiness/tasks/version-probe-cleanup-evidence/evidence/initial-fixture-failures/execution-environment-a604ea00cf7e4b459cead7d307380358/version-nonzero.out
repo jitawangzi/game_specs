@@ -1,0 +1,5 @@
+Running 1 test suite(s), max concurrent=1; per-suite limit=900s
+Test logs: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-fad86a3e72e941cbbc701d45fe03ce3d
+START probe-consumer.tests pid=42488 limit=900s
+probe-consumer.tests                       PASSED  350 ms
+1/1 checks passed; results: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-fad86a3e72e941cbbc701d45fe03ce3d\results.json

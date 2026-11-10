@@ -1,0 +1,22 @@
+{
+  "version": "1.15.0",
+  "versionStatus": "OBSERVED",
+  "tool": "svnadmin",
+  "probe": {
+    "cleanupDiagnostic": "",
+    "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\svnadmin.version.failure.json",
+    "pid": 37824,
+    "rawExitCode": 0,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\svnadmin.version.stderr.log",
+    "error": "",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\svnadmin.version.stdout.log",
+    "executable": "D:\\work-all\\.tmp\\sop-svn-1.15.0\\tools\\bin\\svnadmin.exe",
+    "identityStatus": "PID_AND_START_TIME",
+    "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\svnadmin.version.probe.json",
+    "cleanupStatus": "CONFIRMED",
+    "startedAt": "2026-11-10T19:58:36.9754364Z",
+    "diagnostic": "",
+    "exitCode": 0,
+    "failureRecorded": false
+  }
+}

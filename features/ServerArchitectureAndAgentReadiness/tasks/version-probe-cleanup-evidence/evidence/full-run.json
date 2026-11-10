@@ -1,0 +1,31 @@
+{
+  "command": [
+    "pwsh",
+    "-NoProfile",
+    "-File",
+    "scripts/run-all-tests.ps1",
+    "-Parallel",
+    "-MaxParallel",
+    "4",
+    "-ToolDirectory",
+    "D:/work-all/.tmp/sop-svn-1.15.0/tools/bin",
+    "-DurationReport",
+    "D:/work-all/game/server/.ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/verification-facts-hook-performance/evidence/engine-full/results.json"
+  ],
+  "workingDirectory": "D:\\work-all\\agent-sop-quality",
+  "exitCode": 0,
+  "summary": {
+    "schedule": "LONGEST_FIRST",
+    "discovered": 51,
+    "executed": 51,
+    "passed": 51,
+    "elapsedMs": 580521,
+    "outcome": "PASSED",
+    "environmentCleanupUnconfirmed": 0,
+    "maxParallel": 4,
+    "environmentReport": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\environment.json",
+    "failed": 0
+  },
+  "sourceFreeze": "source-freeze.json",
+  "limits": "Windows actual; all automatically discovered suites; no timeout/test reduction; no POSIX execution"
+}

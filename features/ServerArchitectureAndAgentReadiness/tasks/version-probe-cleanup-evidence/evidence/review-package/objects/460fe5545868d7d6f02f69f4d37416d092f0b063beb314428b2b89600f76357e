@@ -1,0 +1,26 @@
+{
+  "root": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\environment-version-native-review-bbdcb1f9997448b3aa7d1232ff758cf2",
+  "runAllNativeExitCode": 0,
+  "childAliveAfterRunner": true,
+  "childPid": 17964,
+  "childPath": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\environment-version-native-review-bbdcb1f9997448b3aa7d1232ff758cf2\\tools\\svn.exe",
+  "summary": {
+    "schedule": "NAME",
+    "passed": 1,
+    "maxParallel": 1,
+    "discovered": 1,
+    "failed": 0,
+    "elapsedMs": 7262,
+    "executed": 1
+  },
+  "svn": {
+    "status": "RESOLVED",
+    "name": "svn",
+    "versionStatus": "UNAVAILABLE",
+    "version": null,
+    "path": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\environment-version-native-review-bbdcb1f9997448b3aa7d1232ff758cf2\\tools\\svn.exe"
+  },
+  "resultsFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-c32608e0a4c7423cac576e0ded0f784b\\results.json",
+  "failureFiles": [],
+  "reviewerCleanupConfirmed": true
+}

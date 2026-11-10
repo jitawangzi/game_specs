@@ -1,0 +1,22 @@
+{
+  "version": "PowerShell 7.6.9",
+  "versionStatus": "OBSERVED",
+  "tool": "pwsh",
+  "probe": {
+    "cleanupDiagnostic": "",
+    "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\pwsh.version.failure.json",
+    "pid": 39828,
+    "rawExitCode": 0,
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\pwsh.version.stderr.log",
+    "error": "",
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\pwsh.version.stdout.log",
+    "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "identityStatus": "PID_AND_START_TIME",
+    "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-97d415804a714438bf99aa797ff3d4b1\\pwsh.version.probe.json",
+    "cleanupStatus": "CONFIRMED",
+    "startedAt": "2026-11-10T19:58:36.3142297Z",
+    "diagnostic": "",
+    "exitCode": 0,
+    "failureRecorded": false
+  }
+}

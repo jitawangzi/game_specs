@@ -1,0 +1,16 @@
+Step 1: Write owner (direct, bypass grant)
+  session record:
+    status=ACTIVE agent=CLAUDE_CODE lifecycleProof=CONFIRMED
+    boundFeature=E2ET2Smoke boundWorkflow=SUPERPOWERS boundOwnerId=e2e-smoke-owner boundSessionEpochId=5ce8ef8c7e334dc1be525f442c3142e9
+    sessionEpochId=5ce8ef8c7e334dc1be525f442c3142e9 workspacePath=C:\Users\jitaw\AppData\Local\Temp\e2e-smoke-8266a7eee5d64026b09e964f24bd0a8d
+    expiresAt=11/10/2026 13:38:11 now=2026-11-10T20:08:11.5619690+00:00
+Step 2: InitApproval
+Step 3: Write requirement + Approve(requirement)
+Step 4: Write design + Approve(design) ¡ª T2 skips design-reviewer
+Step 5: Status (linkage: both APPROVED, hashes MATCH)
+Step 6: Drift artifact + ValidateApproval should FAIL (linkage)
+Step 7: UpdateHash (cosmetic) restores MATCH, approval preserved
+Step 8: ValidateTestCoverage (coverage linkage)
+Step 9: ResetApproval(requirement) cascades to design (linkage)
+Step 10: Re-approve both (full cycle)
+All E2E T2 smoke tests passed (10 steps, full workflow-state chain verified).

@@ -1,0 +1,22 @@
+HOOK_CLEANUP_WORKERS:2
+PASS: real command success/failure, delayed timeout/stdin cleanup, unknown termination and independent recovery
+PASS: bounded real-call scheduling, serial budget, complete coverage and failure drain
+PASS: runtime copy preserves required files, excludes tests, waits for failed preparation writers
+ANTIGRAVITY task lifecycle adapter passed
+STAGE_MS ANTIGRAVITY 7730
+CURSOR task lifecycle adapter passed
+STAGE_MS CURSOR 8405
+PI task lifecycle adapter passed
+STAGE_MS PI 9851
+CLAUDE_CODE task lifecycle adapter passed
+STAGE_MS CLAUDE_CODE 8218
+CODEX task lifecycle adapter passed
+STAGE_MS CODEX 8171
+Pi extension: native event wiring, deny, invalid JSON, process error, timeout and environment restoration passed
+STAGE_MS pi-extension 2382
+PASS: real wrapper group cursor; executed calls reported in HOOK_PROCESS_METRICS
+HOOK_PROCESS_METRICS:{"preparationMs":98.22059999999999,"cleanupMs":57.493799999996554,"group":"cursor","peakCalls":1,"unconfirmedProcesses":[],"calls":{"hook":{"count":63,"elapsedMs":112047.85270000005},"task":{"count":8,"elapsedMs":23495.712},"command":{"count":1,"elapsedMs":320.1733999999997}}}
+PASS: real wrapper group other; executed calls reported in HOOK_PROCESS_METRICS
+HOOK_PROCESS_METRICS:{"preparationMs":102.37270000000001,"cleanupMs":93.63159999996424,"group":"other","peakCalls":1,"unconfirmedProcesses":[],"calls":{"hook":{"count":126,"elapsedMs":223057.37949999998},"command":{"count":6,"elapsedMs":2583.866600000023},"task":{"count":20,"elapsedMs":51999.34839999984}}}
+HOOK_GROUPS_COMPLETE:{"groups":["cursor","other"],"workers":2}
+STAGE_MS hook-process 278125

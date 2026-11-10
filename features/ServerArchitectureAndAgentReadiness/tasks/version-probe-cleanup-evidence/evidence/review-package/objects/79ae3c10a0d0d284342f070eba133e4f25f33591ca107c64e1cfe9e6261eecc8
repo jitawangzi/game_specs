@@ -1,0 +1,16 @@
+{
+  "severity": "P2",
+  "title": "版本探测丢失清理未知诊断并误报运行器成功",
+  "scope": [
+    ".ai-sop/scripts/test-execution-environment.ps1",
+    ".ai-sop/scripts/run-all-tests.ps1"
+  ],
+  "trigger": "版本工具父进程退出，后代仍持输出管道；底层输出排空超时被折叠为UNAVAILABLE",
+  "impact": "版本探测后代可能仍存活，但运行器退出0且未留下诊断、身份及失败记录",
+  "source": {
+    "repository": "https://github.com/jitawangzi/agent-sop.git",
+    "revision": "48bb6905ddec562045e0a4b7b5f23f61cf7f1194",
+    "path": "scripts/test-execution-environment.ps1",
+    "line": 27
+  }
+}
