@@ -1,0 +1,66 @@
+{
+  "engineCommit": "87a2445c1344a73359f46a25eb7f7a534d7c004a",
+  "relatedRuns": [
+    {
+      "batch": "engine-syntax",
+      "runId": "581dd90ac8234345ba4fd53af89b497e",
+      "outcome": "PASSED",
+      "inputDigest": "72a26ced93cd4a2af1e95b4f67283b76843b88fc947f062dc9a90921e8695691",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "ef45510010a04e8a8a230e2e15f6bc3d",
+      "outcome": "PASSED",
+      "inputDigest": "7600a002bd07960764a69e64a9d6b47535efd7c6e5bb2b071d478c50af5f2141",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-syntax",
+      "runId": "06872c7f60a64bc89d495918e27399e7",
+      "outcome": "PASSED",
+      "inputDigest": "a62209ade7964dafc202664f1c3225086ca2b29205ff42199272b3d06b8c7f19",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "61d4e8ef2c674daaad3f36321a91d9d9",
+      "outcome": "PASSED",
+      "inputDigest": "a62209ade7964dafc202664f1c3225086ca2b29205ff42199272b3d06b8c7f19",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-contract",
+      "runId": "cb3a367b7f2f45f9bf1718598f7ef23f",
+      "outcome": "PASSED",
+      "inputDigest": "a62209ade7964dafc202664f1c3225086ca2b29205ff42199272b3d06b8c7f19",
+      "inputsStable": true
+    },
+    {
+      "batch": "absolute-local-links",
+      "runId": "cea1ba944ed049efb5f52cc2789e60d9",
+      "outcome": "PASSED",
+      "inputDigest": "a62209ade7964dafc202664f1c3225086ca2b29205ff42199272b3d06b8c7f19",
+      "inputsStable": true
+    }
+  ],
+  "cleanup": {
+    "basis": "Full suite lifecycle regressions completed; targeted fixtures cleaned on success; original RED fixture retained for diagnosis; no business environment started",
+    "outcome": "PASSED"
+  },
+  "scope": [
+    "Windows absolute local links and bounded local URI resolution"
+  ],
+  "limitations": [
+    "Windows actual execution only; Linux/macOS not run",
+    "Simple inline Markdown only",
+    "Remote-host file URIs and network shares are unavailable",
+    "Package is a pre-Complete derived snapshot"
+  ],
+  "fullSuite": {
+    "total": 48,
+    "report": "evidence/engine-full/results.json",
+    "elapsedMs": 563590,
+    "passed": 48
+  }
+}

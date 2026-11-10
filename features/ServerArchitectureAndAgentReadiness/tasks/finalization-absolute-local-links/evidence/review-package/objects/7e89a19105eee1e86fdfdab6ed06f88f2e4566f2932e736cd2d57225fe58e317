@@ -1,0 +1,7 @@
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\finalization-review-6dbd0c2078fa42f685591f807f355d86
+Exception: D:\work-all\agent-sop-quality\scripts\tests\review-finalization.tests.ps1:9
+Line |
+   9 |  function Assert($ok,$message){if(-not $ok){throw $message}}
+     |                                             ~~~~~~~~~~~~~~
+     | Local absolute link was skipped:
+     | C:/Users/jitaw/AppData/Local/Temp/finalization-review-6dbd0c2078fa42f685591f807f355d86/final-review.md

@@ -1,0 +1,54 @@
+{
+  "trigger": "简单Markdown正文链接使用Windows盘符绝对路径",
+  "title": "Windows绝对本地链接被误当作外部网址跳过",
+  "history": [
+    {
+      "reason": "用户独立复审报告；控制器新增真实路径回归在旧实现复现漏检",
+      "status": "OPEN"
+    },
+    {
+      "reason": "分类及解析修复后定向通过，等待独立审核及最终全量/安装验证",
+      "status": "IN_REVIEW"
+    },
+    {
+      "status": "CLOSED",
+      "reason": "修复提交87a2445c及正式回归cea1ba944ed049efb5f52cc2789e60d9已核对，独立审核通过"
+    }
+  ],
+  "id": "FINALIZATION-ABSOLUTE-LINK-001",
+  "impact": "缺失或不可检查的本地链接不进入提示，可能错误报告声明引用完整",
+  "source": {
+    "taskId": "delivery-batch-finalization",
+    "line": 42,
+    "repository": "agent-sop.git",
+    "revision": "623ea550a2161f65c9648a1314e9464e03075031",
+    "path": "scripts/review-finalization.ps1"
+  },
+  "scope": [
+    ".ai-sop/scripts/review-finalization.ps1"
+  ],
+  "severity": "P2",
+  "schemaVersion": "1.0",
+  "status": "CLOSED",
+  "repair": {
+    "feature": "ServerArchitectureAndAgentReadiness",
+    "taskId": "finalization-absolute-local-links",
+    "regressionRunIds": [
+      "cea1ba944ed049efb5f52cc2789e60d9"
+    ],
+    "commits": [
+      "87a2445c1344a73359f46a25eb7f7a534d7c004a"
+    ]
+  },
+  "closure": {
+    "inputDigest": "a62209ade7964dafc202664f1c3225086ca2b29205ff42199272b3d06b8c7f19",
+    "result": "PASS",
+    "reviewers": [
+      "review_cleanup",
+      "review_baseline_delivery"
+    ],
+    "reason": "真实RED复现；修复后全量48/48及安装后三套通过，两位独立源码终审PASS，宿主安装无漂移",
+    "evidence": "tasks/finalization-absolute-local-links/validation.md",
+    "limits": "Windows实跑；Linux/macOS未实跑；简单正文内联链接范围不变"
+  }
+}

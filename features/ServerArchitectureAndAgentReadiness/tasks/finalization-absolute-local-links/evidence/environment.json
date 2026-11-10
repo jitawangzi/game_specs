@@ -1,0 +1,9 @@
+{
+  "powershell": "7.6.9",
+  "fullLogRoot": "C:/Users/jitaw/AppData/Local/Temp/ai-sop-tests-fb8100fb2ce4492d8ad0f9e3c301ed98",
+  "platform": "Microsoft Windows NT 10.0.19045.0",
+  "fullCommand": "pwsh -NoProfile -File scripts/run-all-tests.ps1 -Parallel -MaxParallel 4 -DurationReport <previous task>/evidence/engine-full/results.json",
+  "limits": "Windows actual execution; no Linux/macOS or business storage testing",
+  "git": "git version 2.43.0.windows.1",
+  "sourceFreeze": "evidence/source-freeze.json"
+}
