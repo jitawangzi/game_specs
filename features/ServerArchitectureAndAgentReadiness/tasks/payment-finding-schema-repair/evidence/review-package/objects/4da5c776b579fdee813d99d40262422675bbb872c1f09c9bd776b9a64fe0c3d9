@@ -1,0 +1,16 @@
+[
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/acceptance.md",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/validation.md",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/review.md",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence.json",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/PAYMENT-TRIAL-GIT-ENV-001.json",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/after-finding.json",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/after-review.json",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/before-finding.json",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/before-review.json",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/final-runs.json",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/source-freeze.json",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/verification-result.json",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/verify-finding.ps1",
+  ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/final-input-review.json"
+]

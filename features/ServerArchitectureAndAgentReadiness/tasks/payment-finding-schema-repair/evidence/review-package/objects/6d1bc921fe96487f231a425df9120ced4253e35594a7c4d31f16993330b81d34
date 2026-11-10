@@ -1,0 +1,14 @@
+{
+  "beforeCoverage": "INCOMPLETE",
+  "scope": "Record structure and actual exporter only; historical Git/Maven results referenced, not reexecuted",
+  "regressionRunIds": [
+    "f1326e020dec4f148058139c11417192",
+    "99ebcd75008b4fdea4967ef07b24af84"
+  ],
+  "findingDiagnostics": [],
+  "beforeTargetCount": 0,
+  "schemaValid": true,
+  "closureEvidence": "tasks/payment-trial-git-isolation/validation.md",
+  "afterCoverage": "DECLARED_PATH_SCOPE_ONLY",
+  "afterTargetCount": 1
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "sha256": "7070ec246ca8f9ff0556c23c3b3a697abc92ff96ec77dd0656cd068a21e87082",
+    "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/PAYMENT-TRIAL-GIT-ENV-001.json"
+  },
+  {
+    "sha256": "eb84594d6f63b9622a6e6f7d03e7e8c3a86d0e40433570c58cceac7fd14d0a13",
+    "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/payment-finding-schema-repair/evidence/verify-finding.ps1"
+  },
+  {
+    "sha256": "344d5fc9bc0b6c968d11f8b34c985c0cdddb9fd5439e290f0a2a879e4ad9aa94",
+    "path": ".ai-sop/schemas/finding.schema.json"
+  },
+  {
+    "sha256": "df2bb6ff02eb6caa1c5402a35982d9268536f2fc4760421eff3b36b6543dabde",
+    "path": ".ai-sop/scripts/export-review.ps1"
+  }
+]

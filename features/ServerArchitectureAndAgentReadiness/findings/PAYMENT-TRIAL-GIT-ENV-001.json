@@ -22,13 +22,10 @@
     "commits": [
       "5db14a3057207ec2c5e5990ea60bb4ab4809b8cb"
     ],
-    "verification": [
+    "feature": "ServerArchitectureAndAgentReadiness",
+    "regressionRunIds": [
       "f1326e020dec4f148058139c11417192",
       "99ebcd75008b4fdea4967ef07b24af84"
-    ],
-    "evidence": [
-      "features/ServerArchitectureAndAgentReadiness/tasks/payment-trial-git-isolation/validation.md",
-      "features/ServerArchitectureAndAgentReadiness/tasks/payment-trial-git-isolation/review.md"
     ]
   },
   "history": [
@@ -43,6 +40,21 @@
     {
       "status": "CLOSED",
       "reason": "修复5db14a3，三场景Git回归f1326e与污染环境真实Maven99ebcd均通过，两位独立源码及最终证据复核PASS；外部仓库和caller环境不变"
+    },
+    {
+      "status": "CLOSED",
+      "reason": "payment-finding-schema-repair补齐repair.feature、regressionRunIds与closure结构；沿用原修复5db14a3及真实回归，不重写旧导出或声称本轮重跑业务测试。"
     }
-  ]
+  ],
+  "closure": {
+    "reason": "Git初始化及Maven独立子进程清除继承Git环境并核对仓库身份；三种Git回归和污染环境真实四阶段通过，两位独立源码及最终证据复核PASS。",
+    "evidence": "tasks/payment-trial-git-isolation/validation.md",
+    "reviewers": [
+      "calibration_business_review",
+      "calibration_failure_review"
+    ],
+    "result": "PASS",
+    "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+    "limits": "Windows上已测Git重定向组合；三Git场景使用合成Java报告，真实Maven四阶段另记。非任意构建脚本安全隔离保证，不覆盖支付平台、业务数据库或Linux/macOS。"
+  }
 }

@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "compile",
+    "batch": "finding-schema",
+    "runId": "7df8d9fbbb874be19c40e9c2dc8fa5b4",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+    "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-finding-schema-repair/7df8d9fbbb874be19c40e9c2dc8fa5b4.log"
+  },
+  {
+    "kind": "test",
+    "batch": "finding-export",
+    "runId": "b4e3e1de1ad34660bb7cb81300507435",
+    "outcome": "PASSED",
+    "inputsStable": true,
+    "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+    "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-finding-schema-repair/b4e3e1de1ad34660bb7cb81300507435.log"
+  }
+]

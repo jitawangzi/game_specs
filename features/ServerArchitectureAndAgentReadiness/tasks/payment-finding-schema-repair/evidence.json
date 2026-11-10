@@ -1,0 +1,39 @@
+{
+  "scope": "Closed finding schema and actual review export only",
+  "relatedRuns": [
+    {
+      "kind": "compile",
+      "batch": "finding-schema",
+      "runId": "7df8d9fbbb874be19c40e9c2dc8fa5b4",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-finding-schema-repair/7df8d9fbbb874be19c40e9c2dc8fa5b4.log"
+    },
+    {
+      "kind": "test",
+      "batch": "finding-export",
+      "runId": "b4e3e1de1ad34660bb7cb81300507435",
+      "outcome": "PASSED",
+      "inputsStable": true,
+      "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-finding-schema-repair/b4e3e1de1ad34660bb7cb81300507435.log"
+    }
+  ],
+  "comparison": "evidence/verification-result.json",
+  "correctedExport": "evidence/after-review.json",
+  "finding": "PAYMENT-TRIAL-GIT-ENV-001",
+  "limitations": [
+    "No runtime or engine code changed",
+    "Historical Git/Maven results referenced, not reexecuted",
+    "Declared path finding coverage is not semantic validation"
+  ],
+  "cleanup": {
+    "outcome": "NOT_APPLICABLE",
+    "basis": "Read-only schema/export verification; only task evidence written; no business processes/resources started"
+  },
+  "reviews": [
+    "calibration_business_review: PASS",
+    "calibration_failure_review: PASS"
+  ]
+}
