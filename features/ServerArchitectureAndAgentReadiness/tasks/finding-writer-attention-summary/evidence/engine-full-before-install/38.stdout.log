@@ -1,0 +1,8 @@
+¾¯¸æ: SVN_CLI_MISSING: verification will continue without a revision annotation
+Evidence safety scenario: lease
+Evidence safety scenario: contention
+Evidence safety scenario: expired
+Evidence safety scenario: revoked
+Evidence safety scenario: retry
+Evidence safety scenario: ended
+PASS: input boundaries, evidence forgery, batch identity, session fencing, recovery, lease renewal and durable retry

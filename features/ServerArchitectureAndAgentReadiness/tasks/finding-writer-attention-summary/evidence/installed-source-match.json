@@ -1,0 +1,50 @@
+[
+  {
+    "path": "docs/REVIEW_AND_FINDINGS.md",
+    "normalizedTextMatch": true,
+    "engineRawSha256": "e87cbaad34b4edd0fe21749707ef59845522409adc475cfc63505b1a99770fc2",
+    "installedRawSha256": "e4e6df5345dffdbac6b5f288d455b014bc870403f79519d51e827643c64b2c6c"
+  },
+  {
+    "path": "schemas/workflow-transaction.schema.json",
+    "normalizedTextMatch": true,
+    "engineRawSha256": "e8b3289fc60424bc09996710158a40c3d813cb32615d9f840c79a3359e96ba40",
+    "installedRawSha256": "b9be0cb2f220ae099cece7bd8d745df067ca886f88c93cc97640998de0a720e9"
+  },
+  {
+    "path": "scripts/export-review.ps1",
+    "normalizedTextMatch": true,
+    "engineRawSha256": "916d713e5422e566da21116eb27785064c6a04972e730ce08dda2b207426d4da",
+    "installedRawSha256": "ebd6415c67c81d57bb9826c51c9566ac52bd33a5432d5ba2ef8200bb4d29ec43"
+  },
+  {
+    "path": "scripts/review-finalization.ps1",
+    "normalizedTextMatch": true,
+    "engineRawSha256": "efc791e46c84725b4b6551f1ec53559ee9853a9bf9442208653d0950e9d6b9e4",
+    "installedRawSha256": "6a2bdd13f58ec29561e9f47b5c775545905692854c020c3436942d8fdfdce975"
+  },
+  {
+    "path": "scripts/tests/finding-writer.tests.ps1",
+    "normalizedTextMatch": true,
+    "engineRawSha256": "59718ca3da858c9107479931e761619caa344b3fba9c25f0ea0928bbf805c290",
+    "installedRawSha256": "1ce0c90fcedd7faab9b68166bde165f1e20dac738109c2f2fcfa7a876484ae90"
+  },
+  {
+    "path": "scripts/tests/review-quality.tests.ps1",
+    "normalizedTextMatch": true,
+    "engineRawSha256": "385bc4867ae509fcd5822418962b735501120017745357fa7856873fa81518fb",
+    "installedRawSha256": "c754b6405d4c6e51bbcb3e268dc3615369bb87d4abebaff38fe5095c24aef1f9"
+  },
+  {
+    "path": "scripts/workflow-transaction.ps1",
+    "normalizedTextMatch": true,
+    "engineRawSha256": "539690f5d5d844fc9bb6df6c433ab4910cde135a76afb1de8d62f441aa6e77c8",
+    "installedRawSha256": "d06b79abd084a54f9f7318bdc50982f96a40bcb69a463862c2bcac028945ab56"
+  },
+  {
+    "path": "scripts/write-finding.ps1",
+    "normalizedTextMatch": true,
+    "engineRawSha256": "c715a40c1e8663a7c399bac1e3da870c5484879eada1c16b2b2d4388d10b62f0",
+    "installedRawSha256": "844df8d6741558e8a33b5d170d455aa160c1f9a61bb2bc5eb2b26de3d39bda76"
+  }
+]

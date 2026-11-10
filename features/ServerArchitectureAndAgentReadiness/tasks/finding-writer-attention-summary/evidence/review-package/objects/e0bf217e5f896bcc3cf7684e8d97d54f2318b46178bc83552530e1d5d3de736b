@@ -1,0 +1,426 @@
+diff --git a/docs/REVIEW_AND_FINDINGS.md b/docs/REVIEW_AND_FINDINGS.md
+index 324e96b..808e565 100644
+--- a/docs/REVIEW_AND_FINDINGS.md
++++ b/docs/REVIEW_AND_FINDINGS.md
+@@ -15,6 +15,30 @@
+ 
+ 开始修改时按实际范围查看相关未关闭发现；未知范围标为未判断。路径匹配只是提示，重命名、跨模块耦合仍由执行者判断。无关历史发现不阻塞当前任务。已有 FollowUp 继续管理文档、用例及验证待办，不把源码缺陷伪装成 verification 待办。
+ 
++### 规范写入（按需）
++
++`write-finding.ps1` 复用当前 finding Schema 和两阶段事务，不新增任务状态或完成条件。创建/更新/显式关闭统一生成必填结构，原 history 仅追加；任务通过、字段合法或导出成功均不会自动关闭发现。仍须在当前任务已有写入授权下使用。
++
++在宿主根调用，DraftPath 为工作区相对 JSON 对象路径，建议放本任务证据目录。创建草稿只需 severity/title/scope/trigger/impact/source；id、schemaVersion、初始 OPEN 和 history 由入口生成：
++
++```powershell
++pwsh -NoProfile -File ./.ai-sop/scripts/write-finding.ps1 -WorkspacePath . -Feature Example -Id CHECK-1 -Operation Create -Reason '已复现问题' -DraftPath .ai-workspace/specs/features/Example/tasks/change-one/finding-draft.json
++```
++
++修改前读取目标文件并保存其 SHA256，Update/Close/Dismiss/Reopen 都带 `-ExpectedSha256 <读取时的64位摘要>`；不要在不了解新内容时自动刷新摘要重试。Update 草稿仅覆盖指定文本字段，可显式设置 OPEN/IN_REVIEW；不能通过草稿篡改编号、历史或直接切成终态。已关闭/驳回记录须先显式 Reopen。来源与已有修复信息保留，Git 和 history 保存历次轨迹；不自动修改旧发现或历史任务。
++
++关闭草稿提供 `closure` 对象（reason、evidence 必填，reviewers/result/limits 等按实际证据填写），另显式选择修复任务、提交及回归记录：
++
++```powershell
++# 在 PowerShell 内用数组传多个真实提交/runId；替换示例中的占位值。
++$selection=@{RepairFeature='Example';RepairTaskId='repair-one';Commits=@('<完整提交>');RegressionRunIds=@('<真实回归runId>')}
++& ./.ai-sop/scripts/write-finding.ps1 -WorkspacePath . -Feature Example -Id CHECK-1 -Operation Close -Reason '修复与回归已审核' -ExpectedSha256 '<读取时摘要>' -DraftPath .ai-workspace/specs/features/Example/tasks/change-one/closure-draft.json @selection
++```
++
++入口从所选 task.json 生成 repair.feature/taskId，验证显式 runId 唯一存在且为 PASSED、输入稳定的 test 记录，再生成 regressionRunIds；不自行选择最新 PASS，不从当前 HEAD 猜修复提交。它只核对结构及引用，不证明提交内容、日志真实性、回归覆盖或审核批准，控制器仍须核对原始证据。跨输入批次允许分别引用，不能伪造一个共同 inputDigest；可在 closure.limits 说明。Dismiss 也须新提供 closure，不需要虚构修复提交或回归。
++
++坏草稿、非法引用、重复创建、过期摘要均不写记录；事务在同一文件锁内再比较旧快照，避免两个执行者互相覆盖。已有记录不符合 Schema 时明确拒绝，保留原材料，需依据实际证据修正后再使用，不自动猜缺失字段。沿用事务恢复语义：PREPARED 且目标未全部写入时恢复旧快照；已全部写入或 COMMITTED 时恢复新快照；沿用工作区隔离恢复目录。路径拒绝上级越界与链接后代。新旧引擎不要同时写同一工作区；旧引擎不理解新增 FINDING 事务类型，未决记录应由本版或更新版本恢复。
++
+ ## 只读导出
+ 
+ 宿主项目根运行：
+@@ -45,6 +69,8 @@ Feature/taskId 替换为实际任务；省略 CheckCurrent 只展示已记录事
+ 
+ 定稿前可给现有 `export-review.ps1` 加 `-AttachmentsManifest <工作区相对附件清单>`，复用打包所需的JSON文件路径数组。finalization只派生最新验证记录、当前输入是否已确认、所声明材料是否观察到提交字节匹配，以及显式文件/简单Markdown本地链接是否缺失。正文内联链接会检查，代码示例、外部链接、引用式链接和复杂Markdown不作为完整扫描范围；单份Markdown超过1MiB记为不可检查。缺失或异常逐项提示，不中断完整审查导出、不新增Complete门禁，也不把文档存在当作审核批准。
+ 
++`finalization.attention` 从本次导出的现有字段统一汇总：发现覆盖不完整/不可读、相关未关闭发现、清理失败或未知、补充材料缺失、验证证据缺失、交付未确认等。每项给 code 和原字段 source；ATTENTION 表示需检查的观察结果，UNVERIFIED 表示尚未核实或未请求，计数不合成为整体 PASS。即使 tests=RECORDED_PASSES、currentInputs=MATCH，也必须保留 FINDING_UNREADABLE 等诊断。package/remote 未检查仍为未检查，不把可选检查变成必做项；无关历史发现不阻塞当前任务。这个汇总不回写记录，不证明读到的证据内容正确。
++
+ 本地链接包括相对路径、本机绝对路径及无主机名的本地 `file:///` URI；Windows 的 `C:/...`、`C:\...` 和 `/C:/...` 不作为网址跳过。相对路径以文档所在目录为基准，绝对路径直接解析，仍只检查工作区内且不经过链接后代的目标。缺失记 MISSING，越界、网络共享、带主机名的file URI（包括localhost）和非 Windows 上的 Windows 绝对路径记 UNAVAILABLE；不访问网络共享。路径中的空格等字符须按链接语法编码。网页协议与锚点继续跳过，提示仍非阻断。这不扩展为完整 Markdown 语法或跨平台实跑承诺。
+ 
+ 每份已扫描Markdown增加linkCoverage：可识别候选数、尝试核对的本地链接数、跳过数及原因；links附原始行列，skippedLinks仅记录位置和原因，不复制外部URL或代码示例内容。原因区分外部协议、锚点、行内/围栏代码及已识别但不支持的语法。零个本地候选标NO_SUPPORTED_LOCAL_LINKS，不能解释为链接内容已验证；统计只覆盖可识别候选，不声称覆盖所有Markdown。本地链接的MISSING/UNAVAILABLE仍由逐项状态解释，文件存在与链接检查分开呈现，不新增门禁。
+diff --git a/schemas/workflow-transaction.schema.json b/schemas/workflow-transaction.schema.json
+index 0758234..5b0e891 100644
+--- a/schemas/workflow-transaction.schema.json
++++ b/schemas/workflow-transaction.schema.json
+@@ -34,7 +34,8 @@
+         "SUSPEND",
+         "CANCEL",
+         "CHECKPOINT",
+-        "RECOVER"
++        "RECOVER",
++        "WRITE_FINDING"
+       ]
+     },
+     "phase": {
+@@ -204,7 +205,8 @@
+             "SESSION",
+             "OWNER",
+             "COMMAND_GRANT",
+-            "TASK"
++            "TASK",
++            "FINDING"
+           ]
+         },
+         "schemaId": {
+@@ -212,7 +214,8 @@
+             "SESSION",
+             "OWNER",
+             "COMMAND_GRANT",
+-            "TASK"
++            "TASK",
++            "FINDING"
+           ]
+         },
+         "before": {
+diff --git a/scripts/export-review.ps1 b/scripts/export-review.ps1
+index 0c2fe52..9e35d47 100644
+--- a/scripts/export-review.ps1
++++ b/scripts/export-review.ps1
+@@ -141,4 +141,5 @@ $result.preparation=[ordered]@{
+ }
+ $result.incremental=Get-AiSopIncrementalReview -Workspace $WorkspacePath -PreviousReport $PreviousReview -Repositories $repositories -Latest $latest
+ $result.finalization=Get-AiSopFinalizationReview $WorkspacePath $AttachmentsManifest $latest $delivery
++$result.finalization.attention=Get-AiSopReviewAttention $result
+ $result|ConvertTo-Json -Depth 24
+diff --git a/scripts/review-finalization.ps1 b/scripts/review-finalization.ps1
+index 41b5828..7ffd3f8 100644
+--- a/scripts/review-finalization.ps1
++++ b/scripts/review-finalization.ps1
+@@ -63,3 +63,44 @@ function Get-AiSopFinalizationReview([string]$Workspace,[string]$AttachmentsMani
+     }catch{$result.documents='UNAVAILABLE';$result.diagnostics+=,$_.Exception.Message}
+     return $result
+ }
++
++# 从本次导出的原字段派生，区分已知问题与未核对项；不产生整体 PASS。
++function Get-AiSopReviewAttention($Report) {
++    $items=[Collections.Generic.List[object]]::new()
++    function AddAttention([string]$Category,[string]$Code,[string]$Source,[string]$Observation){
++        $items.Add(@{category=$Category;code=$Code;source=$Source;observation=$Observation})
++    }
++    if($Report.findingCoverage -eq 'INCOMPLETE'){AddAttention 'ATTENTION' 'FINDING_COVERAGE_INCOMPLETE' 'findingCoverage' $Report.findingCoverage}
++    for($i=0;$i -lt @($Report.diagnostics).Count;$i++){
++        $code=([string]$Report.diagnostics[$i] -split ':',2)[0]
++        # 自由文本只保留原字段引用，不复制未知内容。
++        AddAttention 'ATTENTION' $code "diagnostics[$i]" 'CONSULT_SOURCE'
++    }
++    $open=@($Report.findings|Where-Object declaredStatus -in @('OPEN','IN_REVIEW'))
++    if($open.Count){AddAttention 'ATTENTION' 'RELATED_FINDINGS_UNRESOLVED' 'findings' ([string]$open.Count)}
++    $cleanup=$Report.cleanup.value.outcome
++    if($cleanup -eq 'FAILED'){AddAttention 'ATTENTION' 'CLEANUP_FAILED' 'cleanup' 'FAILED'}
++    elseif($cleanup -ne 'PASSED'){AddAttention 'UNVERIFIED' 'CLEANUP_UNCONFIRMED' 'cleanup' 'NOT_CONFIRMED'}
++    if($Report.cleanup.source.status -ne 'PRESENT_UNBOUND'){AddAttention 'UNVERIFIED' 'SUPPLEMENTAL_EVIDENCE_UNAVAILABLE' 'cleanup.source' 'NOT_CONFIRMED'}
++    if($Report.unverifiedScope.status -eq 'NOT_RECORDED'){AddAttention 'UNVERIFIED' 'LIMITATIONS_NOT_RECORDED' 'unverifiedScope' 'NOT_RECORDED'}
++    if($Report.finalization.tests -ne 'RECORDED_PASSES'){AddAttention 'ATTENTION' 'TEST_RECORDS_NEED_REVIEW' 'finalization.tests' $Report.finalization.tests}
++    if($Report.currentInputCheck -eq 'NOT_REQUESTED'){AddAttention 'UNVERIFIED' 'CURRENT_INPUTS_NOT_CHECKED' 'currentInputCheck' 'NOT_REQUESTED'}
++    elseif($Report.finalization.currentInputs -ne 'MATCH'){AddAttention 'ATTENTION' 'CURRENT_INPUTS_NOT_CONFIRMED' 'latest' 'NOT_CONFIRMED'}
++    if(@($Report.latest|Where-Object inputIntegrity -eq 'UNAVAILABLE').Count){AddAttention 'ATTENTION' 'INPUT_EVIDENCE_UNAVAILABLE' 'latest' 'UNAVAILABLE'}
++    $missingEvidence=@(foreach($run in $Report.latest){
++        foreach($ref in @($run.log)+@($run.reports)){if($ref -and $ref.status -in @('MISSING','UNAVAILABLE','CHANGED')){$ref}}
++    })
++    if(@($Report.latest|Where-Object {-not $_.log -and -not @($_.reports).Count}).Count){AddAttention 'UNVERIFIED' 'RUN_EVIDENCE_NOT_RECORDED' 'latest' 'NOT_RECORDED'}
++    if($missingEvidence.Count){AddAttention 'ATTENTION' 'RUN_EVIDENCE_UNAVAILABLE' 'latest' ([string]$missingEvidence.Count)}
++    if(@($Report.repositories|Where-Object status -ne AVAILABLE).Count){AddAttention 'UNVERIFIED' 'REPOSITORY_INVENTORY_INCOMPLETE' 'repositories' 'NOT_CONFIRMED'}
++    foreach($name in @('documents','committedBytes','package','remote')){
++        $value=[string]$Report.finalization[$name]
++        if($value -in @('NEEDS_ATTENTION','UNAVAILABLE')){AddAttention 'ATTENTION' ($name.ToUpperInvariant()+'_NEEDS_REVIEW') ("finalization.$name") $value}
++        elseif($value -in @('NOT_REQUESTED','NOT_CHECKED','NOT_CONFIRMED')){AddAttention 'UNVERIFIED' ($name.ToUpperInvariant()+'_NOT_CONFIRMED') ("finalization.$name") $value}
++    }
++    if($Report.delivery.status -ne 'NOT_REQUESTED' -and ($Report.delivery.coverage -ne 'COMPLETE' -or @($Report.delivery.items|Where-Object status -ne COMMITTED).Count)){
++        AddAttention 'ATTENTION' 'DELIVERY_NEEDS_REVIEW' 'delivery' 'CONSULT_SOURCE'
++    }
++    return @{derived=$true;blocking=$false;items=$items.ToArray();attentionCount=@($items|Where-Object category -eq ATTENTION).Count;unverifiedCount=@($items|Where-Object category -eq UNVERIFIED).Count;
++        limits=@('Counts summarize this export only; zero does not mean acceptance or approval.','Unresolved findings are selected by declared path scope; unknown coverage remains explicit.','Unavailable or unrequested checks do not create completion requirements.','Inspect referenced original records; this section is not a new authority.')}
++}
+diff --git a/scripts/tests/finding-writer.tests.ps1 b/scripts/tests/finding-writer.tests.ps1
+new file mode 100644
+index 0000000..78a0456
+--- /dev/null
++++ b/scripts/tests/finding-writer.tests.ps1
+@@ -0,0 +1,107 @@
++#requires -Version 7.0
++$ErrorActionPreference='Stop'
++$scripts=Split-Path $PSScriptRoot
++. (Join-Path $scripts 'task-context.ps1')
++. (Join-Path $scripts 'review-paths.ps1')
++. (Join-Path $PSScriptRoot 'fixtures/boundary-cases.ps1')
++$root=Join-Path ([IO.Path]::GetTempPath()) ('finding-writer-'+[guid]::NewGuid().ToString('N'))
++[void][IO.Directory]::CreateDirectory($root)
++function Assert($ok,$message){if(-not $ok){throw $message}}
++function JsonFile($path,$value){[void][IO.Directory]::CreateDirectory((Split-Path $path));[IO.File]::WriteAllText($path,($value|ConvertTo-Json -Depth 30))}
++function Reject([scriptblock]$action,[string]$code){$caught='';try{& $action|Out-Null}catch{$caught=$_.Exception.Message};Assert ($caught -like "*$code*") "Expected $code; got $caught"}
++$common=@{WorkspacePath=$root;Feature='Example';Id='CHECK-1';Reason='fixture';DraftPath='draft.json'}
++$path=Join-Path $root '.ai-workspace/specs/features/Example/findings/CHECK-1.json'
++$writer=Join-Path $scripts 'write-finding.ps1'
++$success=$false
++try{
++    $draft=@{severity='P2';title='fixture finding';scope=@('src');trigger='failure';impact='loss';source=@{repository='fixture';revision='before';path='src/example'}}
++    JsonFile (Join-Path $root draft.json) $draft
++    $created=& $writer @common -Operation Create|ConvertFrom-Json
++    Assert ($created.status -eq 'OPEN' -and $created.result -eq 'COMMITTED') 'Create failed'
++    Reject {& $writer @common -Operation Create} 'FINDING_ALREADY_EXISTS'
++    $original=(Get-FileHash $path).Hash
++    foreach($case in @(Get-AiSopJsonBoundaryCases Object|Where-Object {-not $_.accepted})){
++        [IO.File]::WriteAllText((Join-Path $root draft.json),$case.json)
++        Reject {& $writer @common -Operation Update -ExpectedSha256 $original} 'FINDING_DRAFT_OBJECT_REQUIRED'
++        Assert ((Get-FileHash $path).Hash -eq $original) 'Bad draft modified finding'
++    }
++    JsonFile (Join-Path $root draft.json) @{status='CLOSED'}
++    Reject {& $writer @common -Operation Update -ExpectedSha256 $original} 'FINDING_EXPLICIT_OPERATION_REQUIRED'
++    JsonFile (Join-Path $root draft.json) @{history=@()}
++    Reject {& $writer @common -Operation Update -ExpectedSha256 $original} 'FINDING_DRAFT_FIELD_UNSUPPORTED'
++    JsonFile (Join-Path $root draft.json) @{status='IN_REVIEW';title='updated'}
++    $updated=& $writer @common -Operation Update -ExpectedSha256 $original|ConvertFrom-Json
++    Reject {& $writer @common -Operation Update -ExpectedSha256 $original} 'FINDING_EXPECTED_HASH_MISMATCH'
++    $record=Get-Content $path -Raw|ConvertFrom-Json
++    Assert ($record.history.Count -eq 2 -and $record.history[0].status -eq 'OPEN') 'History overwritten'
++    $taskPath=Join-Path $root '.ai-workspace/specs/features/Example/tasks/repair/task.json'
++    $run=@{kind='test';batch='behavior';command='fixture';exitCode=0;executedAt='2026-01-01T00:00:00Z';inputDigest=('a'*64);inputsRef=('b'*64);inputsStable=$true;caseIds=@();runId=('1'*32);outcome='PASSED';context=@{}}
++    $bad=$run.Clone();$bad.runId='2'*32;$bad.outcome='FAILED';$bad.exitCode=1
++    $contradictory=$run.Clone();$contradictory.runId='3'*32;$contradictory.exitCode=1
++    $task=@{schemaVersion='1.0';taskId='repair';feature='Example';ownerId='fixture';tier='T2';objective='fixture';status='DONE';nextAction='';notes='';createdAt='2026-01-01T00:00:00Z';updatedAt='2026-01-01T00:00:00Z';requiredCaseIds=@();verifications=@($run,$bad,$contradictory)}
++    JsonFile $taskPath $task
++    $taskHash=(Get-FileHash $taskPath).Hash
++    JsonFile (Join-Path $root draft.json) @{closure=@{reason='reviewed repair';evidence='tasks/repair/validation.md';reviewers=@('fixture');limits='synthetic evidence'}}
++    $repair=@{RepairFeature='Example';RepairTaskId='repair';Commits=@('a'*40)}
++    Reject {& $writer @common -Operation Close -ExpectedSha256 $updated.sha256 @repair -RegressionRunIds @('missing')} 'FINDING_REGRESSION_REFERENCE_INVALID'
++    Reject {& $writer @common -Operation Close -ExpectedSha256 $updated.sha256 @repair -RegressionRunIds @('2'*32)} 'FINDING_REGRESSION_REFERENCE_INVALID'
++    Reject {& $writer @common -Operation Close -ExpectedSha256 $updated.sha256 @repair -RegressionRunIds @('3'*32)} 'FINDING_REGRESSION_REFERENCE_INVALID'
++    Assert ((Get-FileHash $path).Hash.ToLowerInvariant() -eq $updated.sha256) 'Invalid close changed bytes'
++    $closed=& $writer @common -Operation Close -ExpectedSha256 $updated.sha256 @repair -RegressionRunIds @('1'*32)|ConvertFrom-Json
++    $record=Get-Content $path -Raw|ConvertFrom-Json
++    Assert ($record.repair.feature -eq 'Example' -and $record.repair.regressionRunIds[0] -eq ('1'*32) -and $record.closure.reason -eq 'reviewed repair' -and $record.history.Count -eq 3) 'Closure structure incomplete'
++    Assert (Test-Json -Json (Get-Content $path -Raw) -SchemaFile (Join-Path (Split-Path $scripts) 'schemas/finding.schema.json')) 'Writer emitted invalid schema'
++    $export=& (Join-Path $scripts export-review.ps1) -WorkspacePath $root -Feature Example -TaskId repair -Scope src -RepositoryPaths @()|ConvertFrom-Json
++    Assert ($export.findings.Count -eq 1 -and $export.findings[0].declaredStatus -eq 'CLOSED' -and $export.findingCoverage -eq 'DECLARED_PATH_SCOPE_ONLY') 'Actual export could not read closure'
++    Assert ((Get-FileHash $taskPath).Hash -eq $taskHash) 'Writer modified task'
++    foreach($operation in @('Update','Close','Dismiss')){Reject {& $writer @common -Operation $operation -ExpectedSha256 $closed.sha256} 'FINDING_REOPEN_REQUIRED'}
++    $common.Remove('DraftPath')
++    $reopened=& $writer @common -Operation Reopen -ExpectedSha256 $closed.sha256|ConvertFrom-Json
++    Assert ((Get-Content $path -Raw|ConvertFrom-Json).history.Count -eq 4 -and $reopened.status -eq 'OPEN') 'Reopen lost history'
++    # 已驳回同样必须先重开；两类终态的保护不依赖草稿内容。
++    $dismissed=& $writer @common -DraftPath draft.json -Operation Dismiss -ExpectedSha256 $reopened.sha256|ConvertFrom-Json
++    foreach($operation in @('Update','Close','Dismiss')){Reject {& $writer @common -Operation $operation -ExpectedSha256 $dismissed.sha256} 'FINDING_REOPEN_REQUIRED'}
++    $reopened=& $writer @common -Operation Reopen -ExpectedSha256 $dismissed.sha256|ConvertFrom-Json
++    # 在生产入口已释放锁、尚未返回响应的位置注入第二次真实事务写入。
++    $responseLine=(@(Get-Content $writer)|Select-String '^@\{path=\$relative;').LineNumber
++    $breakpoint=Set-PSBreakpoint -Script $writer -Line $responseLine -Action {
++        $other=ConvertFrom-AiSopWorkflowJson $json -AsHashtable;$other.title='second writer after release'
++        $otherTarget=@{path=$path;kind='FINDING';schemaId='FINDING';afterJson=$other;expectedBeforeExists=$true;expectedBeforeJson=$json}
++        Invoke-AiSopWorkflowTransaction -Operation WRITE_FINDING -Feature Example -OwnerPath $path -Targets @($otherTarget) -TransactionId ('fixture-'+[guid]::NewGuid().ToString('N')) -WorkspacePath $WorkspacePath|Out-Null
++    }
++    try{$response=& $writer @common -Operation Update -ExpectedSha256 $reopened.sha256|ConvertFrom-Json}
++    finally{Remove-PSBreakpoint -Breakpoint $breakpoint}
++    Assert ((Get-Content $path -Raw|ConvertFrom-Json).title -eq 'second writer after release') 'Race injection did not run'
++    Assert ($response.sha256 -ne (Get-FileHash $path).Hash.ToLowerInvariant()) 'Response adopted unseen concurrent version'
++    Reject {& $writer @common -Operation Update -ExpectedSha256 $response.sha256} 'FINDING_EXPECTED_HASH_MISMATCH'
++    # 事务锁内旧快照比较，模拟两个执行者读取相同版本后先后提交。
++    $old=Get-Content $path -Raw
++    $next=ConvertFrom-AiSopWorkflowJson $old -AsHashtable;$next.title='first writer'
++    $target=@{path=$path;kind='FINDING';schemaId='FINDING';afterJson=$next;expectedBeforeExists=$true;expectedBeforeJson=$old}
++    Invoke-AiSopWorkflowTransaction -Operation WRITE_FINDING -Feature Example -OwnerPath $path -Targets @($target) -TransactionId ('fixture-'+[guid]::NewGuid().ToString('N')) -WorkspacePath $root|Out-Null
++    $next.title='stale writer'
++    Reject {Invoke-AiSopWorkflowTransaction -Operation WRITE_FINDING -Feature Example -OwnerPath $path -Targets @($target) -TransactionId ('fixture-'+[guid]::NewGuid().ToString('N')) -WorkspacePath $root} 'WORKFLOW_TRANSACTION_PRECONDITION_FAILED'
++    Assert ((Get-Content $path -Raw|ConvertFrom-Json).title -eq 'first writer') 'Lost concurrent update'
++    # 在实际事务落盘边界注入异常；再次进入恢复器必须回滚/前滚且可重复。
++    $pauseDefinition=${function:Invoke-AiSopWorkflowPausePoint}
++    try{
++        foreach($point in @('AFTER_PREPARED','AFTER_TARGET_1','AFTER_COMMITTED')){
++            $old=Get-Content $path -Raw
++            $next=ConvertFrom-AiSopWorkflowJson $old -AsHashtable;$next.title=$point
++            $target=@{path=$path;kind='FINDING';schemaId='FINDING';afterJson=$next;expectedBeforeExists=$true;expectedBeforeJson=$old}
++            $script:fixturePause=$point
++            function Invoke-AiSopWorkflowPausePoint($Point){if($Point -eq $script:fixturePause){throw 'FIXTURE_INTERRUPTED'}}
++            Reject {Invoke-AiSopWorkflowTransaction -Operation WRITE_FINDING -Feature Example -OwnerPath $path -Targets @($target) -TransactionId ('fixture-'+[guid]::NewGuid().ToString('N')) -WorkspacePath $root} 'FIXTURE_INTERRUPTED'
++            ${function:Invoke-AiSopWorkflowPausePoint}=$pauseDefinition
++            $recovery=@(Invoke-AiSopWorkflowTransactionRecovery -WorkspacePath $root)
++            Assert ($recovery.Count -eq 1) 'Pending finding journal not recovered'
++            $expected=if($point -eq 'AFTER_PREPARED'){(ConvertFrom-Json $old).title}else{$point}
++            Assert ((Get-Content $path -Raw|ConvertFrom-Json).title -eq $expected) 'Wrong finding recovered'
++            Assert (@(Invoke-AiSopWorkflowTransactionRecovery -WorkspacePath $root).Count -eq 0) 'Recovery not idempotent'
++        }
++    }finally{${function:Invoke-AiSopWorkflowPausePoint}=$pauseDefinition}
++    $success=$true
++    Write-Host 'PASS finding writer: explicit lifecycle, schema, references, export, history, stale updates and read-only task'
++}finally{
++    if($success){Remove-Item -LiteralPath $root -Recurse -Force}else{Write-Host "Retained fixture: $root"}
++}
+diff --git a/scripts/tests/review-quality.tests.ps1 b/scripts/tests/review-quality.tests.ps1
+index b30f8d7..88fdc03 100644
+--- a/scripts/tests/review-quality.tests.ps1
++++ b/scripts/tests/review-quality.tests.ps1
+@@ -31,6 +31,8 @@ try {
+     $report=Export
+     Assert ($report.incremental.status -eq 'NOT_REQUESTED') 'Incremental review became mandatory'
+     Assert ($report.finalization.documents -eq 'NOT_REQUESTED' -and $report.finalization.remote -eq 'NOT_CHECKED') 'Optional finalization became a gate or invented remote facts'
++    Assert ($report.finalization.attention.items.code -contains 'CLEANUP_FAILED' -and $report.finalization.attention.items.code -contains 'RELATED_FINDINGS_UNRESOLVED' -and -not $report.finalization.attention.blocking) 'Summary hid unresolved finding/cleanup or added a gate'
++    Assert ($report.finalization.attention.items.code -contains 'RUN_EVIDENCE_NOT_RECORDED') 'Unrecorded run evidence omitted from summary'
+     $manifestRelative='.ai-workspace/specs/features/Example/tasks/change/attachments.json'
+     '["missing-review.md"]'|Set-Content (Join-Path $workspace $manifestRelative)
+     $withHints=Export -Attachments $manifestRelative
+@@ -56,6 +58,7 @@ try {
+         [IO.File]::WriteAllText($evidencePath,$invalid)
+         $invalidHash=(Get-FileHash $evidencePath).Hash
+         $partial=Export
++        Assert ($partial.finalization.attention.items.code -contains 'SUPPLEMENTAL_EVIDENCE_UNREADABLE' -and $partial.finalization.attention.items.code -contains 'CLEANUP_UNCONFIRMED') 'Summary hid malformed supplement'
+         Assert ($partial.diagnostics -contains 'SUPPLEMENTAL_EVIDENCE_UNREADABLE') 'Invalid supplement diagnostic missing'
+         Assert ($partial.cleanup.source.status -eq 'UNAVAILABLE' -and $partial.unverifiedScope.source.status -eq 'UNAVAILABLE') 'Invalid supplement presented as available'
+         Assert ($partial.cleanup.status -eq 'NOT_RECORDED' -and $partial.unverifiedScope.status -eq 'NOT_RECORDED' -and -not $partial.cleanup.value.outcome) 'Invalid supplement invented facts'
+@@ -86,6 +89,8 @@ try {
+     JsonFile (Join-Path $workspace '.ai-workspace/specs/features/Example/findings/CHECK-1.json') $finding
+     $report=Export
+     Assert (@($report.diagnostics|Where-Object {$_ -like 'FINDING_UNREADABLE:*'}).Count -eq 1) 'Unsupported closure hidden'
++    Assert ($report.finalization.tests -eq 'RECORDED_PASSES' -and $report.finalization.attention.items.code -contains 'FINDING_UNREADABLE' -and $report.finalization.attention.items.code -contains 'FINDING_COVERAGE_INCOMPLETE') 'Passing tests concealed unreadable closure'
++    Assert ($report.finalization.attention.items.code -contains 'PACKAGE_NOT_CONFIRMED' -and $report.finalization.attention.items.code -contains 'REMOTE_NOT_CONFIRMED') 'Summary invented package/remote verification'
+     $failed=$false
+     try {& (Join-Path $scripts 'export-review.ps1') -WorkspacePath $workspace -Feature Example -TaskId '../escape'|Out-Null}catch{$failed=$true}
+     Assert $failed 'Task path escape accepted'
+diff --git a/scripts/workflow-transaction.ps1 b/scripts/workflow-transaction.ps1
+index c8ce67e..809c92d 100644
+--- a/scripts/workflow-transaction.ps1
++++ b/scripts/workflow-transaction.ps1
+@@ -8,6 +8,7 @@ $script:WorkflowTransactionSchemaPath = Join-Path (
+     $script:WorkflowClaudeRoot
+ ) "schemas\workflow-transaction.schema.json"
+ $script:WorkflowStateSchemaPaths = @{
++    FINDING = Join-Path $script:WorkflowClaudeRoot "schemas/finding.schema.json"
+     TASK = Join-Path $script:WorkflowClaudeRoot "schemas/workflow-task.schema.json"
+     SESSION = Join-Path $script:WorkflowClaudeRoot "schemas\workflow-session.schema.json"
+     OWNER = Join-Path $script:WorkflowClaudeRoot "schemas\workflow-owner.schema.json"
+@@ -295,7 +296,7 @@ function Get-AiSopWorkflowOwnerRegistryRoot {
+ 
+ function Get-AiSopWorkflowSchemaPath {
+     param(
+-        [ValidateSet("SESSION", "OWNER", "COMMAND_GRANT", "TASK")]
++        [ValidateSet("SESSION", "OWNER", "COMMAND_GRANT", "TASK", "FINDING")]
+         [string]$SchemaId
+     )
+ 
+@@ -309,7 +310,7 @@ function Get-AiSopWorkflowSchemaPath {
+ function Assert-AiSopWorkflowJsonSchema {
+     param(
+         [string]$Json,
+-        [ValidateSet("SESSION", "OWNER", "COMMAND_GRANT", "TASK", "TRANSACTION")]
++        [ValidateSet("SESSION", "OWNER", "COMMAND_GRANT", "TASK", "FINDING", "TRANSACTION")]
+         [string]$SchemaId
+     )
+ 
+@@ -393,7 +394,7 @@ function Write-AiSopWorkflowTextAtomic {
+ function Read-AiSopWorkflowCanonicalState {
+     param(
+         [string]$Path,
+-        [ValidateSet("SESSION", "OWNER", "COMMAND_GRANT", "TASK")]
++        [ValidateSet("SESSION", "OWNER", "COMMAND_GRANT", "TASK", "FINDING")]
+         [string]$SchemaId
+     )
+ 
+@@ -455,7 +456,7 @@ function Get-AiSopWorkflowSnapshotJson {
+ function Get-AiSopWorkflowTargetSnapshot {
+     param(
+         [string]$Path,
+-        [ValidateSet("SESSION", "OWNER", "COMMAND_GRANT", "TASK")]
++        [ValidateSet("SESSION", "OWNER", "COMMAND_GRANT", "TASK", "FINDING")]
+         [string]$SchemaId
+     )
+ 
+@@ -879,6 +880,7 @@ function Invoke-AiSopWorkflowTransaction {
+             "SUSPEND",
+             "CANCEL",
+             "CHECKPOINT",
++            "WRITE_FINDING",
+             "RECOVER"
+         )]
+         [string]$Operation,
+@@ -931,8 +933,8 @@ function Invoke-AiSopWorkflowTransaction {
+         $kind = [string]$target.kind
+         $schemaId = [string]$target.schemaId
+         if (
+-            $kind -notin @("SESSION", "OWNER", "COMMAND_GRANT", "TASK") -or
+-            $schemaId -notin @("SESSION", "OWNER", "COMMAND_GRANT", "TASK") -or
++            $kind -notin @("SESSION", "OWNER", "COMMAND_GRANT", "TASK", "FINDING") -or
++            $schemaId -notin @("SESSION", "OWNER", "COMMAND_GRANT", "TASK", "FINDING") -or
+             $kind -cne $schemaId
+         ) {
+             throw "WORKFLOW_TRANSACTION_TARGET_INVALID"
+diff --git a/scripts/write-finding.ps1 b/scripts/write-finding.ps1
+new file mode 100644
+index 0000000..328fb5f
+--- /dev/null
++++ b/scripts/write-finding.ps1
+@@ -0,0 +1,73 @@
++#requires -Version 7.0
++[CmdletBinding()]
++param(
++    [Parameter(Mandatory)][string]$WorkspacePath,
++    [Parameter(Mandatory)][ValidatePattern('^[A-Z][A-Za-z0-9]+$')][string]$Feature,
++    [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$')][string]$Id,
++    [Parameter(Mandatory)][ValidateSet('Create','Update','Close','Dismiss','Reopen')][string]$Operation,
++    [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Reason,
++    [string]$DraftPath,
++    [ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ExpectedSha256,
++    [ValidatePattern('^[A-Z][A-Za-z0-9]+$')][string]$RepairFeature,
++    [ValidatePattern('^[a-z0-9][a-z0-9-]{0,79}$')][string]$RepairTaskId,
++    [string[]]$RegressionRunIds=@(),
++    [string[]]$Commits=@()
++)
++$ErrorActionPreference='Stop'
++. (Join-Path $PSScriptRoot 'task-context.ps1')
++. (Join-Path $PSScriptRoot 'review-paths.ps1')
++$WorkspacePath=Resolve-PhysicalPathIdentity $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($WorkspacePath)
++$relative=".ai-workspace/specs/features/$Feature/findings/$Id.json"
++$path=Resolve-AiSopReviewChild $WorkspacePath $relative
++# 恢复先于读取；后续事务在同一记录锁下比较完整旧内容，拒绝丢失更新。
++Invoke-AiSopWorkflowTransactionRecovery -WorkspacePath $WorkspacePath|Out-Null
++$exists=[IO.File]::Exists($path)
++$before=$null
++if($Operation -eq 'Create'){
++    if($exists){throw 'FINDING_ALREADY_EXISTS'}
++    $record=@{schemaVersion='1.0';id=$Id;status='OPEN';history=@()}
++}else{
++    if(-not $exists){throw 'FINDING_NOT_FOUND'}
++    $bytes=[IO.File]::ReadAllBytes($path)
++    $hash=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
++    if(-not $ExpectedSha256 -or $hash -cne $ExpectedSha256.ToLowerInvariant()){throw 'FINDING_EXPECTED_HASH_MISMATCH'}
++    $before=[Text.Encoding]::UTF8.GetString($bytes).TrimStart([char]0xfeff)
++    Assert-AiSopWorkflowJsonSchema -Json $before -SchemaId FINDING
++    $record=ConvertFrom-AiSopWorkflowJson $before -AsHashtable
++    if($record.id -cne $Id){throw 'FINDING_ID_MISMATCH'}
++    if($Operation -ne 'Reopen' -and $record.status -in @('CLOSED','DISMISSED')){throw 'FINDING_REOPEN_REQUIRED'}
++}
++if($DraftPath){
++    $draftRaw=[IO.File]::ReadAllText((Resolve-AiSopReviewChild $WorkspacePath $DraftPath))
++    $draft=ConvertFrom-Json -InputObject $draftRaw -AsHashtable -NoEnumerate
++    if($draft -isnot [Collections.IDictionary]){throw 'FINDING_DRAFT_OBJECT_REQUIRED'}
++    foreach($key in $draft.Keys){
++        if($key -cnotin @('severity','title','scope','trigger','impact','source','closure','status')){throw "FINDING_DRAFT_FIELD_UNSUPPORTED:$key"}
++        if($key -ceq 'status' -and ($Operation -ne 'Update' -or $draft.status -cnotin @('OPEN','IN_REVIEW'))){throw 'FINDING_EXPLICIT_OPERATION_REQUIRED'}
++        if($key -ceq 'closure' -and $Operation -notin @('Close','Dismiss')){throw 'FINDING_EXPLICIT_OPERATION_REQUIRED'}
++        $record[$key]=$draft[$key]
++    }
++}
++$record.status=switch($Operation){Create {'OPEN'} Close {'CLOSED'} Dismiss {'DISMISSED'} Reopen {'OPEN'} default {$record.status}}
++if($Operation -in @('Close','Dismiss') -and (-not $DraftPath -or -not $draft.Contains('closure'))){throw 'FINDING_EXPLICIT_CLOSURE_REQUIRED'}
++if($Operation -eq 'Close' -or $RepairTaskId -or $RepairFeature -or $RegressionRunIds.Count -or $Commits.Count){
++    if(-not $RepairFeature -or -not $RepairTaskId -or -not $RegressionRunIds.Count -or -not $Commits.Count){throw 'FINDING_REPAIR_SELECTION_REQUIRED'}
++    $taskPath=Resolve-AiSopReviewChild $WorkspacePath ".ai-workspace/specs/features/$RepairFeature/tasks/$RepairTaskId/task.json"
++    $taskRaw=[IO.File]::ReadAllText($taskPath)
++    Assert-AiSopWorkflowJsonSchema -Json $taskRaw -SchemaId TASK
++    $task=ConvertFrom-AiSopWorkflowJson $taskRaw -AsHashtable
++    if($task.feature -cne $RepairFeature -or $task.taskId -cne $RepairTaskId){throw 'FINDING_REPAIR_TASK_MISMATCH'}
++    foreach($runId in $RegressionRunIds){
++        $matches=@($task.verifications|Where-Object {$_.runId -ceq $runId})
++        if($matches.Count -ne 1 -or $matches[0].kind -ne 'test' -or $matches[0].outcome -ne 'PASSED' -or $matches[0].exitCode -ne 0 -or $matches[0].inputsStable -ne $true){throw 'FINDING_REGRESSION_REFERENCE_INVALID'}
++    }
++    $record.repair=@{feature=$task.feature;taskId=$task.taskId;commits=@($Commits);regressionRunIds=@($RegressionRunIds)}
++}
++foreach($scope in $record.scope){[void](ConvertTo-AiSopReviewScope $scope)}
++$record.history=@($record.history)+@(@{status=$record.status;reason=$Reason;at=[DateTimeOffset]::UtcNow.ToString('o')})
++$json=ConvertTo-AiSopWorkflowCanonicalJson $record
++Assert-AiSopWorkflowJsonSchema -Json $json -SchemaId FINDING
++$target=@{path=$path;kind='FINDING';schemaId='FINDING';afterJson=$json;expectedBeforeExists=$exists;expectedBeforeJson=$before}
++$transaction=Invoke-AiSopWorkflowTransaction -Operation WRITE_FINDING -Feature $Feature -OwnerPath $path -Targets @($target) -TransactionId ('finding-'+[guid]::NewGuid().ToString('N')) -WorkspacePath $WorkspacePath
++# 返回本次写入的精确 UTF-8 摘要，不能在释放锁后采纳他人刚写入的版本。
++@{path=$relative;id=$Id;status=$record.status;sha256=(Get-AiSopWorkflowSha256 $json);transactionId=$transaction.TransactionId;result=$transaction.Result;limits=@('Schema and selected task references validated; repair correctness, commit contents and review approval remain declared.','No task state, completion rule or authorization is changed.')}|ConvertTo-Json -Depth 8

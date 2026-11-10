@@ -1,0 +1,34 @@
+[
+  {
+    "sha256": "e87cbaad34b4edd0fe21749707ef59845522409adc475cfc63505b1a99770fc2",
+    "path": "docs/REVIEW_AND_FINDINGS.md"
+  },
+  {
+    "sha256": "e8b3289fc60424bc09996710158a40c3d813cb32615d9f840c79a3359e96ba40",
+    "path": "schemas/workflow-transaction.schema.json"
+  },
+  {
+    "sha256": "916d713e5422e566da21116eb27785064c6a04972e730ce08dda2b207426d4da",
+    "path": "scripts/export-review.ps1"
+  },
+  {
+    "sha256": "efc791e46c84725b4b6551f1ec53559ee9853a9bf9442208653d0950e9d6b9e4",
+    "path": "scripts/review-finalization.ps1"
+  },
+  {
+    "sha256": "59718ca3da858c9107479931e761619caa344b3fba9c25f0ea0928bbf805c290",
+    "path": "scripts/tests/finding-writer.tests.ps1"
+  },
+  {
+    "sha256": "385bc4867ae509fcd5822418962b735501120017745357fa7856873fa81518fb",
+    "path": "scripts/tests/review-quality.tests.ps1"
+  },
+  {
+    "sha256": "539690f5d5d844fc9bb6df6c433ab4910cde135a76afb1de8d62f441aa6e77c8",
+    "path": "scripts/workflow-transaction.ps1"
+  },
+  {
+    "sha256": "c715a40c1e8663a7c399bac1e3da870c5484879eada1c16b2b2d4388d10b62f0",
+    "path": "scripts/write-finding.ps1"
+  }
+]

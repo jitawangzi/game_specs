@@ -1,0 +1,22 @@
+[
+  {
+    "path": ".",
+    "revision": "6130fa1bf6e33e7d5c5dfc4eee3ec2bbe5a0ad17",
+    "branch": "dev"
+  },
+  {
+    "path": ".ai-sop",
+    "revision": "91528600f3a89a05dbe856a4a65206bb2af47354",
+    "branch": ""
+  },
+  {
+    "path": ".ai-workspace",
+    "revision": "5db14a3057207ec2c5e5990ea60bb4ab4809b8cb",
+    "branch": "main"
+  },
+  {
+    "path": ".ai-workspace/specs",
+    "revision": "ac67e2d59a0dddf45704af26fac35e2a4c7d27f4",
+    "branch": "main"
+  }
+]
