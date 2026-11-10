@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "command": {
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'\nforeach($name in @('pack-review-evidence','run-all-tests','doc-script-contract')){& pwsh -NoProfile -File \"scripts/tests/$name.tests.ps1\";if($LASTEXITCODE -ne 0){throw \"FAILED: $name\"}}"
+    ],
+    "timeoutSeconds": 300,
+    "workingDirectory": ".",
+    "executable": "pwsh"
+  },
+  "environmentNotes": "Windows PowerShell 7, Git, Node; fresh committed engine, three affected suites, no business database.",
+  "repositories": [
+    {
+      "revision": "87cc166c687cbf86057d5ba4e3001b9c28307c10",
+      "source": "D:/work-all/agent-sop-quality",
+      "path": "."
+    }
+  ]
+}

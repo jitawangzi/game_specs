@@ -1,0 +1,14 @@
+ANTIGRAVITY task lifecycle adapter passed
+STAGE_MS ANTIGRAVITY 8926
+CURSOR task lifecycle adapter passed
+STAGE_MS CURSOR 9938
+PI task lifecycle adapter passed
+STAGE_MS PI 11769
+CLAUDE_CODE task lifecycle adapter passed
+STAGE_MS CLAUDE_CODE 8582
+CODEX task lifecycle adapter passed
+STAGE_MS CODEX 8785
+Pi extension: native event wiring, deny, invalid JSON, process error, timeout and environment restoration passed
+STAGE_MS pi-extension 2264
+PASS: real wrapper processes, UTF-8/BOM/Chinese, Cursor T3 parent/child readonly isolation and path rejection, Pi/Codex task lifecycle, safe readonly command replay and write rejection
+STAGE_MS hook-process 421161

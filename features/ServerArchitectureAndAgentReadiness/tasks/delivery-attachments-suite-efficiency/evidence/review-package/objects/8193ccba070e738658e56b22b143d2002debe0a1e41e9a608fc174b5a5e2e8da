@@ -1,0 +1,70 @@
+{
+  "fullSuite": {
+    "passed": 45,
+    "after": "evidence/after-full/results.json",
+    "before": "evidence/before-full/results.json",
+    "total": 45
+  },
+  "relatedRuns": [
+    {
+      "batch": "engine-syntax",
+      "runId": "05b4c75e1300427781b16e64daa4b81f",
+      "outcome": "PASSED",
+      "inputDigest": "b2018cf1cf0ef50da5c9901db0b022ede1392c94347a40d8de3c5de8739931e6",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "2cf80c0003834d77839c3558bce62629",
+      "outcome": "PASSED",
+      "inputDigest": "b2018cf1cf0ef50da5c9901db0b022ede1392c94347a40d8de3c5de8739931e6",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "e6e2465086184b06a0b97d6379061732",
+      "outcome": "PASSED",
+      "inputDigest": "b2018cf1cf0ef50da5c9901db0b022ede1392c94347a40d8de3c5de8739931e6",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-syntax",
+      "runId": "6c4cd01c06e64b0a8738da96419e7081",
+      "outcome": "PASSED",
+      "inputDigest": "cfab60ebb4679fb5af8dd385235713ca6c6017659c3346375b289b5eec4abc8b",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "2bf9a5099a4145f2b2a9384df4f04e74",
+      "outcome": "PASSED",
+      "inputDigest": "cfab60ebb4679fb5af8dd385235713ca6c6017659c3346375b289b5eec4abc8b",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-contract",
+      "runId": "6606b9aa2f0342b5876911c0b29ce080",
+      "outcome": "PASSED",
+      "inputDigest": "cfab60ebb4679fb5af8dd385235713ca6c6017659c3346375b289b5eec4abc8b",
+      "inputsStable": true
+    },
+    {
+      "batch": "delivery-scheduling",
+      "runId": "8d9f5227791349bb949c335963252b10",
+      "outcome": "PASSED",
+      "inputDigest": "cfab60ebb4679fb5af8dd385235713ca6c6017659c3346375b289b5eec4abc8b",
+      "inputsStable": true
+    }
+  ],
+  "performance": "evidence/comparison.json",
+  "engineCommit": "87cc166c687cbf86057d5ba4e3001b9c28307c10",
+  "cleanup": {
+    "outcome": "PASSED",
+    "basis": "Full-suite and installed/clean-checkout lifecycle regressions; no business environment started"
+  },
+  "limitations": [
+    "Single local timing comparison, not guaranteed speedup",
+    "Windows only; no Linux or business database acceptance",
+    "Package is pre-Complete snapshot; outer task.json authoritative"
+  ]
+}

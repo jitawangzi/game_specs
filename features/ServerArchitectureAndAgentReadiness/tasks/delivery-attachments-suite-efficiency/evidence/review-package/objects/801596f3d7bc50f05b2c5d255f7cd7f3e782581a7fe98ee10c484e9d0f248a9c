@@ -1,0 +1,9 @@
+{
+  "beforeMs": 562422,
+  "observedReductionPercent": 9.89,
+  "beforePassed": 45,
+  "afterMs": 506799,
+  "savedMs": 55623,
+  "afterPassed": 45,
+  "limits": "Single local sequential comparison; baseline overlapped some targeted development tests; cache/load and added regressions differ; not all delta attributable to scheduling."
+}
