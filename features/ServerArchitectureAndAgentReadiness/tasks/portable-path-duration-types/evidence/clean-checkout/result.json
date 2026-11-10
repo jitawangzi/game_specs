@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "04e3c236bb9501a85aa97335cb7bac7372606791739d74ce24a53f9bd10321fc",
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "84792713d814e09172c7f24e825f71ff8308c0ad"
+    }
+  ],
+  "command": {
+    "workingDirectory": ".",
+    "executable": "pwsh",
+    "timeoutSeconds": 300,
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'\nforeach($name in @('pack-review-evidence','run-all-tests','doc-script-contract')){& pwsh -NoProfile -File \"scripts/tests/$name.tests.ps1\";if($LASTEXITCODE -ne 0){throw \"FAILED: $name\"}}"
+    ]
+  },
+  "environmentNotes": "Windows PowerShell 7, Git, fresh committed sources; no Linux/macOS or business database acceptance.",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

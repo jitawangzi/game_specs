@@ -1,0 +1,6 @@
+{
+  "source": "87cc166",
+  "expectedFailure": "Invalid timing history changed default execution",
+  "exitCode": 1,
+  "fixture": "D:/work-all/.tmp/duration-bool-red-92eaee64ad8a452c8c0c254962774663"
+}

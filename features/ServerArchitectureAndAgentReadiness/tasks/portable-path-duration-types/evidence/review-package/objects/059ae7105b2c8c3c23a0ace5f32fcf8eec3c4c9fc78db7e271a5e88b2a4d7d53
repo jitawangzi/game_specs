@@ -1,0 +1,909 @@
+{
+  "tree": "7543676e9edfed1e9df78886f23204a5b53d448d",
+  "files": [
+    {
+      "path": ".cursor/rules/delivery-git.mdc",
+      "sha256": "181ecec26880ed2da8f2f77ef77d7727aacdf762f365ed50eb33f99d66fcda97"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "751a83e45999f4add6c2403d0a0d57f87241727479d8601ddf8ee169a7f0fa85"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "9c5898b2a2cac790cc7eb12ee0f4f192ef3c56847bb2a3177c317cfe837337c0"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "31c482e12d1845f808fe5e9740d715eb3a2706b6dfe83e122a1b126b73fdf1ae"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "565382a4e3720dd73e2da4972ba3f88b342c4aae41b14f56f4d6bffc42977bc0"
+    },
+    {
+      "path": "README.md",
+      "sha256": "530c8c2f096ede3f2c2f8e2d50117423f80e9fb5c1754e4142ee8b6499c894b7"
+    },
+    {
+      "path": "SUPERPOWERS_MANUAL.md",
+      "sha256": "f758a7ad43a58bc2e459beabea43f32b3e7af04b791973333e4f29523451ea2b"
+    },
+    {
+      "path": "SUPERPOWERS_VERIFICATION.md",
+      "sha256": "9843a251430a685967a4ddc6e179d331466f8ad5a526a1d9b2d5821bcfaeb304"
+    },
+    {
+      "path": "agents/design-architect.md",
+      "sha256": "9969f33cecb9bbee622664b4990256733211e32c3d77ae05a7218bbd8bc014c6"
+    },
+    {
+      "path": "agents/design-reviewer.md",
+      "sha256": "41a6f9ea416d9d5d363e7d9c65dfce23f70fa1e516e9c18133e8bad40873c749"
+    },
+    {
+      "path": "agents/feature-maintainer.md",
+      "sha256": "e28b094b18737fb95f11467668df24895819c7ca838525d445aa64080975fc21"
+    },
+    {
+      "path": "agents/implementation-auditor.md",
+      "sha256": "ecf396edd0bc118c2f097b83e9ede652bb8653bda496777d6b4ae25200b1c413"
+    },
+    {
+      "path": "agents/implementation-engine.md",
+      "sha256": "00cc7d8e5a03b827ed887e441b9edf20213abfdf0aab4b9d2299c2e793981e9a"
+    },
+    {
+      "path": "agents/logic-auditor.md",
+      "sha256": "90b52edf67ad3d88e7e0d2f40e7d0a334baa8b6a4c56369eefeda7bd3f5f10b7"
+    },
+    {
+      "path": "agents/quality-assurance.md",
+      "sha256": "f07b6fb7f10928f7d74610994497512116ce3681b40fa81bf1458fa8f0feb425"
+    },
+    {
+      "path": "agents/requirement-analyst.md",
+      "sha256": "35abb8fcf663122575c1c588b79244a9ff849a0a024d1aed7a3317bbc0bdb5fe"
+    },
+    {
+      "path": "agents/test-plan-auditor.md",
+      "sha256": "24e667bb7196dd0636be38b5491f2544c6bf7631c191434cfc80a45fb6ba9c26"
+    },
+    {
+      "path": "commit.cmd",
+      "sha256": "8a84b1723bda8546c3187f0aa91edf8c227c31b6de819af344590b40a4357d15"
+    },
+    {
+      "path": "config/hook-tool-policy.json",
+      "sha256": "fad2fc282289f808ac0e024406510aeec853c011e9a9d855ba16258af77b9339"
+    },
+    {
+      "path": "config/runtime-compatibility.json",
+      "sha256": "9261de6b95930ad9ce504dcf2747d46ff3eea71f513ed394918c383968a84ff7"
+    },
+    {
+      "path": "config/workflow-transitions.json",
+      "sha256": "bf92dc70bcbe99de732812d5c9723fcbe9decd80c7aeb754177371e7924ca5f6"
+    },
+    {
+      "path": "distribution/bootstrap/install-ai-sop.ps1",
+      "sha256": "aa08e0537485e20aa1b417cd848494eace743a2f6c52b5612027f68404304600"
+    },
+    {
+      "path": "distribution/harness-capability.json",
+      "sha256": "89898e7d9e1a07b257026514c3464e81bb00e80f3ad6375d6c291d959effb2d4"
+    },
+    {
+      "path": "distribution/harness-certification.json",
+      "sha256": "41c9114e1f2e32e67505aff16c4365d4357dc6c0b75e95615b45080669d7be4a"
+    },
+    {
+      "path": "distribution/install-ai-sop-core.ps1",
+      "sha256": "34750fbbf9e3c433fc1a700bf25597bff470fad16798cff8418944521209e430"
+    },
+    {
+      "path": "distribution/project-manifest.json",
+      "sha256": "0f06fd0508d2cdcd8e79dbcd30ea40960bcbc96cc81e325e59cbd0556247002a"
+    },
+    {
+      "path": "distribution/templates/hooks/agents-hooks.json",
+      "sha256": "2ffb56609ca9160a5c6f803999b103fc6de6f9004004581088542a8e0c0e4061"
+    },
+    {
+      "path": "distribution/templates/hooks/claude-settings.json",
+      "sha256": "2511b1f16755da2f8a1fc5fecc4c4a0f59e6fc5945ed5ca32a084371fca15fdb"
+    },
+    {
+      "path": "distribution/templates/hooks/codex-hooks.json",
+      "sha256": "d391fbefc5554c63ae84788a4de06b88c3177035b8099d26420d3d88c4844835"
+    },
+    {
+      "path": "distribution/templates/hooks/copilot-hooks.json",
+      "sha256": "8740ad69c6ee9ac06147b8021908a52d978646f94decb9ca2d9e919c006adbae"
+    },
+    {
+      "path": "distribution/templates/hooks/cursor-hooks.json",
+      "sha256": "7b4af40d7fb45719ad097e2532f3550b2ad0cf6854992e624eae16faae57e55c"
+    },
+    {
+      "path": "distribution/templates/hooks/hook-wrapper.ps1",
+      "sha256": "bcb0d5d17ed2821ccfc41ef590fafd25817ae9d8579211f5b65348c9f79d5367"
+    },
+    {
+      "path": "distribution/templates/hooks/pi-extension.js",
+      "sha256": "252fe1cc6681f72c80afc5d1ac5c2283489d3384adc410fe9d3a941fd3e8304b"
+    },
+    {
+      "path": "distribution/templates/root/AGENTS.md",
+      "sha256": "a9f741b0b04b5a730302941f7fa5e77d2a33b43b8f32236bdff01ea01b1a7a9d"
+    },
+    {
+      "path": "distribution/templates/root/ANTIGRAVITY.md",
+      "sha256": "0968f60864fa7f5327239f79eca75caa93658f8e70ddc96a96bc16ba30826271"
+    },
+    {
+      "path": "distribution/templates/root/CLAUDE.md",
+      "sha256": "5abdeffd4350cf750ee131e7caf79b44cdbb5033368b95e5d7086aee9fe04ec3"
+    },
+    {
+      "path": "distribution/templates/root/GEMINI.md",
+      "sha256": "9d5f3015219be28900768a2aaaf18e791060dadb0ac38889a321e95dee3e9c58"
+    },
+    {
+      "path": "distribution/templates/root/ai-sop.ps1",
+      "sha256": "9b1a0bca5acdade75dfd3f0f1da42e7e0029554eda551ed3f891eed5b6f2a51e"
+    },
+    {
+      "path": "distribution/templates/tools/install-ai-sop.ps1",
+      "sha256": "125ad16e8320abd35bc5257cc66a4dfdf242e598b85f57ce1e6882a7ad427a93"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "59cfdc4a3fe8571257fdea5f0ff706db7e17d5a263901a723813963b4452cfc2"
+    },
+    {
+      "path": "docs/BASELINE_AND_DELIVERY.md",
+      "sha256": "eef4b8c13f381dfd98222a34c0d2f91d9112c8c038c11bc127a3bef1fe1149e5"
+    },
+    {
+      "path": "docs/EXECUTION_DELEGATION.md",
+      "sha256": "fe18f3bc51ce8e467c87a150abdd5d7bf3fa5ee15732a5e26c4d35e0bbc2c260"
+    },
+    {
+      "path": "docs/HARNESS_ADAPTERS.md",
+      "sha256": "c2724714dc24bd4c629271b035b61bdb15979f159134930d9c97128f2b8bcf54"
+    },
+    {
+      "path": "docs/PARALLEL_TASKS.md",
+      "sha256": "3a0e3362cef7333c73f3bbe5939becc7b961f59eb001e68a7ba197b6937ce3af"
+    },
+    {
+      "path": "docs/QUALITY_GATES.md",
+      "sha256": "5d18457a51156a28d496bd3072c978a8870b1e268435640ad723d41266a19d00"
+    },
+    {
+      "path": "docs/REVIEW_AND_FINDINGS.md",
+      "sha256": "719ba90cc9dae39b9294cb1c06f472849341627a5d97f554899afa3202a9b91a"
+    },
+    {
+      "path": "docs/REVIEW_PROMPT.md",
+      "sha256": "7f57557256f8b68426de775b80652a22774eb3f1d8a5cb57bf7d6e236cf6cb97"
+    },
+    {
+      "path": "docs/TASK_RECOVERY_GUIDE.md",
+      "sha256": "a477fb5e799cf9bb3cc939c3c70fb617186f0b945233a2071ea4d5714e26566b"
+    },
+    {
+      "path": "docs/VERIFICATION_CONTINUATION.md",
+      "sha256": "753997865ed645fd5140225732495f591f5370a404b4d544b5ee1ce01c1cb058"
+    },
+    {
+      "path": "docs/VERIFICATION_RELEASE_BOUNDARIES.md",
+      "sha256": "851ee540bb3a729fb9e6c7c064f4a789252ba1ac2e300eb799c157fe3c69593a"
+    },
+    {
+      "path": "docs/WORKFLOW_IO_BOUNDARIES.md",
+      "sha256": "10eefba013c8e7fd7f1c2687a41de21188f1a09908fb187f9138314d255f53ab"
+    },
+    {
+      "path": "schemas/ai-sop-install-transaction.schema.json",
+      "sha256": "cce3a09b488b4bca7b7900611c4aa653547bbc4597b98a388629ce4037090f95"
+    },
+    {
+      "path": "schemas/ai-sop-lock.schema.json",
+      "sha256": "d6ff7ab3dcac9b8219068358604796f90bd6ceb55a28423ecffa60cb85d33d7d"
+    },
+    {
+      "path": "schemas/ai-sop-project-manifest.schema.json",
+      "sha256": "b7e8f58957c050191ff5d187b5404d023c7aa05f2ebf6a3fc1b9e65e3b4c41d1"
+    },
+    {
+      "path": "schemas/change-impact.schema.json",
+      "sha256": "edbb63e88a1e2c11c42d9bc94cf942758cd7ae8d7b81875c5320071563c18f73"
+    },
+    {
+      "path": "schemas/feature-state.schema.json",
+      "sha256": "1732ed7267ecf0b6a409574bdb4a8cf8e4e5435b4116e56da478c48602f16c63"
+    },
+    {
+      "path": "schemas/finding.schema.json",
+      "sha256": "344d5fc9bc0b6c968d11f8b34c985c0cdddb9fd5439e290f0a2a879e4ad9aa94"
+    },
+    {
+      "path": "schemas/harness-capability.schema.json",
+      "sha256": "c29beed42ea23ff2f06086a9e0caab66723ad34cd9ad4eea4f7047f389c45099"
+    },
+    {
+      "path": "schemas/hook-dedup.schema.json",
+      "sha256": "644f22cfb735bbc7b8e8a14ea3a68c4a261ac4f512a7c7cc93518e8fc0a9071d"
+    },
+    {
+      "path": "schemas/hook-event.schema.json",
+      "sha256": "bf796d052bbb5a1691230b8598721613aa27ae0f0d72829cba5069cf3b16c3fd"
+    },
+    {
+      "path": "schemas/hook-tool-policy.schema.json",
+      "sha256": "1de6a8dde2113322cb9f70e5ed549e2b9cfc5200328e810468de21143857e394"
+    },
+    {
+      "path": "schemas/input-manifest.schema.json",
+      "sha256": "bcca02a31f55f6153249eb60b78934f7249f0ea6f1bcc80d2019ebdc3d6a6bc3"
+    },
+    {
+      "path": "schemas/junit-case-map.schema.json",
+      "sha256": "37e31f69bd2dee933a06b09d1b5324662c7c10beecef49a158456a153e16f96b"
+    },
+    {
+      "path": "schemas/runtime-compatibility.schema.json",
+      "sha256": "5d02c415ce01a3ffc3b6f2376240538c193cf11e89d84c6d52242bb84ec1409d"
+    },
+    {
+      "path": "schemas/runtime-state.schema.json",
+      "sha256": "6c8255b591cbc0bd588d0e80cbca90d97f26ee4fef1d3337525728b4414b9864"
+    },
+    {
+      "path": "schemas/skill-handoff.schema.json",
+      "sha256": "431bfc1892344908c06a9dd25eac4c81c2bb2b107ce5b7771088c284ab043bcf"
+    },
+    {
+      "path": "schemas/task-change-manifest.schema.json",
+      "sha256": "e171351b0d932daba55bac808e3180ec5ca8091f7a47b20c5e17fee6eeabb023"
+    },
+    {
+      "path": "schemas/task-status.schema.json",
+      "sha256": "92cc75b0d8b8db517d9c19d39c89990d1a3c5e4ca609bc26ed19a3195859e9eb"
+    },
+    {
+      "path": "schemas/test-coverage.schema.json",
+      "sha256": "0163b94dd1a7223334edaf52aacc6fa144de11c21160c64945caafc96ec2bbbf"
+    },
+    {
+      "path": "schemas/verification-commands.schema.json",
+      "sha256": "e330ce06fd1b81d3e9810d1590e3584a653944b7f923425078bc0f8b9f5e54de"
+    },
+    {
+      "path": "schemas/verification-inputs.schema.json",
+      "sha256": "bf04cb95afa674e14b99606b99a0352bccb252726b0ccdb9080408fe768cc8ab"
+    },
+    {
+      "path": "schemas/workflow-command-grant.schema.json",
+      "sha256": "ca03f95a21c55a7a536fd3e6ee6d22f1f1078c1ca40551de5d978f9fc3f4e3c0"
+    },
+    {
+      "path": "schemas/workflow-owner.schema.json",
+      "sha256": "c348e7e0aef8ab96cfc88274a6169b2e56cd7e82151aa6823db92e9ae68e3a25"
+    },
+    {
+      "path": "schemas/workflow-session.schema.json",
+      "sha256": "e564c4fe52325f7277dbd96008f4d6d5b05437064ded2811e6de131fddc2cc81"
+    },
+    {
+      "path": "schemas/workflow-state.schema.json",
+      "sha256": "7c41fd1e82ca9fff1d9ebc2973a33ccdf51d82ad1ff1fef531c6dc575c0da0a7"
+    },
+    {
+      "path": "schemas/workflow-task.schema.json",
+      "sha256": "78e6136f72264133b9a05b302245e63f99fb99615dd0edb6e7a2ec5fe3e9a32c"
+    },
+    {
+      "path": "schemas/workflow-transaction.schema.json",
+      "sha256": "257ade22ba4e98921484424ede097338c427a459b559254aebc74680c07376c4"
+    },
+    {
+      "path": "schemas/workflow-transitions.schema.json",
+      "sha256": "e0e6da151db7f91e75c0d6936d0c9f05aaddc94ea1109c93d86ea06f3ff61cb3"
+    },
+    {
+      "path": "scripts/atomic-file.ps1",
+      "sha256": "569e568787bf796efd117c04eb7efd51aca23b192fd0db0893655c16b04111d1"
+    },
+    {
+      "path": "scripts/doctor.ps1",
+      "sha256": "7948d1432ba165be1fb546887bfbac3171a54bd031c1c50b4534ccda43f1297f"
+    },
+    {
+      "path": "scripts/export-review.ps1",
+      "sha256": "55caffaf9b19c312da11ab6ab2cf7c4d377f281ff48061e9f156b1321b139747"
+    },
+    {
+      "path": "scripts/feature-state.ps1",
+      "sha256": "fb1010b7214700ae12891ae17ace8530ad5b0d14ad7c4d1c8701c44458503f5a"
+    },
+    {
+      "path": "scripts/guard-production-edit.ps1",
+      "sha256": "d20849d1231c8e18eba80064b05616f4ee369b98f3d9d6d5809299b648b1bc8c"
+    },
+    {
+      "path": "scripts/handoff-preflight.ps1",
+      "sha256": "27019efd5169e4462d15fb60e9536ce769a6c79ae59a4600ee3221b2cb40cd71"
+    },
+    {
+      "path": "scripts/harness-capability.ps1",
+      "sha256": "4771b9469100288416a80fcec94a58b1bd2cdde4289667a0959760af452c3a8c"
+    },
+    {
+      "path": "scripts/hidden-process.ps1",
+      "sha256": "17baaeb64220f87ddeb4e0f8a22700507cb4330b9a257be88c8660596b7b452d"
+    },
+    {
+      "path": "scripts/hook-dedup.ps1",
+      "sha256": "edecd61cb4f459646a61baf7e34cdd9a910cd174505643816b24fdd5b9616876"
+    },
+    {
+      "path": "scripts/hook-dispatcher.ps1",
+      "sha256": "34e62926216d70fe72f340a70f4270b7c33c9e68e5d1d0ca66a937c10c130c7c"
+    },
+    {
+      "path": "scripts/hook-event-normalizer.ps1",
+      "sha256": "9238c6eac8af8f09fd5b6313a7d2d6e7fabe9901364d45f1e8d307451cd14c7b"
+    },
+    {
+      "path": "scripts/input-diagnostics.ps1",
+      "sha256": "c62accedad393bec05f4108e897e69f659b477e60d6e91233906c357561e5cc9"
+    },
+    {
+      "path": "scripts/inspect-inputs.ps1",
+      "sha256": "3a1aa8d8aba80a644792137733c350ce031a95a88a7de53cca24ca4e933fec94"
+    },
+    {
+      "path": "scripts/invoke-clean-command.ps1",
+      "sha256": "8604c056789512865e580612bc622723adbe1eedc03771137d384781bb63473b"
+    },
+    {
+      "path": "scripts/junit-evidence.ps1",
+      "sha256": "f8ad0059e33f05a8c6b0c7758534bd439ca7e993e1058bcfe37293517ea4ba1f"
+    },
+    {
+      "path": "scripts/pack-review-evidence.ps1",
+      "sha256": "0984f35efbda4ad46303cba65dfc47ec880c3df1f49709927a9689ecb8725907"
+    },
+    {
+      "path": "scripts/path-identity.ps1",
+      "sha256": "51d676b5de043c818a03593ee435eb18fa4ac1da34ae1fd1dc3142d84028e5ff"
+    },
+    {
+      "path": "scripts/pi-adapter/bootstrap-pi-session.ps1",
+      "sha256": "52160bed0c23e290e520d7afcf4189999eaeb3894d20d5ed385479133153e9fd"
+    },
+    {
+      "path": "scripts/preflight.ps1",
+      "sha256": "ad1a8aa2ea888218bd2873902318011d6ea019d4c00e08c977df25f511c5184b"
+    },
+    {
+      "path": "scripts/process-command-line.ps1",
+      "sha256": "7308a8ae699a828d441c123e67e805e60ef404e63aab2fb3a4cb006c416ff7c2"
+    },
+    {
+      "path": "scripts/read-only-shell.ps1",
+      "sha256": "1dc1593aacb9d8b97d3b6af3f65e8e7953dfe99d88f4a5f7fce28cff0c9e5598"
+    },
+    {
+      "path": "scripts/review-delivery.ps1",
+      "sha256": "e0c6695a381ce4f26701f52c72517912adfdee476498e14352f896608f89d929"
+    },
+    {
+      "path": "scripts/review-paths.ps1",
+      "sha256": "2481eb560f75dd86e238fbb48f13209e6e4c5f54d1cf8e045de83cef8aa1e098"
+    },
+    {
+      "path": "scripts/run-all-tests.ps1",
+      "sha256": "3ca6a528c2301e71019f9d741c9bedc04beecccfc1905b6b51924098d9bae6f8"
+    },
+    {
+      "path": "scripts/task-context.ps1",
+      "sha256": "b6869d0f5a5ef2662d2b2892e50d0d9c1a06219bc56bcf6d83d7876a2639e252"
+    },
+    {
+      "path": "scripts/task-delegation.ps1",
+      "sha256": "25d2a38991fab46de3883a4c8ff186487b5d8e86cadc63b1dfa83e4976e4a3e1"
+    },
+    {
+      "path": "scripts/task-diagnostics.ps1",
+      "sha256": "966f09e8ef55f6d49c9ad377231776a3af99237a3ab7e3a4a95a66b559e04da4"
+    },
+    {
+      "path": "scripts/task-entry-command.ps1",
+      "sha256": "75445cb1f20cf09bd2ccb0db5194585417f0477b3da8b6814ef0eb0ea76f4d2a"
+    },
+    {
+      "path": "scripts/task-execution.ps1",
+      "sha256": "fde7f142d87f442eeda09cd6e8bc723faed46953feed327bff0e4bf165132722"
+    },
+    {
+      "path": "scripts/task-policy.ps1",
+      "sha256": "40a3b41a80e2af948d2cbefe8033ad0737679bf5a0d0f79c06a32365e3eb714c"
+    },
+    {
+      "path": "scripts/task-recovery.ps1",
+      "sha256": "b74d9917045b59add5ae59833c3f124189dcc443af5bf5bd27c4b6b533e83954"
+    },
+    {
+      "path": "scripts/task-scope.ps1",
+      "sha256": "51a157a6e3aa0d7f39a307e29b24e3647ec3e00cc1dcea678033f6b23ccf85de"
+    },
+    {
+      "path": "scripts/tests/ai-sop-installer.tests.ps1",
+      "sha256": "f55f5da2fb67e40017e98dc3c1a29b7100d650e447d54f9a41ad2af52e7413e7"
+    },
+    {
+      "path": "scripts/tests/antigravity-finish.tests.ps1",
+      "sha256": "2a4b411098daf43dfde2617fd011edd85704493fc70bec311e6f5eda03c049c0"
+    },
+    {
+      "path": "scripts/tests/antigravity-read-access.tests.ps1",
+      "sha256": "6ab975d2b0079934907e84bcf6b189c00614a54b059749b4be4289cc987eb8e1"
+    },
+    {
+      "path": "scripts/tests/command-evidence-time.tests.ps1",
+      "sha256": "354d75477f2f94dee0305b7fad7ccf73ecdd1adb5f70a4ae9037cc4ce3fb3e57"
+    },
+    {
+      "path": "scripts/tests/doc-script-contract.tests.ps1",
+      "sha256": "b5662b41b0ac7385dc652f33f50f69c73365707fdc34b458aec91d9ab4d2dfa1"
+    },
+    {
+      "path": "scripts/tests/e2e-t2-smoke.tests.ps1",
+      "sha256": "28a5f92a05263a31406e3a5bd0d2720bc43bdac13e164d7f7896b0d5f60ac8a7"
+    },
+    {
+      "path": "scripts/tests/fixtures/hidden-process-legacy.ps1",
+      "sha256": "5c716f7e8b437acdad5ba001ff2e08af295e6f53f2b32ced4d262e31d9cf5d79"
+    },
+    {
+      "path": "scripts/tests/fixtures/hidden-process-upgrade-worker.ps1",
+      "sha256": "f649c5e0bf8875fb7a2181e3a7c504306ac7615e3b31b1ec0db8e5f929947067"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/ambiguous-shape.json",
+      "sha256": "4a5b7b4b7cf77f37dcba8eb91c81e995e5ca43dbd5ce9f33f36661f5c8c0ef17"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-finish-origin.md",
+      "sha256": "1fa407d391a618675f6bb37aba541e51045d6d1e0688332827c0f2d3afcdfa93"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-pre-invocation.json",
+      "sha256": "88a2a4bcb0bbd094f06f35071e4e95677ca10ddc4f0b9b5852121dd8b0419657"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-pre-tool-edit.json",
+      "sha256": "e6c49b41e324f812653ce83901c6c825bbc25ab68572629cc2b16f28b245e169"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-pre-tool-finish.json",
+      "sha256": "bdb14cc98718487bb5a3d368384f5120cdf841f1247213cef39a80d2836e9dc6"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-stop-busy.json",
+      "sha256": "14747bfdab75497dd01bfb2f844ef71fdf8e38554ac875b4b74aa0ea80da31b6"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-stop-idle.json",
+      "sha256": "5e47b5ec543fb0ff3700ad62b021b35f8837ff02a4fd34b28c12dabb60083a00"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/claude-copilot-pascal-ambiguous.json",
+      "sha256": "de6819a5950e2d130df1f908d1c156f0f8ebd6efb86a9609b7c1bc147345444d"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/claude-pre-tool-edit.json",
+      "sha256": "dd0861db2b537493ed266f7fc4924d701b2b778863e9e0b3d83c27b59042b7b3"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/claude-session-end.json",
+      "sha256": "76e5af0f6f7c372f71c69ea8345a3f8ede3b1a3ecc52d8978c3853bc8e5a6208"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/claude-session-start.json",
+      "sha256": "c823d4d7a5c007c0f8b5921455ca5d14bed9073ba5bdd973f026d59f1eed4ed0"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-claude-compat-pre-tool-edit.json",
+      "sha256": "49cd10badd1eaaae8fd0349d30d5c2ef350c3825b906be659151245e1ce212f5"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-claude-compat-pre-tool-read.json",
+      "sha256": "0fb165dbf5dbe68ee561ca2747cf0e9c21026fd39a6334565622bfb4a0b1e3f2"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-claude-compat-pre-tool-shell.json",
+      "sha256": "6c24d44f8607130fc8400ddde1b354530ba5618bfd724a4befc40cd4dfe6a08a"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-claude-compat-session-start.json",
+      "sha256": "60a6ab8964722a00548e60a7f5f3ff1bf79457a5abc04320e46180d5909e23f2"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-pre-tool-edit-object-args.json",
+      "sha256": "2828fc320740f22e081993b5061923e58fa73d4333500434d255b8bb0169d921"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-pre-tool-edit-string-args.json",
+      "sha256": "c22bd833efc1999d9e6cdaa4728b4c5dd5b7cd2b0cf7ed3e491c8f07be8178e8"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-pre-tool-read.json",
+      "sha256": "7726f76def1584dfb0326e8b5bc1ebc06afca87e5ff1bcfa5e4160970ccd8842"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-pre-tool-shell.json",
+      "sha256": "7515743b9ef181d47bda83927dd6e4a58bae47e2f2ff5302cf858b4ed4cac02b"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-session-start.json",
+      "sha256": "63cd209d186cf93ed210c95b54844b52c1309273a95aaa5004281c179e3fc32c"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-claim-before-context.json",
+      "sha256": "1b5d237b912eab64cbf675f4f57a346c8a004f48aeb25433327107b39f46c04b"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-pre-tool-edit.json",
+      "sha256": "03d48a4759c415f957c1ef0b18eb32bfd834d47deac2793baf85b2b95fdb6e4f"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-pre-tool-session-mismatch.json",
+      "sha256": "3e88b23c58e1226c34ebecbca4afebbbd0ac5e64a1d4b34129160e39c0bd5bec"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-session-end.json",
+      "sha256": "8cb1ff2275e2e1a04041ca7776bac1bfa4323a073a1f75d2189b1b46b66fd36b"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-session-start-no-mode.json",
+      "sha256": "b433c1188d1604dcb765d684f7058be91d3157b3b021ff523926a90c7204ddb9"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-session-start.json",
+      "sha256": "3ddf16881729ba49780ed27b249386868a34754dd2881210f6072787545a4c6a"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/delete-target.json",
+      "sha256": "2a9e03d97a26f4e8c9d6e39068f23898a0a1b58bf7efbdcc9c4ff022684c8d65"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/multi-target-apply-patch.json",
+      "sha256": "f8f7ff60ed9b3367137ac4f4ff3e31fa6f618e0f329c8915b5e4ecc9425973c0"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/str-replace-editor.json",
+      "sha256": "363ea3add88936b683ffaf42873b2aa5242b2dd220f7eebec61b3417b559b70e"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/unknown-shape.json",
+      "sha256": "37c5dbfd06582b3ccaa75c07f01228e7817b33c62076d82e3a7b565ada7d6375"
+    },
+    {
+      "path": "scripts/tests/fixtures/owned-process.ps1",
+      "sha256": "5d6710f61a5fcd2ab255d0655218b3968f2a549045411d75678f5a8375d97ba8"
+    },
+    {
+      "path": "scripts/tests/fixtures/retained-fixture.ps1",
+      "sha256": "0d2c1ac9cf07df12fa45eac03f75759a2cd89963423f5231e32ccf8f5379775a"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-command-grants/claim-ambiguous.json",
+      "sha256": "b1b94ac93f78cca9ac788f31778a72e4cb0732eeff38b33e6e713fd45ceb7e76"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-command-grants/claim-consumed.json",
+      "sha256": "01bc3f5a7d77c5a2894fbeb6c2f4ae3e41e90115494c37433c08ef27de5d8fb4"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-command-grants/claim-issued.json",
+      "sha256": "26cf056f2282c61ceda915965b00b5cc248ddac939e6517f972b193d1eb077c7"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-lock-worker.ps1",
+      "sha256": "d87de3b6994b713661a9f11b1d8387091a52a79a11f7fc85e8c841d6c6b787af"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-publication-probe.cs",
+      "sha256": "88d89f1064f6228f3f18fba6d659b4b011a49623e252b020a2744eb2dbd04fde"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-runner-read-barrier.ps1",
+      "sha256": "58bda593d400896ae073896d59b90f2246e0f3e93fb3a5569b90cf0f811d8fd7"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-transactions/claim-prepared.json",
+      "sha256": "dd6d35222cc90a949571ab33f2d910ab652886ff00471043dd80508bb572b3b1"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-transactions/rebind-committed.json",
+      "sha256": "9b1586c69d60e4e052f2194b85a4f8d28adec00cc63a74438f65944fcf696fab"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-transactions/rebind-prepared.json",
+      "sha256": "3c15a6d9e4c63839b77fa1b26e869b3fcb6e75cef5ed6318d3064a6c262752e6"
+    },
+    {
+      "path": "scripts/tests/guard-production-edit.tests.ps1",
+      "sha256": "f06c93463f20158690ed7f5d8135a9674b3da003c0520e00814c90744c2aabd4"
+    },
+    {
+      "path": "scripts/tests/handoff-preflight.tests.ps1",
+      "sha256": "0a3dbc0f29ddde5ee66bb61ea1e229c5a75f2ca183a636f3d4d5b27aee6694cb"
+    },
+    {
+      "path": "scripts/tests/harness-capability.tests.ps1",
+      "sha256": "3b80db66a2b549d519fad8d2aca487944cb7ae2224625408fe66ba9a06db3f48"
+    },
+    {
+      "path": "scripts/tests/harness-tool-matrix.tests.ps1",
+      "sha256": "a4e567ada628753f44f7fde914e82447f828c80d72ca1d4197e6d025412f1174"
+    },
+    {
+      "path": "scripts/tests/hidden-process-upgrade.tests.ps1",
+      "sha256": "926e435854255564b0463713cbd84db8365c8e76d723ed1ee0879f951daa6d17"
+    },
+    {
+      "path": "scripts/tests/hidden-process.tests.ps1",
+      "sha256": "fa648c32796605ab41106258c319d9171df784b9bbef97ce6c60bcd7d2eb22e3"
+    },
+    {
+      "path": "scripts/tests/hook-dedup.tests.ps1",
+      "sha256": "196af4014fafff3ae59c2b1ed52f66d18ec8f20f23c2b0bc2949d9b55caed5d2"
+    },
+    {
+      "path": "scripts/tests/hook-dispatcher.tests.ps1",
+      "sha256": "a935268752f85ac33fb0d91b3141bb094d53b26119db22c34760931440dc7cb0"
+    },
+    {
+      "path": "scripts/tests/hook-event-normalizer.tests.ps1",
+      "sha256": "0bd202163df0ee682c3264dac5b07903cc230afe0af61e7b184d8aa8a98c9269"
+    },
+    {
+      "path": "scripts/tests/hook-process.test.mjs",
+      "sha256": "d51eec652c214d1b4e8b07f4fe0dcdab438bad872356457a3716a32ae7aa0240"
+    },
+    {
+      "path": "scripts/tests/input-diagnostics.tests.ps1",
+      "sha256": "47d5598194f39f6bf4e41a354dc2b399e5e3d74f2eb335d8a70bfa2c219bd379"
+    },
+    {
+      "path": "scripts/tests/junit-evidence.tests.ps1",
+      "sha256": "afc73a47d6939b1648450c4ffd0933feb8c886ccbec06c646841acac8f910093"
+    },
+    {
+      "path": "scripts/tests/native-harness-adapters.tests.ps1",
+      "sha256": "1ea24d27f764fb6bef3211e8ebf1cb451ecf8980e12471ff037f681f1f166136"
+    },
+    {
+      "path": "scripts/tests/owned-process-drain.tests.ps1",
+      "sha256": "d94f00ee1c91cd47c2cf4ae9382c98d85e43fa7a3c58d2be830a061c65443eb5"
+    },
+    {
+      "path": "scripts/tests/owned-process.tests.ps1",
+      "sha256": "81e5e232f9d87f9cb637a0e5d848a2170cdf12a6b3250a81576dc4c269085ded"
+    },
+    {
+      "path": "scripts/tests/pack-review-evidence.tests.ps1",
+      "sha256": "81dd2cace7f9100c201c181a4036ee9705bea3ce36451928807529ff153328f8"
+    },
+    {
+      "path": "scripts/tests/parallel-tasks.tests.ps1",
+      "sha256": "d6444d1f763c4ed0889452668619e7c26bf78bfa037d0401d8356f0beec59d41"
+    },
+    {
+      "path": "scripts/tests/pi-extension.test.mjs",
+      "sha256": "a419110e6ce9d398e0f7cbba4c9ee069274033f11610cb62243517909bdac9ae"
+    },
+    {
+      "path": "scripts/tests/read-only-shell.tests.ps1",
+      "sha256": "7736520e9b5c17542da9651c0fcea1810afdc78a5d62bcc19951d180c5977b6c"
+    },
+    {
+      "path": "scripts/tests/retained-fixture.tests.ps1",
+      "sha256": "a317aa6d0987903738461bcc189d575ad37548a88365fc085f874147f7122062"
+    },
+    {
+      "path": "scripts/tests/review-delivery.tests.ps1",
+      "sha256": "d5145050c081ebe19439ddf0696f833911490a86feabba8aec609684954c58f7"
+    },
+    {
+      "path": "scripts/tests/review-quality.tests.ps1",
+      "sha256": "600f36c615c6e56683b4b17162e407e43ac98e9b401191ff4742de3a8a85880b"
+    },
+    {
+      "path": "scripts/tests/run-all-tests.tests.ps1",
+      "sha256": "fe0b5a6490938584065735b3dfa85a23ae1cef00f4154ad92044456cfb878c30"
+    },
+    {
+      "path": "scripts/tests/start-input-budget.tests.ps1",
+      "sha256": "ed3dbfb3d6bd8ad8e7304f89d82ece59ebd4430e4e54ca6227fea2b096892a0b"
+    },
+    {
+      "path": "scripts/tests/task-delegation.tests.ps1",
+      "sha256": "b3efa6cde9de96ac8cd7fe7d68ca8192c31210711b7e7b7e97ed9b91635534b5"
+    },
+    {
+      "path": "scripts/tests/task-entry-command.tests.ps1",
+      "sha256": "bf54f987c7757e474bf3eb5f19892e22e5259ca50af5479414e083776192ecb5"
+    },
+    {
+      "path": "scripts/tests/verification-definition.tests.ps1",
+      "sha256": "3f69e7710968bb84e231f8c6f6084fdd20f0e13e4631429a15b5ab233d3a690a"
+    },
+    {
+      "path": "scripts/tests/workflow-command-grant.tests.ps1",
+      "sha256": "64c6615beaf83f31fbf4ed15a67b8e4544b2b7f5352e59a6d564d2daeaa09a95"
+    },
+    {
+      "path": "scripts/tests/workflow-concurrency-boundaries.tests.ps1",
+      "sha256": "60bff6cabd5267c238d4ac1bdf317c140fd8d9d34e2eae1fb6f05107d8e1c789"
+    },
+    {
+      "path": "scripts/tests/workflow-evidence-safety.tests.ps1",
+      "sha256": "761e21e7563ea06f5c43c4cc368ae9279487a5876327b8efb0665e9ddab04921"
+    },
+    {
+      "path": "scripts/tests/workflow-owner.tests.ps1",
+      "sha256": "be12d12849cd69e4f090c4f52ec20699ca233984de9717c7edaf5b251ae6e733"
+    },
+    {
+      "path": "scripts/tests/workflow-session.tests.ps1",
+      "sha256": "58339c09ae5788e80035a00bd08bafcd2db30ca83725a10ea63a3498dac067d5"
+    },
+    {
+      "path": "scripts/tests/workflow-state.tests.ps1",
+      "sha256": "cc45b3b0ee29b46114a0c655429c2f5af1699ab107cb896937c591880e1ef0b2"
+    },
+    {
+      "path": "scripts/tests/workflow-task-inputs.tests.ps1",
+      "sha256": "a9610763fd47a81896431cd95d5d8693daabc1ee9896a18264a8ccd6581fb204"
+    },
+    {
+      "path": "scripts/tests/workflow-task-origin.tests.ps1",
+      "sha256": "658bc8c2b04446c8ff2de03280a9ca47b7c4031f40598dc601bdd7127b8f39cc"
+    },
+    {
+      "path": "scripts/tests/workflow-task-policy.tests.ps1",
+      "sha256": "86cf9c4b99d411b7759f168a560aa688b5626202d92fa97caec1223dab98d0e2"
+    },
+    {
+      "path": "scripts/tests/workflow-task-recovery.tests.ps1",
+      "sha256": "7d688597dc2e2aa09d7e36c3774c2ef4fd8ccb60e0d4a3245253036a571dbcc6"
+    },
+    {
+      "path": "scripts/tests/workflow-task-scope.tests.ps1",
+      "sha256": "08bbe6c5c93801c55b832b9c04e28d059bffcd23fc81ba986ee860f255c5f348"
+    },
+    {
+      "path": "scripts/tests/workflow-task.tests.ps1",
+      "sha256": "0fb8b12690be799714fcdde01d2ca5d9db980787f3e40652afafcf0ab86a4f2a"
+    },
+    {
+      "path": "scripts/tests/workflow-transaction.tests.ps1",
+      "sha256": "f0d3fa03cfb8808bcdcbc672c21da3d7688d8ad06f89de31d16b95c080af760b"
+    },
+    {
+      "path": "scripts/tests/workflow-vcs.tests.ps1",
+      "sha256": "9d372b36f67cae91428b135faeffd976874f6f0c64e598d6ad4adaf76de02f9c"
+    },
+    {
+      "path": "scripts/verification-evidence.ps1",
+      "sha256": "82b85b3842c9de02abb1504a36ade8863d57ec81deae55b7e311487216ef05b9"
+    },
+    {
+      "path": "scripts/verification-inputs.ps1",
+      "sha256": "d01c2253362975e49988889fd1ad9a2d2a4597404faae27d5092109920e4c699"
+    },
+    {
+      "path": "scripts/verify-clean-checkout.ps1",
+      "sha256": "8a5191d2765ea0a2140dfa0073bb81e177b64a57828c20b8087703c201978c77"
+    },
+    {
+      "path": "scripts/verify-guard-live.ps1",
+      "sha256": "ec31fbe5171980b99d6aaf2b07c93320b0dd915bf4ec5bd350011120ff0cc05c"
+    },
+    {
+      "path": "scripts/workflow-command-grant.ps1",
+      "sha256": "f1b6ce2d23d7141477f74e65bcdc36db14345850813a9dd812f2a781bf3159fb"
+    },
+    {
+      "path": "scripts/workflow-owner.ps1",
+      "sha256": "69a4bf7266d01b8eeea3d6bc3a481f83e3c1564cd3b7fded2e6669808b560b2f"
+    },
+    {
+      "path": "scripts/workflow-session.ps1",
+      "sha256": "427cdefdcabb55c4e8c13cf289b4beaca5ca77814b4d717f5c5eebfcffd9a633"
+    },
+    {
+      "path": "scripts/workflow-state.ps1",
+      "sha256": "c2c4a553b18a16630435cc279d901cb7cc6f058389c2070683b8f58f83bd2181"
+    },
+    {
+      "path": "scripts/workflow-task.ps1",
+      "sha256": "6b70706e89775f5cfa8ba3e9d86927cc579a95ad388b376cbb9525abeadcc498"
+    },
+    {
+      "path": "scripts/workflow-transaction.ps1",
+      "sha256": "fc4aacbf1da73ea71492d6d4788d4cfeacfd4c28a6641aa260c23f38de173db2"
+    },
+    {
+      "path": "scripts/workflow-vcs.ps1",
+      "sha256": "9ad29e2044057621952e61465946bf7a55b422bc56185cbdcc72a7b75ba6c954"
+    },
+    {
+      "path": "settings.json",
+      "sha256": "07b572abd4212e090020895f9262492b48ed9bccd62b8da52b81ffbdce9e0de6"
+    },
+    {
+      "path": "skills/design-architect/SKILL.md",
+      "sha256": "7627f1704b11202defdd646d1d04163ac12736b8ce68653bacb2d461acb9068d"
+    },
+    {
+      "path": "skills/design-reviewer/SKILL.md",
+      "sha256": "be220d533669755b39e699ab33d3bea79f111724dc13d0b9d13307258d7b74dc"
+    },
+    {
+      "path": "skills/feature-maintainer/SKILL.md",
+      "sha256": "e5fbabce3ab4daa0ddaefaa915fe788925c551f2b2fd583dd1e46a9a0448f93c"
+    },
+    {
+      "path": "skills/implementation-auditor/SKILL.md",
+      "sha256": "72661bf2097a82066b4a1b7907aa716f649935a8c17e75f41b297c5802e5d3d2"
+    },
+    {
+      "path": "skills/implementation-engine/SKILL.md",
+      "sha256": "01e26dcef7f0d87bb95fe7593f878a097752392075b004fe85c1a326e983e1bb"
+    },
+    {
+      "path": "skills/logic-auditor/SKILL.md",
+      "sha256": "5401e6f71dbb721da4f744bcf37472d416819d89b9e66b7859025dfa14f27c7f"
+    },
+    {
+      "path": "skills/quality-assurance/SKILL.md",
+      "sha256": "f4521bcb2681bd8ed9619e61a95b9b9735adae726c8aaaac5d6b1996c56fa0fd"
+    },
+    {
+      "path": "skills/requirement-analyst/SKILL.md",
+      "sha256": "4884573c61381a9dc723b7360c5e046159fa37c64968fc8a6af9c1d130b5c9e6"
+    },
+    {
+      "path": "skills/test-plan-auditor/SKILL.md",
+      "sha256": "9f04fbed894f8c81ab9543be528dde388fa76e3283dc39005283c1eb695269cc"
+    },
+    {
+      "path": "skills/workflow-orchestrator/SKILL.md",
+      "sha256": "d131fb8fdd73e0dd71d9466974e179168ae402f3a4eaa5a3c8e3011df43b176d"
+    },
+    {
+      "path": "workflows/agent-legacy.md",
+      "sha256": "fb24971eae044b51c41b907ac627c259d7eb59bb1d83fec4986290e111b4a39e"
+    },
+    {
+      "path": "workflows/agent-t3.md",
+      "sha256": "1fb8f8c03d69b9e2153265d9fe1b0dea1d762e07034264ed346940b141835782"
+    },
+    {
+      "path": "workflows/shared-artifacts.md",
+      "sha256": "2f9f1847f5a3b110ed664d38b24e81b76233bdf93b8173fcf264e24d9d7f6e1d"
+    },
+    {
+      "path": "workflows/superpowers-adapter.md",
+      "sha256": "54414540954ba1d49ba692bef95b883e1749731173a2fbb2b667e348b1dfcd5c"
+    }
+  ]
+}

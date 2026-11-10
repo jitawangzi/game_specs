@@ -1,0 +1,5 @@
+Exception: D:\work-all\.tmp\duration-bool-red-92eaee64ad8a452c8c0c254962774663\scripts\tests\run-all-tests.tests.ps1:189
+Line |
+ 189 |  … T_IGNORED'){throw 'Invalid timing history changed default execution'} …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Invalid timing history changed default execution

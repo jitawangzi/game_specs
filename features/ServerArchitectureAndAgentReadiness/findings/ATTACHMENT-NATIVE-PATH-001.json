@@ -1,0 +1,52 @@
+{
+  "scope": [
+    ".ai-sop/scripts/tests/pack-review-evidence.tests.ps1"
+  ],
+  "history": [
+    {
+      "reason": "用户审查确认。路径为源码确认未实跑Unix；布尔值用旧runner隔离复现。",
+      "status": "OPEN"
+    },
+    {
+      "reason": "修复已实现并通过语法，补齐回归，等待独立审核和全量。",
+      "status": "IN_REVIEW"
+    },
+    {
+      "reason": "84792713修复，真实回归ce7054bc266f48a1813a0362a9c11fd6，两位独立终审PASS。",
+      "status": "CLOSED"
+    }
+  ],
+  "schemaVersion": "1.0",
+  "impact": "全量回归因平台路径语义误判而失败",
+  "title": "附件路径反例应使用本机绝对路径",
+  "status": "CLOSED",
+  "id": "ATTACHMENT-NATIVE-PATH-001",
+  "severity": "P2",
+  "source": {
+    "revision": "87cc166c687cbf86057d5ba4e3001b9c28307c10",
+    "path": "scripts/tests/pack-review-evidence.tests.ps1",
+    "repository": "agent-sop.git"
+  },
+  "trigger": "在Unix使用C:/escape作为应拒绝的绝对路径反例",
+  "repair": {
+    "regressionRunIds": [
+      "ce7054bc266f48a1813a0362a9c11fd6"
+    ],
+    "taskId": "portable-path-duration-types",
+    "feature": "ServerArchitectureAndAgentReadiness",
+    "commits": [
+      "84792713d814e09172c7f24e825f71ff8308c0ad"
+    ]
+  },
+  "closure": {
+    "limits": "Linux/macOS未实跑；路径问题依据源码和本机反例修复，bool旧版隔离RED已复现。",
+    "reason": "修复提交及回归已核对，Windows全量45/45、安装后和干净检出三套通过，两位独立复审PASS。",
+    "reviewers": [
+      "review_cleanup",
+      "review_baseline_delivery"
+    ],
+    "evidence": "tasks/portable-path-duration-types/validation.md",
+    "result": "PASS",
+    "inputDigest": "516bb03830e8fd88743ba62f2a741f8048b3d069d7ae0bf895763637928aad63"
+  }
+}

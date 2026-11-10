@@ -1,0 +1,54 @@
+{
+  "cleanup": {
+    "outcome": "PASSED",
+    "basis": "Full and targeted lifecycle regressions; no business service started"
+  },
+  "fullSuite": {
+    "report": "evidence/engine-full/results.json",
+    "passed": 45,
+    "total": 45
+  },
+  "engineCommit": "84792713d814e09172c7f24e825f71ff8308c0ad",
+  "relatedRuns": [
+    {
+      "batch": "engine-syntax",
+      "runId": "6d8efd3e0617458da7fb9b06ca64b143",
+      "outcome": "PASSED",
+      "inputDigest": "e78dc8dfb9c9a0d53782b0a775a883da3fb585df8d390695edfd9a92f6fd2c64",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-syntax",
+      "runId": "be2b5b6dba314894a76188ccd50396e4",
+      "outcome": "PASSED",
+      "inputDigest": "516bb03830e8fd88743ba62f2a741f8048b3d069d7ae0bf895763637928aad63",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "064d16bf81ef44d2aef486d67e16fecb",
+      "outcome": "PASSED",
+      "inputDigest": "516bb03830e8fd88743ba62f2a741f8048b3d069d7ae0bf895763637928aad63",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-contract",
+      "runId": "0298539a8c1441f5a0b1c5fef9cfcd1e",
+      "outcome": "PASSED",
+      "inputDigest": "516bb03830e8fd88743ba62f2a741f8048b3d069d7ae0bf895763637928aad63",
+      "inputsStable": true
+    },
+    {
+      "batch": "path-duration-regression",
+      "runId": "ce7054bc266f48a1813a0362a9c11fd6",
+      "outcome": "PASSED",
+      "inputDigest": "516bb03830e8fd88743ba62f2a741f8048b3d069d7ae0bf895763637928aad63",
+      "inputsStable": true
+    }
+  ],
+  "limitations": [
+    "Windows acceptance only; Linux/macOS not executed",
+    "P2 Unix diagnosis based on source; P3 old-runner RED reproduced",
+    "Package pre-Complete; outer task.json authoritative"
+  ]
+}
