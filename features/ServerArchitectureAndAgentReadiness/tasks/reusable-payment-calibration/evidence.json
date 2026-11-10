@@ -1,0 +1,72 @@
+{
+  "scope": "Promote host payment sensitivity tools; online FirstCharge callback calibration; existing two-reviewer focus",
+  "versions": {
+    "host": "6130fa1bf6e33e7d5c5dfc4eee3ec2bbe5a0ad17",
+    "workspace": "aa19896a3c863991a9488604511d56bfa88ab3fa",
+    "engine": "46eb0256f23127b75eeb588a96e29869ea30d71c"
+  },
+  "relatedRuns": [
+    {
+      "kind": "test",
+      "batch": "first-charge-calibration",
+      "runId": "8fad78a24a7e4513910aa52af4176677",
+      "outcome": "PASSED",
+      "inputDigest": "8a42d7a65f5a8096fd64afb72f1ba7925edd659f790391d1af42984e400ed053",
+      "inputsStable": true,
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/reusable-payment-calibration/8fad78a24a7e4513910aa52af4176677.log"
+    },
+    {
+      "kind": "test",
+      "batch": "payment-trial-tools",
+      "runId": "949670c922eb4349ad2075049ef43a0a",
+      "outcome": "PASSED",
+      "inputDigest": "8a42d7a65f5a8096fd64afb72f1ba7925edd659f790391d1af42984e400ed053",
+      "inputsStable": true,
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/reusable-payment-calibration/949670c922eb4349ad2075049ef43a0a.log"
+    },
+    {
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "runId": "0e662323699a4068bec1887fc4eedc53",
+      "outcome": "PASSED",
+      "inputDigest": "8a42d7a65f5a8096fd64afb72f1ba7925edd659f790391d1af42984e400ed053",
+      "inputsStable": true,
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/reusable-payment-calibration/0e662323699a4068bec1887fc4eedc53.log"
+    },
+    {
+      "kind": "test",
+      "batch": "workspace-contract",
+      "runId": "fa60be21bc734e1f93882a1159d68ab2",
+      "outcome": "PASSED",
+      "inputDigest": "8a42d7a65f5a8096fd64afb72f1ba7925edd659f790391d1af42984e400ed053",
+      "inputsStable": true,
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/reusable-payment-calibration/fa60be21bc734e1f93882a1159d68ab2.log"
+    },
+    {
+      "kind": "test",
+      "batch": "payment-sensitivity",
+      "runId": "6af77ce6415244e0ac380c177b53a44d",
+      "outcome": "PASSED",
+      "inputDigest": "8a42d7a65f5a8096fd64afb72f1ba7925edd659f790391d1af42984e400ed053",
+      "inputsStable": true,
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/reusable-payment-calibration/6af77ce6415244e0ac380c177b53a44d.log"
+    }
+  ],
+  "businessTrial": "evidence/payment-trial-final/trial-results.json",
+  "calibration": "evidence/first-charge-calibration-final.xml",
+  "classification": "evidence/classification-final/classification-results.json",
+  "restoration": "evidence/payment-trial-final/restoration.json",
+  "cleanup": {
+    "outcome": "PASSED",
+    "basis": "Four final Maven process terminal states healthy; six real script fixtures cleanup confirmed; 2531 source/copy inputs match; isolated directories intentionally retained"
+  },
+  "limitations": [
+    "Synthetic configuration and controlled writer; no business DB or platform",
+    "FirstCharge buy unlocks eligibility; no reward claiming verification",
+    "Windows only; no full engine suite because engine unchanged"
+  ],
+  "reviews": [
+    "calibration_business_review: PASS",
+    "calibration_failure_review: PASS"
+  ]
+}

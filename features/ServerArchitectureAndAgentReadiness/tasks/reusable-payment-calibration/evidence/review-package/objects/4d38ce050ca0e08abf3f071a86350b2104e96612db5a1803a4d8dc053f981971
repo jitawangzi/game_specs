@@ -1,0 +1,2 @@
+{"schemaVersion":"1.0","action":"Verify","mode":"Git","sourceUrl":"https://github.com/jitawangzi/agent-sop.git","commit":"46eb0256f23127b75eeb588a96e29869ea30d71c","result":"VERIFIED","changedProjections":[],"errorCode":"","errorMessage":""}
+Contract PASS: 109 checks; scope=AI workspace only

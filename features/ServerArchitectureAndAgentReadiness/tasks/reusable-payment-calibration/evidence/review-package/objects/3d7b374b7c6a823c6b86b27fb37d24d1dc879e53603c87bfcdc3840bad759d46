@@ -1,0 +1,90 @@
+[
+  {
+    "runId": "8ebbce500e164e9ebf9eda2ee7e0e206",
+    "kind": "test",
+    "batch": "first-charge-calibration",
+    "outcome": "FAILED",
+    "inputDigest": "5453db27ff07cf1df54bc0fe3cbd787cca59f42e49df084546b95818a9216f34",
+    "inputsStable": true
+  },
+  {
+    "runId": "2f24bdc06c58475fabbb55b972e5d2a6",
+    "kind": "test",
+    "batch": "payment-trial-tools",
+    "outcome": "PASSED",
+    "inputDigest": "5453db27ff07cf1df54bc0fe3cbd787cca59f42e49df084546b95818a9216f34",
+    "inputsStable": true
+  },
+  {
+    "runId": "577fc1d1e74f435aaadbdb381cb86c2a",
+    "kind": "test",
+    "batch": "first-charge-calibration",
+    "outcome": "PASSED",
+    "inputDigest": "ae83590f861fa284fee201fdda386226c9411f6744130f435ca723c7aa751171",
+    "inputsStable": true
+  },
+  {
+    "runId": "7f68c9cfab82485980540ea90676eaa3",
+    "kind": "compile",
+    "batch": "workspace-syntax",
+    "outcome": "PASSED",
+    "inputDigest": "ae83590f861fa284fee201fdda386226c9411f6744130f435ca723c7aa751171",
+    "inputsStable": true
+  },
+  {
+    "runId": "4a1c3bf64fe2466bab4fb9fb0dd3b6d0",
+    "kind": "test",
+    "batch": "payment-trial-tools",
+    "outcome": "PASSED",
+    "inputDigest": "ae83590f861fa284fee201fdda386226c9411f6744130f435ca723c7aa751171",
+    "inputsStable": true
+  },
+  {
+    "runId": "a4bd6ffb70a44dbaacedc83c7400104f",
+    "kind": "test",
+    "batch": "workspace-contract",
+    "outcome": "PASSED",
+    "inputDigest": "ae83590f861fa284fee201fdda386226c9411f6744130f435ca723c7aa751171",
+    "inputsStable": true
+  },
+  {
+    "runId": "8252cfce6c8d44bcbb048290191227a5",
+    "kind": "test",
+    "batch": "payment-sensitivity",
+    "outcome": "PASSED",
+    "inputDigest": "ae83590f861fa284fee201fdda386226c9411f6744130f435ca723c7aa751171",
+    "inputsStable": true
+  },
+  {
+    "runId": "8fad78a24a7e4513910aa52af4176677",
+    "kind": "test",
+    "batch": "first-charge-calibration",
+    "outcome": "PASSED",
+    "inputDigest": "8a42d7a65f5a8096fd64afb72f1ba7925edd659f790391d1af42984e400ed053",
+    "inputsStable": true
+  },
+  {
+    "runId": "0e662323699a4068bec1887fc4eedc53",
+    "kind": "compile",
+    "batch": "workspace-syntax",
+    "outcome": "PASSED",
+    "inputDigest": "8a42d7a65f5a8096fd64afb72f1ba7925edd659f790391d1af42984e400ed053",
+    "inputsStable": true
+  },
+  {
+    "runId": "949670c922eb4349ad2075049ef43a0a",
+    "kind": "test",
+    "batch": "payment-trial-tools",
+    "outcome": "PASSED",
+    "inputDigest": "8a42d7a65f5a8096fd64afb72f1ba7925edd659f790391d1af42984e400ed053",
+    "inputsStable": true
+  },
+  {
+    "runId": "fa60be21bc734e1f93882a1159d68ab2",
+    "kind": "test",
+    "batch": "workspace-contract",
+    "outcome": "PASSED",
+    "inputDigest": "8a42d7a65f5a8096fd64afb72f1ba7925edd659f790391d1af42984e400ed053",
+    "inputsStable": true
+  }
+]

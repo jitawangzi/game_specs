@@ -1,0 +1,8 @@
+WAIT baseline pid=6648 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\reusable-payment-calibration\evidence\payment-trial\baseline\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\reusable-payment-calibration\evidence\payment-trial\baseline\stderr.log
+TRIAL_PASS baseline exit=0 methods=5
+WAIT early-proof pid=25312 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\reusable-payment-calibration\evidence\payment-trial\early-proof\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\reusable-payment-calibration\evidence\payment-trial\early-proof\stderr.log
+TRIAL_PASS early-proof exit=1 methods=5
+WAIT wrong-identity pid=35268 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\reusable-payment-calibration\evidence\payment-trial\wrong-identity\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\reusable-payment-calibration\evidence\payment-trial\wrong-identity\stderr.log
+TRIAL_PASS wrong-identity exit=1 methods=5
+WAIT restored pid=36820 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\reusable-payment-calibration\evidence\payment-trial\restored\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\reusable-payment-calibration\evidence\payment-trial\restored\stderr.log
+TRIAL_PASS restored exit=0 methods=5

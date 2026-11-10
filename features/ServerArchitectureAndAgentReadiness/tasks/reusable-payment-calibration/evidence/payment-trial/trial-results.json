@@ -1,0 +1,40 @@
+[
+  {
+    "tests": 5,
+    "exitCode": 0,
+    "stage": "baseline",
+    "failedMethods": [],
+    "sourceSha256": "89a322128ec238fc9c54e2c1473ed68a2b50c903ec798b9db8fe751a2a0824f9",
+    "outcome": "EXPECTED_RESULT"
+  },
+  {
+    "tests": 5,
+    "exitCode": 1,
+    "stage": "early-proof",
+    "failedMethods": [
+      "concurrentAndRepeatedNotificationsSucceedOnlyAfterCommit",
+      "versionedProofRoundTripAndOldJsonCompatibility"
+    ],
+    "sourceSha256": "bae6ef72399f55d4be90f77e70faa4a9d9dfe5d01b735036662941feea1e712c",
+    "outcome": "EXPECTED_RESULT"
+  },
+  {
+    "tests": 5,
+    "exitCode": 1,
+    "stage": "wrong-identity",
+    "failedMethods": [
+      "versionedProofRoundTripAndOldJsonCompatibility",
+      "proofRejectsIdentityProductAndAmountMismatch"
+    ],
+    "sourceSha256": "bf5e3d20fa1ebee9624cd4b894299249da042fe551682bf7922f3381dce46f7e",
+    "outcome": "EXPECTED_RESULT"
+  },
+  {
+    "tests": 5,
+    "exitCode": 0,
+    "stage": "restored",
+    "failedMethods": [],
+    "sourceSha256": "89a322128ec238fc9c54e2c1473ed68a2b50c903ec798b9db8fe751a2a0824f9",
+    "outcome": "EXPECTED_RESULT"
+  }
+]

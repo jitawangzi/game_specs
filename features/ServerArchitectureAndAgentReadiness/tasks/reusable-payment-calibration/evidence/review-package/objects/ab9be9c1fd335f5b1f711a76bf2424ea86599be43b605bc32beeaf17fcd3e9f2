@@ -1,0 +1,42 @@
+[
+  {
+    "path": "game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java",
+    "sha256": "a0235409f5de6b6990e0a57ed561ebb3a0ce27b3aef414d20406e301d4fbb8d9"
+  },
+  {
+    "path": ".ai-workspace/context/project-tooling.md",
+    "sha256": "04b3ccbc61aeb644bf5249bb03ccb9b61ede1e33e9b2555c45974b72047f6466"
+  },
+  {
+    "path": ".ai-workspace/context/state-integrity-testing.md",
+    "sha256": "9fe63a544560240d5200cc6a8f21d6906029fac039ef311024e1cddcfaf496ad"
+  },
+  {
+    "path": ".ai-workspace/context/test-suites/first-charge-calibration.json",
+    "sha256": "34969f1243580c68a7066d05a3c407cd3a630c7a77b19a58e1208e7a76ca0e53"
+  },
+  {
+    "path": ".ai-workspace/context/test-suites/payment-sensitivity.json",
+    "sha256": "f10643cde51ccadce4f854dfa3342909091b6e6d566cd418932f86c62106d9a3"
+  },
+  {
+    "path": ".ai-workspace/context/verification-commands.json",
+    "sha256": "af3429931ac91d8288d81794ed4ad6eced90dca7e83f2bb2364cc4be9a14f5e2"
+  },
+  {
+    "path": ".ai-workspace/context/verification-effects.md",
+    "sha256": "d651fca19abdd17ebcad2db497a7b0889e3229147916892fb492894d57212772"
+  },
+  {
+    "path": ".ai-workspace/scripts/payment-sensitivity.tests.ps1",
+    "sha256": "f349367e57ac8b5f15ca69e053bead2edd29d3fa9cf9c0ace357d2c9f7459d39"
+  },
+  {
+    "path": ".ai-workspace/scripts/payment-trial-result.ps1",
+    "sha256": "1b8076bf31c72b8d8c9263d212dd91fa6655aec2028467c409ba903b6ba37754"
+  },
+  {
+    "path": ".ai-workspace/scripts/run-payment-sensitivity.ps1",
+    "sha256": "3153197ac7a9c213614b63b69450a7ed0d0cc9944f740f8fd111e5714f617be0"
+  }
+]

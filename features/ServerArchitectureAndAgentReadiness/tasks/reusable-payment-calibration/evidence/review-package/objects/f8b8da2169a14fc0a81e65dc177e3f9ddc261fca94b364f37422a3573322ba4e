@@ -1,0 +1,260 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] server                                                             [pom]
+[INFO] util                                                               [jar]
+[INFO] protocol                                                           [jar]
+[INFO] core                                                               [jar]
+[INFO] game                                                               [jar]
+[INFO] 
+[INFO] ---------------------------< cn.game:server >---------------------------
+[INFO] Building server 1.0                                                [1/5]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- exec-maven-plugin:1.6.0:exec (get-git-commit-hash) @ server ---
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.2:test (default-cli) @ server ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ----------------------------< cn.game:util >----------------------------
+[INFO] Building util 1.0                                                  [2/5]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec-maven-plugin:1.6.0:exec (get-git-commit-hash) @ util ---
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ util ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 2 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ util ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 98 source files with javac [debug release 21] to target\classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /D:/work-all/game/server/util/src/main/java/cn/game/util/LockUtil.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /D:/work-all/game/server/util/src/main/java/cn/game/util/LockUtil.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] /D:/work-all/game/server/util/src/main/java/cn/game/util/PbBeanUtil.java: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /D:/work-all/game/server/util/src/main/java/cn/game/util/PbBeanUtil.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ util ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:testCompile (default-testCompile) @ util ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 3 source files with javac [debug release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.2:test (default-cli) @ util ---
+[INFO] 
+[INFO] --------------------------< cn.game:protocol >--------------------------
+[INFO] Building protocol 1.0                                              [3/5]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec-maven-plugin:1.6.0:exec (get-git-commit-hash) @ protocol ---
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ protocol ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 191 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ protocol ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 393 source files with javac [debug release 21] to target\classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /D:/work-all/game/server/protocol/src/main/java/cn/game/protocol/tool/Proto2Java.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /D:/work-all/game/server/protocol/src/main/java/cn/game/protocol/tool/Proto2Java.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ protocol ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory D:\work-all\game\server\protocol\src\test\resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:testCompile (default-testCompile) @ protocol ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.2:test (default-cli) @ protocol ---
+[INFO] 
+[INFO] ----------------------------< cn.game:core >----------------------------
+[INFO] Building core 1.0                                                  [4/5]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec-maven-plugin:1.6.0:exec (get-git-commit-hash) @ core ---
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ core ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ core ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 237 source files with javac [debug release 21] to target\classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /D:/work-all/game/server/core/src/main/java/cn/game/core/net/vertx/VxHolder.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /D:/work-all/game/server/core/src/main/java/cn/game/core/net/vertx/VxHolder.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] /D:/work-all/game/server/core/src/main/java/cn/game/core/net/process/IdVirtualThreadProcessor.java: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /D:/work-all/game/server/core/src/main/java/cn/game/core/net/process/IdVirtualThreadProcessor.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ core ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 6 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:testCompile (default-testCompile) @ core ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 16 source files with javac [debug release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.2:test (default-cli) @ core ---
+[INFO] 
+[INFO] ----------------------------< cn.game:game >----------------------------
+[INFO] Building game 1.0                                                  [5/5]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec-maven-plugin:1.6.0:exec (get-git-commit-hash) @ game ---
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ game ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 251 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ game ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 554 source files with javac [debug release 21] to target\classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[WARNING] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/battle/PVEVPBattle.java:[372,124] ���һ������ʹ���˲�׼ȷ�ı������͵� varargs �����ķ� varargs ����; 
+  ���� varargs ����, Ӧʹ�� java.lang.Object
+  ���ڷ� varargs ����, Ӧʹ�� java.lang.Object[], ����Ҳ�������ƴ˾���
+[WARNING] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/battle/PVEVPBattle.java:[453,131] ���һ������ʹ���˲�׼ȷ�ı������͵� varargs �����ķ� varargs ����; 
+  ���� varargs ����, Ӧʹ�� java.lang.Object
+  ���ڷ� varargs ����, Ӧʹ�� java.lang.Object[], ����Ҳ�������ƴ˾���
+[WARNING] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/battle/PVEVPBattle.java:[496,135] ���һ������ʹ���˲�׼ȷ�ı������͵� varargs �����ķ� varargs ����; 
+  ���� varargs ����, Ӧʹ�� java.lang.Object
+  ���ڷ� varargs ����, Ӧʹ�� java.lang.Object[], ����Ҳ�������ƴ˾���
+[WARNING] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/rank/RankService.java:[703,127] ���һ������ʹ���˲�׼ȷ�ı������͵� varargs �����ķ� varargs ����; 
+  ���� varargs ����, Ӧʹ�� java.lang.Object
+  ���ڷ� varargs ����, Ӧʹ�� java.lang.Object[], ����Ҳ�������ƴ˾���
+[WARNING] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/rank/RankService.java:[719,133] ���һ������ʹ���˲�׼ȷ�ı������͵� varargs �����ķ� varargs ����; 
+  ���� varargs ����, Ӧʹ�� java.lang.Object
+  ���ڷ� varargs ����, Ӧʹ�� java.lang.Object[], ����Ҳ�������ƴ˾���
+[WARNING] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/friend/FriendHandler.java:[164,155] ���һ������ʹ���˲�׼ȷ�ı������͵� varargs �����ķ� varargs ����; 
+  ���� varargs ����, Ӧʹ�� java.lang.Object
+  ���ڷ� varargs ����, Ӧʹ�� java.lang.Object[], ����Ҳ�������ƴ˾���
+[WARNING] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/manager/PlayerManager.java:[137,114] ���һ������ʹ���˲�׼ȷ�ı������͵� varargs �����ķ� varargs ����; 
+  ���� varargs ����, Ӧʹ�� java.lang.Object
+  ���ڷ� varargs ����, Ӧʹ�� java.lang.Object[], ����Ҳ�������ƴ˾���
+[WARNING] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/manager/PlayerManager.java:[255,116] ���һ������ʹ���˲�׼ȷ�ı������͵� varargs �����ķ� varargs ����; 
+  ���� varargs ����, Ӧʹ�� java.lang.Object
+  ���ڷ� varargs ����, Ӧʹ�� java.lang.Object[], ����Ҳ�������ƴ˾���
+[INFO] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/develop/hero/HeroModule.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/develop/hero/HeroModule.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] /D:/work-all/game/server/game/src/main/java/cn/game/games/cache/entity/Player.java: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /D:/work-all/game/server/game/src/main/java/cn/game/games/cache/entity/Player.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ game ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 30 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:testCompile (default-testCompile) @ game ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 81 source files with javac [debug release 21] to target\test-classes
+[INFO] ��������·���з�����һ�����������������������
+  ��ע������δ�����а�� javac ���ܻ������ע������
+  �������ٰ�����ָ����һ���������� (-processor)��
+  ��ָ��������·�� (--processor-path, --processor-module-path)��
+  ����ʽ��������ע���� (-proc:only, -proc:full)��
+  ��ʹ�� -Xlint:-options ���ش���Ϣ��
+  ��ʹ�� -proc:none ������ע������
+[INFO] /D:/work-all/game/server/game/src/test/java/performance/RedissonTest.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /D:/work-all/game/server/game/src/test/java/performance/RedissonTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/module/mail/MailFilterRoute.java: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/module/mail/MailFilterRoute.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[50,36] �޷����� cn.game.protocol.generated.config.FirstChargeConfig�еĹ����� FirstChargeConfigӦ�õ���������;
+  ��Ҫ: org.w3c.dom.Element
+  �ҵ�:    û�в���
+  ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[51,15] �޷�Ϊ final ���� ID ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[51,31] �޷�Ϊ final ���� ActivityiDIndex ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[51,66] �޷�Ϊ final ���� ActivityiD ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[52,15] �޷�Ϊ final ���� Price ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[52,69] �޷�Ϊ final ���� Order ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[53,15] �޷�Ϊ final ���� Item ����ֵ
+[INFO] 7 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for server 1.0:
+[INFO] 
+[INFO] server ............................................. SUCCESS [  1.182 s]
+[INFO] util ............................................... SUCCESS [  4.983 s]
+[INFO] protocol ........................................... SUCCESS [ 20.799 s]
+[INFO] core ............................................... SUCCESS [  4.825 s]
+[INFO] game ............................................... FAILURE [  7.983 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  40.503 s
+[INFO] Finished at: 2026-11-10T06:37:04-07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile (default-testCompile) on project game: Compilation failure: Compilation failure: 
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[50,36] �޷����� cn.game.protocol.generated.config.FirstChargeConfig�еĹ����� FirstChargeConfigӦ�õ���������;
+[ERROR]   ��Ҫ: org.w3c.dom.Element
+[ERROR]   �ҵ�:    û�в���
+[ERROR]   ԭ��: ʵ�ʲ����б�����ʽ�����б����Ȳ�ͬ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[51,15] �޷�Ϊ final ���� ID ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[51,31] �޷�Ϊ final ���� ActivityiDIndex ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[51,66] �޷�Ϊ final ���� ActivityiD ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[52,15] �޷�Ϊ final ���� Price ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[52,69] �޷�Ϊ final ���� Order ����ֵ
+[ERROR] /D:/work-all/game/server/game/src/test/java/cn/game/games/net/game/helper/FirstChargeCalibrationTest.java:[53,15] �޷�Ϊ final ���� Item ����ֵ
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :game
