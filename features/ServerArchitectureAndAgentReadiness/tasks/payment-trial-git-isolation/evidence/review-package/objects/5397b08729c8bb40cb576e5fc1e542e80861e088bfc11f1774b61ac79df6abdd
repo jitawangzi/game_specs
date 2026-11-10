@@ -1,0 +1,11 @@
+PASS: 16 classification cases plus healthy baseline/restored; real report-before-timeout rejected
+TRIAL_PASS baseline exit=0 methods=5
+TRIAL_PASS early-proof exit=1 methods=5
+TRIAL_PASS wrong-identity exit=1 methods=5
+TRIAL_PASS restored exit=0 methods=5
+TRIAL_PASS baseline exit=0 methods=5
+TRIAL_PASS early-proof exit=1 methods=5
+TRIAL_PASS wrong-identity exit=1 methods=5
+TRIAL_PASS restored exit=0 methods=5
+GIT_ISOLATION_PASS: 3 cases; external HEAD/index/status/worktree and caller environment unchanged; fixture=C:\Users\jitaw\AppData\Local\Temp\payment-git-isolation-818692933f9c4a52a0fe1f80025fff21
+GIT_ISOLATION_RESULTS: C:\Users\jitaw\AppData\Local\Temp\payment-git-isolation-818692933f9c4a52a0fe1f80025fff21\results.json

@@ -1,0 +1,1 @@
+!proofAwaitingCommit && isFinish && true

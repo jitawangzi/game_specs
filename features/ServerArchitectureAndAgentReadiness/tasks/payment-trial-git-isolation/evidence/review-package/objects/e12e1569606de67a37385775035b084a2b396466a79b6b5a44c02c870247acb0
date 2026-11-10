@@ -1,0 +1,8 @@
+WAIT baseline pid=36912 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\payment-trial-git-isolation\evidence\real-trial\baseline\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\payment-trial-git-isolation\evidence\real-trial\baseline\stderr.log
+TRIAL_PASS baseline exit=0 methods=5
+WAIT early-proof pid=33944 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\payment-trial-git-isolation\evidence\real-trial\early-proof\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\payment-trial-git-isolation\evidence\real-trial\early-proof\stderr.log
+TRIAL_PASS early-proof exit=1 methods=5
+WAIT wrong-identity pid=36968 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\payment-trial-git-isolation\evidence\real-trial\wrong-identity\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\payment-trial-git-isolation\evidence\real-trial\wrong-identity\stderr.log
+TRIAL_PASS wrong-identity exit=1 methods=5
+WAIT restored pid=35592 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\payment-trial-git-isolation\evidence\real-trial\restored\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\payment-trial-git-isolation\evidence\real-trial\restored\stderr.log
+TRIAL_PASS restored exit=0 methods=5

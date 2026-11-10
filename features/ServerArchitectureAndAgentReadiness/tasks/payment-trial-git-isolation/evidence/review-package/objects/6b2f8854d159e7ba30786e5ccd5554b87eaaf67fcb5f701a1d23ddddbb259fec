@@ -1,0 +1,1 @@
+isFinish && completionProof.equals(proofFor(playerId))

@@ -1,0 +1,47 @@
+{
+  "kind": "source copy, not clean checkout",
+  "files": [
+    {
+      "path": "pom.xml",
+      "sha256": "55f288f60fbe15f17a05c8353a3ca453fe0269147f646383b99ae3a4d57e0994"
+    },
+    {
+      "path": ".ai-workspace/scripts/run-java-tests.ps1",
+      "sha256": "578b93dd05d57ec67d33ac3e624abe0c5412b391702f05357a3d5a3b58c5ce15"
+    },
+    {
+      "path": ".ai-workspace/scripts/java-test-evidence.ps1",
+      "sha256": "a6f0785f8d5a2e68b024fde9750bd7a615a98b8694062cf690a4a6798ff8846a"
+    },
+    {
+      "path": "util/pom.xml",
+      "sha256": "55f288f60fbe15f17a05c8353a3ca453fe0269147f646383b99ae3a4d57e0994"
+    },
+    {
+      "path": "protocol/pom.xml",
+      "sha256": "55f288f60fbe15f17a05c8353a3ca453fe0269147f646383b99ae3a4d57e0994"
+    },
+    {
+      "path": "core/pom.xml",
+      "sha256": "55f288f60fbe15f17a05c8353a3ca453fe0269147f646383b99ae3a4d57e0994"
+    },
+    {
+      "path": "game/pom.xml",
+      "sha256": "55f288f60fbe15f17a05c8353a3ca453fe0269147f646383b99ae3a4d57e0994"
+    },
+    {
+      "path": "game/src/main/java/cn/game/games/net/game/module/recharge/PayItem.java",
+      "sha256": "1ce8ed3d7e744ff60dffa5e5b5d8e4e6434a14284074b3532734cb155484dba0"
+    },
+    {
+      "path": "login/pom.xml",
+      "sha256": "55f288f60fbe15f17a05c8353a3ca453fe0269147f646383b99ae3a4d57e0994"
+    },
+    {
+      "path": "simulationclient/pom.xml",
+      "sha256": "55f288f60fbe15f17a05c8353a3ca453fe0269147f646383b99ae3a4d57e0994"
+    }
+  ],
+  "source": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\payment-git-isolation-818692933f9c4a52a0fe1f80025fff21\\workspace",
+  "root": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\payment-sensitivity-d20961c4cbf64030baa13d4a6a261cad"
+}

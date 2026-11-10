@@ -1,0 +1,31 @@
+{
+  "diagnostic": "",
+  "failureCode": 0,
+  "disposed": true,
+  "exitKnown": true,
+  "rawExitCode": 0,
+  "completed": true,
+  "exitCode": 0,
+  "cleanup": {
+    "confirmed": true,
+    "exited": true,
+    "exitCode": 0,
+    "diagnostic": "",
+    "pending": {
+      "Result": {
+        "Exited": true,
+        "ExitCode": 0,
+        "Diagnostic": ""
+      },
+      "Id": 3,
+      "Exception": null,
+      "Status": 5,
+      "IsCanceled": false,
+      "IsCompleted": true,
+      "IsCompletedSuccessfully": true,
+      "CreationOptions": 64,
+      "AsyncState": null,
+      "IsFaulted": false
+    }
+  }
+}

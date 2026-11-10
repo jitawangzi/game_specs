@@ -1,0 +1,15 @@
+{
+  "diagnostic": "",
+  "failureCode": 0,
+  "disposed": true,
+  "exitKnown": true,
+  "rawExitCode": 2,
+  "completed": true,
+  "exitCode": 2,
+  "cleanup": {
+    "confirmed": true,
+    "exited": true,
+    "exitCode": 2,
+    "diagnostic": ""
+  }
+}

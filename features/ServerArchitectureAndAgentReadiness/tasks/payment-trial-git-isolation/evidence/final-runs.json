@@ -1,0 +1,38 @@
+[
+  {
+    "batch": "workspace-syntax",
+    "kind": "compile",
+    "runId": "ad4f950c14094d70861bb71c56ed90d9",
+    "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+    "inputsStable": true,
+    "outcome": "PASSED",
+    "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-trial-git-isolation/ad4f950c14094d70861bb71c56ed90d9.log"
+  },
+  {
+    "batch": "payment-trial-tools",
+    "kind": "test",
+    "runId": "f1326e020dec4f148058139c11417192",
+    "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+    "inputsStable": true,
+    "outcome": "PASSED",
+    "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-trial-git-isolation/f1326e020dec4f148058139c11417192.log"
+  },
+  {
+    "batch": "workspace-contract",
+    "kind": "test",
+    "runId": "9b81919dd7504a7dba170f27802085c2",
+    "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+    "inputsStable": true,
+    "outcome": "PASSED",
+    "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-trial-git-isolation/9b81919dd7504a7dba170f27802085c2.log"
+  },
+  {
+    "batch": "payment-sensitivity",
+    "kind": "test",
+    "runId": "99ebcd75008b4fdea4967ef07b24af84",
+    "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+    "inputsStable": true,
+    "outcome": "PASSED",
+    "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-trial-git-isolation/99ebcd75008b4fdea4967ef07b24af84.log"
+  }
+]

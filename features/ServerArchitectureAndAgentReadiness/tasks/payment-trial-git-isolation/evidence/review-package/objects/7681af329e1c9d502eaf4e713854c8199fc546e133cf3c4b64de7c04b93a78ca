@@ -1,0 +1,9 @@
+PASS: 16 classification cases plus healthy baseline/restored; real report-before-timeout rejected
+GIT_ISOLATION_RESULTS: C:\Users\jitaw\AppData\Local\Temp\payment-git-isolation-148046f4c7a14c89b1d2aecefabf5fc0\results.jsonfatal: not a git repository: ''
+
+Exception: D:\work-all\game\server\.ai-workspace\scripts\payment-git-isolation.tests.ps1:27
+Line |
+  27 |  �� f($LASTEXITCODE){throw "FIXTURE_GIT_FAILED: $($Arguments -join ' ')"}
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | FIXTURE_GIT_FAILED: -C
+     | C:\Users\jitaw\AppData\Local\Temp\payment-git-isolation-148046f4c7a14c89b1d2aecefabf5fc0\other rev-parse HEAD

@@ -1,0 +1,61 @@
+{
+  "scope": "Git environment isolation for payment sensitivity entry and Maven children",
+  "relatedRuns": [
+    {
+      "batch": "workspace-syntax",
+      "kind": "compile",
+      "runId": "ad4f950c14094d70861bb71c56ed90d9",
+      "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+      "inputsStable": true,
+      "outcome": "PASSED",
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-trial-git-isolation/ad4f950c14094d70861bb71c56ed90d9.log"
+    },
+    {
+      "batch": "payment-trial-tools",
+      "kind": "test",
+      "runId": "f1326e020dec4f148058139c11417192",
+      "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+      "inputsStable": true,
+      "outcome": "PASSED",
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-trial-git-isolation/f1326e020dec4f148058139c11417192.log"
+    },
+    {
+      "batch": "workspace-contract",
+      "kind": "test",
+      "runId": "9b81919dd7504a7dba170f27802085c2",
+      "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+      "inputsStable": true,
+      "outcome": "PASSED",
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-trial-git-isolation/9b81919dd7504a7dba170f27802085c2.log"
+    },
+    {
+      "batch": "payment-sensitivity",
+      "kind": "test",
+      "runId": "99ebcd75008b4fdea4967ef07b24af84",
+      "inputDigest": "3dc75d4768afc5443dcd0250148f41e1da81749d6352f25a15e5d825c84c2a9f",
+      "inputsStable": true,
+      "outcome": "PASSED",
+      "log": ".ai-workspace/.runtime/verification/ServerArchitectureAndAgentReadiness/payment-trial-git-isolation/99ebcd75008b4fdea4967ef07b24af84.log"
+    }
+  ],
+  "regression": "evidence/git-regression/results.json",
+  "businessTrial": "evidence/real-trial/trial-results.json",
+  "externalRepository": "evidence/real-external-repository.json",
+  "restoration": "evidence/real-trial/restoration.json",
+  "gitIdentity": "evidence/real-trial/git-isolation.json",
+  "cleanup": {
+    "outcome": "PASSED",
+    "basis": "Git initializer and four real Maven stages healthy after Dispose; three Git regression cases external repository and caller environment unchanged; source copies restored; directories retained intentionally"
+  },
+  "limitations": [
+    "Windows only",
+    "Synthetic Java reports in Git-specific regression; real Maven separately recorded",
+    "No business Java or engine change; no fresh FirstCharge calibration/full engine suite",
+    "No business database or payment platform"
+  ],
+  "repairCommit": "5db14a3057207ec2c5e5990ea60bb4ab4809b8cb",
+  "reviews": [
+    "calibration_business_review: source and final evidence PASS",
+    "calibration_failure_review: source and final evidence PASS"
+  ]
+}

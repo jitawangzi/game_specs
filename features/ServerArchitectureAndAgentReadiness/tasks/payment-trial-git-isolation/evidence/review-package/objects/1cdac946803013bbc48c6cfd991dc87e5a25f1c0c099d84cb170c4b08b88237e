@@ -1,0 +1,33 @@
+{
+  "scope": "Real Git and PowerShell; synthetic Java reports; no Maven/DB",
+  "fixture": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\payment-git-isolation-818692933f9c4a52a0fe1f80025fff21",
+  "cases": [
+    {
+      "headAfter": "1f1ce9a491c66303b5d4f7bca59d4367d62e7b19",
+      "externalUnchanged": true,
+      "output": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\payment-git-isolation-818692933f9c4a52a0fe1f80025fff21\\dir-worktree",
+      "failure": "",
+      "case": "dir-worktree",
+      "callerEnvironmentUnchanged": true,
+      "headBefore": "1f1ce9a491c66303b5d4f7bca59d4367d62e7b19"
+    },
+    {
+      "headAfter": "1f1ce9a491c66303b5d4f7bca59d4367d62e7b19",
+      "externalUnchanged": true,
+      "output": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\payment-git-isolation-818692933f9c4a52a0fe1f80025fff21\\all-redirections",
+      "failure": "",
+      "case": "all-redirections",
+      "callerEnvironmentUnchanged": true,
+      "headBefore": "1f1ce9a491c66303b5d4f7bca59d4367d62e7b19"
+    },
+    {
+      "headAfter": "1f1ce9a491c66303b5d4f7bca59d4367d62e7b19",
+      "externalUnchanged": true,
+      "output": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\payment-git-isolation-818692933f9c4a52a0fe1f80025fff21\\failure",
+      "failure": "TRIAL_UNEXPECTED_EXIT: baseline expected=0 actual=2",
+      "case": "failure",
+      "callerEnvironmentUnchanged": true,
+      "headBefore": "1f1ce9a491c66303b5d4f7bca59d4367d62e7b19"
+    }
+  ]
+}

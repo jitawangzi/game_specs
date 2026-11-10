@@ -1,0 +1,20 @@
+{
+  "scope": "Only self-created temp repositories; original entry executed with synthetic early-stop process helper; no Maven/Java",
+  "sourceScript": "D:/work-all/game/server/.ai-workspace/scripts/run-payment-sensitivity.ps1",
+  "failure": "PROBE_STOP_BEFORE_JAVA",
+  "otherRepo": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\payment-git-env-review-86d2abb7a23f4053b5b5d49fe6135092\\other-repository",
+  "headBefore": "6216d426ef840b0d4f95853a7fc2397addf7f2b1",
+  "headAfter": "a80deed360b52b1e969b73df31d082faf880e845",
+  "otherRepoChanged": true,
+  "newCommitSubject": "isolated build fixture",
+  "stagedSentinelWasCommitted": true,
+  "generatedSourceCopy": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\payment-sensitivity-7334c1387702403e90ad7f8d58787509",
+  "sourceCopyHasOwnGit": false,
+  "restoration": {
+    "restored": true,
+    "root": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\payment-sensitivity-7334c1387702403e90ad7f8d58787509",
+    "sourceAndCopyMatch": true,
+    "drift": [],
+    "files": 10
+  }
+}

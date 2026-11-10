@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "id": "PAYMENT-TRIAL-GIT-ENV-001",
+  "severity": "P2",
+  "title": "正式反证工具继承Git重定向环境可能提交其他仓库",
+  "status": "CLOSED",
+  "trigger": "调用环境携带GIT_DIR/GIT_WORK_TREE等变量，git -C不足以选择副本仓库",
+  "impact": "可能提交外部仓库既有暂存文件；源码恢复报告不能证明Git隔离",
+  "scope": [
+    ".ai-workspace/scripts/run-payment-sensitivity.ps1",
+    ".ai-workspace/scripts/payment-trial-child.ps1"
+  ],
+  "source": {
+    "taskId": "reusable-payment-calibration",
+    "repository": "ai-workspace.git",
+    "revision": "aa19896a3c863991a9488604511d56bfa88ab3fa",
+    "path": "scripts/run-payment-sensitivity.ps1",
+    "line": 46
+  },
+  "repair": {
+    "taskId": "payment-trial-git-isolation",
+    "commits": [
+      "5db14a3057207ec2c5e5990ea60bb4ab4809b8cb"
+    ],
+    "verification": [
+      "f1326e020dec4f148058139c11417192",
+      "99ebcd75008b4fdea4967ef07b24af84"
+    ],
+    "evidence": [
+      "features/ServerArchitectureAndAgentReadiness/tasks/payment-trial-git-isolation/validation.md",
+      "features/ServerArchitectureAndAgentReadiness/tasks/payment-trial-git-isolation/review.md"
+    ]
+  },
+  "history": [
+    {
+      "status": "OPEN",
+      "reason": "用户隔离反例实际提交外部暂存哨兵；原始probe-result归档于修复任务"
+    },
+    {
+      "status": "IN_REVIEW",
+      "reason": "六文件实现与Git回归通过，独立子进程清除GIT环境并固定空配置/模板及核对身份"
+    },
+    {
+      "status": "CLOSED",
+      "reason": "修复5db14a3，三场景Git回归f1326e与污染环境真实Maven99ebcd均通过，两位独立源码及最终证据复核PASS；外部仓库和caller环境不变"
+    }
+  ]
+}

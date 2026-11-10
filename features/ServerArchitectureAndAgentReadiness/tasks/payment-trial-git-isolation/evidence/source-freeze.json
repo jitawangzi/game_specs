@@ -1,0 +1,26 @@
+[
+  {
+    "sha256": "82de642f2ba527306b88e332977e9b25f33891b73dc6fe85aed73faaa6fab278",
+    "path": ".ai-workspace/context/state-integrity-testing.md"
+  },
+  {
+    "sha256": "31373c246f0d6d3dd5da9dd7a5949179f62d2ee378c9dd2c551497293b6d6ae0",
+    "path": ".ai-workspace/context/verification-effects.md"
+  },
+  {
+    "sha256": "9f11e90442d86b0fee9d89f41d005f3b0741084b1032bc3f9e24206c7d134e45",
+    "path": ".ai-workspace/scripts/payment-git-isolation.tests.ps1"
+  },
+  {
+    "sha256": "d8b29ebd81441866c0081048251a108a7e45d4d52a5426419b6c5a3217fc6adb",
+    "path": ".ai-workspace/scripts/payment-sensitivity.tests.ps1"
+  },
+  {
+    "sha256": "751cff64c51a57d0295741ee7beadb5b59729b7adefa8a327de60a917abc8d04",
+    "path": ".ai-workspace/scripts/payment-trial-child.ps1"
+  },
+  {
+    "sha256": "3b4d7d47227ab88563bb51a11738629cec805f6c34226e1ed5c2c6840ec2ad60",
+    "path": ".ai-workspace/scripts/run-payment-sensitivity.ps1"
+  }
+]
