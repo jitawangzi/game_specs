@@ -1,0 +1,42 @@
+{
+  "probe": "D:\\work-all\\.tmp\\delivery-overlap-red-e45bf3cd1c134c5cb0ac4231c2dac94a",
+  "singlePathTree": "040000 tree 5b6b9daf81979d0de4cf48a4192546cbd241c535       -\tdir",
+  "items": [
+    {
+      "path": "dir",
+      "declaredSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "local": {
+        "sha256": null,
+        "status": "MISSING"
+      },
+      "git": {
+        "sha256": null,
+        "status": "NOT_IN_HEAD",
+        "repository": ".",
+        "commit": "c5ecfec8608cbf1fe3e190836f141ba62cbad544",
+        "blobOid": null
+      },
+      "status": "MISSING",
+      "diagnostics": []
+    },
+    {
+      "path": "dir/file.txt",
+      "declaredSha256": "b35e09fa2ced9ebcad9d16336fb961146fe34bfbebc562679da85f8a314c9dca",
+      "local": {
+        "sha256": null,
+        "status": "MISSING"
+      },
+      "git": {
+        "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac",
+        "status": "DIFFERENT",
+        "repository": ".",
+        "commit": "c5ecfec8608cbf1fe3e190836f141ba62cbad544",
+        "blobOid": "587be6b4c3f93f93c489c0111bba5596147a26cb"
+      },
+      "status": "MISSING",
+      "diagnostics": []
+    }
+  ],
+  "coverage": "COMPLETE",
+  "expected": "Directory Git object must remain unsupported/UNKNOWN, never NOT_IN_HEAD"
+}

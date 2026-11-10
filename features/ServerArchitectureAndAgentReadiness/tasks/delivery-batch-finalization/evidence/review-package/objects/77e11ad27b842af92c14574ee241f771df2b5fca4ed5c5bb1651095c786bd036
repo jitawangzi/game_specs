@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "outcome": "PASSED",
+  "manifestSha256": "fc24e47af9c26cf17c6477bc6c37b325dfb222f88beaa510ba130d26f801e998",
+  "repositories": [
+    {
+      "path": ".",
+      "revision": "623ea550a2161f65c9648a1314e9464e03075031"
+    }
+  ],
+  "command": {
+    "executable": "pwsh",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'; foreach($name in @('review-delivery-batch','review-finalization','doc-script-contract')){& pwsh -NoProfile -File scripts/tests/$name.tests.ps1;if($LASTEXITCODE -ne 0){throw \"FAILED: $name\"}}"
+    ],
+    "timeoutSeconds": 300,
+    "workingDirectory": "."
+  },
+  "environmentNotes": "Windows PowerShell 7 and Git; fresh committed source; no untracked source or old build outputs copied; no business environment",
+  "exitCode": 0,
+  "logs": "evidence",
+  "limits": [
+    "Fresh source checkout; external dependency caches and environment are not hermetic.",
+    "Build success is not runtime or business acceptance."
+  ]
+}

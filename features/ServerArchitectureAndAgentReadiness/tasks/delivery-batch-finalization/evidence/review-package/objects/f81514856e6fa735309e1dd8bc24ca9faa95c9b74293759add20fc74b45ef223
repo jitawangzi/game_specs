@@ -1,0 +1,1 @@
+PASS: stable lock sentinel, exclusion, permission denial, atomic read/write, cold deadline, concurrent reuse, runner READY; evidence=C:\Users\jitaw\AppData\Local\Temp\workflow-boundaries-2fa6f6a2a7fd44e9ac2527742cb0282d

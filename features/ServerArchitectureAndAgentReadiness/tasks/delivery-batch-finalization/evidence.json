@@ -1,0 +1,75 @@
+{
+  "limitations": [
+    "Windows actual execution only; Linux/macOS not run",
+    "First full pass did not cover subsequent overlap regression; retained separately",
+    "Local 276-material speed measurement is not whole-suite speedup",
+    "Simple Markdown links only; hints do not prove review approval",
+    "Package is pre-Complete derived snapshot; outer task.json is authoritative"
+  ],
+  "engineCommit": "623ea550a2161f65c9648a1314e9464e03075031",
+  "scope": [
+    "Batch raw Git delivery verification",
+    "Optional derived finalization facts and declared references"
+  ],
+  "fullSuite": {
+    "passed": 48,
+    "total": 48,
+    "report": "evidence/engine-full/results.json",
+    "elapsedMs": 518501
+  },
+  "relatedRuns": [
+    {
+      "batch": "engine-syntax",
+      "runId": "824e1c1baf004cb99d26ca5e98c6e6ce",
+      "outcome": "PASSED",
+      "inputDigest": "0885107c0f73345d0a906c53a3665e84af5287b24c7a3ce38a64fbe5b1980c44",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "3043d5937dbd4df48eb4388b4e1f5be8",
+      "outcome": "PASSED",
+      "inputDigest": "0885107c0f73345d0a906c53a3665e84af5287b24c7a3ce38a64fbe5b1980c44",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "ccf98427327e43018d42052047899105",
+      "outcome": "PASSED",
+      "inputDigest": "0885107c0f73345d0a906c53a3665e84af5287b24c7a3ce38a64fbe5b1980c44",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-syntax",
+      "runId": "239278724e674a2d9c80d5db8badaac9",
+      "outcome": "PASSED",
+      "inputDigest": "865e3c0b52721622c92d3fca953cb515a1815f53570da82264c20a6c6f877816",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-syntax",
+      "runId": "04ce5e4c1b0e4b299235d6ee8db602b7",
+      "outcome": "PASSED",
+      "inputDigest": "865e3c0b52721622c92d3fca953cb515a1815f53570da82264c20a6c6f877816",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-contract",
+      "runId": "816046f5046e485ea1d21413c172adc2",
+      "outcome": "PASSED",
+      "inputDigest": "865e3c0b52721622c92d3fca953cb515a1815f53570da82264c20a6c6f877816",
+      "inputsStable": true
+    },
+    {
+      "batch": "delivery-finalization-regression",
+      "runId": "75355370c6ea4182840cb77aaf17ff0b",
+      "outcome": "PASSED",
+      "inputDigest": "865e3c0b52721622c92d3fca953cb515a1815f53570da82264c20a6c6f877816",
+      "inputsStable": true
+    }
+  ],
+  "cleanup": {
+    "basis": "Full lifecycle/owned-process suites completed; intentional unconfirmed-cleanup faults retained by tests; no business environment started",
+    "outcome": "PASSED"
+  }
+}

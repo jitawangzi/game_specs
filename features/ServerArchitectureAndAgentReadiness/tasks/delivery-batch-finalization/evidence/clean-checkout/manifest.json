@@ -1,0 +1,21 @@
+{
+  "repositories": [
+    {
+      "source": "D:/work-all/agent-sop-quality",
+      "path": ".",
+      "revision": "623ea550a2161f65c9648a1314e9464e03075031"
+    }
+  ],
+  "environmentNotes": "Windows PowerShell 7 and Git; fresh committed source; no untracked source or old build outputs copied; no business environment",
+  "schemaVersion": "1.0",
+  "command": {
+    "executable": "pwsh",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "$ErrorActionPreference='Stop'; foreach($name in @('review-delivery-batch','review-finalization','doc-script-contract')){& pwsh -NoProfile -File scripts/tests/$name.tests.ps1;if($LASTEXITCODE -ne 0){throw \"FAILED: $name\"}}"
+    ],
+    "timeoutSeconds": 300,
+    "workingDirectory": "."
+  }
+}

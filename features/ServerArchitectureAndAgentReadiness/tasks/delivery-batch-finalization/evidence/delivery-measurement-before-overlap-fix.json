@@ -1,0 +1,32 @@
+{
+  "samples": [
+    {
+      "coverage": "COMPLETE",
+      "files": 276,
+      "mode": "baseline",
+      "elapsedMs": 47622
+    },
+    {
+      "coverage": "COMPLETE",
+      "files": 276,
+      "mode": "batch",
+      "elapsedMs": 3891
+    },
+    {
+      "coverage": "COMPLETE",
+      "files": 276,
+      "mode": "batch",
+      "elapsedMs": 3656
+    },
+    {
+      "coverage": "COMPLETE",
+      "files": 276,
+      "mode": "baseline",
+      "elapsedMs": 47104
+    }
+  ],
+  "limits": "Same local committed materials, alternating order; not a whole-suite performance claim.",
+  "baseline": "3f35220cdc419fb03f89bf93b58664b03e59ef96",
+  "observationsEqual": true,
+  "manifest": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/boundary-incremental-slow-tests/evidence-checksums.json"
+}

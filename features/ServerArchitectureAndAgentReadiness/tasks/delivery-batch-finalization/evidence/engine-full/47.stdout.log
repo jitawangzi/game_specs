@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-11-10T09:02:59.0301760+00:00",
+  "releaseDecision": "MIXED",
+  "harnesses": [
+    {
+      "agent": "CLAUDE_CODE",
+      "runtime": "CLI",
+      "productVersion": "unknown",
+      "os": "",
+      "pwshVersion": "",
+      "capabilities": {
+        "skillDiscovery": true,
+        "subagent": true,
+        "blockingHook": true,
+        "workspace": true,
+        "pauseResume": true,
+        "evidence": true
+      },
+      "decision": "STRICT",
+      "decisionReason": "all critical capabilities satisfied",
+      "evidence": {
+        "skillPath": ".claude/skills",
+        "hookConfig": ".claude/settings.json PreToolUse",
+        "sessionMechanism": "native session_id",
+        "subagentMechanism": "native subagent_type",
+        "note": ""
+      },
+      "probedAt": "2026-11-10T09:02:58.9961845+00:00"
+    },
+    {
+      "agent": "COPILOT",
+      "runtime": "CLI",
+      "productVersion": "unknown",
+      "os": "",
+      "pwshVersion": "",
+      "capabilities": {
+        "skillDiscovery": true,
+        "subagent": true,
+        "blockingHook": true,
+        "workspace": true,
+        "pauseResume": false,
+        "evidence": true
+      },
+      "decision": "STRICT",
+      "decisionReason": "all critical capabilities satisfied",
+      "evidence": {
+        "skillPath": ".agents/skills",
+        "hookConfig": ".github/hooks + .claude/hooks",
+        "sessionMechanism": "sessionId",
+        "subagentMechanism": "native",
+        "note": "pauseResume pending live confirmation (P3); subagent+evidence confirmed for T3 review"
+      },
+      "probedAt": "2026-11-10T09:02:59.0203132+00:00"
+    },
+    {
+      "agent": "ANTIGRAVITY",
+      "runtime": "CLI",
+      "productVersion": "unknown",
+      "os": "",
+      "pwshVersion": "",
+      "capabilities": {
+        "skillDiscovery": true,
+        "subagent": true,
+        "blockingHook": true,
+        "workspace": true,
+        "pauseResume": false,
+        "evidence": true
+      },
+      "decision": "STRICT",
+      "decisionReason": "all critical capabilities satisfied",
+      "evidence": {
+        "skillPath": ".agents/skills",
+        "hookConfig": ".agents/hooks.json",
+        "sessionMechanism": "native",
+        "subagentMechanism": "invoke_subagent (native)",
+        "note": "pauseResume pending live confirmation (P3); subagent+evidence confirmed for T3 review"
+      },
+      "probedAt": "2026-11-10T09:02:59.0210187+00:00"
+    },
+    {
+      "agent": "CURSOR",
+      "runtime": "CLI",
+      "productVersion": "unknown",
+      "os": "",
+      "pwshVersion": "",
+      "capabilities": {
+        "skillDiscovery": true,
+        "subagent": true,
+        "blockingHook": true,
+        "workspace": true,
+        "pauseResume": true,
+        "evidence": true
+      },
+      "decision": "STRICT",
+      "decisionReason": "all critical capabilities satisfied",
+      "evidence": {
+        "skillPath": ".cursor/skills, .agents/skills",
+        "hookConfig": ".cursor/hooks.json failClosed",
+        "sessionMechanism": "conversation_id",
+        "subagentMechanism": "native",
+        "note": ""
+      },
+      "probedAt": "2026-11-10T09:02:59.0216695+00:00"
+    },
+    {
+      "agent": "CODEX",
+      "runtime": "CLI",
+      "productVersion": "unknown",
+      "os": "",
+      "pwshVersion": "",
+      "capabilities": {
+        "skillDiscovery": true,
+        "subagent": true,
+        "blockingHook": true,
+        "workspace": true,
+        "pauseResume": true,
+        "evidence": true
+      },
+      "decision": "STRICT",
+      "decisionReason": "all critical capabilities satisfied",
+      "evidence": {
+        "skillPath": ".agents/skills",
+        "hookConfig": ".codex/hooks.json PreToolUse",
+        "sessionMechanism": "CODEX_SESSION_ID",
+        "subagentMechanism": "collaboration subagent",
+        "note": "Documented hook capability; requires supported client version and trusted hooks; not live certification"
+      },
+      "probedAt": "2026-11-10T09:02:59.0224414+00:00"
+    },
+    {
+      "agent": "PI",
+      "runtime": "CLI",
+      "productVersion": "unknown",
+      "os": "",
+      "pwshVersion": "",
+      "capabilities": {
+        "skillDiscovery": true,
+        "subagent": false,
+        "blockingHook": true,
+        "workspace": true,
+        "pauseResume": true,
+        "evidence": false
+      },
+      "decision": "BLOCKED",
+      "decisionReason": "missing critical: subagent, evidence",
+      "evidence": {
+        "skillPath": ".agents/skills, .pi/skills",
+        "hookConfig": ".pi/extensions/ai-sop.js tool_call",
+        "sessionMechanism": "session_start/session_before_switch",
+        "subagentMechanism": "none (core)",
+        "note": "No native subagent: independent review (T3) not available; T2 only"
+      },
+      "probedAt": "2026-11-10T09:02:59.0232839+00:00"
+    }
+  ]
+}
+  PASS  Claude Code CLI -> STRICT
+  PASS  Pi CLI -> BLOCKED (no subagent/evidence)
+  PASS  Cursor CLI -> STRICT
+  PASS  Codex App -> STRICT with documented hook adapter
+  PASS  Copilot CLI -> STRICT (subagent+evidence confirmed for T3 review)
+  PASS  Unknown agent -> BLOCKED + reason
+  PASS  Unknown runtime (CLAUDE_CODE/CLOUD) -> BLOCKED
+  PASS  Test-AiSopHarnessCapability STRICT when all critical true
+  PASS  Test-AiSopHarnessCapability BLOCKED when subagent false
+  PASS  Full probe output is schema-valid (All)
+  PASS  releaseDecision MIXED when some STRICT some BLOCKED
+  PASS  Local override downgrades CLAUDE_CODE subagent -> BLOCKED
+  PASS  Local override absent -> static table unchanged
+  PASS  Local override cannot upgrade PI subagent -> stays BLOCKED
+
+14 capability tests passed, 0 failed

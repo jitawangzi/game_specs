@@ -1,0 +1,21 @@
+RUN: review-delivery-batch
+PASS: 0/1/16/17 batch sizes, binary/empty/duplicate objects, bounded process count, truncated batch isolation and strict wire parsing
+RUN: review-delivery
+DELIVERY_GIT_CLEANUP_UNCONFIRMED
+PASS: explicit delivery manifest, raw committed bytes, local/index distinction, nested roots, normalization, no filters, partial errors, read-only export
+RUN: review-finalization
+PASS: optional finalization facts, missing references, example exclusion and honest incomplete delivery
+RUN: review-quality
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-eb2102f58e974a95b808e509676db608\success\evidence\result.json
+����: CLEAN_CHECKOUT_BUILD_FAILED
+CLEAN_CHECKOUT_RESULT:FAILED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-eb2102f58e974a95b808e509676db608\failure\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-eb2102f58e974a95b808e509676db608\bound\evidence\result.json
+CLEAN_CHECKOUT_RESULT:PASSED evidence=C:\Users\jitaw\AppData\Local\Temp\review-quality-eb2102f58e974a95b808e509676db608\gitlink\evidence\result.json
+PASS: derived review histories, stale/corrupt inputs, nonblocking findings, readonly boundary, fresh committed checkout and missing dependency detection
+RUN: pack-review-evidence
+PASS: original baseline, missing references, index manifest, immutable task and existing-output rejection
+RUN: review-incremental
+PASS: read-only incremental commit comparison, worktree limits, invalid/missing references and optional use
+RUN: doc-script-contract
+All doc-script contract tests passed (15 legacy and 34 Task commands verified).
+PASS: seven delivery/finalization and compatibility suites

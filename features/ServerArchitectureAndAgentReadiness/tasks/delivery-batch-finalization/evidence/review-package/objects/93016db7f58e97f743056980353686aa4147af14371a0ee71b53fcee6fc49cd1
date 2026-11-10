@@ -1,0 +1,9 @@
+{
+  "fullCommand": "pwsh -NoProfile -File scripts/run-all-tests.ps1 -Parallel -MaxParallel 4 -DurationReport <same task>/evidence/engine-full-before-overlap-fix/results.json",
+  "sourceFreeze": "evidence/source-freeze.json",
+  "git": "git version 2.43.0.windows.1",
+  "fullLogRoot": "C:/Users/jitaw/AppData/Local/Temp/ai-sop-tests-8d08c0c61fd142a7adc10a88da96762e",
+  "powershell": "7.6.9",
+  "priorFull": "evidence/engine-full-before-overlap-fix (does not cover overlap regression)",
+  "platform": "Microsoft Windows NT 10.0.19045.0"
+}
