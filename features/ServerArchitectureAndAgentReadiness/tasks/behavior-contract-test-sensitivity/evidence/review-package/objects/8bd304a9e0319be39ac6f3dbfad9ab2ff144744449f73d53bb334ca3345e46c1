@@ -1,0 +1,68 @@
+{
+  "engineCommit": "46eb0256f23127b75eeb588a96e29869ea30d71c",
+  "runs": [
+    {
+      "batch": "payment-sensitivity",
+      "runId": "b2a3df99887d496588f2caaf5bdb6a42",
+      "outcome": "PASSED",
+      "inputDigest": "9c45b4e916c02da7d619def1a52ce085e7f27b85a70269dd9bcd9a6d2fbc3181",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-syntax",
+      "runId": "9e32a432ff9c4213a523e18392c28bb6",
+      "outcome": "PASSED",
+      "inputDigest": "34da36a0a54693e6edc9b9cbdf3c584b6985eb112eb6bb71d0c6b5ea622e8868",
+      "inputsStable": true
+    },
+    {
+      "batch": "payment-sensitivity",
+      "runId": "a8c4c58d18a841139c2bd932c6a75d0b",
+      "outcome": "PASSED",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-syntax",
+      "runId": "2534222e2fbf4f349efdf9feedbecb32",
+      "outcome": "PASSED",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true
+    },
+    {
+      "batch": "workspace-contract",
+      "runId": "c44b593e90974a12adf13e96046525ad",
+      "outcome": "PASSED",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true
+    },
+    {
+      "batch": "engine-doc-contract",
+      "runId": "219a0794c75647e4a9c384aafb25decd",
+      "outcome": "PASSED",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true
+    }
+  ],
+  "cleanup": {
+    "outcome": "PASSED",
+    "basis": "Bounded child processes disposed; source restored and 2530 hashes checked; isolated source/build/logs intentionally retained; no business services started"
+  },
+  "limitations": [
+    "Windows only",
+    "Reward and storage substitutes; durableStore=null",
+    "No real assets/database/payment-platform acceptance",
+    "Documentation-scoped engine checks, not a new full suite"
+  ],
+  "trial": {
+    "restoredPassed": 5,
+    "report": "evidence/trial-results.json",
+    "detectedMutants": 2,
+    "mutantFailuresEach": 2,
+    "baselinePassed": 5
+  },
+  "scope": [
+    "T2 guidance without new gates",
+    "FirstCharge hot-proof test sensitivity"
+  ]
+}

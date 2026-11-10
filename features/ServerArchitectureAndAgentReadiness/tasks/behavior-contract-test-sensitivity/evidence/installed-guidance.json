@@ -1,0 +1,47 @@
+[
+  {
+    "explicitHostRootPath": true,
+    "targetExists": true,
+    "path": ".ai-sop/skills/implementation-engine/SKILL.md"
+  },
+  {
+    "explicitHostRootPath": true,
+    "targetExists": true,
+    "path": ".ai-sop/skills/quality-assurance/SKILL.md"
+  },
+  {
+    "explicitHostRootPath": true,
+    "targetExists": true,
+    "path": ".ai-sop/skills/implementation-auditor/SKILL.md"
+  },
+  {
+    "explicitHostRootPath": true,
+    "targetExists": true,
+    "path": ".agents/skills/implementation-engine/SKILL.md"
+  },
+  {
+    "explicitHostRootPath": true,
+    "targetExists": true,
+    "path": ".agents/skills/quality-assurance/SKILL.md"
+  },
+  {
+    "explicitHostRootPath": true,
+    "targetExists": true,
+    "path": ".agents/skills/implementation-auditor/SKILL.md"
+  },
+  {
+    "explicitHostRootPath": true,
+    "targetExists": true,
+    "path": ".claude/skills/implementation-engine/SKILL.md"
+  },
+  {
+    "explicitHostRootPath": true,
+    "targetExists": true,
+    "path": ".claude/skills/quality-assurance/SKILL.md"
+  },
+  {
+    "explicitHostRootPath": true,
+    "targetExists": true,
+    "path": ".claude/skills/implementation-auditor/SKILL.md"
+  }
+]

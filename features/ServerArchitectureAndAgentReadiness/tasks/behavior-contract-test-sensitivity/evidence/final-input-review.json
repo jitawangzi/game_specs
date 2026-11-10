@@ -1,0 +1,1746 @@
+{
+  "schemaVersion": "1.0",
+  "derived": true,
+  "blocking": false,
+  "feature": "ServerArchitectureAndAgentReadiness",
+  "taskId": "behavior-contract-test-sensitivity",
+  "objective": "将轻量业务预期与测试反证融入默认T2，以充值发货链路试用并记录真实断言反例，融入现有审核与验证入口，独立审核后分仓交付",
+  "tier": "T2",
+  "taskStatus": "ACTIVE",
+  "delivery": {
+    "status": "NOT_REQUESTED",
+    "blocking": false,
+    "manifest": null,
+    "coverage": "NOT_REQUESTED",
+    "items": [],
+    "diagnostics": [],
+    "limits": [
+      "Only explicitly declared materials are checked.",
+      "COMMITTED means matching bytes in the observed local commit; it does not prove push, remote availability, test semantics or completion."
+    ]
+  },
+  "currentInputCheck": "PERFORMED",
+  "repositories": [
+    {
+      "status": "AVAILABLE",
+      "baseline": "cc588a3225110080b75ec4f8aec7b45964f7c398",
+      "revision": "2831962c27c420e6f2482a6a4b3bdf7c101c5017",
+      "baselineBasis": "TASK_BASELINE",
+      "differenceStatus": "TRACKED_COMMIT_DIFF_INDEX",
+      "workingChangesBasis": "EXTERNAL_FILTERS_DISABLED_SUBMODULE_WORKTREES_OMITTED",
+      "committedDifference": [
+        "M\t.ai-sop",
+        "M\t.claude/skills/implementation-engine/SKILL.md",
+        "M\t.claude/skills/quality-assurance/SKILL.md",
+        "M\ttools/ai-sop/ai-sop.lock.json"
+      ],
+      "workingChanges": [
+        "?? .sonarlint/storage/h2/sq-ide.mv.db",
+        "?? ANTIGRAVITY.md",
+        "?? GEMINI.md",
+        "?? \"doc/old/\\345\\274\\200\\345\\217\\221\\346\\226\\207\\346\\241\\243.docx\"",
+        "?? \"doc/old/\\346\\234\\215\\345\\212\\241\\347\\253\\257\\345\\274\\200\\345\\217\\221\\346\\226\\207\\346\\241\\243.docx\"",
+        "?? \"doc/old/\\346\\234\\215\\345\\212\\241\\347\\253\\257\\346\\236\\266\\346\\236\\204\\347\\233\\270\\345\\205\\263.docx\"",
+        "?? \"doc/old/\\346\\236\\266\\346\\236\\204\\346\\217\\217\\350\\277\\260.md\"",
+        "?? \"doc/old/\\347\\256\\200\\346\\230\\223\\345\\274\\200\\345\\217\\221\\346\\226\\207\\346\\241\\243.docx\""
+      ],
+      "path": "."
+    },
+    {
+      "status": "AVAILABLE",
+      "baseline": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+      "revision": "3702b3dc9eb08f6c348af550e74ddfa092a6cf05",
+      "baselineBasis": "FIRST_RUN_RECORDED_REVISION_NOT_TASK_START",
+      "differenceStatus": "TRACKED_COMMIT_DIFF_INDEX",
+      "workingChangesBasis": "EXTERNAL_FILTERS_DISABLED_SUBMODULE_WORKTREES_OMITTED",
+      "committedDifference": [
+        "M\tcontext/state-integrity-testing.md"
+      ],
+      "workingChanges": [
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/01a35b028e6901cbebd9d3852ebfd267dcd8b1af64fc2fa1f2ab2674b7230619",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/02b4621d3e72629f42b8305038f76e46738e286b817d45dd1508567083d21a00",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/11cb31b78e8f51472de1a9d2167bcda00f50eced3459dac3c14243af873067a8",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/162afdcdb1548d75363e399e887531bac7d82472047bfcff803756953be1a345",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/17a67640b55cb508d0ac802ac0478142e427dc4bba909008273f945f0f4f7587",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/19d9bdf62366487185b9da585e19214baed5259afd6a4981960af277ea71a47b",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/1b7b1ee387e6cbc7b1e1e6d1dcf01f958968f4dfba5c1634d10323ae5f7e2fed",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/28aae7620f5ad93b62cd2f95f19795813c03591891b85ab4c852f6e14a94cdb8",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/31cdc2154ff7f2fe88974c6b37097881882c6745a1d146d4ca12160878608c44",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/333bf5702e208e46606f52e0c769d179584452133a290d6dfe31f7aef9bc724e",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/3d4bcdcc7a2093d4c75ec2b8df9817859fcfc20112db95bf748df73e25533db6",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/4733913682b1c312d3631a07fee6aba3af8b70d531c0b588b700aecbb6fc7b21",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/48f3070c97f04cea24561cabf5cfbde5c6334cc2c6475a130de98c723d606dea",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/4b062d62e4e020b21850ee0aeacee053442bdfbef2242a84a8eb6ddb40724d66",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/5079e95d177dc5b596f09cd4ace2fae7c9da457010da40117f0ad736a2e1b422",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/522c725a22c84c21dd5173f53ba65905ab054744e2975329faafa0edbe658095",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/5e6457708e96301cb5d4eaacf2eb85d10e79110353a62ba6efb4f8b4bbfb53f9",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/5f01183ccf612e45b541345321cf6fb1a735f44ae2ead4e3ad8f24d87bdb8ee6",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/6125e36b1a9fda1aec86b3fd6722cdfa3adf8f1e1937f5d3148a13966fc0c9e4",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/6eb7b8a5aedce8c1aef46cb42e8a4d78f54295784d7d588199ed09cd3fe77a32",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/72688e01d8843aa77a6fe1ca1c6b7c31684020d9e696b986133be21283a007d5",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/741a90048f7cd143c2c6a262c7e63e1737460a1cec4d209ed06786e1b4106cfc",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/7ceb46ffe44fdb1962317e5658502ecd3f43ce2c333b8fe52a89237a3e33fa03",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/816f245eea66fcc89d2e6749dd733a5385271cd1025b4d091c632eaad88f5b31",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/851a78fd0552ebb3bb2e80e69d57bf797e7ae396a32800936a89a3e341544cdb",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/86d1bee977ed1649cfc53641a1a36310b58ecd7b1d2db0db8e6ef9b264486ff6",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/8c57d4c1dd85059c7851669a5b4e690c41c9e68c0b8165ec5a918b2e702e1b11",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/8c602e7d29cd604ad22d56ea904c1277bb05b360a0f26cc3eca62f68024f1ea8",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/940eaa495e9148752f3ad919cf7ada9b3f7e6aad9944af3d01628bba0ffa974a",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/9a872fce045ecddfc95fadb7363b1a0f4aee7dbbfa728f334e57387d9d10efd9",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/9d098d631b5dd844a457ea206ddb4dc8b23bb362ac2ae25a6e2ee2307ec6a456",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/9e8a2e525b79115d2c5394bc2f84fa56b874be348b954b0c4d1885154e20ef46",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/9e9f70b9f7190b4fc16b73fb73fa2b896225c415435ba3159bb0a80195a32596",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/a4d799ff8c4ab70c8f590c0b4a4fd6f4dab540038bead8cfde0654e941033f20",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/a8a70520f4d4a52358494b242bff08888bc7cc6f45566dce8a908a52f266d227",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/aa447c6e994403eb2450bc8d1900cae23a47d643f1b0544d8e845456720d38a5",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/acc6632d25119312d46fd2286261931a9a26d9fddfe64986f91f68965d14d26f",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/af9e24150e50a38b526cf2c48ded57ae2890c09638ec22fdd3aaf9808b8fee33",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/b7ba57a66416c6dc622dc0b1ff84cf6b3233b87efe93a7d7283385e762e91c5e",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/bd584ff6b2aec8c48ae990f73c5d8df9da017db6a417c3d4248514ddc5332d2c",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/c2636beeb632e597411adbdbc1b4741afc149bcd6e88ba468a82a877df5e59fd",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/d18c4656216ca99d786b7f8675ebbbd3e962cb1e69fd5553f621daf590b7ae09",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/dbc8e4ef601e16681b21c19f501f15f3dd5297c0c42fb17a65b70983df8d673e",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/e067bcaa084717b379647fa87e66100d2b664c2e90bb552cf642572991429f18",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/e09e8e408881b9a3c16b7ba60507cf412daafd18979cc4f24e11998f7716c888",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/e67dd12eed43ae9174c7748ead40c89ee3503fac9526569ba9b5171fda562a45",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/eb87afdbd96f95d44c37bd3c6f4aa494c977be1ebcb273502feb0279db565b06",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/efd0abf0d446273861a0c66e565107c6969c7a2fffdbd39edba380bdae1a4fa6",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/eff50920ef5510b74ab7f2b7d2392c8595b24c06f1be6739bb5005392e37b04c",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/blobs/f8d0b47bc6ac04fbc3922a7f888d4b7d79dd10fe67f61eb9a26c9a9b5e3ebb04",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/git-indexes/0.index",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/git-indexes/1.index",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/git-indexes/2.index",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/git-indexes/3.index",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/git-read.js",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/git-read.json",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/inventory.json",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/tests-1-0-6bc99ebb-1c41-413a-a610-08426e9e1602.txt",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/whole-round-1-fb591673-48c5-4cae-8fba-54837a6bb43f.diff",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/whole-round-1-fb591673-48c5-4cae-8fba-54837a6bb43f.json",
+        "?? studio-whole-review/8a7f7deb-5a9d-4d8d-8f6e-0e27245b2516/whole-task-start.json",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/03b727ed9164acb6415164fa17c32e49399fa6a148b5dbe6b86bfac228f396eb",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/04732605c4b3d4637abc45412adfbf7389cd6531ca95f2c3d9223217dda0b47b",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/05354f06da6a470d83e7bbcba045fcb85ba5ffb114111632b5ba544ac88bd00e",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/0854823bc7ba045d34f6ae9ca4bfd9e70172228e5f73f80e648fd63f76398677",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/0cb5d9882df680259b278d1d1b88d78e39c589941dbd1ec536e86cefe3924506",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/0e506a6145a3de47acf1bd8c799114b1d279ed4d5b2c8edacfbbaa6894eb8f4d",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/0eb9dff5b88e6a102a70a4d059c0b7136e28f37ce125b92eef2cdcd269cb5a3e",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/1593e40246ae2cd7d3e3efcc251c4b7acf7fa87018f03bd8f592a9bb5599a5f1",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/24fdc81478e22d643309213443500a26cca244829a1b50b4e3869ca5baf1b6d6",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/2b9a134d04d1481c1d4412c25e350cc0a6c9473e562db9549993ddf3806a8381",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/2bcd8589e9f4b961aba42eb26d884e4bedc20bc6b0390e56cc8624260edd7f89",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/2bd5a510c36dce3693cd4761e1258314df5e2a3d805e5542cbfbf903dc42ffdc",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/32fda6248cb932162d4aa02c12555b30234513e2972de34a6ade468dd629ff2a",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/35a8b099bbdb40630f7647be3278f3388469493841138853af31b486bbc41ecd",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/3a883d3efc7a8d14633c7600d9383ca06bb60aa1f34f091ca2f22f9b141daffb",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/3b6763c179b654aeb1151faa7e5fb4b43b96b42808bbcce90868a7ca489f35a8",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/3d8ec13603b853967a42a227d4ac370775915562c14f30eadce70b7cd7cb461b",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/3d9f1626c78886814f0f1ef301b1a0d1a1227e872d093015bcc7f229754ad9ec",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/3eeaac1fc41d6cc8b1adf630c78eef05d57cc2756d40e2e748330c6b93203cca",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/3f53297c23f4c4a785a0b48ab662e84e321bc01a77a6dec444f7da9e24312e82",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/4740ab02f681f3dc1103f80214bf879bada935d64801fa3a5b694cfde409efe8",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/48209ff272f7f2d6d4041d356fbeb4de41fae1baf597b0758265d126b228c404",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/483f9373d781faac2ce7278148381ebffc21669eb549c2f82249e04fb58300da",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/4fa39389bc142eb765a82e81cf12712de8d2a032a988428436579904428f866b",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/54e254efafa9ed5878a240a299c067d3c417c4ebaebfccafcb9c046cba186843",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/5e492a173e8d6bb2a452652289f90550ec8ea939e2c51033a27ac0911c3f56dd",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/647f418a7d6a9a0f81b304620e77cf5cdb41df2e56075874297bddcf87e01aa7",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/72123a3c830195a49b953c0ed321caac029e1f1024b3f61b69c8c147ede99228",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/79c318f1f50a0005734d5711b3476606e6eefc9845fa631080576e08a2b377b5",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/7d240f4bb696b2d75d5c70d358a4100611fd4c4b759eefe97d3de39384ac9cf8",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/7ddd9af9e54503bd58e58173f8b33825aac2a1842a63849b466d40771d3b307c",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/7e12d3936da56e8783de29c839336cda4428c845857af84758f9c02db3cafe1b",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/89d208659c5879369924ddc5ed6cabcee804a855401c562217b65ffd935ae223",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/923beb4fe4a9d488d5f50b751b6dafee5bb8984c9a8ee3d99d9c88f78ec33337",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/93b877b33419477a52e17ac07b1b46e49d50d384a9d6f9d650986dd196a15bc2",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/981b728dab3613dcaf2357b3928dc990c3db877b80a10c15ccd24dfac615daef",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/983c0adf8cf90f4e9e7abad9af4ab4e5602cae13f4bf5344a88d3b7205eecd55",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/9bb4afc86c226b9821c1e0d9f526f3e1274dcd8eeb858fec00f28ef9e35dc4a0",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/9e98110df64656e99cbd1bf984207db94612ab18c6b9953d9d6f5551d33bce97",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/9f2767c76476bb1d186399195bd0aa9c5804999ec929a846e194e0036a51772d",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/a33e2087e1f6d3d688ae6e6ea8fae042ca7748ac09ed5f5f2120ed0e1940af5e",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/a51a3c25161cfab3862e54dc4cc8fa4c8b02b7432ec3c8a6e030f344081dd513",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/adbb79e3cafa02af335623b0514922e1f3cb83df877cf0f566d7f85add15e4a4",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/b09ef3f475ba91e691b203cd757b2c752e01cde125199d2b4a692c93ee04db8b",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/b338abb17fe40de27df5106509bbd870a200073c39d9334f523e847fc8a45669",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/b7e6e397275207038329246206fb3806eb21977ca2874a14f2ac4f573f7d6627",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/b7ebabc1ec09d147796e313e453238ad1d618a6226748585ecd38c9627d21f0b",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/b90c24c8b6969ad46cfea7efa99b6ebe9833ac41bd62cd8bbb84098b2fe95cc9",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/bf7e9cd7208b0382fe2df582ca47ab3fca1c0d2bac3bdd529052431a19a1da8e",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/c21098c0931f4fe326012332cc318f88f9ac53e1d26b8d475c40e92ef05de6ce",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/c3dd248b89dc6812f3fd461a7c0f4999ed90dbe8ae658572b3845c30e8b2606a",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/c7e4a16cb8e01891a4a44fcf7bf327c2adf56d6098dd178905ec0532b5cadc3d",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/cbe62e056e36ecdb3033419f42d14b4615e519e33a90db7aa4e200e177a28c86",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/d191dc0f808b297ac3c3966e9ec05b9e13b53a6e068ec8038f455590c672d050",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/d6cbed9a116ab8bc70840eb5b487c6ebc76034806f4e9e51a9f5d9034401ff9a",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/d82710ba2b1785480445fedbc34f474e9891c5c8d47313a4c0978361486647ab",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/d9027edf02d6721b143592bd2d2537831c860d4188c1c75ffe13c5830dda058d",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/d9b5d49584e22d6a1377d90d5bd3668d66630b5233801afd6344a610a1dfe928",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/daf5867feedef8bb199f5b4a4dce9a827b3b7915615b1106a8a35d83da5d1ed4",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/de0f0dcfec02d2a8aec4603d3c663625062da61387e780e343eb0b098f496a66",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/e2af0a68fb9890273bc4f68a693f781bbf1debf090e4652aacdbc62d7cbee4b0",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/ecb59f9c13786bdcdb2ff2dfde530ac676540aca25fd74b448f343701ffbecb2",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/f019b6422924d61f627e4e4f6d536984ca51e3058a30e9790f6dc84bd72cce84",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/fa3ab6edf8892b01202a0388f7117ac81e50d22c75c80a8297f0c90a266bb0a7",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/fb3d7f57d4a9fb69c74bb49320c9947add01c524c6c7225216234978cb67f8a4",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/fbc8283648cfd663de0d98e5d1ceb900f40af676555de7886a6c28d5eaf37458",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/blobs/fec74416e5dbf39d1325a35309c5c0c5532db7a0d85a6c28a4188e95a809c4a8",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/git-indexes/0.index",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/git-indexes/1.index",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/git-indexes/2.index",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/git-indexes/3.index",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/git-read.js",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/git-read.json",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/inventory.json",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/tests-2-0-b3208e18-49bd-4749-9608-e40056b6cc78.txt",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/whole-round-2-841cc00f-434f-4089-86a1-664afe13d062.diff",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/whole-round-2-841cc00f-434f-4089-86a1-664afe13d062.json",
+        "?? studio-whole-review/a78421e8-9494-42c3-8596-6247e056e454/whole-task-start.json",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/03b727ed9164acb6415164fa17c32e49399fa6a148b5dbe6b86bfac228f396eb",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/05354f06da6a470d83e7bbcba045fcb85ba5ffb114111632b5ba544ac88bd00e",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/0cb5d9882df680259b278d1d1b88d78e39c589941dbd1ec536e86cefe3924506",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/0e506a6145a3de47acf1bd8c799114b1d279ed4d5b2c8edacfbbaa6894eb8f4d",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/0eb9dff5b88e6a102a70a4d059c0b7136e28f37ce125b92eef2cdcd269cb5a3e",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/1593e40246ae2cd7d3e3efcc251c4b7acf7fa87018f03bd8f592a9bb5599a5f1",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/24fdc81478e22d643309213443500a26cca244829a1b50b4e3869ca5baf1b6d6",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/2bcd8589e9f4b961aba42eb26d884e4bedc20bc6b0390e56cc8624260edd7f89",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/2bd5a510c36dce3693cd4761e1258314df5e2a3d805e5542cbfbf903dc42ffdc",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/32fda6248cb932162d4aa02c12555b30234513e2972de34a6ade468dd629ff2a",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/35a8b099bbdb40630f7647be3278f3388469493841138853af31b486bbc41ecd",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/3a883d3efc7a8d14633c7600d9383ca06bb60aa1f34f091ca2f22f9b141daffb",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/3b6763c179b654aeb1151faa7e5fb4b43b96b42808bbcce90868a7ca489f35a8",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/3d9f1626c78886814f0f1ef301b1a0d1a1227e872d093015bcc7f229754ad9ec",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/3eeaac1fc41d6cc8b1adf630c78eef05d57cc2756d40e2e748330c6b93203cca",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/3f53297c23f4c4a785a0b48ab662e84e321bc01a77a6dec444f7da9e24312e82",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/3ff80bef27908ef622dd75d85c59bed408911558c3b39ce827390fafde915070",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/4740ab02f681f3dc1103f80214bf879bada935d64801fa3a5b694cfde409efe8",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/48209ff272f7f2d6d4041d356fbeb4de41fae1baf597b0758265d126b228c404",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/483f9373d781faac2ce7278148381ebffc21669eb549c2f82249e04fb58300da",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/4fa39389bc142eb765a82e81cf12712de8d2a032a988428436579904428f866b",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/54e254efafa9ed5878a240a299c067d3c417c4ebaebfccafcb9c046cba186843",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/5d1d6cd7399b87120c697ed565784d332fe26198060ffbdf04c8faf58c64f47f",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/5e492a173e8d6bb2a452652289f90550ec8ea939e2c51033a27ac0911c3f56dd",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/647f418a7d6a9a0f81b304620e77cf5cdb41df2e56075874297bddcf87e01aa7",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/72123a3c830195a49b953c0ed321caac029e1f1024b3f61b69c8c147ede99228",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/7519e0398f5e901284ddc140fb73d89e257df908306705d2289a7f1a1a32cb39",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/79c318f1f50a0005734d5711b3476606e6eefc9845fa631080576e08a2b377b5",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/7a8b45551454f7c7cd0b29cfb83b68e6a56a476ba4d84753815901121f6d8254",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/7d240f4bb696b2d75d5c70d358a4100611fd4c4b759eefe97d3de39384ac9cf8",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/7ddd9af9e54503bd58e58173f8b33825aac2a1842a63849b466d40771d3b307c",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/7e12d3936da56e8783de29c839336cda4428c845857af84758f9c02db3cafe1b",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/852c19d0edc015b9fc3575b1bbace6e3a89ec2c37b682a53ff7f9620ec9adad5",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/8cf16013955262aa0d7f37cd4a13368d7ad9e381818539c064007dd272506f4b",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/8fbad46efc01ef9d1f08947d1d91b97adb0b64ad3015ed03465f831ce5903ec3",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/923beb4fe4a9d488d5f50b751b6dafee5bb8984c9a8ee3d99d9c88f78ec33337",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/93b877b33419477a52e17ac07b1b46e49d50d384a9d6f9d650986dd196a15bc2",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/9438d26e3301db3b83d8d028d5d0afc4ed220f43ded092992502831a2f8f8452",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/9615cf0acd1d2dd92c1874bf2dbc31ed9f7203f4defdeac29a3463ca8f21175a",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/981b728dab3613dcaf2357b3928dc990c3db877b80a10c15ccd24dfac615daef",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/983c0adf8cf90f4e9e7abad9af4ab4e5602cae13f4bf5344a88d3b7205eecd55",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/9bb4afc86c226b9821c1e0d9f526f3e1274dcd8eeb858fec00f28ef9e35dc4a0",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/9e98110df64656e99cbd1bf984207db94612ab18c6b9953d9d6f5551d33bce97",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/9f2767c76476bb1d186399195bd0aa9c5804999ec929a846e194e0036a51772d",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/a33e2087e1f6d3d688ae6e6ea8fae042ca7748ac09ed5f5f2120ed0e1940af5e",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/a51a3c25161cfab3862e54dc4cc8fa4c8b02b7432ec3c8a6e030f344081dd513",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/a95c3b3031f21145dbb65e32118d9ddef9061895ac658f49fafb214e37287237",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/adbb79e3cafa02af335623b0514922e1f3cb83df877cf0f566d7f85add15e4a4",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/b7e6e397275207038329246206fb3806eb21977ca2874a14f2ac4f573f7d6627",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/b90c24c8b6969ad46cfea7efa99b6ebe9833ac41bd62cd8bbb84098b2fe95cc9",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/bf7e9cd7208b0382fe2df582ca47ab3fca1c0d2bac3bdd529052431a19a1da8e",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/c21098c0931f4fe326012332cc318f88f9ac53e1d26b8d475c40e92ef05de6ce",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/c3dd248b89dc6812f3fd461a7c0f4999ed90dbe8ae658572b3845c30e8b2606a",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/c7e4a16cb8e01891a4a44fcf7bf327c2adf56d6098dd178905ec0532b5cadc3d",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/cbe62e056e36ecdb3033419f42d14b4615e519e33a90db7aa4e200e177a28c86",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/d6cbed9a116ab8bc70840eb5b487c6ebc76034806f4e9e51a9f5d9034401ff9a",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/d82710ba2b1785480445fedbc34f474e9891c5c8d47313a4c0978361486647ab",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/d9027edf02d6721b143592bd2d2537831c860d4188c1c75ffe13c5830dda058d",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/d9b5d49584e22d6a1377d90d5bd3668d66630b5233801afd6344a610a1dfe928",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/de0f0dcfec02d2a8aec4603d3c663625062da61387e780e343eb0b098f496a66",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/de6ee90cf0c4b67e43dc1cd45b315305511e4415b6edb8623007352b4ded922c",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/ecb59f9c13786bdcdb2ff2dfde530ac676540aca25fd74b448f343701ffbecb2",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/f019b6422924d61f627e4e4f6d536984ca51e3058a30e9790f6dc84bd72cce84",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/fa3ab6edf8892b01202a0388f7117ac81e50d22c75c80a8297f0c90a266bb0a7",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/fb3d7f57d4a9fb69c74bb49320c9947add01c524c6c7225216234978cb67f8a4",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/fbc8283648cfd663de0d98e5d1ceb900f40af676555de7886a6c28d5eaf37458",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/blobs/fec74416e5dbf39d1325a35309c5c0c5532db7a0d85a6c28a4188e95a809c4a8",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/git-indexes/0.index",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/git-indexes/1.index",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/git-indexes/2.index",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/git-indexes/3.index",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/git-read.js",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/git-read.json",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/inventory.json",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/tests-1-0-59d353bd-a4d9-48c2-9a4f-c600b3cda290.txt",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/whole-round-1-01a9afc3-7d57-45d2-a401-6055bc60a0c1.diff",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/whole-round-1-01a9afc3-7d57-45d2-a401-6055bc60a0c1.json",
+        "?? studio-whole-review/bfd1396d-22ff-4f02-a058-df7a286f6359/whole-task-start.json",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/01a35b028e6901cbebd9d3852ebfd267dcd8b1af64fc2fa1f2ab2674b7230619",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/02b4621d3e72629f42b8305038f76e46738e286b817d45dd1508567083d21a00",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/11cb31b78e8f51472de1a9d2167bcda00f50eced3459dac3c14243af873067a8",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/162afdcdb1548d75363e399e887531bac7d82472047bfcff803756953be1a345",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/17a67640b55cb508d0ac802ac0478142e427dc4bba909008273f945f0f4f7587",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/19d9bdf62366487185b9da585e19214baed5259afd6a4981960af277ea71a47b",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/1b7b1ee387e6cbc7b1e1e6d1dcf01f958968f4dfba5c1634d10323ae5f7e2fed",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/28aae7620f5ad93b62cd2f95f19795813c03591891b85ab4c852f6e14a94cdb8",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/31cdc2154ff7f2fe88974c6b37097881882c6745a1d146d4ca12160878608c44",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/333bf5702e208e46606f52e0c769d179584452133a290d6dfe31f7aef9bc724e",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/3d4bcdcc7a2093d4c75ec2b8df9817859fcfc20112db95bf748df73e25533db6",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/4733913682b1c312d3631a07fee6aba3af8b70d531c0b588b700aecbb6fc7b21",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/48f3070c97f04cea24561cabf5cfbde5c6334cc2c6475a130de98c723d606dea",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/4b062d62e4e020b21850ee0aeacee053442bdfbef2242a84a8eb6ddb40724d66",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/5079e95d177dc5b596f09cd4ace2fae7c9da457010da40117f0ad736a2e1b422",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/522c725a22c84c21dd5173f53ba65905ab054744e2975329faafa0edbe658095",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/5e6457708e96301cb5d4eaacf2eb85d10e79110353a62ba6efb4f8b4bbfb53f9",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/5f01183ccf612e45b541345321cf6fb1a735f44ae2ead4e3ad8f24d87bdb8ee6",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/6125e36b1a9fda1aec86b3fd6722cdfa3adf8f1e1937f5d3148a13966fc0c9e4",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/6eb7b8a5aedce8c1aef46cb42e8a4d78f54295784d7d588199ed09cd3fe77a32",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/72688e01d8843aa77a6fe1ca1c6b7c31684020d9e696b986133be21283a007d5",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/741a90048f7cd143c2c6a262c7e63e1737460a1cec4d209ed06786e1b4106cfc",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/7ceb46ffe44fdb1962317e5658502ecd3f43ce2c333b8fe52a89237a3e33fa03",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/816f245eea66fcc89d2e6749dd733a5385271cd1025b4d091c632eaad88f5b31",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/851a78fd0552ebb3bb2e80e69d57bf797e7ae396a32800936a89a3e341544cdb",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/86d1bee977ed1649cfc53641a1a36310b58ecd7b1d2db0db8e6ef9b264486ff6",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/8c57d4c1dd85059c7851669a5b4e690c41c9e68c0b8165ec5a918b2e702e1b11",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/8c602e7d29cd604ad22d56ea904c1277bb05b360a0f26cc3eca62f68024f1ea8",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/940eaa495e9148752f3ad919cf7ada9b3f7e6aad9944af3d01628bba0ffa974a",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/9a872fce045ecddfc95fadb7363b1a0f4aee7dbbfa728f334e57387d9d10efd9",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/9d098d631b5dd844a457ea206ddb4dc8b23bb362ac2ae25a6e2ee2307ec6a456",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/9e8a2e525b79115d2c5394bc2f84fa56b874be348b954b0c4d1885154e20ef46",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/9e9f70b9f7190b4fc16b73fb73fa2b896225c415435ba3159bb0a80195a32596",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/a4d799ff8c4ab70c8f590c0b4a4fd6f4dab540038bead8cfde0654e941033f20",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/a8a70520f4d4a52358494b242bff08888bc7cc6f45566dce8a908a52f266d227",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/aa447c6e994403eb2450bc8d1900cae23a47d643f1b0544d8e845456720d38a5",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/acc6632d25119312d46fd2286261931a9a26d9fddfe64986f91f68965d14d26f",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/af9e24150e50a38b526cf2c48ded57ae2890c09638ec22fdd3aaf9808b8fee33",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/b7ba57a66416c6dc622dc0b1ff84cf6b3233b87efe93a7d7283385e762e91c5e",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/bd584ff6b2aec8c48ae990f73c5d8df9da017db6a417c3d4248514ddc5332d2c",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/c2636beeb632e597411adbdbc1b4741afc149bcd6e88ba468a82a877df5e59fd",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/d18c4656216ca99d786b7f8675ebbbd3e962cb1e69fd5553f621daf590b7ae09",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/dbc8e4ef601e16681b21c19f501f15f3dd5297c0c42fb17a65b70983df8d673e",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/e067bcaa084717b379647fa87e66100d2b664c2e90bb552cf642572991429f18",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/e09e8e408881b9a3c16b7ba60507cf412daafd18979cc4f24e11998f7716c888",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/e67dd12eed43ae9174c7748ead40c89ee3503fac9526569ba9b5171fda562a45",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/eb87afdbd96f95d44c37bd3c6f4aa494c977be1ebcb273502feb0279db565b06",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/efd0abf0d446273861a0c66e565107c6969c7a2fffdbd39edba380bdae1a4fa6",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/eff50920ef5510b74ab7f2b7d2392c8595b24c06f1be6739bb5005392e37b04c",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/blobs/f8d0b47bc6ac04fbc3922a7f888d4b7d79dd10fe67f61eb9a26c9a9b5e3ebb04",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/git-indexes/0.index",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/git-indexes/1.index",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/git-indexes/2.index",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/git-indexes/3.index",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/git-read.js",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/git-read.json",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/inventory.json",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/tests-1-0-ce7ee31c-3fe8-4831-89ed-07c745af4b46.txt",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/whole-round-1-1420aa75-a7bd-44cf-a876-e29b86700708.diff",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/whole-round-1-1420aa75-a7bd-44cf-a876-e29b86700708.json",
+        "?? studio-whole-review/f1c43c6f-c4ec-4274-afe0-0b26cb6988b0/whole-task-start.json"
+      ],
+      "path": ".ai-workspace"
+    },
+    {
+      "status": "AVAILABLE",
+      "baseline": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+      "revision": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+      "baselineBasis": "FIRST_RUN_RECORDED_REVISION_NOT_TASK_START",
+      "differenceStatus": "TRACKED_COMMIT_DIFF_INDEX",
+      "workingChangesBasis": "EXTERNAL_FILTERS_DISABLED_SUBMODULE_WORKTREES_OMITTED",
+      "committedDifference": [],
+      "workingChanges": [
+        "A  .artifacts/inputs/3478db96579181bfd82ac60c86139c5987b7f0ad94fb57698457adb165538f49.json",
+        "A  .artifacts/inputs/c9db0c09d95bc5bd603fd2e5531233c2f9dd99ee3ddcfaaad445454bafa7b9c0.json",
+        "A  .artifacts/inputs/f36ad642fe8ccf06863e4e3a10d7674774c1beca3e598e664629861eec767e3d.json",
+        " D features/AiSopArchitectureOptimizationR16/.workflow-owner.json",
+        " D features/AiSopArchitectureOptimizationR16/00_brainstorm_scratchpad.md",
+        " D features/AiSopArchitectureOptimizationR16/00_workflow_state.json",
+        " D features/AiSopArchitectureOptimizationR16/01_server_rules.md",
+        " D features/AiSopArchitectureOptimizationR16/05_test_coverage.json",
+        " D features/AiSopArchitectureOptimizationR16/05_test_plan.md",
+        " D features/AiSopArchitectureOptimizationR16/06_design_contract.md",
+        " D features/AiSopArchitectureOptimizationR16/feature-state.json",
+        " D features/AiSopArchitectureOptimizationR16/implementation_plan.md",
+        " D features/AiSopLayering/00_workflow_state.json",
+        " D features/AiSopLayering/01_server_rules.md",
+        " D features/AiSopLayering/06_design_contract.md",
+        " D features/AiSopOptimizationR15/.workflow-owner.json",
+        " D features/AiSopOptimizationR15/00_workflow_state.json",
+        " D features/AiSopOptimizationR15/01_server_rules.md",
+        " D features/AiSopOptimizationR15/05_test_coverage.json",
+        " D features/AiSopOptimizationR15/05_test_plan.md",
+        " D features/AiSopOptimizationR15/06_design_contract.md",
+        " D features/AiSopOptimizationR15/feature-state.json",
+        " D features/AiSopPortabilityP0/00_workflow_state.json",
+        " D features/AiSopPortabilityP0/01_server_rules.md",
+        " D features/AiSopPortabilityP0/02_data_model.md",
+        " D features/AiSopPortabilityP0/03_protocol_design.md",
+        " D features/AiSopPortabilityP0/04_logic_instructions.md",
+        " D features/AiSopPortabilityP0/05_test_coverage.json",
+        " D features/AiSopPortabilityP0/05_test_plan.md",
+        " D features/AiSopPortabilityP0/06_design_contract.md",
+        " D features/CaravanGuard.lock",
+        " D features/CaravanGuard.rar",
+        " D features/CaravanGuard/.workflow-mutation.lock",
+        " D features/CaravanGuard/.workflow-owner.json",
+        " D features/CaravanGuard/00_brainstorm_scratchpad.md",
+        " D features/CaravanGuard/00_workflow_state.json",
+        " D features/CaravanGuard/00_workflow_state.json.lock",
+        " D features/CaravanGuard/01_server_rules.md",
+        " D features/CaravanGuard/04_change_impact.json",
+        " D features/CaravanGuard/05_test_coverage.json",
+        " D features/CaravanGuard/05_test_plan.md",
+        " D features/CaravanGuard/06_design_contract.md",
+        " D features/CaravanGuard/07_design_review.md",
+        " D features/CaravanGuard/08_implementation_audit.md",
+        " D features/CaravanGuard/08_implementation_plan.md",
+        " D features/CaravanGuard/08_refresh_implementation_plan.md",
+        " D features/CaravanGuard/08_simplification_plan.md",
+        " D features/CaravanGuard/09_business_only_index.md",
+        " D features/CaravanGuard/CURSOR_HANDOFF.md",
+        " D features/CaravanGuard/README.md",
+        " D features/CaravanGuard/compile-evidence.json",
+        " D features/CaravanGuard/feature-state.json",
+        " D features/CaravanGuard/feature-state.json.lock",
+        " D features/CaravanGuard/refresh-baseline-test.log",
+        " D features/CaravanGuard/refresh-preimplementation-regression-evidence.json",
+        " D features/CaravanGuard/refresh-preimplementation-regression.log",
+        " D features/CaravanGuard/refresh-preimplementation-state-regression-evidence.json",
+        " D features/CaravanGuard/refresh-preimplementation-state-regression.log",
+        " D features/CaravanGuard/refresh_coverage_enrich.py",
+        " D features/CaravanGuard/task-12-impl-audit.md",
+        " D features/CaravanGuard/task-12-logic-audit.md",
+        " D features/CaravanGuard/task-5-logic-audit.md",
+        " D features/CaravanGuard/task-7-logic-audit.md",
+        " D features/CaravanGuard/tasks/legacy-d27308c48b5e4bbfa8855e4c9310f1d0/task.json",
+        " D features/CaravanGuard/tasks/workflow-verification-20261019/task.json",
+        " D features/CaravanGuard/tasks/xlsx-source-isolation-20261017/task.json",
+        " D features/CaravanGuard/workflow-state.json.lock",
+        " D \"features/CaravanGuard/\\345\\216\\237\\345\\247\\213\\351\\234\\200\\346\\261\\202.txt\"",
+        " D features/CaravanGuard_cursor.rar",
+        " D features/DeepSpaceGiftRecordResetGM/.workflow-owner.json",
+        " D features/DeepSpaceGiftRecordResetGM/feature-state.json",
+        " D features/DeepSpaceTreasure/01_server_rules.md",
+        " D features/DeepSpaceTreasure/05_test_plan.md",
+        " D features/DeepSpaceTreasure/06_design_contract.md",
+        " D features/DeepSpaceTreasure/content_v2.txt",
+        " D features/DeepSpaceTreasure/parse_docx_v2.py",
+        " D features/DeepSpaceTreasure/temp_unzipped/[Content_Types].xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/_rels/.rels",
+        " D features/DeepSpaceTreasure/temp_unzipped/docProps/app.xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/docProps/core.xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/word/_rels/document.xml.rels",
+        " D features/DeepSpaceTreasure/temp_unzipped/word/document.xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/word/endnotes.xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/word/fontTable.xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/word/footnotes.xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/word/settings.xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/word/styles.xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/word/theme/theme1.xml",
+        " D features/DeepSpaceTreasure/temp_unzipped/word/webSettings.xml",
+        " D \"features/DeepSpaceTreasure/\\346\\267\\261\\347\\251\\272\\347\\247\\230\\345\\256\\235.docx\"",
+        " D features/GradlePublishScript/.workflow-mutation.lock",
+        " D features/GradlePublishScript/.workflow-owner.json",
+        " D features/GradlePublishScript/feature-state.json",
+        " D features/GradlePublishScript/sqlmap-verification-stage.txt",
+        " D features/GradlePublishScript/verification-stage.txt",
+        " D features/GradlePublishScript/verification.md",
+        " D features/HarnessCapability/00_workflow_state.json",
+        " D features/HarnessCapability/01_server_rules.md",
+        " D features/HarnessCapability/06_design_contract.md",
+        " D features/HotfixDeepSpaceGiftDirtyRecord20260825/.workflow-owner.json",
+        " D features/HotfixDeepSpaceGiftDirtyRecord20260825/feature-state.json",
+        " D features/HotfixDeepSpaceGiftReset20260825/.workflow-owner.json",
+        " D features/HotfixDeepSpaceGiftReset20260825/feature-state.json",
+        " D features/HotfixDeepSpaceGiftResetGMVerify/.workflow-owner.json",
+        " D features/HotfixDeepSpaceGiftResetGMVerify/feature-state.json",
+        " D features/HotfixDeepSpaceGiftVersionReset20260825/.workflow-owner.json",
+        " D features/HotfixDeepSpaceGiftVersionReset20260825/feature-state.json",
+        " D features/ModuleListShow/.workflow-mutation.lock",
+        " D features/ModuleListShow/.workflow-owner.json",
+        " D features/ModuleListShow/feature-state.json",
+        " D features/PiAdapterP1/00_workflow_state.json",
+        " D features/PiAdapterP1/01_server_rules.md",
+        " D features/PiAdapterP1/06_design_contract.md",
+        " D features/RankListPlayerView/.workflow-mutation.lock",
+        " D features/RankListPlayerView/.workflow-owner.json",
+        " D features/RankListPlayerView/00_workflow_state.json",
+        " D features/RankListPlayerView/01_server_rules.md",
+        " D features/RankListPlayerView/05_test_coverage.json",
+        " D features/RankListPlayerView/05_test_plan.md",
+        " D features/RankListPlayerView/06_design_contract.md",
+        " D features/RankListPlayerView/feature-state.json",
+        " D features/RankListPlayerView/feature-state.json.lock",
+        " D features/RecyclePermanentLimit/.workflow-mutation.lock",
+        " D features/RecyclePermanentLimit/.workflow-owner.json",
+        " D features/RecyclePermanentLimit/feature-state.json",
+        " D features/ResourceRecycle/00_runtime.json",
+        " D features/ResourceRecycle/00_workflow_state.json",
+        " D features/ResourceRecycle/01_server_rules.md",
+        " D features/ResourceRecycle/05_test_coverage.json",
+        " D features/ResourceRecycle/05_test_plan.md",
+        " D features/ResourceRecycle/06_design_contract.md",
+        " D features/ResourceRecycle/handoff.json",
+        " D features/ResourceRecycle/plan-ta-tracking.md",
+        " D features/ResourceRecycle/plan.md",
+        " D \"features/ResourceRecycle/\\345\\216\\237\\345\\247\\213\\351\\234\\200\\346\\261\\202.txt\"",
+        " D features/SaltFieldStrongholdMark/.workflow-mutation.lock",
+        " D features/SaltFieldStrongholdMark/.workflow-owner.json",
+        " D features/SaltFieldStrongholdMark/00_workflow_state.json",
+        " D features/SaltFieldStrongholdMark/01_server_rules.md",
+        " D features/SaltFieldStrongholdMark/05_test_coverage.json",
+        " D features/SaltFieldStrongholdMark/05_test_plan.md",
+        " D features/SaltFieldStrongholdMark/06_design_contract.md",
+        " D features/SaltFieldStrongholdMark/feature-state.json",
+        " D features/SaltFieldStrongholdMark/feature-state.json.lock",
+        " D \"features/SaltFieldStrongholdMark/\\345\\216\\237\\345\\247\\213\\351\\234\\200\\346\\261\\202.txt\"",
+        " D features/SaltFieldStrongholdMarkOpt/.workflow-mutation.lock",
+        " D features/SaltFieldStrongholdMarkOpt/.workflow-owner.json",
+        " D features/SaltFieldStrongholdMarkOpt/00_workflow_state.json",
+        " D features/SaltFieldStrongholdMarkOpt/00_workflow_state.json.lock",
+        " D features/SaltFieldStrongholdMarkOpt/01_server_rules.md",
+        " D features/SaltFieldStrongholdMarkOpt/04_change_impact.json",
+        " D features/SaltFieldStrongholdMarkOpt/05_test_coverage.json",
+        " D features/SaltFieldStrongholdMarkOpt/05_test_plan.md",
+        " D features/SaltFieldStrongholdMarkOpt/06_design_contract.md",
+        " D features/SaltFieldStrongholdMarkOpt/07_design_review.md",
+        " D features/SaltFieldStrongholdMarkOpt/compile-evidence.json",
+        " D features/SaltFieldStrongholdMarkOpt/feature-state.json",
+        " D features/SaltFieldStrongholdMarkOpt/feature-state.json.lock",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/.gitattributes",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/acceptance.md",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/engine-document-contract.log",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/baseline/PayItem.java",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/baseline/junit.xml",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/baseline/stderr.log",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/baseline/stdout.log",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/early-proof/PayItem.java",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/early-proof/junit.xml",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/early-proof/stderr.log",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/early-proof/stdout.log",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/restored/PayItem.java",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/restored/junit.xml",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/restored/stderr.log",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/restored/stdout.log",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/trial-results.json",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/wrong-identity/PayItem.java",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/wrong-identity/junit.xml",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/wrong-identity/stderr.log",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/wrong-identity/stdout.log",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/payment-expected.json",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/run-trial.ps1",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/trial-inputs.json",
+        "AM features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/task.json",
+        "A  features/ServerArchitectureAndAgentReadiness/tasks/s3a-payment-completion-contract/development-report.json",
+        " D features/ShopExchangeBuyLimitUnlimited/.workflow-mutation.lock",
+        " D features/ShopExchangeBuyLimitUnlimited/01_server_rules.md",
+        " D features/ShopExchangeBuyLimitUnlimited/05_test_coverage.json",
+        " D features/ShopExchangeBuyLimitUnlimited/05_test_plan.md",
+        " D features/ShopExchangeBuyLimitUnlimited/06_design_contract.md",
+        " D features/ShopExchangeBuyLimitUnlimited/workflow-state.json.lock",
+        " D features/Skin/01_server_rules.md",
+        " D features/Skin/05_test_plan.md",
+        " D \"features/Skin/\\347\\232\\256\\350\\202\\244.docx\"",
+        " D features/SkinLevelDisplay/.workflow-mutation.lock",
+        " D features/SkinLevelDisplay/.workflow-owner.json",
+        " D features/SkinLevelDisplay/00_brainstorm_scratchpad.md",
+        " D features/SkinLevelDisplay/00_workflow_state.json",
+        " D features/SkinLevelDisplay/00_workflow_state.json.lock",
+        " D features/SkinLevelDisplay/01_server_rules.md",
+        " D features/SkinLevelDisplay/04_change_impact.json",
+        " D features/SkinLevelDisplay/05_test_coverage.json",
+        " D features/SkinLevelDisplay/05_test_plan.md",
+        " D features/SkinLevelDisplay/06_design_contract.md",
+        " D features/SkinLevelDisplay/07_design_review.md",
+        " D features/SkinLevelDisplay/compile-evidence.json",
+        " D features/SkinLevelDisplay/feature-state.json",
+        " D features/SkinLevelDisplay/feature-state.json.lock",
+        " D features/SkinLevelDisplay/implementation_plan.md",
+        " D features/SopClosureR17/.workflow-owner.json",
+        " D features/SopClosureR17/feature-state.json",
+        " D features/SopMaintenance/.workflow-owner.json",
+        " D features/SopMaintenance/tasks/code-style-20261019/task.json",
+        " D features/SopMaintenance/tasks/host-compat-20261016/task.json",
+        " D features/SopMaintenance/tasks/workflow-ux-20261019/task.json",
+        " D features/SopMaintenance/tasks/xlsx-context-20261016/task.json",
+        " D features/SopMigration/README.md",
+        " D features/SopMigration/engine-tests.json",
+        " D features/SopMigration/tasks/audit-fixes-20261022/task.json",
+        " D features/SopMigration/tasks/migrate-20261021/task.json",
+        " D features/StageRank/01_server_rules.md",
+        " D features/StageRank/02_data_model.md",
+        " D features/StageRank/03_protocol_design.md",
+        " D features/StageRank/04_logic_instructions.md",
+        " D features/StageRank/05_test_plan.md",
+        " D features/StageRank/06_design_contract.md",
+        " D features/StageRank/BUGS.md",
+        " D \"features/StageRank/\\351\\227\\257\\345\\205\\263\\346\\216\\222\\350\\241\\214\\346\\246\\234.docx\"",
+        " D \"features/StageRank/\\351\\227\\257\\345\\205\\263\\346\\216\\222\\350\\241\\214\\346\\246\\234.rar\"",
+        "?? .artifacts/inputs/04732605c4b3d4637abc45412adfbf7389cd6531ca95f2c3d9223217dda0b47b.json",
+        "?? .artifacts/inputs/13c0e703a6d0295b83061cd90294ee96a90c4de8071f6431444e482c6949902c.json",
+        "?? .artifacts/inputs/91e566a472e98f07c9af3723fc20c333f08c728988d41e9075b9c2175236a3c7.json",
+        "?? .artifacts/inputs/b44fa6105ba49ad54732b2d6d3879e832eb9cbeed45d65c8d02f0033a6e740b0.json",
+        "?? .artifacts/inputs/bc766e65da148eed08993708ed2bd1547b132a0745bb04852a95b61f921a5450.json",
+        "?? features/MyBatisGenerator/tasks/eclipse-plugin-fix/task.json",
+        "?? features/PlayerDataCompression/tasks/cbor-snappy-modules/task.json",
+        "?? features/ProjectDocumentation/tasks/architecture-workflow-refresh-20261023/task.json",
+        "?? features/ProjectDocumentation/tasks/canonical-docs-migration-20261023/task.json",
+        "?? features/ServerArchitectureAndAgentReadiness/.workflow-owner.json.lock",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/attachments.json",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence.json",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/baseline/PayItem.java",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/baseline/junit.xml",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/early-proof/PayItem.java",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/early-proof/junit.xml",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/final-input-review.json",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/installation.json",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/installed-guidance.json",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/restored/PayItem.java",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/restored/junit.xml",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/trial-results.json",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/wrong-identity/PayItem.java",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/wrong-identity/junit.xml",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/final-review.md",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/source-review.md",
+        "?? features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/validation.md",
+        "?? features/SimulationClient/tasks/m2e-pom-fix/task.json"
+      ],
+      "path": ".ai-workspace/specs"
+    },
+    {
+      "status": "AVAILABLE",
+      "baseline": null,
+      "revision": "46eb0256f23127b75eeb588a96e29869ea30d71c",
+      "baselineBasis": "FIRST_RUN_RECORDED_REVISION_NOT_TASK_START",
+      "differenceStatus": "BASELINE_UNAVAILABLE",
+      "workingChangesBasis": "EXTERNAL_FILTERS_DISABLED_SUBMODULE_WORKTREES_OMITTED",
+      "committedDifference": [],
+      "workingChanges": [],
+      "path": ".ai-sop"
+    }
+  ],
+  "latest": [
+    {
+      "runId": "2534222e2fbf4f349efdf9feedbecb32",
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:33:50.6785579+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": "workspace-syntax",
+      "caseIds": [],
+      "inputsRef": "b44fa6105ba49ad54732b2d6d3879e832eb9cbeed45d65c8d02f0033a6e740b0",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\2534222e2fbf4f349efdf9feedbecb32.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "9178821c1dacbeff84fdfb9014a1c386fe5cf889a7d00b92c6451175ef09a130"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    },
+    {
+      "runId": "219a0794c75647e4a9c384aafb25decd",
+      "kind": "test",
+      "batch": "engine-doc-contract",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:34:05.6553064+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": null,
+      "caseIds": [],
+      "inputsRef": "b44fa6105ba49ad54732b2d6d3879e832eb9cbeed45d65c8d02f0033a6e740b0",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\219a0794c75647e4a9c384aafb25decd.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "f670928c6635d2ebddd9a63bc69aab9c1e5f3394174ea4e518285183deae4a88"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    },
+    {
+      "runId": "a8c4c58d18a841139c2bd932c6a75d0b",
+      "kind": "test",
+      "batch": "payment-sensitivity",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:29:48.7485992+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": null,
+      "caseIds": [],
+      "inputsRef": "b44fa6105ba49ad54732b2d6d3879e832eb9cbeed45d65c8d02f0033a6e740b0",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\a8c4c58d18a841139c2bd932c6a75d0b.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "364574dffa856af623d546de05756ca688454034653461246abb2bf6c154a900"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    },
+    {
+      "runId": "c44b593e90974a12adf13e96046525ad",
+      "kind": "test",
+      "batch": "workspace-contract",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:33:58.0493356+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": "workspace-contract",
+      "caseIds": [],
+      "inputsRef": "b44fa6105ba49ad54732b2d6d3879e832eb9cbeed45d65c8d02f0033a6e740b0",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\c44b593e90974a12adf13e96046525ad.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "dbe342c0e9c623dd9b0df016680f3251f078dcd9909f1c03de585f57393d9bda"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    }
+  ],
+  "history": [
+    {
+      "runId": "b2a3df99887d496588f2caaf5bdb6a42",
+      "kind": "test",
+      "batch": "payment-sensitivity",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:21:29.4280710+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": null,
+      "caseIds": [],
+      "inputsRef": "20ba6014c4e13f61175e862a8905da959e0e87e58219583cbff250680cd1b375",
+      "inputDigest": "9c45b4e916c02da7d619def1a52ce085e7f27b85a70269dd9bcd9a6d2fbc3181",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "STALE",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\b2a3df99887d496588f2caaf5bdb6a42.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "3f598b4ae0d3f88540c1e7dec7c29e260ec4cb780a44c17b42a30a5f0cb08089"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    },
+    {
+      "runId": "9e32a432ff9c4213a523e18392c28bb6",
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:24:41.3375546+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": "workspace-syntax",
+      "caseIds": [],
+      "inputsRef": "13c0e703a6d0295b83061cd90294ee96a90c4de8071f6431444e482c6949902c",
+      "inputDigest": "34da36a0a54693e6edc9b9cbdf3c584b6985eb112eb6bb71d0c6b5ea622e8868",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "STALE",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\9e32a432ff9c4213a523e18392c28bb6.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "9178821c1dacbeff84fdfb9014a1c386fe5cf889a7d00b92c6451175ef09a130"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    },
+    {
+      "runId": "a8c4c58d18a841139c2bd932c6a75d0b",
+      "kind": "test",
+      "batch": "payment-sensitivity",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:29:48.7485992+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": null,
+      "caseIds": [],
+      "inputsRef": "b44fa6105ba49ad54732b2d6d3879e832eb9cbeed45d65c8d02f0033a6e740b0",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\a8c4c58d18a841139c2bd932c6a75d0b.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "364574dffa856af623d546de05756ca688454034653461246abb2bf6c154a900"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    },
+    {
+      "runId": "2534222e2fbf4f349efdf9feedbecb32",
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:33:50.6785579+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": "workspace-syntax",
+      "caseIds": [],
+      "inputsRef": "b44fa6105ba49ad54732b2d6d3879e832eb9cbeed45d65c8d02f0033a6e740b0",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\2534222e2fbf4f349efdf9feedbecb32.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "9178821c1dacbeff84fdfb9014a1c386fe5cf889a7d00b92c6451175ef09a130"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    },
+    {
+      "runId": "c44b593e90974a12adf13e96046525ad",
+      "kind": "test",
+      "batch": "workspace-contract",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:33:58.0493356+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": "workspace-contract",
+      "caseIds": [],
+      "inputsRef": "b44fa6105ba49ad54732b2d6d3879e832eb9cbeed45d65c8d02f0033a6e740b0",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\c44b593e90974a12adf13e96046525ad.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "dbe342c0e9c623dd9b0df016680f3251f078dcd9909f1c03de585f57393d9bda"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    },
+    {
+      "runId": "219a0794c75647e4a9c384aafb25decd",
+      "kind": "test",
+      "batch": "engine-doc-contract",
+      "outcome": "PASSED",
+      "exitCode": 0,
+      "executedAt": "2026-11-10T12:34:05.6553064+00:00",
+      "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "profile": null,
+      "caseIds": [],
+      "inputsRef": "b44fa6105ba49ad54732b2d6d3879e832eb9cbeed45d65c8d02f0033a6e740b0",
+      "inputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+      "inputsStable": true,
+      "inputIntegrity": "VALID",
+      "currentInputs": "MATCH",
+      "log": {
+        "path": ".ai-workspace\\.runtime\\verification\\ServerArchitectureAndAgentReadiness\\behavior-contract-test-sensitivity\\219a0794c75647e4a9c384aafb25decd.log",
+        "status": "PRESENT_UNBOUND",
+        "sha256": "f670928c6635d2ebddd9a63bc69aab9c1e5f3394174ea4e518285183deae4a88"
+      },
+      "reports": [],
+      "reportCoverage": "NOT_RECORDED",
+      "recordedVersions": {
+        "context": "3b4acea8e92eca97d87aef696d62633e1cbc0c21",
+        "specs": "174fc5d8d8f89178efd6c297bca99771e0671aab",
+        "code": "cc588a3225110080b75ec4f8aec7b45964f7c398"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/scripts/tests/pack-review-evidence.tests.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "ce7054bc266f48a1813a0362a9c11fd6"
+        ],
+        "taskId": "portable-path-duration-types",
+        "commits": [
+          "84792713d814e09172c7f24e825f71ff8308c0ad"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "ATTACHMENT-NATIVE-PATH-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/ATTACHMENT-NATIVE-PATH-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "tasks/portable-path-duration-types/validation.md"
+      },
+      "title": "附件路径反例应使用本机绝对路径",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        "protocol",
+        "protocol.bat",
+        "pom.xml"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "abf8bdab482c4372b8cb8b95af46106d",
+          "6dd64de1bd684cee99bfb9028b056b6f",
+          "bf636cbd56834ba8b70edc5b7c9524a4"
+        ],
+        "taskId": "clean-build-doc-retry",
+        "commits": [
+          "dd038dd7b90207879ef39405924516d371669790",
+          "3a46d3398d0507fc7ebfb5e8bf1cd78ae6a160af"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "BUILD-GENERATION-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/BUILD-GENERATION-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/clean-build-doc-retry/evidence.json"
+      },
+      "title": "干净检出缺少可引导的协议与配置生成步骤",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        "doc/02_开发流程与研发规范手册.md"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "8268cdda07b740eeb738ac2c3e34b6e8",
+          "6d8f77a74bd34fb186937ff84fb08c5f",
+          "e1372b2ae54f44518aaaf4b10228ec96",
+          "018ab5daf011473bbf681fb558f19e58"
+        ],
+        "taskId": "datachecker-process-exit",
+        "commits": [
+          "b35345460e3617353aa40b4ba6bfddfa7e3ece26"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "CONFIG-CHECKER-EXIT-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/CONFIG-CHECKER-EXIT-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/datachecker-process-exit/acceptance.md"
+      },
+      "title": "独立DataChecker检查通过后线程池未关闭，进程驻留",
+      "severity": "P3"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/scripts/run-all-tests.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "ce7054bc266f48a1813a0362a9c11fd6"
+        ],
+        "taskId": "portable-path-duration-types",
+        "commits": [
+          "84792713d814e09172c7f24e825f71ff8308c0ad"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "DURATION-BOOL-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/DURATION-BOOL-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "tasks/portable-path-duration-types/validation.md"
+      },
+      "title": "历史时长拒绝布尔值",
+      "severity": "P3"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/scripts/review-finalization.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "cea1ba944ed049efb5f52cc2789e60d9"
+        ],
+        "taskId": "finalization-absolute-local-links",
+        "commits": [
+          "87a2445c1344a73359f46a25eb7f7a534d7c004a"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "FINALIZATION-ABSOLUTE-LINK-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/FINALIZATION-ABSOLUTE-LINK-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "tasks/finalization-absolute-local-links/validation.md"
+      },
+      "title": "Windows绝对本地链接被误当作外部网址跳过",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/scripts/hidden-process.ps1",
+        ".ai-sop/scripts/tests/hidden-process-upgrade.tests.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "6298984864c54a33886d5d2bea3325bc"
+        ],
+        "taskId": "hidden-process-upgrade-compatibility",
+        "commits": [
+          "9a9853d3bcdf4d52ef99181032eb294350c3a36f"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "HIDDEN-PROCESS-UPGRADE-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/HIDDEN-PROCESS-UPGRADE-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/hidden-process-upgrade-compatibility/validation.md"
+      },
+      "title": "同进程升级后误用旧清理类型，清理失败且句柄被标记已释放",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/scripts/native-types.ps1",
+        ".ai-sop/scripts/tests/native-types.tests.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "7e196fb01462404d961bbcce0f72e2d4"
+        ],
+        "taskId": "reference-coverage-hook-cost",
+        "commits": [
+          "b68b4668505be9c9f5eddd6b3767160a9f78cc1d"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "NATIVE-SOURCE-LITERAL-PATH-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/NATIVE-SOURCE-LITERAL-PATH-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "tasks/reference-coverage-hook-cost/validation.md"
+      },
+      "title": "新原生辅助源码加载将安装目录方括号当作通配符",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/scripts/tests/fixtures/owned-process.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "efa777b4a2814e98944bc887b137af8e"
+        ],
+        "taskId": "cleanup-evidence-review-boundaries",
+        "commits": [
+          "be86dc07a1b03780745aa84d0095dbc3a9d67793"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "OWNED-DRAIN-UNKNOWN-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/OWNED-DRAIN-UNKNOWN-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "tasks/cleanup-evidence-review-boundaries/validation.md"
+      },
+      "title": "本地清理确认不能抵消后代退出未知",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/scripts/pack-review-evidence.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "efa777b4a2814e98944bc887b137af8e"
+        ],
+        "taskId": "cleanup-evidence-review-boundaries",
+        "commits": [
+          "be86dc07a1b03780745aa84d0095dbc3a9d67793"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "PACKAGE-CASE-OBSERVATION-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/PACKAGE-CASE-OBSERVATION-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "tasks/cleanup-evidence-review-boundaries/validation.md"
+      },
+      "title": "大小写不同来源共享观察摘要",
+      "severity": "P3"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/docs/BASELINE_AND_DELIVERY.md"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "efa777b4a2814e98944bc887b137af8e"
+        ],
+        "taskId": "cleanup-evidence-review-boundaries",
+        "commits": [
+          "be86dc07a1b03780745aa84d0095dbc3a9d67793"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "PACKAGE-OUTPUT-INPUTS-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/PACKAGE-OUTPUT-INPUTS-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "tasks/cleanup-evidence-review-boundaries/validation.md"
+      },
+      "title": "交付包示例进入输入扫描导致验证过期",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/scripts/workflow-transaction.ps1",
+        ".ai-sop/scripts/tests/workflow-evidence-safety.tests.ps1",
+        ".ai-sop/scripts/tests/workflow-task-scope.tests.ps1",
+        ".ai-sop/scripts/tests/workflow-task-recovery.tests.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "e6331828b2f946e883b92b2bc2468046",
+          "040013adc49d4455bf5a2f1b2e9dee4f",
+          "3be96831a22047c687055321cd006cc7",
+          "90e1ff6cdf33464abc060e371af9a6a0",
+          "69d2144d0da546e0ac4c18cdb02c8f0f"
+        ],
+        "taskId": "parallel-runner-timeout-and-root-cause",
+        "commits": [
+          "7dc0e9c545d5b50b44e520ffe3a5d4c5c9f3b344"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "PARALLEL-ROOT-CAUSE-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/PARALLEL-ROOT-CAUSE-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/parallel-runner-timeout-and-root-cause/root-cause.md"
+      },
+      "title": "历史并行锁IO、deadline和runner提前退出根因验收未完成",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-workspace/scripts/run-sop-repeat.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "fc56d8da3837410bb3080072a5c117ca",
+          "04edbdc5e026490a8b81b1e3cc868e35"
+        ],
+        "taskId": "parallel-runner-timeout-and-root-cause",
+        "commits": [
+          "c66c5972425d25b0ff17637cf553a6b229488f9f"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "REPEAT-PATH-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/REPEAT-PATH-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/parallel-runner-timeout-and-root-cause/path-fix.md"
+      },
+      "title": "复跑入口相对路径基准不一致导致测试目录错误",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-workspace/scripts/run-sop-repeat.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "0b1b0283df194fcbb459d91598084bce",
+          "c3e1a51b8b9a4c5282c9ff48c5b32ded"
+        ],
+        "taskId": "parallel-runner-timeout-and-root-cause",
+        "commits": [
+          "a9dad9913ef4d2961269c9da6c056ffdf42654f6"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "REPEAT-TIMEOUT-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/REPEAT-TIMEOUT-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/parallel-runner-timeout-and-root-cause/review.md"
+      },
+      "title": "复跑入口未Poll导致超时不生效和清理前误记成功",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-sop/scripts/export-review.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "193ed7bb687445c98ae50667f7b9796e",
+          "30df0680528e45a0a4571faf16043ea2",
+          "e2c07e689ffa440eb1404664d6486a66"
+        ],
+        "taskId": "review-export-malformed-evidence",
+        "commits": [
+          "a488d46382d837be8ac60125d97066d9266433fa",
+          "c40b9036a381ed44e8d8d55e3b6527ddff164e32"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "REVIEW-SUPPLEMENT-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/REVIEW-SUPPLEMENT-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/review-export-malformed-evidence/acceptance.md"
+      },
+      "title": "补充证据顶层不是对象时审查导出中断",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-workspace/scripts/local-runtime.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "26740eba11d149acb8ddeea89e7072d3",
+          "230f7cc322ed44d0bf6f42ce3437722a",
+          "f0f6830454f241449f12130b314d87fd"
+        ],
+        "taskId": "runtime-unknown-process-identity",
+        "commits": [
+          "6466e923310c6a59e5dcf1302ca32be39bef82a9"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "RUNTIME-DISCOVERY-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/RUNTIME-DISCOVERY-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "features/ServerArchitectureAndAgentReadiness/tasks/runtime-unknown-process-identity/acceptance.md"
+      },
+      "title": "未登记进程身份不可读时Stop误报清理完成",
+      "severity": "P2"
+    },
+    {
+      "relevance": "SCOPE_NOT_SPECIFIED",
+      "declaredStatus": "CLOSED",
+      "scope": [
+        ".ai-workspace/scripts/local-runtime.ps1",
+        ".ai-workspace/scripts/runtime-state.ps1"
+      ],
+      "repair": {
+        "regressionRunIds": [
+          "1a0e81f9f75c44b6be44eee10b89a6c0",
+          "79642b3eb73d4c13bb93e8f96146da58"
+        ],
+        "taskId": "runtime-recoverable-cleanup",
+        "commits": [
+          "8706553581c019ca24ecd7c7eddd0e7bb83ff7aa"
+        ],
+        "feature": "ServerArchitectureAndAgentReadiness"
+      },
+      "id": "RUNTIME-ORPHAN-001",
+      "record": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/findings/RUNTIME-ORPHAN-001.json",
+      "closure": {
+        "result": "PASS",
+        "evidence": "tasks/runtime-recoverable-cleanup/evidence.json"
+      },
+      "title": "启动登记失败且清理失败时，新执行者无法找回未登记进程",
+      "severity": "P2"
+    }
+  ],
+  "findingCoverage": "DECLARED_PATH_SCOPE_ONLY",
+  "unverifiedScope": {
+    "status": "CONSULT_SOURCE",
+    "source": {
+      "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence.json",
+      "status": "PRESENT_UNBOUND",
+      "sha256": "8bd304a9e0319be39ac6f3dbfad9ab2ff144744449f73d53bb334ca3345e46c1"
+    }
+  },
+  "cleanup": {
+    "status": "RECORDED_NOT_REVIEWED",
+    "value": {
+      "outcome": "PASSED"
+    },
+    "source": {
+      "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence.json",
+      "status": "PRESENT_UNBOUND",
+      "sha256": "8bd304a9e0319be39ac6f3dbfad9ab2ff144744449f73d53bb334ca3345e46c1"
+    }
+  },
+  "diagnostics": [],
+  "limits": [
+    "No task, owner, finding or evidence state is changed.",
+    "Digest equality does not prove test semantics or review approval.",
+    "Commands, environment values and raw logs are not copied.",
+    "Nested repositories without a recorded baseline are not presented as a complete task diff.",
+    "Missing supplementary cleanup/scope facts remain unknown; inspect the source evidence."
+  ],
+  "preparation": {
+    "derived": true,
+    "blocking": false,
+    "observedAt": "2026-11-10T12:37:35.8075950+00:00",
+    "observedInputDigest": "915fbe87f4b1a31db6c5fbe1fee386f967763f75936a1f8c9229defe94b20b7c",
+    "latestRunIds": [
+      "2534222e2fbf4f349efdf9feedbecb32",
+      "219a0794c75647e4a9c384aafb25decd",
+      "a8c4c58d18a841139c2bd932c6a75d0b",
+      "c44b593e90974a12adf13e96046525ad"
+    ],
+    "hints": [
+      "FINISH_DOCUMENTATION_FINDINGS_AND_REVIEW_RECORDS_BEFORE_COMPLETE"
+    ],
+    "sequence": [
+      "Finish targeted regressions, static review and documentation before full verification.",
+      "Observe the final inputs and repository differences; any later input change must remain visible.",
+      "Record findings, review and evidence references before Complete.",
+      "After Complete, use the task record, Git commits and read-only delivery checks; do not rewrite historical evidence."
+    ],
+    "limits": [
+      "An observed digest is not a filesystem lock.",
+      "This section neither authorizes reruns nor reuses old results.",
+      "Input equality does not check command definitions, case scope or test semantics.",
+      "Repository changes include unrelated work; this is not an automatic staging list."
+    ]
+  },
+  "incremental": {
+    "limits": [
+      "Selected report is a comparison reference, not proof of approval.",
+      "Commit differences do not capture prior dirty or untracked bytes.",
+      "Changed paths do not automatically determine test coverage or invalidate review conclusions."
+    ],
+    "previousReport": null,
+    "latestRunIds": [
+      "2534222e2fbf4f349efdf9feedbecb32",
+      "219a0794c75647e4a9c384aafb25decd",
+      "a8c4c58d18a841139c2bd932c6a75d0b",
+      "c44b593e90974a12adf13e96046525ad"
+    ],
+    "blocking": false,
+    "status": "NOT_REQUESTED",
+    "repositories": []
+  },
+  "finalization": {
+    "derived": true,
+    "manifest": {
+      "sha256": "2ce21655ada8470cd83334608e807eac9026aa9cc436b19f3e0a80bd77e4ebf9",
+      "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/attachments.json"
+    },
+    "sequence": [
+      "Finalize documentation and review records.",
+      "Inspect explicit attachments and local links, then pack once.",
+      "After actual commit, check committed bytes; verify remote separately."
+    ],
+    "committedBytes": "NOT_CONFIRMED",
+    "remote": "NOT_CHECKED",
+    "package": "NOT_CHECKED",
+    "references": [
+      {
+        "links": [],
+        "skippedLinks": [],
+        "status": "PRESENT",
+        "linkCoverage": {
+          "checkedLinks": 0,
+          "limits": [
+            "Counts cover recognized candidates only, not all Markdown syntax.",
+            "No supported local links means link contents were not checked.",
+            "File presence and skipped candidates do not prove all references are valid."
+          ],
+          "status": "NO_SUPPORTED_LOCAL_LINKS",
+          "skippedByReason": {},
+          "skippedLinks": 0,
+          "recognizedCandidates": 0
+        },
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/acceptance.md"
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence.json",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/baseline/junit.xml",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/baseline/PayItem.java",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/baseline/stderr.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/baseline/stdout.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/early-proof/junit.xml",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/early-proof/PayItem.java",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/early-proof/stderr.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/early-proof/stdout.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/engine-document-contract.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/baseline/junit.xml",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/baseline/PayItem.java",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/baseline/stderr.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/baseline/stdout.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/early-proof/junit.xml",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/early-proof/PayItem.java",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/early-proof/stderr.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/early-proof/stdout.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/restored/junit.xml",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/restored/PayItem.java",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/restored/stderr.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/restored/stdout.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/trial-results.json",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/wrong-identity/junit.xml",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/wrong-identity/PayItem.java",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/wrong-identity/stderr.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/initial-run/wrong-identity/stdout.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/installation.json",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/installed-guidance.json",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/payment-expected.json",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/restored/junit.xml",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/restored/PayItem.java",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/restored/stderr.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/restored/stdout.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/run-trial.ps1",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/trial-inputs.json",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/trial-results.json",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/wrong-identity/junit.xml",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/wrong-identity/PayItem.java",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/wrong-identity/stderr.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/evidence/wrong-identity/stdout.log",
+        "status": "PRESENT",
+        "links": []
+      },
+      {
+        "links": [],
+        "skippedLinks": [],
+        "status": "PRESENT",
+        "linkCoverage": {
+          "checkedLinks": 0,
+          "limits": [
+            "Counts cover recognized candidates only, not all Markdown syntax.",
+            "No supported local links means link contents were not checked.",
+            "File presence and skipped candidates do not prove all references are valid."
+          ],
+          "status": "NO_SUPPORTED_LOCAL_LINKS",
+          "skippedByReason": {},
+          "skippedLinks": 0,
+          "recognizedCandidates": 0
+        },
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/final-review.md"
+      },
+      {
+        "links": [],
+        "skippedLinks": [],
+        "status": "PRESENT",
+        "linkCoverage": {
+          "checkedLinks": 0,
+          "limits": [
+            "Counts cover recognized candidates only, not all Markdown syntax.",
+            "No supported local links means link contents were not checked.",
+            "File presence and skipped candidates do not prove all references are valid."
+          ],
+          "status": "NO_SUPPORTED_LOCAL_LINKS",
+          "skippedByReason": {},
+          "skippedLinks": 0,
+          "recognizedCandidates": 0
+        },
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/source-review.md"
+      },
+      {
+        "links": [
+          {
+            "column": 97,
+            "target": "acceptance.md",
+            "line": 5,
+            "status": "PRESENT"
+          },
+          {
+            "column": 128,
+            "target": "source-review.md",
+            "line": 5,
+            "status": "PRESENT"
+          },
+          {
+            "column": 1,
+            "target": "evidence/trial-results.json",
+            "line": 14,
+            "status": "PRESENT"
+          },
+          {
+            "column": 1,
+            "target": "evidence/installation.json",
+            "line": 18,
+            "status": "PRESENT"
+          },
+          {
+            "column": 66,
+            "target": "evidence/installed-guidance.json",
+            "line": 18,
+            "status": "PRESENT"
+          },
+          {
+            "column": 47,
+            "target": "final-review.md",
+            "line": 20,
+            "status": "PRESENT"
+          }
+        ],
+        "skippedLinks": [],
+        "status": "PRESENT",
+        "linkCoverage": {
+          "checkedLinks": 6,
+          "limits": [
+            "Counts cover recognized candidates only, not all Markdown syntax.",
+            "No supported local links means link contents were not checked.",
+            "File presence and skipped candidates do not prove all references are valid."
+          ],
+          "status": "SUPPORTED_LOCAL_LINKS_CHECKED",
+          "skippedByReason": {},
+          "skippedLinks": 0,
+          "recognizedCandidates": 6
+        },
+        "path": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/behavior-contract-test-sensitivity/validation.md"
+      }
+    ],
+    "tests": "RECORDED_PASSES",
+    "blocking": false,
+    "currentInputs": "MATCH",
+    "limits": [
+      "Hints only; no task changes or extra completion gate.",
+      "Declared files and simple inline local Markdown links only; not a full Markdown parser.",
+      "Existing documents are not proof of review approval; recorded passes are not proof of test semantics.",
+      "This export neither creates/verifies a package nor contacts remotes."
+    ],
+    "diagnostics": [],
+    "documents": "DECLARED_REFERENCES_PRESENT"
+  }
+}

@@ -1,0 +1,14 @@
+# 业务预期与试用范围
+
+用户授权默认T2落地业务预期、测试反证和已有审核/运行器用法，不增加门禁。依据为现有状态一致性说明及PaymentIdempotencyTest、ServerHandler.ship、PayItem的调用链；只读先行审核先核对契约与断言，再审报告。
+
+选择在线FirstCharge热订单凭证分支。已有生产ship、玩家邮箱、Charge和保存协调器参与，奖励以计数/guideMap替身模拟，durableStore=null；不覆盖真实钻石、持久claim/receipt、数据库恢复或真实支付平台。
+
+- 完整奖励和Charge后形成凭证，但原保存确认前不得把内存凭证判为已提交。
+- 同一已提交订单重复通知成功去重，奖励、Charge和保存各执行一次。
+- 玩家、平台订单及购买参数不匹配不能复用完成凭证；旧finish/未知阶段不推断为完成。
+- JSON字段恢复不等于数据库持久化证明，未知凭证版本不得作为有效完成凭证。
+
+预期反证：独立副本去掉proofAwaitingCommit条件，应在concurrentAndRepeatedNotificationsSucceedOnlyAfterCommit的提交前assertFalse失败；独立去掉完整凭证equals，应在proofRejectsIdentityProductAndAmountMismatch的错误玩家assertFalse失败。另有版本化JSON测试同时识别两种错误。直接方法断言的RED不推导为已经观察提前RPC成功，也不声称所有错单ship入口都做过变异。
+
+首轮与最终轮均保留5方法原版、两个独立变异、恢复版。Maven编译失败、超时、报告缺失、执行错误/跳过或非目标失败不算检测成功。此任务是测试有效性试用，故意变异不代表生产原本有这些缺陷；业务源码保持不变。初轮先行审核纠正了测试数量和证明范围，后续终稿不是事后修改预期来迎合失败。

@@ -1,0 +1,8 @@
+WAIT baseline pid=33824 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\behavior-contract-test-sensitivity\evidence\baseline\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\behavior-contract-test-sensitivity\evidence\baseline\stderr.log
+TRIAL_PASS baseline exit=0 methods=5
+WAIT early-proof pid=31952 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\behavior-contract-test-sensitivity\evidence\early-proof\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\behavior-contract-test-sensitivity\evidence\early-proof\stderr.log
+TRIAL_PASS early-proof exit=1 methods=5
+WAIT wrong-identity pid=34596 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\behavior-contract-test-sensitivity\evidence\wrong-identity\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\behavior-contract-test-sensitivity\evidence\wrong-identity\stderr.log
+TRIAL_PASS wrong-identity exit=1 methods=5
+WAIT restored pid=19976 elapsed=30s limit=1800s stdout=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\behavior-contract-test-sensitivity\evidence\restored\stdout.log stderr=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\behavior-contract-test-sensitivity\evidence\restored\stderr.log
+TRIAL_PASS restored exit=0 methods=5

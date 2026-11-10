@@ -1,0 +1,11 @@
+# 源码与方法审核
+
+本任务引擎只修改4份指导文档：REVIEW_AND_FINDINGS及implementation-engine、quality-assurance、implementation-auditor的入口段。不改脚本、Schema、完成条件或默认档位。按引擎AGENTS的文档范围运行doc-script-contract与差异/引用核对，不重跑49套全量，也不声称本轮全量通过。
+
+先行独立审核review_behavior_expectations从现有规则与测试入口核对预期，明确当前是5方法的在线FirstCharge热凭证试用，奖励/存储替身，durableStore=null；6方法属于另一个真实跨进程IT。本次按此边界取证。原生产代码未发现需要修正的问题，不为了试用制造生产修复。
+
+初轮证据已存initial-run：基线和恢复各5通过；去掉提交等待保护后在测试第29和72行失败；去掉完整凭证匹配后在第54和77行失败。两类变异均为AssertFalse期望false实际true，无errors/skipped。错误玩家断言先失败，不推导为后续所有金额/商品ship分支均完成变异验证。
+
+独立审核发现三个Skill的新增相对文档链接在安装投影下失效。提交前已改为明确区分宿主项目根.ai-sop/docs与引擎源码根docs，并经review_behavior_expectations增量复审PASS；文档契约复验通过，官方安装后又逐一核对三角色的9处副本，见evidence/installed-guidance.json。另一位review_baseline_delivery核对无新增门禁、原始试用及文档证明范围。最终运行与收尾结论以validation.md和final-review.md为准。
+
+最终试用增加2530输入文件前后摘要核对和全部失败集合/类型/消息检查，保留首轮不覆盖。隔离源目录无旧target输入，使用已有生成源码和本机Maven依赖缓存；该试用不是干净检出验收。原始报告中的故意变异失败明确保留，不冒充生产失败或将构建错误解释为检测成功。
