@@ -1,0 +1,61 @@
+{
+  "inputDigest": "4958179261038307d19f8dd7ac69a86b29d5e3e18f2f2122500b366619114c68",
+  "latest": [
+    {
+      "kind": "compile",
+      "batch": "engine-syntax",
+      "runId": "69ba0a8edfb04adbba5f1c92cbad3f68",
+      "exitCode": 0,
+      "outcome": "PASSED",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "process-contract",
+      "runId": "dead5d8cba0947c7b16cab3ebf0fca12",
+      "exitCode": 0,
+      "outcome": "PASSED",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "delivery-bridge",
+      "runId": "20447ccee6684c25ab546bd5c7720f3a",
+      "exitCode": 0,
+      "outcome": "PASSED",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "physical-replacement",
+      "runId": "3b4c7aa402844e169ae30ac492000301",
+      "exitCode": 0,
+      "outcome": "PASSED",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "state-race",
+      "runId": "4ccd5605bf184b08b67067949614495e",
+      "exitCode": 0,
+      "outcome": "PASSED",
+      "inputsStable": true
+    },
+    {
+      "kind": "compile",
+      "batch": "workspace-syntax",
+      "runId": "a45d51fa9eac41bb9b87da054decd585",
+      "exitCode": 0,
+      "outcome": "PASSED",
+      "inputsStable": true
+    },
+    {
+      "kind": "test",
+      "batch": "workspace-contract",
+      "runId": "110451d8a6634e898ef0064930fd3928",
+      "exitCode": 0,
+      "outcome": "PASSED",
+      "inputsStable": true
+    }
+  ]
+}

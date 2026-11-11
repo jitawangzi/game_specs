@@ -1,0 +1,8 @@
+{
+  "cleanupConfirmed": false,
+  "failure": "TASK_PATH_ESCAPE\r\n位于 Get-AiSopTaskPath，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-30eb70a664fc44a7963cab643cb83911\\scripts\\task-execution.ps1: 行 10\r\n位于 Read-AiSopTask，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-30eb70a664fc44a7963cab643cb83911\\scripts\\task-execution.ps1: 行 16\r\n位于 <ScriptBlock>，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-30eb70a664fc44a7963cab643cb83911\\scripts\\tests\\workflow-evidence-safety.tests.ps1: 行 178\r\n位于 Wait-Until，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-30eb70a664fc44a7963cab643cb83911\\scripts\\tests\\workflow-evidence-safety.tests.ps1: 行 42\r\n位于 <ScriptBlock>，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-30eb70a664fc44a7963cab643cb83911\\scripts\\tests\\workflow-evidence-safety.tests.ps1: 行 178",
+  "succeeded": false,
+  "diagnostics": [
+    "CHILD_IDENTITY_UNAVAILABLE"
+  ]
+}

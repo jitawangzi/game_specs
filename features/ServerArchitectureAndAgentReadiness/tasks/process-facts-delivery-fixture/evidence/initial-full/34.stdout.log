@@ -1,0 +1,2 @@
+PASS: real child rescue, duplicate registration, registration failure, failed rescue and retry
+PASS: primary failure plus rescue failure retains both and continues output-handle cleanup

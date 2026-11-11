@@ -1,0 +1,13 @@
+{
+  "exitCode": 125,
+  "failureCode": 125,
+  "diagnostic": "PROCESS_INTERRUPTED",
+  "cleanup": {
+    "exited": true,
+    "pendingIncomplete": false,
+    "diagnostic": "",
+    "exitCode": -1,
+    "confirmed": true
+  },
+  "rawExitCode": -1
+}

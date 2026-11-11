@@ -1,0 +1,13 @@
+{
+  "rawExitCode": 1,
+  "exitCode": 1,
+  "cleanup": {
+    "pendingIncomplete": false,
+    "exitCode": 1,
+    "exited": true,
+    "confirmed": true,
+    "diagnostic": ""
+  },
+  "diagnostic": "",
+  "failureCode": 0
+}

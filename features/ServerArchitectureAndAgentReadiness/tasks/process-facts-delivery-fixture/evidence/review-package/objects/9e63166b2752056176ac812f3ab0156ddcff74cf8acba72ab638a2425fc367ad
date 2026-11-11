@@ -1,0 +1,26 @@
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-77ca2ad2cf564a0a98fedbdd287a4da7
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-c8b1625f5e184d46af7cf6de69df4cc5
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-4138b2a9b2294763a6c954557112d600
+¾¯¸æ: FIXTURE_PATH_UNAVAILABLE: Unsafe test cleanup path
+PASS: failure preservation, independent cleanup, failed compensation, capture failure and success deletion
+RETAINED_PREPARE_MS=265
+RETAINED_SCENARIO_MS=31492
+INJECTED_ACTIVE_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-7f7d0737ccd649abb7cc503433af12ea
+INJECTION_CONTROLLER_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-8056afc071b2493380b3e05886605879
+PASS: real child-ready failure retained state and streamed output, terminated owned child and preserved primary error
+RETAINED_SCENARIO_MS=31697
+INJECTED_WRAPPER-EXITED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-55f58b41880344218f95e258eeea45e0
+INJECTION_CONTROLLER_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-8056afc071b2493380b3e05886605879
+PASS: real child-ready failure retained state and streamed output, terminated owned child and preserved primary error
+RETAINED_SCENARIO_MS=37184
+COMPLETED_CLEANUP_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-a83105058a12466aaad24794aef99f47
+RETAINED_SCENARIO_MS=36709
+COMPLETED_DRAIN_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-3b3abfcf7e854fa6b5fcd72d52e19c31
+RETAINED_SCENARIO_MS=38245
+COMPLETED_PENDING_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-aa198a8161a040489ad9b7b2613f420b
+PASS: expected nonzero business result cannot hide completed runner cleanup failure or output-drain uncertainty
+RETAINED_SCENARIO_MS=33173
+INJECTED_IDENTITY-MISMATCH_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-dc0dadce04884cc78219cd8e44ba461e
+RETAINED_SCENARIO_MS=35681
+INJECTED_SURVIVOR_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-d67dc6d1ea1d4ee2ad77bf6f98e0a91c
+PASS: mismatched child identity stays untouched; live child fails before compensation then is cleaned

@@ -1,0 +1,11 @@
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-6d7cb999ee374edb823fe82b79f5bbdf
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-8463f9082ba846ea8c2583c3a7871359
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-d5f94f774fd343649b3a9eb6fb8b76c1
+¾¯¸æ: FIXTURE_PATH_UNAVAILABLE: Unsafe test cleanup path
+PASS: failure preservation, independent cleanup, failed compensation, capture failure and success deletion
+RETAINED_PREPARE_MS=259
+RETAINED_SCENARIO_MS=29962
+INJECTED_ACTIVE_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-d50b4973f19440c6ab1d6f4b79e4c83a
+INJECTION_CONTROLLER_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-30eb70a664fc44a7963cab643cb83911
+PASS: real child-ready failure retained state and streamed output, terminated owned child and preserved primary error
+RETAINED_SCENARIO_MS=31571

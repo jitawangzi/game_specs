@@ -1,0 +1,22 @@
+{
+  "probe": {
+    "error": "",
+    "failureRecorded": false,
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-edd3e328f7254f53a808426793a9b9f3\\git.version.stdout.log",
+    "identityStatus": "PID_AND_START_TIME",
+    "cleanupDiagnostic": "",
+    "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-edd3e328f7254f53a808426793a9b9f3\\git.version.stderr.log",
+    "cleanupStatus": "CONFIRMED",
+    "startedAt": "2026-11-11T09:48:36.0623979Z",
+    "diagnostic": "",
+    "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-edd3e328f7254f53a808426793a9b9f3\\git.version.failure.json",
+    "rawExitCode": 0,
+    "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-edd3e328f7254f53a808426793a9b9f3\\git.version.probe.json",
+    "exitCode": 0,
+    "pid": 32164
+  },
+  "tool": "git",
+  "versionStatus": "OBSERVED",
+  "version": "git version 2.43.0.windows.1"
+}

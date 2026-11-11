@@ -1,0 +1,95 @@
+{
+  "commit": "7931832068436f9b768dca158c24b4dcb7dd759e",
+  "items": [
+    {
+      "path": "docs/BASELINE_AND_DELIVERY.md",
+      "committedSha256": "dd8c77f16bf6bab1c599cf080512ad3a13c9f28565e58d24d5147fea3a9907ea",
+      "installedSha256": "dd8c77f16bf6bab1c599cf080512ad3a13c9f28565e58d24d5147fea3a9907ea",
+      "match": true
+    },
+    {
+      "path": "scripts/hidden-process.ps1",
+      "committedSha256": "855e312f256647a9f40e14b772530f1d043be54e05553bbe79795bf46589c97c",
+      "installedSha256": "855e312f256647a9f40e14b772530f1d043be54e05553bbe79795bf46589c97c",
+      "match": true
+    },
+    {
+      "path": "scripts/native-types.ps1",
+      "committedSha256": "29282b4ca88ed8fa855786e3a592eac35e412d02c0bf3299e7391104e8997d83",
+      "installedSha256": "29282b4ca88ed8fa855786e3a592eac35e412d02c0bf3299e7391104e8997d83",
+      "match": true
+    },
+    {
+      "path": "scripts/native/PhysicalPath.cs",
+      "committedSha256": "51ee84b4800eef291bb2eb700a2b5e838fcbae5e68bdfdc049dbe2ad74c97566",
+      "installedSha256": "51ee84b4800eef291bb2eb700a2b5e838fcbae5e68bdfdc049dbe2ad74c97566",
+      "match": true
+    },
+    {
+      "path": "scripts/pack-review-evidence.ps1",
+      "committedSha256": "276d43a2f9b0e5018d38e5909e29761aef9463253a5053c5338f1650e662fcc2",
+      "installedSha256": "276d43a2f9b0e5018d38e5909e29761aef9463253a5053c5338f1650e662fcc2",
+      "match": true
+    },
+    {
+      "path": "scripts/path-identity.ps1",
+      "committedSha256": "b43ea6cf2a8ce1976436ca48b57556f8747cfa4806461d83ad26e84bd5493a6e",
+      "installedSha256": "b43ea6cf2a8ce1976436ca48b57556f8747cfa4806461d83ad26e84bd5493a6e",
+      "match": true
+    },
+    {
+      "path": "scripts/run-all-tests.ps1",
+      "committedSha256": "05d962164c273104c17e683480ac426a665155c26432c7273e2aec4d537c210a",
+      "installedSha256": "05d962164c273104c17e683480ac426a665155c26432c7273e2aec4d537c210a",
+      "match": true
+    },
+    {
+      "path": "scripts/test-execution-environment.ps1",
+      "committedSha256": "77985e8c8b814258665b377e708626d7a2730b0138f4a2c0c625857819735cf4",
+      "installedSha256": "77985e8c8b814258665b377e708626d7a2730b0138f4a2c0c625857819735cf4",
+      "match": true
+    },
+    {
+      "path": "scripts/tests/fixtures/boundary-cases.ps1",
+      "committedSha256": "ecb2445d05a4e03cbbc459ace9243385315959eb7a4f0077b6d8bc3bffffa0cd",
+      "installedSha256": "ecb2445d05a4e03cbbc459ace9243385315959eb7a4f0077b6d8bc3bffffa0cd",
+      "match": true
+    },
+    {
+      "path": "scripts/tests/native-types.tests.ps1",
+      "committedSha256": "0e82b6b28565f4785060e424e9356f678a492f0566b9e3b7cd3efdea60c1f72c",
+      "installedSha256": "0e82b6b28565f4785060e424e9356f678a492f0566b9e3b7cd3efdea60c1f72c",
+      "match": true
+    },
+    {
+      "path": "scripts/tests/pack-review-evidence.tests.ps1",
+      "committedSha256": "2001612bd45535fe5ed717e1069570e55b31c335fe61f7007e80d31a508fb5c4",
+      "installedSha256": "2001612bd45535fe5ed717e1069570e55b31c335fe61f7007e80d31a508fb5c4",
+      "match": true
+    },
+    {
+      "path": "scripts/tests/physical-path-replace.tests.ps1",
+      "committedSha256": "6b87b9c96a22e54a0488e06372a734e4aa0fbdf71d2aa8a8cd206bcf25019250",
+      "installedSha256": "6b87b9c96a22e54a0488e06372a734e4aa0fbdf71d2aa8a8cd206bcf25019250",
+      "match": true
+    },
+    {
+      "path": "scripts/tests/process-facts.tests.ps1",
+      "committedSha256": "b2ef5af08141e43a65c17edcbf028e7c4753e0810c3b928ccc1e89a65c708bf9",
+      "installedSha256": "b2ef5af08141e43a65c17edcbf028e7c4753e0810c3b928ccc1e89a65c708bf9",
+      "match": true
+    },
+    {
+      "path": "scripts/tests/retained-fixture.tests.ps1",
+      "committedSha256": "97596145372d5ae098d759501835f136a157422d4248686df86074ab2abc876a",
+      "installedSha256": "97596145372d5ae098d759501835f136a157422d4248686df86074ab2abc876a",
+      "match": true
+    },
+    {
+      "path": "scripts/tests/workflow-state.tests.ps1",
+      "committedSha256": "8fc07a058cd9fae0d0828ffe80d70c7f49f66ba1e2fc69defc8495eab17bda73",
+      "installedSha256": "8fc07a058cd9fae0d0828ffe80d70c7f49f66ba1e2fc69defc8495eab17bda73",
+      "match": true
+    }
+  ]
+}

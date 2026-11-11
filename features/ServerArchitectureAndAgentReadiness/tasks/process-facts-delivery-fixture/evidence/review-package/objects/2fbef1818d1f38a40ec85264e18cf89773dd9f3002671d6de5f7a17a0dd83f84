@@ -1,0 +1,7 @@
+WAIT installer git clone pid=23408 elapsed=1s limit=2s stdout=C:\Users\jitaw\AppData\Local\Temp\aisop-git-bounds-eba5bce55cfb48d2aaa935ddfa1f614b\logs\clone-621eff91.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\aisop-git-bounds-eba5bce55cfb48d2aaa935ddfa1f614b\logs\clone-621eff91.stderr.log
+warning: in the working copy of 'distribution/project-manifest.json', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'schemas/workflow-transaction.schema.json', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'scripts/hidden-process.ps1', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'scripts/native-types.ps1', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'scripts/native/PhysicalPath.cs', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'scripts/path-identity.ps1', CRLF will be replaced by LF the next time Git touches it

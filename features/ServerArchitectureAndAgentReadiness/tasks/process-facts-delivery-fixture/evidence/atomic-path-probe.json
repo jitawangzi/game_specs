@@ -1,0 +1,8 @@
+{
+  "after": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\physical-replace-e8761e4d669948feb4c198eb20fca6b9\\task.json",
+  "before": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\physical-replace-e8761e4d669948feb4c198eb20fca6b9\\task.json",
+  "during": "C:\\$Extend\\$Deleted\\000100000012D2470C8525C7",
+  "content": "new",
+  "fixture": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\physical-replace-e8761e4d669948feb4c198eb20fca6b9",
+  "failure": null
+}

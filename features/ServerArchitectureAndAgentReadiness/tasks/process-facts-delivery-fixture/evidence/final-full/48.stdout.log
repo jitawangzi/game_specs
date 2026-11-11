@@ -1,0 +1,2 @@
+PASS: seven shared lifecycle contracts, pending serialization, pure observation and disposal exception
+PASS: shared declared contracts exercised through actual version consumer, independent of fact-reader expectations

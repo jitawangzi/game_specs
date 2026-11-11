@@ -1,0 +1,22 @@
+{
+  "probe": {
+    "identityStatus": "PID_AND_START_TIME",
+    "startedAt": "2026-11-11T09:11:59.2969788Z",
+    "failureRecorded": false,
+    "executable": "D:\\work-all\\.tmp\\sop-svn-1.15.0\\tools\\bin\\svn.exe",
+    "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svn.version.probe.json",
+    "pid": 25096,
+    "error": "",
+    "exitCode": 0,
+    "rawExitCode": 0,
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svn.version.stdout.log",
+    "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svn.version.failure.json",
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svn.version.stderr.log",
+    "cleanupDiagnostic": "",
+    "cleanupStatus": "CONFIRMED",
+    "diagnostic": ""
+  },
+  "versionStatus": "OBSERVED",
+  "tool": "svn",
+  "version": "1.15.0"
+}

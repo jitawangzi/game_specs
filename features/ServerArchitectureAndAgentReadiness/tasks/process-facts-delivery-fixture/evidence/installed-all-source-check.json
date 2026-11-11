@@ -1,0 +1,1536 @@
+{
+  "commit": "7931832068436f9b768dca158c24b4dcb7dd759e",
+  "count": 254,
+  "exact": 253,
+  "meaning": "Raw byte equality and checkout-only CRLF differences reported separately; all 15 changed files EXACT",
+  "items": [
+    {
+      "path": ".cursor/rules/delivery-git.mdc",
+      "committedSha256": "181ecec26880ed2da8f2f77ef77d7727aacdf762f365ed50eb33f99d66fcda97",
+      "installedSha256": "181ecec26880ed2da8f2f77ef77d7727aacdf762f365ed50eb33f99d66fcda97",
+      "status": "EXACT"
+    },
+    {
+      "path": ".gitattributes",
+      "committedSha256": "751a83e45999f4add6c2403d0a0d57f87241727479d8601ddf8ee169a7f0fa85",
+      "installedSha256": "751a83e45999f4add6c2403d0a0d57f87241727479d8601ddf8ee169a7f0fa85",
+      "status": "EXACT"
+    },
+    {
+      "path": ".gitignore",
+      "committedSha256": "9c5898b2a2cac790cc7eb12ee0f4f192ef3c56847bb2a3177c317cfe837337c0",
+      "installedSha256": "9c5898b2a2cac790cc7eb12ee0f4f192ef3c56847bb2a3177c317cfe837337c0",
+      "status": "EXACT"
+    },
+    {
+      "path": "AGENTS.md",
+      "committedSha256": "31c482e12d1845f808fe5e9740d715eb3a2706b6dfe83e122a1b126b73fdf1ae",
+      "installedSha256": "31c482e12d1845f808fe5e9740d715eb3a2706b6dfe83e122a1b126b73fdf1ae",
+      "status": "EXACT"
+    },
+    {
+      "path": "LICENSE",
+      "committedSha256": "565382a4e3720dd73e2da4972ba3f88b342c4aae41b14f56f4d6bffc42977bc0",
+      "installedSha256": "565382a4e3720dd73e2da4972ba3f88b342c4aae41b14f56f4d6bffc42977bc0",
+      "status": "EXACT"
+    },
+    {
+      "path": "README.md",
+      "committedSha256": "530c8c2f096ede3f2c2f8e2d50117423f80e9fb5c1754e4142ee8b6499c894b7",
+      "installedSha256": "530c8c2f096ede3f2c2f8e2d50117423f80e9fb5c1754e4142ee8b6499c894b7",
+      "status": "EXACT"
+    },
+    {
+      "path": "SUPERPOWERS_MANUAL.md",
+      "committedSha256": "f758a7ad43a58bc2e459beabea43f32b3e7af04b791973333e4f29523451ea2b",
+      "installedSha256": "f758a7ad43a58bc2e459beabea43f32b3e7af04b791973333e4f29523451ea2b",
+      "status": "EXACT"
+    },
+    {
+      "path": "SUPERPOWERS_VERIFICATION.md",
+      "committedSha256": "9843a251430a685967a4ddc6e179d331466f8ad5a526a1d9b2d5821bcfaeb304",
+      "installedSha256": "9843a251430a685967a4ddc6e179d331466f8ad5a526a1d9b2d5821bcfaeb304",
+      "status": "EXACT"
+    },
+    {
+      "path": "agents/design-architect.md",
+      "committedSha256": "9969f33cecb9bbee622664b4990256733211e32c3d77ae05a7218bbd8bc014c6",
+      "installedSha256": "9969f33cecb9bbee622664b4990256733211e32c3d77ae05a7218bbd8bc014c6",
+      "status": "EXACT"
+    },
+    {
+      "path": "agents/design-reviewer.md",
+      "committedSha256": "41a6f9ea416d9d5d363e7d9c65dfce23f70fa1e516e9c18133e8bad40873c749",
+      "installedSha256": "41a6f9ea416d9d5d363e7d9c65dfce23f70fa1e516e9c18133e8bad40873c749",
+      "status": "EXACT"
+    },
+    {
+      "path": "agents/feature-maintainer.md",
+      "committedSha256": "e28b094b18737fb95f11467668df24895819c7ca838525d445aa64080975fc21",
+      "installedSha256": "e28b094b18737fb95f11467668df24895819c7ca838525d445aa64080975fc21",
+      "status": "EXACT"
+    },
+    {
+      "path": "agents/implementation-auditor.md",
+      "committedSha256": "ecf396edd0bc118c2f097b83e9ede652bb8653bda496777d6b4ae25200b1c413",
+      "installedSha256": "ecf396edd0bc118c2f097b83e9ede652bb8653bda496777d6b4ae25200b1c413",
+      "status": "EXACT"
+    },
+    {
+      "path": "agents/implementation-engine.md",
+      "committedSha256": "00cc7d8e5a03b827ed887e441b9edf20213abfdf0aab4b9d2299c2e793981e9a",
+      "installedSha256": "00cc7d8e5a03b827ed887e441b9edf20213abfdf0aab4b9d2299c2e793981e9a",
+      "status": "EXACT"
+    },
+    {
+      "path": "agents/logic-auditor.md",
+      "committedSha256": "90b52edf67ad3d88e7e0d2f40e7d0a334baa8b6a4c56369eefeda7bd3f5f10b7",
+      "installedSha256": "90b52edf67ad3d88e7e0d2f40e7d0a334baa8b6a4c56369eefeda7bd3f5f10b7",
+      "status": "EXACT"
+    },
+    {
+      "path": "agents/quality-assurance.md",
+      "committedSha256": "f07b6fb7f10928f7d74610994497512116ce3681b40fa81bf1458fa8f0feb425",
+      "installedSha256": "f07b6fb7f10928f7d74610994497512116ce3681b40fa81bf1458fa8f0feb425",
+      "status": "EXACT"
+    },
+    {
+      "path": "agents/requirement-analyst.md",
+      "committedSha256": "35abb8fcf663122575c1c588b79244a9ff849a0a024d1aed7a3317bbc0bdb5fe",
+      "installedSha256": "35abb8fcf663122575c1c588b79244a9ff849a0a024d1aed7a3317bbc0bdb5fe",
+      "status": "EXACT"
+    },
+    {
+      "path": "agents/test-plan-auditor.md",
+      "committedSha256": "24e667bb7196dd0636be38b5491f2544c6bf7631c191434cfc80a45fb6ba9c26",
+      "installedSha256": "24e667bb7196dd0636be38b5491f2544c6bf7631c191434cfc80a45fb6ba9c26",
+      "status": "EXACT"
+    },
+    {
+      "path": "commit.cmd",
+      "committedSha256": "c8af6c9a1ed500fa0f67d428197f1e8f8803697c0bc1edc613a63af8124cd034",
+      "installedSha256": "8a84b1723bda8546c3187f0aa91edf8c227c31b6de819af344590b40a4357d15",
+      "status": "CHECKOUT_CRLF",
+      "attributes": [
+        "commit.cmd: text: set",
+        "commit.cmd: eol: crlf"
+      ]
+    },
+    {
+      "path": "config/hook-tool-policy.json",
+      "committedSha256": "fad2fc282289f808ac0e024406510aeec853c011e9a9d855ba16258af77b9339",
+      "installedSha256": "fad2fc282289f808ac0e024406510aeec853c011e9a9d855ba16258af77b9339",
+      "status": "EXACT"
+    },
+    {
+      "path": "config/runtime-compatibility.json",
+      "committedSha256": "9261de6b95930ad9ce504dcf2747d46ff3eea71f513ed394918c383968a84ff7",
+      "installedSha256": "9261de6b95930ad9ce504dcf2747d46ff3eea71f513ed394918c383968a84ff7",
+      "status": "EXACT"
+    },
+    {
+      "path": "config/workflow-transitions.json",
+      "committedSha256": "bf92dc70bcbe99de732812d5c9723fcbe9decd80c7aeb754177371e7924ca5f6",
+      "installedSha256": "bf92dc70bcbe99de732812d5c9723fcbe9decd80c7aeb754177371e7924ca5f6",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/bootstrap/install-ai-sop.ps1",
+      "committedSha256": "aa08e0537485e20aa1b417cd848494eace743a2f6c52b5612027f68404304600",
+      "installedSha256": "aa08e0537485e20aa1b417cd848494eace743a2f6c52b5612027f68404304600",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/harness-capability.json",
+      "committedSha256": "89898e7d9e1a07b257026514c3464e81bb00e80f3ad6375d6c291d959effb2d4",
+      "installedSha256": "89898e7d9e1a07b257026514c3464e81bb00e80f3ad6375d6c291d959effb2d4",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/harness-certification.json",
+      "committedSha256": "41c9114e1f2e32e67505aff16c4365d4357dc6c0b75e95615b45080669d7be4a",
+      "installedSha256": "41c9114e1f2e32e67505aff16c4365d4357dc6c0b75e95615b45080669d7be4a",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/install-ai-sop-core.ps1",
+      "committedSha256": "34750fbbf9e3c433fc1a700bf25597bff470fad16798cff8418944521209e430",
+      "installedSha256": "34750fbbf9e3c433fc1a700bf25597bff470fad16798cff8418944521209e430",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/project-manifest.json",
+      "committedSha256": "e634c0c8befe319fd12509f240a08e9da4c127b761b1ea35a06129ba74c7df85",
+      "installedSha256": "e634c0c8befe319fd12509f240a08e9da4c127b761b1ea35a06129ba74c7df85",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/hooks/agents-hooks.json",
+      "committedSha256": "2ffb56609ca9160a5c6f803999b103fc6de6f9004004581088542a8e0c0e4061",
+      "installedSha256": "2ffb56609ca9160a5c6f803999b103fc6de6f9004004581088542a8e0c0e4061",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/hooks/claude-settings.json",
+      "committedSha256": "2511b1f16755da2f8a1fc5fecc4c4a0f59e6fc5945ed5ca32a084371fca15fdb",
+      "installedSha256": "2511b1f16755da2f8a1fc5fecc4c4a0f59e6fc5945ed5ca32a084371fca15fdb",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/hooks/codex-hooks.json",
+      "committedSha256": "d391fbefc5554c63ae84788a4de06b88c3177035b8099d26420d3d88c4844835",
+      "installedSha256": "d391fbefc5554c63ae84788a4de06b88c3177035b8099d26420d3d88c4844835",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/hooks/copilot-hooks.json",
+      "committedSha256": "8740ad69c6ee9ac06147b8021908a52d978646f94decb9ca2d9e919c006adbae",
+      "installedSha256": "8740ad69c6ee9ac06147b8021908a52d978646f94decb9ca2d9e919c006adbae",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/hooks/cursor-hooks.json",
+      "committedSha256": "7b4af40d7fb45719ad097e2532f3550b2ad0cf6854992e624eae16faae57e55c",
+      "installedSha256": "7b4af40d7fb45719ad097e2532f3550b2ad0cf6854992e624eae16faae57e55c",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/hooks/hook-wrapper.ps1",
+      "committedSha256": "bcb0d5d17ed2821ccfc41ef590fafd25817ae9d8579211f5b65348c9f79d5367",
+      "installedSha256": "bcb0d5d17ed2821ccfc41ef590fafd25817ae9d8579211f5b65348c9f79d5367",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/hooks/pi-extension.js",
+      "committedSha256": "252fe1cc6681f72c80afc5d1ac5c2283489d3384adc410fe9d3a941fd3e8304b",
+      "installedSha256": "252fe1cc6681f72c80afc5d1ac5c2283489d3384adc410fe9d3a941fd3e8304b",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/root/AGENTS.md",
+      "committedSha256": "a9f741b0b04b5a730302941f7fa5e77d2a33b43b8f32236bdff01ea01b1a7a9d",
+      "installedSha256": "a9f741b0b04b5a730302941f7fa5e77d2a33b43b8f32236bdff01ea01b1a7a9d",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/root/ANTIGRAVITY.md",
+      "committedSha256": "0968f60864fa7f5327239f79eca75caa93658f8e70ddc96a96bc16ba30826271",
+      "installedSha256": "0968f60864fa7f5327239f79eca75caa93658f8e70ddc96a96bc16ba30826271",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/root/CLAUDE.md",
+      "committedSha256": "5abdeffd4350cf750ee131e7caf79b44cdbb5033368b95e5d7086aee9fe04ec3",
+      "installedSha256": "5abdeffd4350cf750ee131e7caf79b44cdbb5033368b95e5d7086aee9fe04ec3",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/root/GEMINI.md",
+      "committedSha256": "9d5f3015219be28900768a2aaaf18e791060dadb0ac38889a321e95dee3e9c58",
+      "installedSha256": "9d5f3015219be28900768a2aaaf18e791060dadb0ac38889a321e95dee3e9c58",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/root/ai-sop.ps1",
+      "committedSha256": "9b1a0bca5acdade75dfd3f0f1da42e7e0029554eda551ed3f891eed5b6f2a51e",
+      "installedSha256": "9b1a0bca5acdade75dfd3f0f1da42e7e0029554eda551ed3f891eed5b6f2a51e",
+      "status": "EXACT"
+    },
+    {
+      "path": "distribution/templates/tools/install-ai-sop.ps1",
+      "committedSha256": "125ad16e8320abd35bc5257cc66a4dfdf242e598b85f57ce1e6882a7ad427a93",
+      "installedSha256": "125ad16e8320abd35bc5257cc66a4dfdf242e598b85f57ce1e6882a7ad427a93",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "committedSha256": "59cfdc4a3fe8571257fdea5f0ff706db7e17d5a263901a723813963b4452cfc2",
+      "installedSha256": "59cfdc4a3fe8571257fdea5f0ff706db7e17d5a263901a723813963b4452cfc2",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/BASELINE_AND_DELIVERY.md",
+      "committedSha256": "dd8c77f16bf6bab1c599cf080512ad3a13c9f28565e58d24d5147fea3a9907ea",
+      "installedSha256": "dd8c77f16bf6bab1c599cf080512ad3a13c9f28565e58d24d5147fea3a9907ea",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/EXECUTION_DELEGATION.md",
+      "committedSha256": "fe18f3bc51ce8e467c87a150abdd5d7bf3fa5ee15732a5e26c4d35e0bbc2c260",
+      "installedSha256": "fe18f3bc51ce8e467c87a150abdd5d7bf3fa5ee15732a5e26c4d35e0bbc2c260",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/HARNESS_ADAPTERS.md",
+      "committedSha256": "c2724714dc24bd4c629271b035b61bdb15979f159134930d9c97128f2b8bcf54",
+      "installedSha256": "c2724714dc24bd4c629271b035b61bdb15979f159134930d9c97128f2b8bcf54",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/PARALLEL_TASKS.md",
+      "committedSha256": "3a0e3362cef7333c73f3bbe5939becc7b961f59eb001e68a7ba197b6937ce3af",
+      "installedSha256": "3a0e3362cef7333c73f3bbe5939becc7b961f59eb001e68a7ba197b6937ce3af",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/QUALITY_GATES.md",
+      "committedSha256": "5d18457a51156a28d496bd3072c978a8870b1e268435640ad723d41266a19d00",
+      "installedSha256": "5d18457a51156a28d496bd3072c978a8870b1e268435640ad723d41266a19d00",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/REVIEW_AND_FINDINGS.md",
+      "committedSha256": "b7b024c5fed9a8f5cf26a3293302e66068b9673e5e85c85e52f3c75488c50654",
+      "installedSha256": "b7b024c5fed9a8f5cf26a3293302e66068b9673e5e85c85e52f3c75488c50654",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/REVIEW_PROMPT.md",
+      "committedSha256": "7f57557256f8b68426de775b80652a22774eb3f1d8a5cb57bf7d6e236cf6cb97",
+      "installedSha256": "7f57557256f8b68426de775b80652a22774eb3f1d8a5cb57bf7d6e236cf6cb97",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/TASK_RECOVERY_GUIDE.md",
+      "committedSha256": "d3a75c94fd10935ffcf8dc9b6612ff471cfd8b3b2a60252cd78a4bc71dc85566",
+      "installedSha256": "d3a75c94fd10935ffcf8dc9b6612ff471cfd8b3b2a60252cd78a4bc71dc85566",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/VERIFICATION_CONTINUATION.md",
+      "committedSha256": "753997865ed645fd5140225732495f591f5370a404b4d544b5ee1ce01c1cb058",
+      "installedSha256": "753997865ed645fd5140225732495f591f5370a404b4d544b5ee1ce01c1cb058",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/VERIFICATION_RELEASE_BOUNDARIES.md",
+      "committedSha256": "851ee540bb3a729fb9e6c7c064f4a789252ba1ac2e300eb799c157fe3c69593a",
+      "installedSha256": "851ee540bb3a729fb9e6c7c064f4a789252ba1ac2e300eb799c157fe3c69593a",
+      "status": "EXACT"
+    },
+    {
+      "path": "docs/WORKFLOW_IO_BOUNDARIES.md",
+      "committedSha256": "10eefba013c8e7fd7f1c2687a41de21188f1a09908fb187f9138314d255f53ab",
+      "installedSha256": "10eefba013c8e7fd7f1c2687a41de21188f1a09908fb187f9138314d255f53ab",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/ai-sop-install-transaction.schema.json",
+      "committedSha256": "cce3a09b488b4bca7b7900611c4aa653547bbc4597b98a388629ce4037090f95",
+      "installedSha256": "cce3a09b488b4bca7b7900611c4aa653547bbc4597b98a388629ce4037090f95",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/ai-sop-lock.schema.json",
+      "committedSha256": "d6ff7ab3dcac9b8219068358604796f90bd6ceb55a28423ecffa60cb85d33d7d",
+      "installedSha256": "d6ff7ab3dcac9b8219068358604796f90bd6ceb55a28423ecffa60cb85d33d7d",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/ai-sop-project-manifest.schema.json",
+      "committedSha256": "b7e8f58957c050191ff5d187b5404d023c7aa05f2ebf6a3fc1b9e65e3b4c41d1",
+      "installedSha256": "b7e8f58957c050191ff5d187b5404d023c7aa05f2ebf6a3fc1b9e65e3b4c41d1",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/change-impact.schema.json",
+      "committedSha256": "edbb63e88a1e2c11c42d9bc94cf942758cd7ae8d7b81875c5320071563c18f73",
+      "installedSha256": "edbb63e88a1e2c11c42d9bc94cf942758cd7ae8d7b81875c5320071563c18f73",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/feature-state.schema.json",
+      "committedSha256": "1732ed7267ecf0b6a409574bdb4a8cf8e4e5435b4116e56da478c48602f16c63",
+      "installedSha256": "1732ed7267ecf0b6a409574bdb4a8cf8e4e5435b4116e56da478c48602f16c63",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/finding.schema.json",
+      "committedSha256": "344d5fc9bc0b6c968d11f8b34c985c0cdddb9fd5439e290f0a2a879e4ad9aa94",
+      "installedSha256": "344d5fc9bc0b6c968d11f8b34c985c0cdddb9fd5439e290f0a2a879e4ad9aa94",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/harness-capability.schema.json",
+      "committedSha256": "c29beed42ea23ff2f06086a9e0caab66723ad34cd9ad4eea4f7047f389c45099",
+      "installedSha256": "c29beed42ea23ff2f06086a9e0caab66723ad34cd9ad4eea4f7047f389c45099",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/hook-dedup.schema.json",
+      "committedSha256": "644f22cfb735bbc7b8e8a14ea3a68c4a261ac4f512a7c7cc93518e8fc0a9071d",
+      "installedSha256": "644f22cfb735bbc7b8e8a14ea3a68c4a261ac4f512a7c7cc93518e8fc0a9071d",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/hook-event.schema.json",
+      "committedSha256": "bf796d052bbb5a1691230b8598721613aa27ae0f0d72829cba5069cf3b16c3fd",
+      "installedSha256": "bf796d052bbb5a1691230b8598721613aa27ae0f0d72829cba5069cf3b16c3fd",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/hook-tool-policy.schema.json",
+      "committedSha256": "1de6a8dde2113322cb9f70e5ed549e2b9cfc5200328e810468de21143857e394",
+      "installedSha256": "1de6a8dde2113322cb9f70e5ed549e2b9cfc5200328e810468de21143857e394",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/input-manifest.schema.json",
+      "committedSha256": "bcca02a31f55f6153249eb60b78934f7249f0ea6f1bcc80d2019ebdc3d6a6bc3",
+      "installedSha256": "bcca02a31f55f6153249eb60b78934f7249f0ea6f1bcc80d2019ebdc3d6a6bc3",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/junit-case-map.schema.json",
+      "committedSha256": "37e31f69bd2dee933a06b09d1b5324662c7c10beecef49a158456a153e16f96b",
+      "installedSha256": "37e31f69bd2dee933a06b09d1b5324662c7c10beecef49a158456a153e16f96b",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/runtime-compatibility.schema.json",
+      "committedSha256": "5d02c415ce01a3ffc3b6f2376240538c193cf11e89d84c6d52242bb84ec1409d",
+      "installedSha256": "5d02c415ce01a3ffc3b6f2376240538c193cf11e89d84c6d52242bb84ec1409d",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/runtime-state.schema.json",
+      "committedSha256": "6c8255b591cbc0bd588d0e80cbca90d97f26ee4fef1d3337525728b4414b9864",
+      "installedSha256": "6c8255b591cbc0bd588d0e80cbca90d97f26ee4fef1d3337525728b4414b9864",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/skill-handoff.schema.json",
+      "committedSha256": "431bfc1892344908c06a9dd25eac4c81c2bb2b107ce5b7771088c284ab043bcf",
+      "installedSha256": "431bfc1892344908c06a9dd25eac4c81c2bb2b107ce5b7771088c284ab043bcf",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/task-change-manifest.schema.json",
+      "committedSha256": "e171351b0d932daba55bac808e3180ec5ca8091f7a47b20c5e17fee6eeabb023",
+      "installedSha256": "e171351b0d932daba55bac808e3180ec5ca8091f7a47b20c5e17fee6eeabb023",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/task-status.schema.json",
+      "committedSha256": "92cc75b0d8b8db517d9c19d39c89990d1a3c5e4ca609bc26ed19a3195859e9eb",
+      "installedSha256": "92cc75b0d8b8db517d9c19d39c89990d1a3c5e4ca609bc26ed19a3195859e9eb",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/test-coverage.schema.json",
+      "committedSha256": "0163b94dd1a7223334edaf52aacc6fa144de11c21160c64945caafc96ec2bbbf",
+      "installedSha256": "0163b94dd1a7223334edaf52aacc6fa144de11c21160c64945caafc96ec2bbbf",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/verification-commands.schema.json",
+      "committedSha256": "e330ce06fd1b81d3e9810d1590e3584a653944b7f923425078bc0f8b9f5e54de",
+      "installedSha256": "e330ce06fd1b81d3e9810d1590e3584a653944b7f923425078bc0f8b9f5e54de",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/verification-inputs.schema.json",
+      "committedSha256": "bf04cb95afa674e14b99606b99a0352bccb252726b0ccdb9080408fe768cc8ab",
+      "installedSha256": "bf04cb95afa674e14b99606b99a0352bccb252726b0ccdb9080408fe768cc8ab",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/workflow-command-grant.schema.json",
+      "committedSha256": "ca03f95a21c55a7a536fd3e6ee6d22f1f1078c1ca40551de5d978f9fc3f4e3c0",
+      "installedSha256": "ca03f95a21c55a7a536fd3e6ee6d22f1f1078c1ca40551de5d978f9fc3f4e3c0",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/workflow-owner.schema.json",
+      "committedSha256": "c348e7e0aef8ab96cfc88274a6169b2e56cd7e82151aa6823db92e9ae68e3a25",
+      "installedSha256": "c348e7e0aef8ab96cfc88274a6169b2e56cd7e82151aa6823db92e9ae68e3a25",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/workflow-session.schema.json",
+      "committedSha256": "e564c4fe52325f7277dbd96008f4d6d5b05437064ded2811e6de131fddc2cc81",
+      "installedSha256": "e564c4fe52325f7277dbd96008f4d6d5b05437064ded2811e6de131fddc2cc81",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/workflow-state.schema.json",
+      "committedSha256": "7c41fd1e82ca9fff1d9ebc2973a33ccdf51d82ad1ff1fef531c6dc575c0da0a7",
+      "installedSha256": "7c41fd1e82ca9fff1d9ebc2973a33ccdf51d82ad1ff1fef531c6dc575c0da0a7",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/workflow-task.schema.json",
+      "committedSha256": "78e6136f72264133b9a05b302245e63f99fb99615dd0edb6e7a2ec5fe3e9a32c",
+      "installedSha256": "78e6136f72264133b9a05b302245e63f99fb99615dd0edb6e7a2ec5fe3e9a32c",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/workflow-transaction.schema.json",
+      "committedSha256": "b9be0cb2f220ae099cece7bd8d745df067ca886f88c93cc97640998de0a720e9",
+      "installedSha256": "b9be0cb2f220ae099cece7bd8d745df067ca886f88c93cc97640998de0a720e9",
+      "status": "EXACT"
+    },
+    {
+      "path": "schemas/workflow-transitions.schema.json",
+      "committedSha256": "e0e6da151db7f91e75c0d6936d0c9f05aaddc94ea1109c93d86ea06f3ff61cb3",
+      "installedSha256": "e0e6da151db7f91e75c0d6936d0c9f05aaddc94ea1109c93d86ea06f3ff61cb3",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/atomic-file.ps1",
+      "committedSha256": "65a39a2fd734fd8099179c7ceaa7f6f484dadc8bceb4efb2d3948ec4b5a9b50a",
+      "installedSha256": "65a39a2fd734fd8099179c7ceaa7f6f484dadc8bceb4efb2d3948ec4b5a9b50a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/doctor.ps1",
+      "committedSha256": "7948d1432ba165be1fb546887bfbac3171a54bd031c1c50b4534ccda43f1297f",
+      "installedSha256": "7948d1432ba165be1fb546887bfbac3171a54bd031c1c50b4534ccda43f1297f",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/export-review.ps1",
+      "committedSha256": "2db908e0a29434c1c5bdbb67c923a30f9e376a2c1df8baec3346117a8a9a24a3",
+      "installedSha256": "2db908e0a29434c1c5bdbb67c923a30f9e376a2c1df8baec3346117a8a9a24a3",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/feature-state.ps1",
+      "committedSha256": "fb1010b7214700ae12891ae17ace8530ad5b0d14ad7c4d1c8701c44458503f5a",
+      "installedSha256": "fb1010b7214700ae12891ae17ace8530ad5b0d14ad7c4d1c8701c44458503f5a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/guard-production-edit.ps1",
+      "committedSha256": "d20849d1231c8e18eba80064b05616f4ee369b98f3d9d6d5809299b648b1bc8c",
+      "installedSha256": "d20849d1231c8e18eba80064b05616f4ee369b98f3d9d6d5809299b648b1bc8c",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/handoff-preflight.ps1",
+      "committedSha256": "27019efd5169e4462d15fb60e9536ce769a6c79ae59a4600ee3221b2cb40cd71",
+      "installedSha256": "27019efd5169e4462d15fb60e9536ce769a6c79ae59a4600ee3221b2cb40cd71",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/harness-capability.ps1",
+      "committedSha256": "4771b9469100288416a80fcec94a58b1bd2cdde4289667a0959760af452c3a8c",
+      "installedSha256": "4771b9469100288416a80fcec94a58b1bd2cdde4289667a0959760af452c3a8c",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/hidden-process.ps1",
+      "committedSha256": "855e312f256647a9f40e14b772530f1d043be54e05553bbe79795bf46589c97c",
+      "installedSha256": "855e312f256647a9f40e14b772530f1d043be54e05553bbe79795bf46589c97c",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/hook-dedup.ps1",
+      "committedSha256": "edecd61cb4f459646a61baf7e34cdd9a910cd174505643816b24fdd5b9616876",
+      "installedSha256": "edecd61cb4f459646a61baf7e34cdd9a910cd174505643816b24fdd5b9616876",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/hook-dispatcher.ps1",
+      "committedSha256": "a8758f923a25065b2c01af23979975c16896585a46e8984e695672fa100769ee",
+      "installedSha256": "a8758f923a25065b2c01af23979975c16896585a46e8984e695672fa100769ee",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/hook-event-normalizer.ps1",
+      "committedSha256": "97c4698a82ffd06f8fce50cb149e3a60bff75cd49f3f587b9005cc81c57b72b3",
+      "installedSha256": "97c4698a82ffd06f8fce50cb149e3a60bff75cd49f3f587b9005cc81c57b72b3",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/input-diagnostics.ps1",
+      "committedSha256": "c62accedad393bec05f4108e897e69f659b477e60d6e91233906c357561e5cc9",
+      "installedSha256": "c62accedad393bec05f4108e897e69f659b477e60d6e91233906c357561e5cc9",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/inspect-inputs.ps1",
+      "committedSha256": "3a1aa8d8aba80a644792137733c350ce031a95a88a7de53cca24ca4e933fec94",
+      "installedSha256": "3a1aa8d8aba80a644792137733c350ce031a95a88a7de53cca24ca4e933fec94",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/invoke-clean-command.ps1",
+      "committedSha256": "8604c056789512865e580612bc622723adbe1eedc03771137d384781bb63473b",
+      "installedSha256": "8604c056789512865e580612bc622723adbe1eedc03771137d384781bb63473b",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/junit-evidence.ps1",
+      "committedSha256": "f8ad0059e33f05a8c6b0c7758534bd439ca7e993e1058bcfe37293517ea4ba1f",
+      "installedSha256": "f8ad0059e33f05a8c6b0c7758534bd439ca7e993e1058bcfe37293517ea4ba1f",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/native-types.ps1",
+      "committedSha256": "29282b4ca88ed8fa855786e3a592eac35e412d02c0bf3299e7391104e8997d83",
+      "installedSha256": "29282b4ca88ed8fa855786e3a592eac35e412d02c0bf3299e7391104e8997d83",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/native/AtomicFile.cs",
+      "committedSha256": "9630f739e44149a5982cbe301f6296fad2078fe22c03ac69c15bb0548e1ff7a7",
+      "installedSha256": "9630f739e44149a5982cbe301f6296fad2078fe22c03ac69c15bb0548e1ff7a7",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/native/PhysicalPath.cs",
+      "committedSha256": "51ee84b4800eef291bb2eb700a2b5e838fcbae5e68bdfdc049dbe2ad74c97566",
+      "installedSha256": "51ee84b4800eef291bb2eb700a2b5e838fcbae5e68bdfdc049dbe2ad74c97566",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/pack-review-evidence.ps1",
+      "committedSha256": "276d43a2f9b0e5018d38e5909e29761aef9463253a5053c5338f1650e662fcc2",
+      "installedSha256": "276d43a2f9b0e5018d38e5909e29761aef9463253a5053c5338f1650e662fcc2",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/path-identity.ps1",
+      "committedSha256": "b43ea6cf2a8ce1976436ca48b57556f8747cfa4806461d83ad26e84bd5493a6e",
+      "installedSha256": "b43ea6cf2a8ce1976436ca48b57556f8747cfa4806461d83ad26e84bd5493a6e",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/pi-adapter/bootstrap-pi-session.ps1",
+      "committedSha256": "52160bed0c23e290e520d7afcf4189999eaeb3894d20d5ed385479133153e9fd",
+      "installedSha256": "52160bed0c23e290e520d7afcf4189999eaeb3894d20d5ed385479133153e9fd",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/preflight.ps1",
+      "committedSha256": "ad1a8aa2ea888218bd2873902318011d6ea019d4c00e08c977df25f511c5184b",
+      "installedSha256": "ad1a8aa2ea888218bd2873902318011d6ea019d4c00e08c977df25f511c5184b",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/process-command-line.ps1",
+      "committedSha256": "7308a8ae699a828d441c123e67e805e60ef404e63aab2fb3a4cb006c416ff7c2",
+      "installedSha256": "7308a8ae699a828d441c123e67e805e60ef404e63aab2fb3a4cb006c416ff7c2",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/read-only-shell.ps1",
+      "committedSha256": "1dc1593aacb9d8b97d3b6af3f65e8e7953dfe99d88f4a5f7fce28cff0c9e5598",
+      "installedSha256": "1dc1593aacb9d8b97d3b6af3f65e8e7953dfe99d88f4a5f7fce28cff0c9e5598",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/review-delivery-batch.ps1",
+      "committedSha256": "1fb8f108e452ba1cf4998c9aed27acf580d6bf1d316fd263373dda3c7a11ba46",
+      "installedSha256": "1fb8f108e452ba1cf4998c9aed27acf580d6bf1d316fd263373dda3c7a11ba46",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/review-delivery.ps1",
+      "committedSha256": "b787605cad84c8a13a51c966ae3cf4e5a4ae8dba77cdfb570e12ec804f7e3f88",
+      "installedSha256": "b787605cad84c8a13a51c966ae3cf4e5a4ae8dba77cdfb570e12ec804f7e3f88",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/review-finalization.ps1",
+      "committedSha256": "ece878e31257f5a766456d63664d1185f5615407f3ac13967d9db969bf7a1698",
+      "installedSha256": "ece878e31257f5a766456d63664d1185f5615407f3ac13967d9db969bf7a1698",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/review-incremental.ps1",
+      "committedSha256": "afb6e76e6aed9378ca1f072fcb7bdd82083ec59afe4f0bdc87015c778ec0cbc7",
+      "installedSha256": "afb6e76e6aed9378ca1f072fcb7bdd82083ec59afe4f0bdc87015c778ec0cbc7",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/review-links.ps1",
+      "committedSha256": "c7b12d4010357879a47f8d4330f56658cabd6a735f0167883b23e3b9a6c1127d",
+      "installedSha256": "c7b12d4010357879a47f8d4330f56658cabd6a735f0167883b23e3b9a6c1127d",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/review-paths.ps1",
+      "committedSha256": "2481eb560f75dd86e238fbb48f13209e6e4c5f54d1cf8e045de83cef8aa1e098",
+      "installedSha256": "2481eb560f75dd86e238fbb48f13209e6e4c5f54d1cf8e045de83cef8aa1e098",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/run-all-tests.ps1",
+      "committedSha256": "05d962164c273104c17e683480ac426a665155c26432c7273e2aec4d537c210a",
+      "installedSha256": "05d962164c273104c17e683480ac426a665155c26432c7273e2aec4d537c210a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/task-context.ps1",
+      "committedSha256": "b6869d0f5a5ef2662d2b2892e50d0d9c1a06219bc56bcf6d83d7876a2639e252",
+      "installedSha256": "b6869d0f5a5ef2662d2b2892e50d0d9c1a06219bc56bcf6d83d7876a2639e252",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/task-delegation.ps1",
+      "committedSha256": "25d2a38991fab46de3883a4c8ff186487b5d8e86cadc63b1dfa83e4976e4a3e1",
+      "installedSha256": "25d2a38991fab46de3883a4c8ff186487b5d8e86cadc63b1dfa83e4976e4a3e1",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/task-diagnostics.ps1",
+      "committedSha256": "966f09e8ef55f6d49c9ad377231776a3af99237a3ab7e3a4a95a66b559e04da4",
+      "installedSha256": "966f09e8ef55f6d49c9ad377231776a3af99237a3ab7e3a4a95a66b559e04da4",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/task-entry-command.ps1",
+      "committedSha256": "75445cb1f20cf09bd2ccb0db5194585417f0477b3da8b6814ef0eb0ea76f4d2a",
+      "installedSha256": "75445cb1f20cf09bd2ccb0db5194585417f0477b3da8b6814ef0eb0ea76f4d2a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/task-execution.ps1",
+      "committedSha256": "fde7f142d87f442eeda09cd6e8bc723faed46953feed327bff0e4bf165132722",
+      "installedSha256": "fde7f142d87f442eeda09cd6e8bc723faed46953feed327bff0e4bf165132722",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/task-policy.ps1",
+      "committedSha256": "40a3b41a80e2af948d2cbefe8033ad0737679bf5a0d0f79c06a32365e3eb714c",
+      "installedSha256": "40a3b41a80e2af948d2cbefe8033ad0737679bf5a0d0f79c06a32365e3eb714c",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/task-recovery.ps1",
+      "committedSha256": "b74d9917045b59add5ae59833c3f124189dcc443af5bf5bd27c4b6b533e83954",
+      "installedSha256": "b74d9917045b59add5ae59833c3f124189dcc443af5bf5bd27c4b6b533e83954",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/task-scope.ps1",
+      "committedSha256": "51a157a6e3aa0d7f39a307e29b24e3647ec3e00cc1dcea678033f6b23ccf85de",
+      "installedSha256": "51a157a6e3aa0d7f39a307e29b24e3647ec3e00cc1dcea678033f6b23ccf85de",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/test-execution-environment.ps1",
+      "committedSha256": "77985e8c8b814258665b377e708626d7a2730b0138f4a2c0c625857819735cf4",
+      "installedSha256": "77985e8c8b814258665b377e708626d7a2730b0138f4a2c0c625857819735cf4",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/ai-sop-installer.tests.ps1",
+      "committedSha256": "d3048e2f3d11ecf0e38887a2796e3f88ac8274feae6ddbd9ce31a045b7d5d7ed",
+      "installedSha256": "d3048e2f3d11ecf0e38887a2796e3f88ac8274feae6ddbd9ce31a045b7d5d7ed",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/antigravity-finish.tests.ps1",
+      "committedSha256": "2a4b411098daf43dfde2617fd011edd85704493fc70bec311e6f5eda03c049c0",
+      "installedSha256": "2a4b411098daf43dfde2617fd011edd85704493fc70bec311e6f5eda03c049c0",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/antigravity-read-access.tests.ps1",
+      "committedSha256": "6ab975d2b0079934907e84bcf6b189c00614a54b059749b4be4289cc987eb8e1",
+      "installedSha256": "6ab975d2b0079934907e84bcf6b189c00614a54b059749b4be4289cc987eb8e1",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/bounded-map.test.mjs",
+      "committedSha256": "10baa31f1bd5d6726224b928d40202e179029c7945e07cace4433fcfde307626",
+      "installedSha256": "10baa31f1bd5d6726224b928d40202e179029c7945e07cace4433fcfde307626",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/command-evidence-time.tests.ps1",
+      "committedSha256": "354d75477f2f94dee0305b7fad7ccf73ecdd1adb5f70a4ae9037cc4ce3fb3e57",
+      "installedSha256": "354d75477f2f94dee0305b7fad7ccf73ecdd1adb5f70a4ae9037cc4ce3fb3e57",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/doc-script-contract.tests.ps1",
+      "committedSha256": "b5662b41b0ac7385dc652f33f50f69c73365707fdc34b458aec91d9ab4d2dfa1",
+      "installedSha256": "b5662b41b0ac7385dc652f33f50f69c73365707fdc34b458aec91d9ab4d2dfa1",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/e2e-t2-smoke.tests.ps1",
+      "committedSha256": "28a5f92a05263a31406e3a5bd0d2720bc43bdac13e164d7f7896b0d5f60ac8a7",
+      "installedSha256": "28a5f92a05263a31406e3a5bd0d2720bc43bdac13e164d7f7896b0d5f60ac8a7",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/finding-writer.tests.ps1",
+      "committedSha256": "1ce0c90fcedd7faab9b68166bde165f1e20dac738109c2f2fcfa7a876484ae90",
+      "installedSha256": "1ce0c90fcedd7faab9b68166bde165f1e20dac738109c2f2fcfa7a876484ae90",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/boundary-cases.ps1",
+      "committedSha256": "ecb2445d05a4e03cbbc459ace9243385315959eb7a4f0077b6d8bc3bffffa0cd",
+      "installedSha256": "ecb2445d05a4e03cbbc459ace9243385315959eb7a4f0077b6d8bc3bffffa0cd",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/bounded-map.mjs",
+      "committedSha256": "e80dba0bc524205ba2ee649bebe01f1d2114a7896eb10e86a80d489e1877501a",
+      "installedSha256": "e80dba0bc524205ba2ee649bebe01f1d2114a7896eb10e86a80d489e1877501a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hidden-process-legacy.ps1",
+      "committedSha256": "5c716f7e8b437acdad5ba001ff2e08af295e6f53f2b32ced4d262e31d9cf5d79",
+      "installedSha256": "5c716f7e8b437acdad5ba001ff2e08af295e6f53f2b32ced4d262e31d9cf5d79",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hidden-process-upgrade-worker.ps1",
+      "committedSha256": "f649c5e0bf8875fb7a2181e3a7c504306ac7615e3b31b1ec0db8e5f929947067",
+      "installedSha256": "f649c5e0bf8875fb7a2181e3a7c504306ac7615e3b31b1ec0db8e5f929947067",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hook-command.mjs",
+      "committedSha256": "f8538ed0c3fc1014797a243c27d4be3bb17feec13d6c0c48bf00f47d6fb7df23",
+      "installedSha256": "f8538ed0c3fc1014797a243c27d4be3bb17feec13d6c0c48bf00f47d6fb7df23",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/ambiguous-shape.json",
+      "committedSha256": "4a5b7b4b7cf77f37dcba8eb91c81e995e5ca43dbd5ce9f33f36661f5c8c0ef17",
+      "installedSha256": "4a5b7b4b7cf77f37dcba8eb91c81e995e5ca43dbd5ce9f33f36661f5c8c0ef17",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-finish-origin.md",
+      "committedSha256": "1fa407d391a618675f6bb37aba541e51045d6d1e0688332827c0f2d3afcdfa93",
+      "installedSha256": "1fa407d391a618675f6bb37aba541e51045d6d1e0688332827c0f2d3afcdfa93",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-pre-invocation.json",
+      "committedSha256": "88a2a4bcb0bbd094f06f35071e4e95677ca10ddc4f0b9b5852121dd8b0419657",
+      "installedSha256": "88a2a4bcb0bbd094f06f35071e4e95677ca10ddc4f0b9b5852121dd8b0419657",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-pre-tool-edit.json",
+      "committedSha256": "e6c49b41e324f812653ce83901c6c825bbc25ab68572629cc2b16f28b245e169",
+      "installedSha256": "e6c49b41e324f812653ce83901c6c825bbc25ab68572629cc2b16f28b245e169",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-pre-tool-finish.json",
+      "committedSha256": "bdb14cc98718487bb5a3d368384f5120cdf841f1247213cef39a80d2836e9dc6",
+      "installedSha256": "bdb14cc98718487bb5a3d368384f5120cdf841f1247213cef39a80d2836e9dc6",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-stop-busy.json",
+      "committedSha256": "14747bfdab75497dd01bfb2f844ef71fdf8e38554ac875b4b74aa0ea80da31b6",
+      "installedSha256": "14747bfdab75497dd01bfb2f844ef71fdf8e38554ac875b4b74aa0ea80da31b6",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/antigravity-stop-idle.json",
+      "committedSha256": "5e47b5ec543fb0ff3700ad62b021b35f8837ff02a4fd34b28c12dabb60083a00",
+      "installedSha256": "5e47b5ec543fb0ff3700ad62b021b35f8837ff02a4fd34b28c12dabb60083a00",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/claude-copilot-pascal-ambiguous.json",
+      "committedSha256": "de6819a5950e2d130df1f908d1c156f0f8ebd6efb86a9609b7c1bc147345444d",
+      "installedSha256": "de6819a5950e2d130df1f908d1c156f0f8ebd6efb86a9609b7c1bc147345444d",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/claude-pre-tool-edit.json",
+      "committedSha256": "dd0861db2b537493ed266f7fc4924d701b2b778863e9e0b3d83c27b59042b7b3",
+      "installedSha256": "dd0861db2b537493ed266f7fc4924d701b2b778863e9e0b3d83c27b59042b7b3",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/claude-session-end.json",
+      "committedSha256": "76e5af0f6f7c372f71c69ea8345a3f8ede3b1a3ecc52d8978c3853bc8e5a6208",
+      "installedSha256": "76e5af0f6f7c372f71c69ea8345a3f8ede3b1a3ecc52d8978c3853bc8e5a6208",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/claude-session-start.json",
+      "committedSha256": "c823d4d7a5c007c0f8b5921455ca5d14bed9073ba5bdd973f026d59f1eed4ed0",
+      "installedSha256": "c823d4d7a5c007c0f8b5921455ca5d14bed9073ba5bdd973f026d59f1eed4ed0",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-claude-compat-pre-tool-edit.json",
+      "committedSha256": "49cd10badd1eaaae8fd0349d30d5c2ef350c3825b906be659151245e1ce212f5",
+      "installedSha256": "49cd10badd1eaaae8fd0349d30d5c2ef350c3825b906be659151245e1ce212f5",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-claude-compat-pre-tool-read.json",
+      "committedSha256": "0fb165dbf5dbe68ee561ca2747cf0e9c21026fd39a6334565622bfb4a0b1e3f2",
+      "installedSha256": "0fb165dbf5dbe68ee561ca2747cf0e9c21026fd39a6334565622bfb4a0b1e3f2",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-claude-compat-pre-tool-shell.json",
+      "committedSha256": "6c24d44f8607130fc8400ddde1b354530ba5618bfd724a4befc40cd4dfe6a08a",
+      "installedSha256": "6c24d44f8607130fc8400ddde1b354530ba5618bfd724a4befc40cd4dfe6a08a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-claude-compat-session-start.json",
+      "committedSha256": "60a6ab8964722a00548e60a7f5f3ff1bf79457a5abc04320e46180d5909e23f2",
+      "installedSha256": "60a6ab8964722a00548e60a7f5f3ff1bf79457a5abc04320e46180d5909e23f2",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-pre-tool-edit-object-args.json",
+      "committedSha256": "2828fc320740f22e081993b5061923e58fa73d4333500434d255b8bb0169d921",
+      "installedSha256": "2828fc320740f22e081993b5061923e58fa73d4333500434d255b8bb0169d921",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-pre-tool-edit-string-args.json",
+      "committedSha256": "c22bd833efc1999d9e6cdaa4728b4c5dd5b7cd2b0cf7ed3e491c8f07be8178e8",
+      "installedSha256": "c22bd833efc1999d9e6cdaa4728b4c5dd5b7cd2b0cf7ed3e491c8f07be8178e8",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-pre-tool-read.json",
+      "committedSha256": "7726f76def1584dfb0326e8b5bc1ebc06afca87e5ff1bcfa5e4160970ccd8842",
+      "installedSha256": "7726f76def1584dfb0326e8b5bc1ebc06afca87e5ff1bcfa5e4160970ccd8842",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-pre-tool-shell.json",
+      "committedSha256": "7515743b9ef181d47bda83927dd6e4a58bae47e2f2ff5302cf858b4ed4cac02b",
+      "installedSha256": "7515743b9ef181d47bda83927dd6e4a58bae47e2f2ff5302cf858b4ed4cac02b",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/copilot-github-session-start.json",
+      "committedSha256": "63cd209d186cf93ed210c95b54844b52c1309273a95aaa5004281c179e3fc32c",
+      "installedSha256": "63cd209d186cf93ed210c95b54844b52c1309273a95aaa5004281c179e3fc32c",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-claim-before-context.json",
+      "committedSha256": "1b5d237b912eab64cbf675f4f57a346c8a004f48aeb25433327107b39f46c04b",
+      "installedSha256": "1b5d237b912eab64cbf675f4f57a346c8a004f48aeb25433327107b39f46c04b",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-pre-tool-edit.json",
+      "committedSha256": "03d48a4759c415f957c1ef0b18eb32bfd834d47deac2793baf85b2b95fdb6e4f",
+      "installedSha256": "03d48a4759c415f957c1ef0b18eb32bfd834d47deac2793baf85b2b95fdb6e4f",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-pre-tool-session-mismatch.json",
+      "committedSha256": "3e88b23c58e1226c34ebecbca4afebbbd0ac5e64a1d4b34129160e39c0bd5bec",
+      "installedSha256": "3e88b23c58e1226c34ebecbca4afebbbd0ac5e64a1d4b34129160e39c0bd5bec",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-session-end.json",
+      "committedSha256": "8cb1ff2275e2e1a04041ca7776bac1bfa4323a073a1f75d2189b1b46b66fd36b",
+      "installedSha256": "8cb1ff2275e2e1a04041ca7776bac1bfa4323a073a1f75d2189b1b46b66fd36b",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-session-start-no-mode.json",
+      "committedSha256": "b433c1188d1604dcb765d684f7058be91d3157b3b021ff523926a90c7204ddb9",
+      "installedSha256": "b433c1188d1604dcb765d684f7058be91d3157b3b021ff523926a90c7204ddb9",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/cursor-session-start.json",
+      "committedSha256": "3ddf16881729ba49780ed27b249386868a34754dd2881210f6072787545a4c6a",
+      "installedSha256": "3ddf16881729ba49780ed27b249386868a34754dd2881210f6072787545a4c6a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/delete-target.json",
+      "committedSha256": "2a9e03d97a26f4e8c9d6e39068f23898a0a1b58bf7efbdcc9c4ff022684c8d65",
+      "installedSha256": "2a9e03d97a26f4e8c9d6e39068f23898a0a1b58bf7efbdcc9c4ff022684c8d65",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/multi-target-apply-patch.json",
+      "committedSha256": "f8f7ff60ed9b3367137ac4f4ff3e31fa6f618e0f329c8915b5e4ecc9425973c0",
+      "installedSha256": "f8f7ff60ed9b3367137ac4f4ff3e31fa6f618e0f329c8915b5e4ecc9425973c0",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/str-replace-editor.json",
+      "committedSha256": "363ea3add88936b683ffaf42873b2aa5242b2dd220f7eebec61b3417b559b70e",
+      "installedSha256": "363ea3add88936b683ffaf42873b2aa5242b2dd220f7eebec61b3417b559b70e",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/hooks/unknown-shape.json",
+      "committedSha256": "37c5dbfd06582b3ccaa75c07f01228e7817b33c62076d82e3a7b565ada7d6375",
+      "installedSha256": "37c5dbfd06582b3ccaa75c07f01228e7817b33c62076d82e3a7b565ada7d6375",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/owned-process.ps1",
+      "committedSha256": "5d6710f61a5fcd2ab255d0655218b3968f2a549045411d75678f5a8375d97ba8",
+      "installedSha256": "5d6710f61a5fcd2ab255d0655218b3968f2a549045411d75678f5a8375d97ba8",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/retained-fixture.ps1",
+      "committedSha256": "0d2c1ac9cf07df12fa45eac03f75759a2cd89963423f5231e32ccf8f5379775a",
+      "installedSha256": "0d2c1ac9cf07df12fa45eac03f75759a2cd89963423f5231e32ccf8f5379775a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/runtime-copy.mjs",
+      "committedSha256": "24fd4e78c4adf58c476892a0a18dd5586a41fe190b9d86346681c43e7249885c",
+      "installedSha256": "24fd4e78c4adf58c476892a0a18dd5586a41fe190b9d86346681c43e7249885c",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/version-probe.cs",
+      "committedSha256": "3afe5b34a16e7acff15259b0be3602c5579ba63a76ad5dfaba0b5a7c2fa82cda",
+      "installedSha256": "3afe5b34a16e7acff15259b0be3602c5579ba63a76ad5dfaba0b5a7c2fa82cda",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/version-probe.ps1",
+      "committedSha256": "be0e9999ded51ec2537a8e3c14032b8dc98c40bc703e47d9c4adf44b45e60ffe",
+      "installedSha256": "be0e9999ded51ec2537a8e3c14032b8dc98c40bc703e47d9c4adf44b45e60ffe",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-command-grants/claim-ambiguous.json",
+      "committedSha256": "b1b94ac93f78cca9ac788f31778a72e4cb0732eeff38b33e6e713fd45ceb7e76",
+      "installedSha256": "b1b94ac93f78cca9ac788f31778a72e4cb0732eeff38b33e6e713fd45ceb7e76",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-command-grants/claim-consumed.json",
+      "committedSha256": "01bc3f5a7d77c5a2894fbeb6c2f4ae3e41e90115494c37433c08ef27de5d8fb4",
+      "installedSha256": "01bc3f5a7d77c5a2894fbeb6c2f4ae3e41e90115494c37433c08ef27de5d8fb4",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-command-grants/claim-issued.json",
+      "committedSha256": "26cf056f2282c61ceda915965b00b5cc248ddac939e6517f972b193d1eb077c7",
+      "installedSha256": "26cf056f2282c61ceda915965b00b5cc248ddac939e6517f972b193d1eb077c7",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-lock-worker.ps1",
+      "committedSha256": "d87de3b6994b713661a9f11b1d8387091a52a79a11f7fc85e8c841d6c6b787af",
+      "installedSha256": "d87de3b6994b713661a9f11b1d8387091a52a79a11f7fc85e8c841d6c6b787af",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-publication-probe.cs",
+      "committedSha256": "88d89f1064f6228f3f18fba6d659b4b011a49623e252b020a2744eb2dbd04fde",
+      "installedSha256": "88d89f1064f6228f3f18fba6d659b4b011a49623e252b020a2744eb2dbd04fde",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-runner-read-barrier.ps1",
+      "committedSha256": "58bda593d400896ae073896d59b90f2246e0f3e93fb3a5569b90cf0f811d8fd7",
+      "installedSha256": "58bda593d400896ae073896d59b90f2246e0f3e93fb3a5569b90cf0f811d8fd7",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-transactions/claim-prepared.json",
+      "committedSha256": "dd6d35222cc90a949571ab33f2d910ab652886ff00471043dd80508bb572b3b1",
+      "installedSha256": "dd6d35222cc90a949571ab33f2d910ab652886ff00471043dd80508bb572b3b1",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-transactions/rebind-committed.json",
+      "committedSha256": "9b1586c69d60e4e052f2194b85a4f8d28adec00cc63a74438f65944fcf696fab",
+      "installedSha256": "9b1586c69d60e4e052f2194b85a4f8d28adec00cc63a74438f65944fcf696fab",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/fixtures/workflow-transactions/rebind-prepared.json",
+      "committedSha256": "3c15a6d9e4c63839b77fa1b26e869b3fcb6e75cef5ed6318d3064a6c262752e6",
+      "installedSha256": "3c15a6d9e4c63839b77fa1b26e869b3fcb6e75cef5ed6318d3064a6c262752e6",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/guard-production-edit.tests.ps1",
+      "committedSha256": "f06c93463f20158690ed7f5d8135a9674b3da003c0520e00814c90744c2aabd4",
+      "installedSha256": "f06c93463f20158690ed7f5d8135a9674b3da003c0520e00814c90744c2aabd4",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/handoff-preflight.tests.ps1",
+      "committedSha256": "0a3dbc0f29ddde5ee66bb61ea1e229c5a75f2ca183a636f3d4d5b27aee6694cb",
+      "installedSha256": "0a3dbc0f29ddde5ee66bb61ea1e229c5a75f2ca183a636f3d4d5b27aee6694cb",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/harness-capability.tests.ps1",
+      "committedSha256": "3b80db66a2b549d519fad8d2aca487944cb7ae2224625408fe66ba9a06db3f48",
+      "installedSha256": "3b80db66a2b549d519fad8d2aca487944cb7ae2224625408fe66ba9a06db3f48",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/harness-tool-matrix.tests.ps1",
+      "committedSha256": "a4e567ada628753f44f7fde914e82447f828c80d72ca1d4197e6d025412f1174",
+      "installedSha256": "a4e567ada628753f44f7fde914e82447f828c80d72ca1d4197e6d025412f1174",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/hidden-process-upgrade.tests.ps1",
+      "committedSha256": "926e435854255564b0463713cbd84db8365c8e76d723ed1ee0879f951daa6d17",
+      "installedSha256": "926e435854255564b0463713cbd84db8365c8e76d723ed1ee0879f951daa6d17",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/hidden-process.tests.ps1",
+      "committedSha256": "fa648c32796605ab41106258c319d9171df784b9bbef97ce6c60bcd7d2eb22e3",
+      "installedSha256": "fa648c32796605ab41106258c319d9171df784b9bbef97ce6c60bcd7d2eb22e3",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/hook-command.test.mjs",
+      "committedSha256": "a67c5ecda1c89d19ec41a6de69ce22789ac250b3446fcf50939da8e756d75e59",
+      "installedSha256": "a67c5ecda1c89d19ec41a6de69ce22789ac250b3446fcf50939da8e756d75e59",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/hook-dedup.tests.ps1",
+      "committedSha256": "196af4014fafff3ae59c2b1ed52f66d18ec8f20f23c2b0bc2949d9b55caed5d2",
+      "installedSha256": "196af4014fafff3ae59c2b1ed52f66d18ec8f20f23c2b0bc2949d9b55caed5d2",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/hook-dispatcher.tests.ps1",
+      "committedSha256": "e645eb6eae5a4a2ee3f83d027ea261e34d3b22fa14e64b24b0dd01001e5b4045",
+      "installedSha256": "e645eb6eae5a4a2ee3f83d027ea261e34d3b22fa14e64b24b0dd01001e5b4045",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/hook-event-normalizer.tests.ps1",
+      "committedSha256": "0bd202163df0ee682c3264dac5b07903cc230afe0af61e7b184d8aa8a98c9269",
+      "installedSha256": "0bd202163df0ee682c3264dac5b07903cc230afe0af61e7b184d8aa8a98c9269",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/hook-process.test.mjs",
+      "committedSha256": "211992cb24b961f242b8cccbe7dd4f16483c005d0a500131da368fa5d3d2d623",
+      "installedSha256": "211992cb24b961f242b8cccbe7dd4f16483c005d0a500131da368fa5d3d2d623",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/input-diagnostics.tests.ps1",
+      "committedSha256": "47d5598194f39f6bf4e41a354dc2b399e5e3d74f2eb335d8a70bfa2c219bd379",
+      "installedSha256": "47d5598194f39f6bf4e41a354dc2b399e5e3d74f2eb335d8a70bfa2c219bd379",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/junit-evidence.tests.ps1",
+      "committedSha256": "afc73a47d6939b1648450c4ffd0933feb8c886ccbec06c646841acac8f910093",
+      "installedSha256": "afc73a47d6939b1648450c4ffd0933feb8c886ccbec06c646841acac8f910093",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/native-harness-adapters.tests.ps1",
+      "committedSha256": "393e354b227c4ca132139aced32fa139e0f5f2680037a0745221c5fb92d74f8d",
+      "installedSha256": "393e354b227c4ca132139aced32fa139e0f5f2680037a0745221c5fb92d74f8d",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/native-types.tests.ps1",
+      "committedSha256": "0e82b6b28565f4785060e424e9356f678a492f0566b9e3b7cd3efdea60c1f72c",
+      "installedSha256": "0e82b6b28565f4785060e424e9356f678a492f0566b9e3b7cd3efdea60c1f72c",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/owned-process-drain.tests.ps1",
+      "committedSha256": "d94f00ee1c91cd47c2cf4ae9382c98d85e43fa7a3c58d2be830a061c65443eb5",
+      "installedSha256": "d94f00ee1c91cd47c2cf4ae9382c98d85e43fa7a3c58d2be830a061c65443eb5",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/owned-process.tests.ps1",
+      "committedSha256": "81e5e232f9d87f9cb637a0e5d848a2170cdf12a6b3250a81576dc4c269085ded",
+      "installedSha256": "81e5e232f9d87f9cb637a0e5d848a2170cdf12a6b3250a81576dc4c269085ded",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/pack-review-evidence.tests.ps1",
+      "committedSha256": "2001612bd45535fe5ed717e1069570e55b31c335fe61f7007e80d31a508fb5c4",
+      "installedSha256": "2001612bd45535fe5ed717e1069570e55b31c335fe61f7007e80d31a508fb5c4",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/parallel-tasks.tests.ps1",
+      "committedSha256": "d6444d1f763c4ed0889452668619e7c26bf78bfa037d0401d8356f0beec59d41",
+      "installedSha256": "d6444d1f763c4ed0889452668619e7c26bf78bfa037d0401d8356f0beec59d41",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/physical-path-replace.tests.ps1",
+      "committedSha256": "6b87b9c96a22e54a0488e06372a734e4aa0fbdf71d2aa8a8cd206bcf25019250",
+      "installedSha256": "6b87b9c96a22e54a0488e06372a734e4aa0fbdf71d2aa8a8cd206bcf25019250",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/pi-extension.test.mjs",
+      "committedSha256": "a419110e6ce9d398e0f7cbba4c9ee069274033f11610cb62243517909bdac9ae",
+      "installedSha256": "a419110e6ce9d398e0f7cbba4c9ee069274033f11610cb62243517909bdac9ae",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/process-facts.tests.ps1",
+      "committedSha256": "b2ef5af08141e43a65c17edcbf028e7c4753e0810c3b928ccc1e89a65c708bf9",
+      "installedSha256": "b2ef5af08141e43a65c17edcbf028e7c4753e0810c3b928ccc1e89a65c708bf9",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/read-only-shell.tests.ps1",
+      "committedSha256": "7736520e9b5c17542da9651c0fcea1810afdc78a5d62bcc19951d180c5977b6c",
+      "installedSha256": "7736520e9b5c17542da9651c0fcea1810afdc78a5d62bcc19951d180c5977b6c",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/retained-fixture.tests.ps1",
+      "committedSha256": "97596145372d5ae098d759501835f136a157422d4248686df86074ab2abc876a",
+      "installedSha256": "97596145372d5ae098d759501835f136a157422d4248686df86074ab2abc876a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/review-delivery-batch.tests.ps1",
+      "committedSha256": "823bed02317d740488486550ac191a4c32dd5bd12c83a1aaea0d4a1989aa5948",
+      "installedSha256": "823bed02317d740488486550ac191a4c32dd5bd12c83a1aaea0d4a1989aa5948",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/review-delivery.tests.ps1",
+      "committedSha256": "d5145050c081ebe19439ddf0696f833911490a86feabba8aec609684954c58f7",
+      "installedSha256": "d5145050c081ebe19439ddf0696f833911490a86feabba8aec609684954c58f7",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/review-finalization.tests.ps1",
+      "committedSha256": "b929b6793ba8a780f731f6b713e040731a0c575ebde6985a9101a5cd5655c004",
+      "installedSha256": "b929b6793ba8a780f731f6b713e040731a0c575ebde6985a9101a5cd5655c004",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/review-incremental.tests.ps1",
+      "committedSha256": "4f4c34637599b1db46394eff8d187cec2a4f1568cdbbc332ec1bbcd116f7eccc",
+      "installedSha256": "4f4c34637599b1db46394eff8d187cec2a4f1568cdbbc332ec1bbcd116f7eccc",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/review-quality.tests.ps1",
+      "committedSha256": "e09bc585c0cc25f62d7fa9feecc83d0bf33417b256aa50d63fd366d9ff20dbb6",
+      "installedSha256": "e09bc585c0cc25f62d7fa9feecc83d0bf33417b256aa50d63fd366d9ff20dbb6",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/run-all-tests.tests.ps1",
+      "committedSha256": "a80290e751aad983bd32161e52a43f94d0f147fde95786f0034e9be4c76b49ea",
+      "installedSha256": "a80290e751aad983bd32161e52a43f94d0f147fde95786f0034e9be4c76b49ea",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/run-hook-process.mjs",
+      "committedSha256": "c6e1202949921b33d6123ef9fbb2d76ab7cfa239390786a07bb7dc2e590e89c4",
+      "installedSha256": "c6e1202949921b33d6123ef9fbb2d76ab7cfa239390786a07bb7dc2e590e89c4",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/runtime-copy.test.mjs",
+      "committedSha256": "535c8a8a85c0e7279e6a10b2ac79e352a4d55867ab209daceeb606a11fec78fd",
+      "installedSha256": "535c8a8a85c0e7279e6a10b2ac79e352a4d55867ab209daceeb606a11fec78fd",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/start-input-budget.tests.ps1",
+      "committedSha256": "ed3dbfb3d6bd8ad8e7304f89d82ece59ebd4430e4e54ca6227fea2b096892a0b",
+      "installedSha256": "ed3dbfb3d6bd8ad8e7304f89d82ece59ebd4430e4e54ca6227fea2b096892a0b",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/task-delegation.tests.ps1",
+      "committedSha256": "b3efa6cde9de96ac8cd7fe7d68ca8192c31210711b7e7b7e97ed9b91635534b5",
+      "installedSha256": "b3efa6cde9de96ac8cd7fe7d68ca8192c31210711b7e7b7e97ed9b91635534b5",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/task-entry-command.tests.ps1",
+      "committedSha256": "bf54f987c7757e474bf3eb5f19892e22e5259ca50af5479414e083776192ecb5",
+      "installedSha256": "bf54f987c7757e474bf3eb5f19892e22e5259ca50af5479414e083776192ecb5",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/test-execution-environment.tests.ps1",
+      "committedSha256": "bd52a52bb3bfd8d3ac365addd7ba6aadcff185534ab1c631279f95b3e6b62755",
+      "installedSha256": "bd52a52bb3bfd8d3ac365addd7ba6aadcff185534ab1c631279f95b3e6b62755",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/verification-definition.tests.ps1",
+      "committedSha256": "3f69e7710968bb84e231f8c6f6084fdd20f0e13e4631429a15b5ab233d3a690a",
+      "installedSha256": "3f69e7710968bb84e231f8c6f6084fdd20f0e13e4631429a15b5ab233d3a690a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-command-grant.tests.ps1",
+      "committedSha256": "64c6615beaf83f31fbf4ed15a67b8e4544b2b7f5352e59a6d564d2daeaa09a95",
+      "installedSha256": "64c6615beaf83f31fbf4ed15a67b8e4544b2b7f5352e59a6d564d2daeaa09a95",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-concurrency-boundaries.tests.ps1",
+      "committedSha256": "5188429f38c020e7243521024693932bbb0461486c483ed797903ea70b0396f5",
+      "installedSha256": "5188429f38c020e7243521024693932bbb0461486c483ed797903ea70b0396f5",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-evidence-safety.tests.ps1",
+      "committedSha256": "c651fe5bb259ff7ae412c316ae34edad441e98ac768e37fd6c2e11c011d69962",
+      "installedSha256": "c651fe5bb259ff7ae412c316ae34edad441e98ac768e37fd6c2e11c011d69962",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-owner.tests.ps1",
+      "committedSha256": "be12d12849cd69e4f090c4f52ec20699ca233984de9717c7edaf5b251ae6e733",
+      "installedSha256": "be12d12849cd69e4f090c4f52ec20699ca233984de9717c7edaf5b251ae6e733",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-session.tests.ps1",
+      "committedSha256": "58339c09ae5788e80035a00bd08bafcd2db30ca83725a10ea63a3498dac067d5",
+      "installedSha256": "58339c09ae5788e80035a00bd08bafcd2db30ca83725a10ea63a3498dac067d5",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-state.tests.ps1",
+      "committedSha256": "8fc07a058cd9fae0d0828ffe80d70c7f49f66ba1e2fc69defc8495eab17bda73",
+      "installedSha256": "8fc07a058cd9fae0d0828ffe80d70c7f49f66ba1e2fc69defc8495eab17bda73",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-task-inputs.tests.ps1",
+      "committedSha256": "a9610763fd47a81896431cd95d5d8693daabc1ee9896a18264a8ccd6581fb204",
+      "installedSha256": "a9610763fd47a81896431cd95d5d8693daabc1ee9896a18264a8ccd6581fb204",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-task-origin.tests.ps1",
+      "committedSha256": "658bc8c2b04446c8ff2de03280a9ca47b7c4031f40598dc601bdd7127b8f39cc",
+      "installedSha256": "658bc8c2b04446c8ff2de03280a9ca47b7c4031f40598dc601bdd7127b8f39cc",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-task-policy.tests.ps1",
+      "committedSha256": "86cf9c4b99d411b7759f168a560aa688b5626202d92fa97caec1223dab98d0e2",
+      "installedSha256": "86cf9c4b99d411b7759f168a560aa688b5626202d92fa97caec1223dab98d0e2",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-task-recovery.tests.ps1",
+      "committedSha256": "7d688597dc2e2aa09d7e36c3774c2ef4fd8ccb60e0d4a3245253036a571dbcc6",
+      "installedSha256": "7d688597dc2e2aa09d7e36c3774c2ef4fd8ccb60e0d4a3245253036a571dbcc6",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-task-scope.tests.ps1",
+      "committedSha256": "04f1c8c809f18fec87c7186037be2d0591f34862e0f13d2d27651ab441146930",
+      "installedSha256": "04f1c8c809f18fec87c7186037be2d0591f34862e0f13d2d27651ab441146930",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-task.tests.ps1",
+      "committedSha256": "0fb8b12690be799714fcdde01d2ca5d9db980787f3e40652afafcf0ab86a4f2a",
+      "installedSha256": "0fb8b12690be799714fcdde01d2ca5d9db980787f3e40652afafcf0ab86a4f2a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-transaction.tests.ps1",
+      "committedSha256": "f0d3fa03cfb8808bcdcbc672c21da3d7688d8ad06f89de31d16b95c080af760b",
+      "installedSha256": "f0d3fa03cfb8808bcdcbc672c21da3d7688d8ad06f89de31d16b95c080af760b",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/tests/workflow-vcs.tests.ps1",
+      "committedSha256": "9d372b36f67cae91428b135faeffd976874f6f0c64e598d6ad4adaf76de02f9c",
+      "installedSha256": "9d372b36f67cae91428b135faeffd976874f6f0c64e598d6ad4adaf76de02f9c",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/verification-evidence.ps1",
+      "committedSha256": "82b85b3842c9de02abb1504a36ade8863d57ec81deae55b7e311487216ef05b9",
+      "installedSha256": "82b85b3842c9de02abb1504a36ade8863d57ec81deae55b7e311487216ef05b9",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/verification-facts.ps1",
+      "committedSha256": "7f9710cfffd98dfe772945eedcf56f2c4377bb6c1604d2bbc37c09799adbde0a",
+      "installedSha256": "7f9710cfffd98dfe772945eedcf56f2c4377bb6c1604d2bbc37c09799adbde0a",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/verification-inputs.ps1",
+      "committedSha256": "d01c2253362975e49988889fd1ad9a2d2a4597404faae27d5092109920e4c699",
+      "installedSha256": "d01c2253362975e49988889fd1ad9a2d2a4597404faae27d5092109920e4c699",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/verify-clean-checkout.ps1",
+      "committedSha256": "8a5191d2765ea0a2140dfa0073bb81e177b64a57828c20b8087703c201978c77",
+      "installedSha256": "8a5191d2765ea0a2140dfa0073bb81e177b64a57828c20b8087703c201978c77",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/verify-guard-live.ps1",
+      "committedSha256": "d30da918ace381d52e8f5a7e216cb64827622b8eaba5c480ab4de5f28748c0be",
+      "installedSha256": "d30da918ace381d52e8f5a7e216cb64827622b8eaba5c480ab4de5f28748c0be",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/workflow-command-grant.ps1",
+      "committedSha256": "f1b6ce2d23d7141477f74e65bcdc36db14345850813a9dd812f2a781bf3159fb",
+      "installedSha256": "f1b6ce2d23d7141477f74e65bcdc36db14345850813a9dd812f2a781bf3159fb",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/workflow-owner.ps1",
+      "committedSha256": "69a4bf7266d01b8eeea3d6bc3a481f83e3c1564cd3b7fded2e6669808b560b2f",
+      "installedSha256": "69a4bf7266d01b8eeea3d6bc3a481f83e3c1564cd3b7fded2e6669808b560b2f",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/workflow-session.ps1",
+      "committedSha256": "427cdefdcabb55c4e8c13cf289b4beaca5ca77814b4d717f5c5eebfcffd9a633",
+      "installedSha256": "427cdefdcabb55c4e8c13cf289b4beaca5ca77814b4d717f5c5eebfcffd9a633",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/workflow-state.ps1",
+      "committedSha256": "c2c4a553b18a16630435cc279d901cb7cc6f058389c2070683b8f58f83bd2181",
+      "installedSha256": "c2c4a553b18a16630435cc279d901cb7cc6f058389c2070683b8f58f83bd2181",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/workflow-task.ps1",
+      "committedSha256": "6b70706e89775f5cfa8ba3e9d86927cc579a95ad388b376cbb9525abeadcc498",
+      "installedSha256": "6b70706e89775f5cfa8ba3e9d86927cc579a95ad388b376cbb9525abeadcc498",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/workflow-transaction.ps1",
+      "committedSha256": "d06b79abd084a54f9f7318bdc50982f96a40bcb69a463862c2bcac028945ab56",
+      "installedSha256": "d06b79abd084a54f9f7318bdc50982f96a40bcb69a463862c2bcac028945ab56",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/workflow-vcs.ps1",
+      "committedSha256": "9ad29e2044057621952e61465946bf7a55b422bc56185cbdcc72a7b75ba6c954",
+      "installedSha256": "9ad29e2044057621952e61465946bf7a55b422bc56185cbdcc72a7b75ba6c954",
+      "status": "EXACT"
+    },
+    {
+      "path": "scripts/write-finding.ps1",
+      "committedSha256": "844df8d6741558e8a33b5d170d455aa160c1f9a61bb2bc5eb2b26de3d39bda76",
+      "installedSha256": "844df8d6741558e8a33b5d170d455aa160c1f9a61bb2bc5eb2b26de3d39bda76",
+      "status": "EXACT"
+    },
+    {
+      "path": "settings.json",
+      "committedSha256": "07b572abd4212e090020895f9262492b48ed9bccd62b8da52b81ffbdce9e0de6",
+      "installedSha256": "07b572abd4212e090020895f9262492b48ed9bccd62b8da52b81ffbdce9e0de6",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/design-architect/SKILL.md",
+      "committedSha256": "7627f1704b11202defdd646d1d04163ac12736b8ce68653bacb2d461acb9068d",
+      "installedSha256": "7627f1704b11202defdd646d1d04163ac12736b8ce68653bacb2d461acb9068d",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/design-reviewer/SKILL.md",
+      "committedSha256": "be220d533669755b39e699ab33d3bea79f111724dc13d0b9d13307258d7b74dc",
+      "installedSha256": "be220d533669755b39e699ab33d3bea79f111724dc13d0b9d13307258d7b74dc",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/feature-maintainer/SKILL.md",
+      "committedSha256": "e5fbabce3ab4daa0ddaefaa915fe788925c551f2b2fd583dd1e46a9a0448f93c",
+      "installedSha256": "e5fbabce3ab4daa0ddaefaa915fe788925c551f2b2fd583dd1e46a9a0448f93c",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/implementation-auditor/SKILL.md",
+      "committedSha256": "c526db76932327c3a7a80bd14fd4db8df2dbb1da91d714441d394a0e04ecb980",
+      "installedSha256": "c526db76932327c3a7a80bd14fd4db8df2dbb1da91d714441d394a0e04ecb980",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/implementation-engine/SKILL.md",
+      "committedSha256": "14b90671a12b76889c279a54c2662c5c5a314f7b7434dad99a4525114c4c3d3e",
+      "installedSha256": "14b90671a12b76889c279a54c2662c5c5a314f7b7434dad99a4525114c4c3d3e",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/logic-auditor/SKILL.md",
+      "committedSha256": "5401e6f71dbb721da4f744bcf37472d416819d89b9e66b7859025dfa14f27c7f",
+      "installedSha256": "5401e6f71dbb721da4f744bcf37472d416819d89b9e66b7859025dfa14f27c7f",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/quality-assurance/SKILL.md",
+      "committedSha256": "74584b7d0c791117f5e90853709339a95237ada19cb504f71c1dec4c905c3d1f",
+      "installedSha256": "74584b7d0c791117f5e90853709339a95237ada19cb504f71c1dec4c905c3d1f",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/requirement-analyst/SKILL.md",
+      "committedSha256": "4884573c61381a9dc723b7360c5e046159fa37c64968fc8a6af9c1d130b5c9e6",
+      "installedSha256": "4884573c61381a9dc723b7360c5e046159fa37c64968fc8a6af9c1d130b5c9e6",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/test-plan-auditor/SKILL.md",
+      "committedSha256": "9f04fbed894f8c81ab9543be528dde388fa76e3283dc39005283c1eb695269cc",
+      "installedSha256": "9f04fbed894f8c81ab9543be528dde388fa76e3283dc39005283c1eb695269cc",
+      "status": "EXACT"
+    },
+    {
+      "path": "skills/workflow-orchestrator/SKILL.md",
+      "committedSha256": "d131fb8fdd73e0dd71d9466974e179168ae402f3a4eaa5a3c8e3011df43b176d",
+      "installedSha256": "d131fb8fdd73e0dd71d9466974e179168ae402f3a4eaa5a3c8e3011df43b176d",
+      "status": "EXACT"
+    },
+    {
+      "path": "workflows/agent-legacy.md",
+      "committedSha256": "fb24971eae044b51c41b907ac627c259d7eb59bb1d83fec4986290e111b4a39e",
+      "installedSha256": "fb24971eae044b51c41b907ac627c259d7eb59bb1d83fec4986290e111b4a39e",
+      "status": "EXACT"
+    },
+    {
+      "path": "workflows/agent-t3.md",
+      "committedSha256": "1fb8f8c03d69b9e2153265d9fe1b0dea1d762e07034264ed346940b141835782",
+      "installedSha256": "1fb8f8c03d69b9e2153265d9fe1b0dea1d762e07034264ed346940b141835782",
+      "status": "EXACT"
+    },
+    {
+      "path": "workflows/shared-artifacts.md",
+      "committedSha256": "2f9f1847f5a3b110ed664d38b24e81b76233bdf93b8173fcf264e24d9d7f6e1d",
+      "installedSha256": "2f9f1847f5a3b110ed664d38b24e81b76233bdf93b8173fcf264e24d9d7f6e1d",
+      "status": "EXACT"
+    },
+    {
+      "path": "workflows/superpowers-adapter.md",
+      "committedSha256": "54414540954ba1d49ba692bef95b883e1749731173a2fbb2b667e348b1dfcd5c",
+      "installedSha256": "54414540954ba1d49ba692bef95b883e1749731173a2fbb2b667e348b1dfcd5c",
+      "status": "EXACT"
+    }
+  ]
+}

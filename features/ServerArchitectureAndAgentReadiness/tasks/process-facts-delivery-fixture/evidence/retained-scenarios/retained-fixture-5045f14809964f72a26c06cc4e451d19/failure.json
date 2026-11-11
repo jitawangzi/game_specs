@@ -1,0 +1,8 @@
+{
+  "cleanupConfirmed": false,
+  "failure": "primary-failure",
+  "diagnostics": [
+    "cleanup-failure"
+  ],
+  "succeeded": false
+}

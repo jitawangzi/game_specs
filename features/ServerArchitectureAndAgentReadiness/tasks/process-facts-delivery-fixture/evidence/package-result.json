@@ -1,0 +1,17 @@
+{
+  "deliveryCheck": {
+    "available": true,
+    "arguments": {
+      "WorkspacePath": "D:\\work-all\\game\\server",
+      "TaskId": "process-facts-delivery-fixture",
+      "Feature": "ServerArchitectureAndAgentReadiness",
+      "DeliveryManifest": ".ai-workspace/specs/features/ServerArchitectureAndAgentReadiness/tasks/process-facts-delivery-fixture/evidence/review-package/manifest.json"
+    },
+    "pathBase": "manifest-directory",
+    "diagnostic": ""
+  },
+  "unavailable": 0,
+  "blocking": false,
+  "copied": 432,
+  "output": "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\process-facts-delivery-fixture\\evidence\\review-package"
+}

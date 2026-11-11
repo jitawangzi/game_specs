@@ -1,0 +1,1 @@
+PASS: 0/1/16/17 batch sizes, binary/empty/duplicate objects, bounded process count, truncated batch isolation and strict wire parsing

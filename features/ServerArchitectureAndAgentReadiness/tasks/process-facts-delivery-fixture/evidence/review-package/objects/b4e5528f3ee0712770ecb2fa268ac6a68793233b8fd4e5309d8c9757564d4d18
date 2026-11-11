@@ -1,0 +1,13 @@
+{
+  "diagnostic": "PROCESS_CLEANUP_TIMED_OUT: injected unfinished task",
+  "exitCode": 125,
+  "rawExitCode": 1,
+  "failureCode": 125,
+  "cleanup": {
+    "diagnostic": "",
+    "pendingIncomplete": true,
+    "exited": true,
+    "confirmed": false,
+    "exitCode": 1
+  }
+}

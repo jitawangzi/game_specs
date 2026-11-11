@@ -1,0 +1,2 @@
+PASS: real package byte-check bridge under redirected Git environment; external repository and caller preserved
+PASS: original baseline, missing references, index manifest, immutable task and existing-output rejection

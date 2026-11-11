@@ -1,0 +1,16 @@
+{
+  "source": {
+    "repository": "https://github.com/jitawangzi/agent-sop.git",
+    "revision": "uncommitted-round1-on-c2aae7573732dc4012a46144c82ecd38df82d4bf",
+    "path": "scripts/tests/pack-review-evidence.tests.ps1",
+    "taskId": "process-facts-delivery-fixture",
+    "line": 66
+  },
+  "trigger": "继承GIT_DIR、GIT_WORK_TREE或GIT_INDEX_FILE时执行夹具git -C写入",
+  "scope": [
+    ".ai-sop/scripts/tests/pack-review-evidence.tests.ps1"
+  ],
+  "severity": "P2",
+  "impact": "可能修改外部仓库配置、索引或提交已有暂存内容",
+  "title": "新增交付测试Git夹具未隔离调用者仓库重定向"
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "preexisting unrelated staged paths, excluded from this delivery",
+  "entries": [
+    "100644 af4372bc4dcfc9b3a16bca48705148fd1302c80f 0\t.artifacts/inputs/3478db96579181bfd82ac60c86139c5987b7f0ad94fb57698457adb165538f49.json",
+    "100644 3951b98b97489d203b9166b849abcf41c51bec7d 0\t.artifacts/inputs/c9db0c09d95bc5bd603fd2e5531233c2f9dd99ee3ddcfaaad445454bafa7b9c0.json",
+    "100644 5b2d5d51aa36d5ec1592127d9de9c2e5447e52ab 0\t.artifacts/inputs/f36ad642fe8ccf06863e4e3a10d7674774c1beca3e598e664629861eec767e3d.json",
+    "100644 eb35d0330efe8109b28722f2d201db0ed13d2a13 0\tfeatures/ServerArchitectureAndAgentReadiness/tasks/s3a-payment-completion-contract/development-report.json"
+  ]
+}

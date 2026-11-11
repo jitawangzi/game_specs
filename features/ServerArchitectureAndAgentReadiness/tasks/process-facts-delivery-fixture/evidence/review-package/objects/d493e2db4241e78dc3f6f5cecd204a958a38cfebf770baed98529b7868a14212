@@ -1,0 +1,15 @@
+{
+  "severity": "P2",
+  "title": "原子替换中旧句柄解析到Windows删除目录",
+  "trigger": "读取句柄后AtomicFile.Publish替换原文件，随后GetFinalPathNameByHandle读取旧句柄",
+  "impact": "正常task.json可能被误判TASK_PATH_ESCAPE，流程及清理证据读取中断",
+  "scope": [
+    ".ai-sop/scripts/native/PhysicalPath.cs"
+  ],
+  "source": {
+    "repository": "https://github.com/jitawangzi/agent-sop.git",
+    "revision": "c2aae7573732dc4012a46144c82ecd38df82d4bf",
+    "taskId": "process-facts-delivery-fixture",
+    "path": "scripts/native/PhysicalPath.cs"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "platform": "Microsoft Windows 10.0.19045",
+  "samples": [
+    {
+      "files": 188,
+      "milliseconds": 231,
+      "mode": "full",
+      "bytes": 2657045.0,
+      "round": 1
+    },
+    {
+      "files": 130,
+      "milliseconds": 238,
+      "mode": "selected",
+      "bytes": 1351740.0,
+      "round": 1
+    },
+    {
+      "files": 130,
+      "milliseconds": 223,
+      "mode": "selected",
+      "bytes": 1351740.0,
+      "round": 2
+    },
+    {
+      "files": 188,
+      "milliseconds": 271,
+      "mode": "full",
+      "bytes": 2657045.0,
+      "round": 2
+    },
+    {
+      "files": 188,
+      "milliseconds": 267,
+      "mode": "full",
+      "bytes": 2657045.0,
+      "round": 3
+    },
+    {
+      "files": 130,
+      "milliseconds": 588,
+      "mode": "selected",
+      "bytes": 1351740.0,
+      "round": 3
+    },
+    {
+      "files": 130,
+      "milliseconds": 261,
+      "mode": "selected",
+      "bytes": 1351740.0,
+      "round": 4
+    },
+    {
+      "files": 188,
+      "milliseconds": 260,
+      "mode": "full",
+      "bytes": 2657045.0,
+      "round": 4
+    },
+    {
+      "files": 188,
+      "milliseconds": 225,
+      "mode": "full",
+      "bytes": 2657045.0,
+      "round": 5
+    },
+    {
+      "files": 130,
+      "milliseconds": 204,
+      "mode": "selected",
+      "bytes": 1351740.0,
+      "round": 5
+    }
+  ],
+  "scope": "Copy preparation only; alternating order; same current source; all copied bytes checked; not whole-suite causal speedup"
+}

@@ -1,0 +1,8 @@
+警告: SVN_CLI_MISSING: verification will continue without a revision annotation
+Evidence safety scenario: lease
+位于 Get-AiSopTaskPath，C:\Users\jitaw\AppData\Local\Temp\retained-fixture-30eb70a664fc44a7963cab643cb83911\scripts\task-execution.ps1: 行 10
+位于 Read-AiSopTask，C:\Users\jitaw\AppData\Local\Temp\retained-fixture-30eb70a664fc44a7963cab643cb83911\scripts\task-execution.ps1: 行 16
+位于 <ScriptBlock>，C:\Users\jitaw\AppData\Local\Temp\retained-fixture-30eb70a664fc44a7963cab643cb83911\scripts\tests\workflow-evidence-safety.tests.ps1: 行 178
+位于 Wait-Until，C:\Users\jitaw\AppData\Local\Temp\retained-fixture-30eb70a664fc44a7963cab643cb83911\scripts\tests\workflow-evidence-safety.tests.ps1: 行 42
+位于 <ScriptBlock>，C:\Users\jitaw\AppData\Local\Temp\retained-fixture-30eb70a664fc44a7963cab643cb83911\scripts\tests\workflow-evidence-safety.tests.ps1: 行 178
+RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-bed9317e6a30413da2995067338a55c3

@@ -1,0 +1,121 @@
+[
+  {
+    "label": "RETAINED_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-5045f14809964f72a26c06cc4e451d19",
+    "archive": "evidence/retained-scenarios/retained-fixture-5045f14809964f72a26c06cc4e451d19",
+    "files": [
+      "failure.json",
+      "state.json"
+    ]
+  },
+  {
+    "label": "RETAINED_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-8331be95dd1245c085ffacca47346aa9",
+    "archive": "evidence/retained-scenarios/retained-fixture-8331be95dd1245c085ffacca47346aa9",
+    "files": [
+      "failure.json",
+      "state.json"
+    ]
+  },
+  {
+    "label": "RETAINED_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-9569ec1264e04fb69d45a7a11eb05172",
+    "archive": "evidence/retained-scenarios/retained-fixture-9569ec1264e04fb69d45a7a11eb05172",
+    "files": [
+      "failure.json",
+      "state.json"
+    ]
+  },
+  {
+    "label": "INJECTED_ACTIVE_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-evidence-safety-e6179e798e54479f839be8ac49597560",
+    "archive": "evidence/retained-scenarios/sop-evidence-safety-e6179e798e54479f839be8ac49597560",
+    "files": [
+      "failure.json",
+      "injected-child-pid.txt",
+      "lease.child-cleanup.json",
+      "lease.runner-result.json",
+      "lease.runner.stderr.log",
+      "lease.runner.stdout.log",
+      "runner-exit.txt"
+    ]
+  },
+  {
+    "label": "INJECTED_WRAPPER-EXITED_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-evidence-safety-e8a23972552d4dc992274c33ca3baa8b",
+    "archive": "evidence/retained-scenarios/sop-evidence-safety-e8a23972552d4dc992274c33ca3baa8b",
+    "files": [
+      "failure.json",
+      "injected-child-pid.txt",
+      "lease.child-cleanup.json",
+      "lease.runner-result.json",
+      "lease.runner.stderr.log",
+      "lease.runner.stdout.log",
+      "runner-exit.txt"
+    ]
+  },
+  {
+    "label": "COMPLETED_CLEANUP_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-evidence-safety-0e7b2b7b278f45fdbee101713e6096e0",
+    "archive": "evidence/retained-scenarios/sop-evidence-safety-0e7b2b7b278f45fdbee101713e6096e0",
+    "files": [
+      "failure.json",
+      "retry.child-cleanup.json",
+      "retry.runner-result.json",
+      "retry.runner.stderr.log",
+      "retry.runner.stdout.log",
+      "runner-exit.txt"
+    ]
+  },
+  {
+    "label": "COMPLETED_DRAIN_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-evidence-safety-60b152c7f1744dcba3573d39d2428d3b",
+    "archive": "evidence/retained-scenarios/sop-evidence-safety-60b152c7f1744dcba3573d39d2428d3b",
+    "files": [
+      "failure.json",
+      "retry.child-cleanup.json",
+      "retry.runner-result.json",
+      "retry.runner.stderr.log",
+      "retry.runner.stdout.log",
+      "runner-exit.txt"
+    ]
+  },
+  {
+    "label": "COMPLETED_PENDING_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-evidence-safety-333c563bbf794f6daf89491a78962019",
+    "archive": "evidence/retained-scenarios/sop-evidence-safety-333c563bbf794f6daf89491a78962019",
+    "files": [
+      "failure.json",
+      "retry.child-cleanup.json",
+      "retry.runner-result.json",
+      "retry.runner.stderr.log",
+      "retry.runner.stdout.log",
+      "runner-exit.txt"
+    ]
+  },
+  {
+    "label": "INJECTED_IDENTITY-MISMATCH_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-evidence-safety-4c6a6ad6358c4ed593026765fe885bb9",
+    "archive": "evidence/retained-scenarios/sop-evidence-safety-4c6a6ad6358c4ed593026765fe885bb9",
+    "files": [
+      "failure.json",
+      "retry.runner-result.json",
+      "retry.runner.stderr.log",
+      "retry.runner.stdout.log",
+      "runner-exit.txt"
+    ]
+  },
+  {
+    "label": "INJECTED_SURVIVOR_FIXTURE",
+    "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\sop-evidence-safety-0eb51245fc5241f9a954a2249848050e",
+    "archive": "evidence/retained-scenarios/sop-evidence-safety-0eb51245fc5241f9a954a2249848050e",
+    "files": [
+      "failure.json",
+      "retry.child-cleanup.json",
+      "retry.runner-result.json",
+      "retry.runner.stderr.log",
+      "retry.runner.stdout.log",
+      "runner-exit.txt"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "path": "docs/BASELINE_AND_DELIVERY.md",
+    "sha256": "201109878bf1318ac48686721854597c2f609eff49ab7f94c2b923e0a5422f08"
+  },
+  {
+    "path": "scripts/hidden-process.ps1",
+    "sha256": "34f29472b0376f994077247461c53786887f8c0d34d633bbb6295b5f756c4894"
+  },
+  {
+    "path": "scripts/pack-review-evidence.ps1",
+    "sha256": "cccb0da61917e15642bfd600afbc360c873487760ddca437a815236604aba986"
+  },
+  {
+    "path": "scripts/run-all-tests.ps1",
+    "sha256": "1dd2037f2c04ea50266739f207c88dee7cd4ae755388114fff5624304d779e6a"
+  },
+  {
+    "path": "scripts/test-execution-environment.ps1",
+    "sha256": "d508e6608f88e55c5cb3998fcf3f83958af5afe216462bf981e98caf117f1074"
+  },
+  {
+    "path": "scripts/tests/fixtures/boundary-cases.ps1",
+    "sha256": "b458356f88f202f512776567ae5e1b890721900aafb0ce2f3d1042a5f12eceed"
+  },
+  {
+    "path": "scripts/tests/pack-review-evidence.tests.ps1",
+    "sha256": "5e5a6a32e2338c20f189465de37f4f7933cc157b078765bf5c5f130e69830079"
+  },
+  {
+    "path": "scripts/tests/process-facts.tests.ps1",
+    "sha256": "ac7b93e9009ce0d6fd6a2854577a79c0c6ac6ffd94e17793c38f6793fd12b452"
+  },
+  {
+    "path": "scripts/tests/retained-fixture.tests.ps1",
+    "sha256": "b3c0c0eb8d22fb399db72d9500d4a1320e740b1e2874bdf72f4922e059fd0d2f"
+  }
+]

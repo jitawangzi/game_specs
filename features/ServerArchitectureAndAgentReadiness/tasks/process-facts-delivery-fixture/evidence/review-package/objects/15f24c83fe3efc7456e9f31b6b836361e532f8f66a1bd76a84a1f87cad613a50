@@ -1,0 +1,154 @@
+{
+  "limits": [
+    "Resolution and version observations only; no installation, downloads or machine environment changes.",
+    "Missing tools are not successful tests; dependent suites retain their failures.",
+    "Custom test roots do not run version probes."
+  ],
+  "tools": [
+    {
+      "path": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "status": "RESOLVED",
+      "version": "PowerShell 7.6.10",
+      "versionStatus": "OBSERVED",
+      "probe": {
+        "identityStatus": "PID_AND_START_TIME",
+        "startedAt": "2026-11-11T09:11:58.8210388Z",
+        "failureRecorded": false,
+        "executable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\pwsh.version.probe.json",
+        "pid": 28500,
+        "error": "",
+        "exitCode": 0,
+        "rawExitCode": 0,
+        "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\pwsh.version.stdout.log",
+        "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\pwsh.version.failure.json",
+        "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\pwsh.version.stderr.log",
+        "cleanupDiagnostic": "",
+        "cleanupStatus": "CONFIRMED",
+        "diagnostic": ""
+      },
+      "name": "pwsh"
+    },
+    {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "status": "RESOLVED",
+      "version": "git version 2.43.0.windows.1",
+      "versionStatus": "OBSERVED",
+      "probe": {
+        "identityStatus": "PID_AND_START_TIME",
+        "startedAt": "2026-11-11T09:11:59.0563547Z",
+        "failureRecorded": false,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+        "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\git.version.probe.json",
+        "pid": 28248,
+        "error": "",
+        "exitCode": 0,
+        "rawExitCode": 0,
+        "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\git.version.stdout.log",
+        "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\git.version.failure.json",
+        "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\git.version.stderr.log",
+        "cleanupDiagnostic": "",
+        "cleanupStatus": "CONFIRMED",
+        "diagnostic": ""
+      },
+      "name": "git"
+    },
+    {
+      "path": "D:\\Program Files\\nodejs\\node.exe",
+      "status": "RESOLVED",
+      "version": "v22.21.1",
+      "versionStatus": "OBSERVED",
+      "probe": {
+        "identityStatus": "PID_AND_START_TIME",
+        "startedAt": "2026-11-11T09:11:59.1261102Z",
+        "failureRecorded": false,
+        "executable": "D:\\Program Files\\nodejs\\node.exe",
+        "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\node.version.probe.json",
+        "pid": 18680,
+        "error": "",
+        "exitCode": 0,
+        "rawExitCode": 0,
+        "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\node.version.stdout.log",
+        "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\node.version.failure.json",
+        "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\node.version.stderr.log",
+        "cleanupDiagnostic": "",
+        "cleanupStatus": "CONFIRMED",
+        "diagnostic": ""
+      },
+      "name": "node"
+    },
+    {
+      "path": "C:\\Users\\jitaw\\AppData\\Local\\OpenAI\\Codex\\bin\\a7d4c4900eafc659\\rg.exe",
+      "status": "RESOLVED",
+      "version": "ripgrep 15.2.0",
+      "versionStatus": "OBSERVED",
+      "probe": {
+        "identityStatus": "PID_AND_START_TIME",
+        "startedAt": "2026-11-11T09:11:59.2193825Z",
+        "failureRecorded": false,
+        "executable": "C:\\Users\\jitaw\\AppData\\Local\\OpenAI\\Codex\\bin\\a7d4c4900eafc659\\rg.exe",
+        "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\rg.version.probe.json",
+        "pid": 27652,
+        "error": "",
+        "exitCode": 0,
+        "rawExitCode": 0,
+        "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\rg.version.stdout.log",
+        "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\rg.version.failure.json",
+        "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\rg.version.stderr.log",
+        "cleanupDiagnostic": "",
+        "cleanupStatus": "CONFIRMED",
+        "diagnostic": ""
+      },
+      "name": "rg"
+    },
+    {
+      "path": "D:\\work-all\\.tmp\\sop-svn-1.15.0\\tools\\bin\\svn.exe",
+      "status": "RESOLVED",
+      "version": "1.15.0",
+      "versionStatus": "OBSERVED",
+      "probe": {
+        "identityStatus": "PID_AND_START_TIME",
+        "startedAt": "2026-11-11T09:11:59.2969788Z",
+        "failureRecorded": false,
+        "executable": "D:\\work-all\\.tmp\\sop-svn-1.15.0\\tools\\bin\\svn.exe",
+        "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svn.version.probe.json",
+        "pid": 25096,
+        "error": "",
+        "exitCode": 0,
+        "rawExitCode": 0,
+        "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svn.version.stdout.log",
+        "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svn.version.failure.json",
+        "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svn.version.stderr.log",
+        "cleanupDiagnostic": "",
+        "cleanupStatus": "CONFIRMED",
+        "diagnostic": ""
+      },
+      "name": "svn"
+    },
+    {
+      "path": "D:\\work-all\\.tmp\\sop-svn-1.15.0\\tools\\bin\\svnadmin.exe",
+      "status": "RESOLVED",
+      "version": "1.15.0",
+      "versionStatus": "OBSERVED",
+      "probe": {
+        "identityStatus": "PID_AND_START_TIME",
+        "startedAt": "2026-11-11T09:11:59.3951623Z",
+        "failureRecorded": false,
+        "executable": "D:\\work-all\\.tmp\\sop-svn-1.15.0\\tools\\bin\\svnadmin.exe",
+        "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svnadmin.version.probe.json",
+        "pid": 28088,
+        "error": "",
+        "exitCode": 0,
+        "rawExitCode": 0,
+        "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svnadmin.version.stdout.log",
+        "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svnadmin.version.failure.json",
+        "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\svnadmin.version.stderr.log",
+        "cleanupDiagnostic": "",
+        "cleanupStatus": "CONFIRMED",
+        "diagnostic": ""
+      },
+      "name": "svnadmin"
+    }
+  ],
+  "cleanupUnconfirmed": 0
+}

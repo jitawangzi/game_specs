@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "repositories": [
+    {
+      "path": ".",
+      "source": "D:\\work-all\\agent-sop-quality",
+      "revision": "7931832068436f9b768dca158c24b4dcb7dd759e"
+    }
+  ],
+  "command": {
+    "executable": "pwsh",
+    "arguments": [
+      "-NoProfile",
+      "-File",
+      "D:\\work-all\\game\\server\\.ai-workspace\\specs\\features\\ServerArchitectureAndAgentReadiness\\tasks\\process-facts-delivery-fixture\\evidence\\run-syntax.ps1",
+      "-EngineRoot",
+      "."
+    ],
+    "workingDirectory": ".",
+    "timeoutSeconds": 300
+  },
+  "environmentNotes": "Fresh checkout from explicit local Git commit; no copied untracked sources or build products. External validation driver parses checkout scripts and compiles native helpers. Windows PowerShell runtime; no business dependencies."
+}

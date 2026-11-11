@@ -1,0 +1,1 @@
+PASS: literal reads, safe pipelines, git/rg helper suppression, command injection and physical path rejection

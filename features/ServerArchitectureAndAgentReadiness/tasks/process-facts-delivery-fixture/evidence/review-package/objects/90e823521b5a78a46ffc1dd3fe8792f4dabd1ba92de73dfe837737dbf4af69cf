@@ -1,0 +1,62 @@
+[
+  {
+    "sha256": "1d9d254922be72d3600bf84fce7111f168ff914b8995f222aa4412969302b763",
+    "path": "docs/BASELINE_AND_DELIVERY.md"
+  },
+  {
+    "sha256": "ceaa50df41ac50e5449403e2379afa371d3517438d07e31f90127766f1e2cb94",
+    "path": "scripts/hidden-process.ps1"
+  },
+  {
+    "sha256": "e55bfbe78c45f26b5369063771d2819896d7f76695d3dc05421b03695a8fecb8",
+    "path": "scripts/native-types.ps1"
+  },
+  {
+    "sha256": "64304ab4ee10869f03894dd554ad28339460e9053d11745b66987bf6a2245408",
+    "path": "scripts/native/PhysicalPath.cs"
+  },
+  {
+    "sha256": "cccb0da61917e15642bfd600afbc360c873487760ddca437a815236604aba986",
+    "path": "scripts/pack-review-evidence.ps1"
+  },
+  {
+    "sha256": "98713ece91cba0dcd40962ed0792312188b74fc66700eeb9bc54e82868077391",
+    "path": "scripts/path-identity.ps1"
+  },
+  {
+    "sha256": "1dd2037f2c04ea50266739f207c88dee7cd4ae755388114fff5624304d779e6a",
+    "path": "scripts/run-all-tests.ps1"
+  },
+  {
+    "sha256": "d508e6608f88e55c5cb3998fcf3f83958af5afe216462bf981e98caf117f1074",
+    "path": "scripts/test-execution-environment.ps1"
+  },
+  {
+    "sha256": "b458356f88f202f512776567ae5e1b890721900aafb0ce2f3d1042a5f12eceed",
+    "path": "scripts/tests/fixtures/boundary-cases.ps1"
+  },
+  {
+    "sha256": "16343d5992fcdee61ef95f85ce667950eb9917e36426b7e5b5d44611b50467d3",
+    "path": "scripts/tests/native-types.tests.ps1"
+  },
+  {
+    "sha256": "20cccf97501d894f4134e9c4330ed913066c893e42df9739d032f688f7b78f23",
+    "path": "scripts/tests/pack-review-evidence.tests.ps1"
+  },
+  {
+    "sha256": "50f760150ff1edf659d943a3d6d8706593715368632f9e1b571f43a23e2737db",
+    "path": "scripts/tests/physical-path-replace.tests.ps1"
+  },
+  {
+    "sha256": "ac7b93e9009ce0d6fd6a2854577a79c0c6ac6ffd94e17793c38f6793fd12b452",
+    "path": "scripts/tests/process-facts.tests.ps1"
+  },
+  {
+    "sha256": "b3c0c0eb8d22fb399db72d9500d4a1320e740b1e2874bdf72f4922e059fd0d2f",
+    "path": "scripts/tests/retained-fixture.tests.ps1"
+  },
+  {
+    "sha256": "3d7df67a67ea971c35f9a6c733e2e7a9bd74ea187c6981568faf97a882728fe8",
+    "path": "scripts/tests/workflow-state.tests.ps1"
+  }
+]

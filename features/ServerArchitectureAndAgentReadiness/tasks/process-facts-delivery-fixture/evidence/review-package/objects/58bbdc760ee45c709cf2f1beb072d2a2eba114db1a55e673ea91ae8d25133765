@@ -1,0 +1,8 @@
+{
+  "failure": "RUNNER_CAPTURE_OR_CLEANUP_UNCONFIRMED: PROCESS_CLEANUP_TIMED_OUT: injected unfinished task\r\n位于 Assert，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-ff1170293845402089574aeb7b4bfd88\\scripts\\tests\\workflow-evidence-safety.tests.ps1: 行 17\r\n位于 <ScriptBlock>，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-ff1170293845402089574aeb7b4bfd88\\scripts\\tests\\workflow-evidence-safety.tests.ps1: 行 235",
+  "cleanupConfirmed": false,
+  "diagnostics": [
+    "RUNNER_CLEANUP_UNCONFIRMED: PROCESS_CLEANUP_TIMED_OUT: injected unfinished task"
+  ],
+  "succeeded": false
+}

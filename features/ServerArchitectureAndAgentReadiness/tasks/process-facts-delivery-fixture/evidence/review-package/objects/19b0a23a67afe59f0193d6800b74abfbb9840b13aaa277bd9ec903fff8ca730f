@@ -1,0 +1,12 @@
+����: SPEC_HAS_DESIGN_ARTIFACTS: this legacy owner still uses feature-level approval gates. Use Task Resume to adopt it, or Start an independent task after releasing it; do not create another feature merely to select T1/T2.
+C:\Users\jitaw\AppData\Local\Temp\workflow-state-tests-4006558c8d5f4cc8970242aa1522f995\design_only_feature\.ai-workspace\specs\features\DesignOnlyFeature\00_workflow_state.json
+C:\Users\jitaw\AppData\Local\Temp\workflow-state-tests-4006558c8d5f4cc8970242aa1522f995\design_only_feature\.ai-workspace\specs\features\DesignOnlyFeature\00_workflow_state.json
+Synced C:\Users\jitaw\AppData\Local\Temp\workflow-state-tests-4006558c8d5f4cc8970242aa1522f995\design_only_feature\.ai-workspace\specs\features\DesignOnlyFeature\05_test_coverage.json (1 test cases from 05_test_plan.md)
+INFERRED: TC-01.automationCarrier
+MISSING: TC-01.assertions (skeleton)
+����: SPEC_HAS_DESIGN_ARTIFACTS: this legacy owner still uses feature-level approval gates. Use Task Resume to adopt it, or Start an independent task after releasing it; do not create another feature merely to select T1/T2.
+C:\Users\jitaw\AppData\Local\Temp\workflow-state-tests-4006558c8d5f4cc8970242aa1522f995\carrier_method_test\.ai-workspace\specs\features\CarrierMethodFeature\00_workflow_state.json
+C:\Users\jitaw\AppData\Local\Temp\workflow-state-tests-4006558c8d5f4cc8970242aa1522f995\carrier_method_test\.ai-workspace\specs\features\CarrierMethodFeature\00_workflow_state.json
+warning: in the working copy of 'config/items.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+All workflow state tests passed.

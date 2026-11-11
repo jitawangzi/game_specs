@@ -1,0 +1,12 @@
+{
+  "elapsedMs": 568710,
+  "environmentReport": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\environment.json",
+  "executed": 52,
+  "environmentCleanupUnconfirmed": 0,
+  "passed": 52,
+  "schedule": "LONGEST_FIRST",
+  "outcome": "PASSED",
+  "maxParallel": 4,
+  "discovered": 52,
+  "failed": 0
+}

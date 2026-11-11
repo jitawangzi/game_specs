@@ -1,0 +1,22 @@
+{
+  "probe": {
+    "identityStatus": "PID_AND_START_TIME",
+    "startedAt": "2026-11-11T09:11:59.2193825Z",
+    "failureRecorded": false,
+    "executable": "C:\\Users\\jitaw\\AppData\\Local\\OpenAI\\Codex\\bin\\a7d4c4900eafc659\\rg.exe",
+    "recordFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\rg.version.probe.json",
+    "pid": 27652,
+    "error": "",
+    "exitCode": 0,
+    "rawExitCode": 0,
+    "stdout": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\rg.version.stdout.log",
+    "failureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\rg.version.failure.json",
+    "stderr": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-52a385e378f14c138699d4943de2c2f0\\rg.version.stderr.log",
+    "cleanupDiagnostic": "",
+    "cleanupStatus": "CONFIRMED",
+    "diagnostic": ""
+  },
+  "versionStatus": "OBSERVED",
+  "tool": "rg",
+  "version": "ripgrep 15.2.0"
+}

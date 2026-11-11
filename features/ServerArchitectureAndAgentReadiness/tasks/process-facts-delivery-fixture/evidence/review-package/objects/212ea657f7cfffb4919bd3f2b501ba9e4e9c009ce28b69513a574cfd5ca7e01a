@@ -1,0 +1,476 @@
+diff --git a/docs/BASELINE_AND_DELIVERY.md b/docs/BASELINE_AND_DELIVERY.md
+index 67c7f5c..38626f5 100644
+--- a/docs/BASELINE_AND_DELIVERY.md
++++ b/docs/BASELINE_AND_DELIVERY.md
+@@ -49,3 +49,13 @@ T1/T2 Start 默认仍为 500ms、8MiB。项目可在 `.ai-workspace/context/star
+ 慢套件 native-harness-adapters 在并行入口中最多预留两个现有执行名额，其他套件每套一个；总名额不超过 MaxParallel。默认串行和 MaxParallel=1 仍逐项执行。Hook用例分为Cursor链与其余客户端链两组，每组使用独立临时目录及全部独立注册表，各组内部保持串行、重放及生命周期顺序。默认串行仍使用原all链顺序；并行时两组不共享权限、文件或任务状态。每例仍启动真实冷进程，保留全部断言及25秒/900秒原限制；不缓存权限或复用业务进程。任一并行回调失败便停止领取排队项，等待已启动回调结束后抛原错误。Hook超时或stdin故障先请求终止，再等待close才报告收尾确认；最多额外2秒仅用于清理，不延长25秒执行限制。清理无法确认时报告原故障、PID和未知状态，不再派发、不删除夹具，并尝试保存cleanup-unconfirmed.json供恢复；已有错误不变为成功。
+ 
+ HOOK_PROCESS_METRICS 增加 group 与 peakCalls，HOOK_GROUPS_COMPLETE 记录实际分组与 workers；results.json 记录套件预留 Workers。比较性能时核对原 hook/task/command 调用次数和断言保留，再分别报告阶段与总耗时。预留额度可能减少其他套件的重叠，负载差异也影响耗时；不能把单次总耗时变化全部归因于此优化。
++
++### 终态事实与交付衔接
++
++Get-AiSopProcessFacts 只读取已完成收尾后的标量事实，不等待、不终止进程、不修改句柄；不序列化pending Task。版本观察与测试运行器共享事实解释，各自保留对非零退出的策略。共享契约预期独立声明，真实后代/异常回归继续执行。
++
++pack-review-evidence 的结果增加 deliveryCheck：工作区内的包提供 available=true 和可直接传给 export-review.ps1 的 arguments（WorkspacePath、Feature、TaskId、DeliveryManifest），pathBase=manifest-directory。包外输出仍支持，但 available=false 并说明不可从该工作区检查；不生成误导性参数。待材料实际提交后运行检查，未提交仍显示LOCAL；摘要不证明语义或远端推送。现有JSON数组清单格式兼容，附件路径仍相对工作区，包内manifest路径相对清单目录。
++
++失败现场保留回归的隔离副本只复制运行脚本、schemas、所需安全套件及fixtures，省去其他套件源码复制；所有原有前置断言、七种真实故障路径、120秒子进程和900秒套件预算保留。RETAINED_PREPARE_MS及RETAINED_SCENARIO_MS用于区分复制和场景耗时；阶段计时不表示整体性能保证。
++
++本轮全量发现的并发反例也纳入回归：状态机测试以真实互斥冲突判断就绪，保留空锁文件不能作为持锁证明。Windows物理路径解析在原子替换后可能读到已退休文件的系统删除路径；V2类型比较旧句柄与当前名字对应的文件身份，仅身份变化时最多重试三次，持续变化明确失败，真实链接越界继续拒绝。V2与同进程旧类型隔离，POSIX行为不因此扩大。本轮相关验证不延长原等待或测试超时。
+diff --git a/scripts/hidden-process.ps1 b/scripts/hidden-process.ps1
+index 1d955d3..5e01a3a 100644
+--- a/scripts/hidden-process.ps1
++++ b/scripts/hidden-process.ps1
+@@ -264,3 +264,16 @@ function Invoke-AiSopMetadataProbe {
+         Remove-Item -LiteralPath $outFile,$errFile -Force -ErrorAction SilentlyContinue
+     }
+ }
++
++# Read-only scalar observation. Callers dispose first and retain their own failure policy.
++function Get-AiSopProcessFacts {
++    param($Handle,[string]$DisposeError='')
++    $code=$null;$readError=''
++    try{$code=$Handle.ExitCode}catch{$readError=$_.Exception.Message}
++    $diagnostic=[string]$Handle.Diagnostic
++    $pending=($null -ne $Handle.Cleanup.pending -and -not $Handle.Cleanup.pending.IsCompleted)
++    $confirmed=($Handle.Completed -eq $true -and $Handle.Disposed -eq $true -and $Handle.Cleanup.confirmed -eq $true -and -not $pending -and -not $DisposeError -and $diagnostic -notmatch 'OUTPUT_DRAIN_TIMED_OUT|PROCESS_CLEANUP_')
++    return @{exitCode=$code;rawExitCode=$Handle.RawExitCode;diagnostic=$diagnostic;resultError=$readError;
++        cleanupConfirmed=$confirmed;cleanupDiagnostic=(@($Handle.Cleanup.diagnostic,$DisposeError)|Where-Object {$_}) -join '; ';
++        pendingIncomplete=$pending;completed=($Handle.Completed -eq $true);disposed=($Handle.Disposed -eq $true)}
++}
+diff --git a/scripts/native-types.ps1 b/scripts/native-types.ps1
+index 9339bfc..4389257 100644
+--- a/scripts/native-types.ps1
++++ b/scripts/native-types.ps1
+@@ -3,7 +3,8 @@ function Initialize-AiSopNativeTypes {
+     if(-not [OperatingSystem]::IsWindows()){return}
+     $sources=@(foreach($name in @('PhysicalPath','AtomicFile')){
+         # 兼容同进程中已加载其中一个类型的入口，不能重复定义旧类型。
+-        if(-not (('AiSop.'+$name) -as [type])){Join-Path $PSScriptRoot ('native/'+$name+'.cs')}
++        $typeName=if($name -eq 'PhysicalPath'){'AiSop.PhysicalPathV2'}else{'AiSop.AtomicFile'}
++        if(-not ($typeName -as [type])){Join-Path $PSScriptRoot ('native/'+$name+'.cs')}
+     })
+     if($sources.Count){Add-Type -LiteralPath $sources}
+ }
+diff --git a/scripts/native/PhysicalPath.cs b/scripts/native/PhysicalPath.cs
+index 89799b1..0e64aa2 100644
+--- a/scripts/native/PhysicalPath.cs
++++ b/scripts/native/PhysicalPath.cs
+@@ -6,7 +6,7 @@ using Microsoft.Win32.SafeHandles;
+ 
+ namespace AiSop
+ {
+-    public static class PhysicalPath
++    public static class PhysicalPathV2
+     {
+         private const uint FileReadAttributes = 0x80;
+         private const uint FileShareRead = 0x1;
+@@ -34,8 +34,23 @@ namespace AiSop
+             uint flags
+         );
+ 
++        [StructLayout(LayoutKind.Sequential)]
++        private struct FileIdentity {
++            public uint Attributes;
++            public System.Runtime.InteropServices.ComTypes.FILETIME Creation, Access, Write;
++            public uint Volume, SizeHigh, SizeLow, Links, IndexHigh, IndexLow;
++        }
++        [DllImport("kernel32.dll", SetLastError=true)]
++        private static extern bool GetFileInformationByHandle(SafeFileHandle handle, out FileIdentity identity);
++        private static bool SameFile(SafeFileHandle first, SafeFileHandle second) {
++            FileIdentity a, b;
++            if (!GetFileInformationByHandle(first, out a) || !GetFileInformationByHandle(second, out b))
++                throw new Win32Exception(Marshal.GetLastWin32Error());
++            return a.Volume == b.Volume && a.IndexHigh == b.IndexHigh && a.IndexLow == b.IndexLow;
++        }
+         public static string Resolve(string path)
+         {
++            for (int attempt = 0; attempt < 3; attempt++) {
+             using (SafeFileHandle handle = CreateFileW(
+                 path,
+                 FileReadAttributes,
+@@ -62,6 +77,14 @@ namespace AiSop
+                     }
+                     if (length < capacity)
+                     {
++                        // An atomic replacement can retire this handle into $Extend/$Deleted.
++                        // Retry only when a fresh handle proves a different file identity.
++                        using (SafeFileHandle current = CreateFileW(path, FileReadAttributes,
++                            FileShareRead | FileShareWrite | FileShareDelete, IntPtr.Zero,
++                            OpenExisting, FileFlagBackupSemantics, IntPtr.Zero)) {
++                            if (current.IsInvalid) throw new Win32Exception(Marshal.GetLastWin32Error());
++                            if (!SameFile(handle, current)) break;
++                        }
+                         string resolved = result.ToString();
+                         if (resolved.StartsWith(@"\\?\UNC\", StringComparison.OrdinalIgnoreCase))
+                         {
+@@ -76,6 +99,8 @@ namespace AiSop
+                     capacity = length + 1;
+                 }
+             }
++            }
++            throw new System.IO.IOException("PHYSICAL_PATH_CHANGED: file identity changed during all three observations");
+         }
+     }
+ }
+diff --git a/scripts/pack-review-evidence.ps1 b/scripts/pack-review-evidence.ps1
+index 1a43f80..38ab2e9 100644
+--- a/scripts/pack-review-evidence.ps1
++++ b/scripts/pack-review-evidence.ps1
+@@ -82,4 +82,10 @@ ConvertTo-Json -InputObject @($declarations.ToArray()) -Depth 5|Set-Content -Lit
+ # 同目录原子发布；另一调用抢先发布时保留此临时包，不覆盖对方材料。
+ [IO.Directory]::Move($output,$destination)
+ $output=$destination
+-@{output=$output;copied=@($items|Where-Object status -eq COPIED).Count;unavailable=@($items|Where-Object status -ne COPIED).Count;blocking=$false}|ConvertTo-Json
++$check=@{available=$false;pathBase='manifest-directory';arguments=$null;diagnostic='PACKAGE_OUTSIDE_WORKSPACE'}
++$manifestRelative=[IO.Path]::GetRelativePath($WorkspacePath,(Join-Path $output manifest.json)).Replace('\','/')
++try{
++    $null=Resolve-AiSopReviewChild $WorkspacePath $manifestRelative
++    $check.available=$true;$check.diagnostic='';$check.arguments=@{WorkspacePath=$WorkspacePath;Feature=$Feature;TaskId=$TaskId;DeliveryManifest=$manifestRelative}
++}catch{}
++@{output=$output;copied=@($items|Where-Object status -eq COPIED).Count;unavailable=@($items|Where-Object status -ne COPIED).Count;blocking=$false;deliveryCheck=$check}|ConvertTo-Json -Depth 6
+diff --git a/scripts/path-identity.ps1 b/scripts/path-identity.ps1
+index 034d8aa..ca832dd 100644
+--- a/scripts/path-identity.ps1
++++ b/scripts/path-identity.ps1
+@@ -74,7 +74,7 @@ function Resolve-PhysicalPathIdentity {
+         $existingPath = $parent
+     }
+ 
+-    $resolvedPath = [AiSop.PhysicalPath]::Resolve($existingPath)
++    $resolvedPath = [AiSop.PhysicalPathV2]::Resolve($existingPath)
+     foreach ($segment in $missingSegments) {
+         $resolvedPath = Join-Path $resolvedPath $segment
+     }
+diff --git a/scripts/run-all-tests.ps1 b/scripts/run-all-tests.ps1
+index e77d2e5..fecc8c1 100644
+--- a/scripts/run-all-tests.ps1
++++ b/scripts/run-all-tests.ps1
+@@ -42,15 +42,17 @@ function Complete-Suite {
+     param($Job)
+     $code=-1; $duration=0; $diagnostic=$Job.diagnostic
+     if ($Job.process) {
+-        $code=$Job.process.ExitCode; $duration=$Job.process.Clock.ElapsedMilliseconds
+-        $diagnostic=$Job.process.Diagnostic
++        $disposeError='';try{$Job.process.Dispose()}catch{$disposeError=$_.Exception.Message}
++        $facts=Get-AiSopProcessFacts $Job.process -DisposeError $disposeError
++        $code=$facts.exitCode; $duration=$Job.process.Clock.ElapsedMilliseconds
++        $diagnostic=(@($facts.diagnostic,$facts.resultError,$facts.cleanupDiagnostic)|Where-Object {$_}) -join '; '
++        if(-not $facts.cleanupConfirmed -or $facts.resultError){$code=125;if(-not $diagnostic){$diagnostic='PROCESS_CLEANUP_UNCONFIRMED'}}
+     }
+     $outcome=if ($code -eq 0) { 'PASSED' } elseif ($code -eq 124 -and $diagnostic -like 'PROCESS_TIMED_OUT:*') { 'TIMED_OUT' } else { 'FAILED' }
+     $result=[pscustomobject]@{
+         Name=$Job.name; File=$Job.file; ExitCode=$code; Passed=($code -eq 0); Outcome=$outcome
+         DurationMs=$duration; TimeoutSeconds=$Job.limit; Workers=$Job.workers; Diagnostic=$diagnostic; OutFile=$Job.outFile; ErrFile=$Job.errFile; FailureFile=$Job.failureFile
+     }
+-    if ($Job.process) { $Job.process.Dispose() }
+     $script:Results.Add($result)
+     # Incremental diagnostic report, not workflow evidence. Preserve on failure.
+     [IO.File]::WriteAllText((Join-Path $script:LogRoot 'results.json'), (ConvertTo-Json -InputObject @($script:Results.ToArray()) -Depth 5))
+diff --git a/scripts/test-execution-environment.ps1 b/scripts/test-execution-environment.ps1
+index eb89788..e97a517 100644
+--- a/scripts/test-execution-environment.ps1
++++ b/scripts/test-execution-environment.ps1
+@@ -56,13 +56,12 @@ function Get-AiSopTestEnvironment {
+                     }
+                     # 只在最终收尾后采集结果；父进程退出不等于持管道的后代已经退出。
+                     if($process){
+-                        try{$probe.exitCode=$process.ExitCode}catch{$probe.error=(@($probe.error,('RESULT_UNAVAILABLE: '+$_.Exception.Message))|Where-Object {$_}) -join '; '}
+-                        $probe.rawExitCode=$process.RawExitCode
+-                        $probe.diagnostic=$process.Diagnostic;$probe.cleanupDiagnostic=$process.Cleanup.diagnostic
+-                        if($process.Completed -and $process.Disposed -and $process.Cleanup.confirmed -eq $true -and
+-                            $process.Diagnostic -notmatch 'OUTPUT_DRAIN_TIMED_OUT|PROCESS_CLEANUP_' -and -not $disposeError){$probe.cleanupStatus='CONFIRMED'}
++                        $facts=Get-AiSopProcessFacts $process -DisposeError $disposeError
++                        $probe.exitCode=$facts.exitCode;$probe.rawExitCode=$facts.rawExitCode
++                        if($facts.resultError){$probe.error=(@($probe.error,('RESULT_UNAVAILABLE: '+$facts.resultError))|Where-Object {$_}) -join '; '}
++                        $probe.diagnostic=$facts.diagnostic;$probe.cleanupDiagnostic=$facts.cleanupDiagnostic
++                        if($facts.cleanupConfirmed){$probe.cleanupStatus='CONFIRMED'}
+                     }
+-                    if($disposeError){$probe.cleanupDiagnostic=(@($probe.cleanupDiagnostic,$disposeError)|Where-Object {$_}) -join '; '}
+                     $record.versionStatus='UNAVAILABLE'
+                     if($candidate -and -not $probe.error -and $probe.exitCode -eq 0 -and -not $probe.diagnostic -and $probe.cleanupStatus -eq 'CONFIRMED'){
+                         $record.version=($candidate -split '\r?\n')[0];$record.versionStatus='OBSERVED'
+diff --git a/scripts/tests/fixtures/boundary-cases.ps1 b/scripts/tests/fixtures/boundary-cases.ps1
+index 1e23438..3a84800 100644
+--- a/scripts/tests/fixtures/boundary-cases.ps1
++++ b/scripts/tests/fixtures/boundary-cases.ps1
+@@ -60,3 +60,16 @@ function Get-AiSopVerificationRecordCases {
+         @{id='nonzero';outcome='PASSED';exitCode=1;inputsStable=$true;expectedPass=$false}
+     )
+ }
++
++# Expectations are declared independently of the production fact reader.
++function Get-AiSopProcessContractCases {
++    @(
++        @{id='zero';code=0;diagnostic='';completed=$true;disposed=$true;confirmed=$true;pending=$false;expected=$true},
++        @{id='nonzero';code=23;diagnostic='';completed=$true;disposed=$true;confirmed=$true;pending=$false;expected=$true},
++        @{id='running';code=0;diagnostic='';completed=$false;disposed=$false;confirmed=$false;pending=$false;expected=$false},
++        @{id='not-disposed';code=0;diagnostic='';completed=$true;disposed=$false;confirmed=$true;pending=$false;expected=$false},
++        @{id='drain';code=125;diagnostic='OUTPUT_DRAIN_TIMED_OUT';completed=$true;disposed=$true;confirmed=$true;pending=$false;expected=$false},
++        @{id='cleanup';code=125;diagnostic='PROCESS_CLEANUP_FAILED';completed=$true;disposed=$true;confirmed=$false;pending=$false;expected=$false},
++        @{id='pending';code=0;diagnostic='';completed=$true;disposed=$true;confirmed=$true;pending=$true;expected=$false}
++    )
++}
+diff --git a/scripts/tests/native-types.tests.ps1 b/scripts/tests/native-types.tests.ps1
+index a33b54e..01b608b 100644
+--- a/scripts/tests/native-types.tests.ps1
++++ b/scripts/tests/native-types.tests.ps1
+@@ -16,7 +16,7 @@ if($Probe){
+     . (Join-Path $scripts atomic-file.ps1)
+     . (Join-Path $scripts path-identity.ps1)
+     if($script:compilations -ne $(if([OperatingSystem]::IsWindows()){1}else{0})){throw 'Native helpers compiled repeatedly'}
+-    if([OperatingSystem]::IsWindows() -and $Probe -eq 'cold' -and [AiSop.PhysicalPath].Assembly -ne [AiSop.AtomicFile].Assembly){throw 'Cold helpers were not compiled together'}
++    if([OperatingSystem]::IsWindows() -and $Probe -eq 'cold' -and [AiSop.PhysicalPathV2].Assembly -ne [AiSop.AtomicFile].Assembly){throw 'Cold helpers were not compiled together'}
+     $source=Join-Path $Fixture source.txt;$target=Join-Path $Fixture target.txt
+     [IO.File]::WriteAllText($source,'new');[IO.File]::WriteAllText($target,'old')
+     Move-AiSopWorkflowFileAtomic $source $target
+diff --git a/scripts/tests/pack-review-evidence.tests.ps1 b/scripts/tests/pack-review-evidence.tests.ps1
+index 6209cff..28b5fc1 100644
+--- a/scripts/tests/pack-review-evidence.tests.ps1
++++ b/scripts/tests/pack-review-evidence.tests.ps1
+@@ -9,6 +9,34 @@ $ws=Join-Path $root workspace;$taskDir=Join-Path $ws '.ai-workspace/specs/featur
+ [IO.Directory]::CreateDirectory($taskDir)|Out-Null
+ $ok=$false;$failure=''
+ function Assert($ok,$message){if(-not $ok){throw $message}}
++$gitWorker=Join-Path $root git-worker.ps1
++@'
++param([string]$Repository,[string]$Encoded)
++$ErrorActionPreference='Stop'
++foreach($key in @(Get-ChildItem Env:|Where-Object Name -like 'GIT_*')){Remove-Item -LiteralPath ('Env:'+$key.Name)}
++$env:GIT_CONFIG_NOSYSTEM='1';$env:GIT_CONFIG_GLOBAL=if([OperatingSystem]::IsWindows()){'NUL'}else{'/dev/null'}
++$env:GIT_TERMINAL_PROMPT='0'
++$empty=Join-Path $PSScriptRoot empty-git-policy;[IO.Directory]::CreateDirectory($empty)|Out-Null
++$arguments=@(ConvertFrom-Json ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($Encoded))))
++$options=@('-c',('core.hooksPath='+$empty),'-c',('init.templateDir='+$empty),'-c','commit.gpgsign=false','-c','core.fsmonitor=false','-c','user.name=Fixture','-c','user.email=fixture@example.invalid','-C',$Repository)
++if($arguments[0] -ne 'init'){
++    $actual=& git @options rev-parse --show-toplevel
++    $comparison=if([OperatingSystem]::IsWindows()){[StringComparison]::OrdinalIgnoreCase}else{[StringComparison]::Ordinal}
++    if($LASTEXITCODE -ne 0 -or -not [IO.Path]::GetFullPath($actual).Equals($Repository,$comparison)){throw 'FIXTURE_REPOSITORY_MISMATCH'}
++}
++& git @options @arguments
++exit $LASTEXITCODE
++'@|Set-Content $gitWorker
++function FixtureGit([string]$Repository,[string[]]$Arguments){
++    $full=[IO.Path]::GetFullPath($Repository);$physical=[IO.Path]::GetPathRoot($full)
++    foreach($segment in [IO.Path]::GetRelativePath($physical,$full).Split([IO.Path]::DirectorySeparatorChar,[StringSplitOptions]::RemoveEmptyEntries)){$physical=Resolve-PhysicalPathIdentity (Join-Path $physical $segment)}
++    $Repository=$physical
++    $encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -InputObject $Arguments -Compress)))
++    $out=Join-Path $root ([guid]::NewGuid().ToString('N')+'.git.out');$err=$out+'.err'
++    $child=Start-AiSopHiddenProcess -FilePath (Get-Process -Id $PID).Path -ArgumentList @('-NoProfile','-File',$gitWorker,$Repository,$encoded) -RedirectStandardOutput $out -RedirectStandardError $err -TimeoutSeconds 30 -PassThru
++    try{$child.WaitForExit();$child.Dispose();if($child.ExitCode -ne 0 -or $child.Diagnostic){throw ('FIXTURE_GIT_FAILED: '+[IO.File]::ReadAllText($err))}}finally{$child.Dispose()}
++}
++function ForeignBytes([string]$Path){return (@(Get-ChildItem -LiteralPath $Path -Force -Recurse -File|Sort-Object FullName|ForEach-Object {$_.FullName+':'+(Get-FileHash -LiteralPath $_.FullName).Hash}) -join ';')}
+ try{
+     $ref=Save-AiSopInputManifest (Get-AiSopInputSnapshot $ws) $ws
+     $task=@{schemaVersion='1.0';taskId='change';feature='Example';ownerId='fixture';tier='T2';objective='Packaging';status='DONE';nextAction='';notes='';createdAt='2026-01-01T00:00:00Z';updatedAt='2026-01-01T00:00:00Z';requiredCaseIds=@();verifications=@();startInputs=@{status='CAPTURED';taskId='change';feature='Example';createdAt='2026-01-01T00:00:00Z';transactionId=('claim-'+('1'*32));mode='FULL';inputsRef=$ref;inputDigest=(Get-AiSopInputSnapshot $ws).digest}}
+@@ -60,8 +88,36 @@ try{
+     Assert ($guide -match '(?m)^& .*pack-review-evidence\.ps1 .* -OutputPath (\S+)') 'Documented package command missing'
+     $documentedOutput=Join-Path $ws $Matches[1]
+     $beforePackage=(Get-AiSopInputSnapshot $ws).digest
+-    & (Join-Path $scripts pack-review-evidence.ps1) -WorkspacePath $ws -Feature Example -TaskId change -OutputPath $documentedOutput|Out-Null
++    $bridge=(& (Join-Path $scripts pack-review-evidence.ps1) -WorkspacePath $ws -Feature Example -TaskId change -OutputPath $documentedOutput)|ConvertFrom-Json -AsHashtable
+     Assert ((Get-AiSopInputSnapshot $ws).digest -ceq $beforePackage) 'Documented packaging invalidated verification inputs'
++    Assert ($bridge.deliveryCheck.available -and $bridge.deliveryCheck.pathBase -eq 'manifest-directory') 'Package did not expose usable byte-check arguments'
++    $foreign=Join-Path $root foreign;[IO.Directory]::CreateDirectory($foreign)|Out-Null
++    FixtureGit $foreign @('init','-q')
++    'original'|Set-Content (Join-Path $foreign original.txt)
++    FixtureGit $foreign @('add','.')
++    FixtureGit $foreign @('commit','-qm','original')
++    'uncommitted'|Set-Content (Join-Path $foreign staged.txt)
++    FixtureGit $foreign @('add','staged.txt')
++    $foreignBefore=ForeignBytes $foreign
++    $poison=@{GIT_DIR=(Join-Path $foreign .git);GIT_WORK_TREE=$foreign;GIT_INDEX_FILE=(Join-Path $foreign '.git/index');GIT_CONFIG_COUNT='1';GIT_CONFIG_KEY_0='core.hooksPath';GIT_CONFIG_VALUE_0=(Join-Path $foreign hooks);GIT_TEMPLATE_DIR=$foreign}
++    $savedGit=@{}
++    try{
++        foreach($key in $poison.Keys){$savedGit[$key]=@{present=(Test-Path ("Env:"+$key));value=[Environment]::GetEnvironmentVariable($key)};[Environment]::SetEnvironmentVariable($key,$poison[$key])}
++        FixtureGit $ws @('init','-q')
++        '* -text'|Set-Content (Join-Path $ws .gitattributes)
++        $alias=Join-Path $root 'linked workspace'
++        if([OperatingSystem]::IsWindows()){New-Item -ItemType Junction -Path $alias -Value $root|Out-Null}
++        else{[IO.Directory]::CreateSymbolicLink($alias,$root)|Out-Null}
++        try{FixtureGit (Join-Path $alias workspace) @('add','.')}
++        finally{Remove-Item -LiteralPath $alias -Force}
++        FixtureGit $ws @('commit','-qm','fixture')
++        $checkArgs=$bridge.deliveryCheck.arguments
++        $checked=(& (Join-Path $scripts export-review.ps1) @checkArgs)|ConvertFrom-Json
++        Assert ($checked.delivery.coverage -eq 'COMPLETE' -and @($checked.delivery.items).Count -gt 0 -and @($checked.delivery.items|Where-Object status -ne COMMITTED).Count -eq 0) 'Returned arguments did not verify real committed bytes'
++        Assert ((ForeignBytes $foreign) -ceq $foreignBefore) 'Fixture Git changed external HEAD/index/config/worktree'
++        foreach($key in $poison.Keys){Assert ([Environment]::GetEnvironmentVariable($key) -ceq $poison[$key]) 'Child Git changed caller environment'}
++    }finally{foreach($key in $savedGit.Keys){if($savedGit[$key].present){[Environment]::SetEnvironmentVariable($key,$savedGit[$key].value)}else{Remove-Item -LiteralPath ('Env:'+$key) -ErrorAction SilentlyContinue}}}
++    Write-Output 'PASS: real package byte-check bridge under redirected Git environment; external repository and caller preserved'
+     & (Join-Path $scripts pack-review-evidence.ps1) -WorkspacePath $ws -Feature Example -TaskId change -OutputPath (Join-Path $ws unsafe-root-package)|Out-Null
+     Assert ((Get-AiSopInputSnapshot $ws).digest -cne $beforePackage) 'Negative control did not detect root package contamination'
+     # 在隔离脚本中确定性注入发布竞争及观察后变更，不依赖调度碰运气。
+diff --git a/scripts/tests/physical-path-replace.tests.ps1 b/scripts/tests/physical-path-replace.tests.ps1
+new file mode 100644
+index 0000000..18be0ff
+--- /dev/null
++++ b/scripts/tests/physical-path-replace.tests.ps1
+@@ -0,0 +1,39 @@
++#requires -Version 7.0
++$ErrorActionPreference='Stop'
++if(-not [OperatingSystem]::IsWindows()){Write-Output 'Windows handle-replacement regression not applicable on this platform';return}
++$scripts=Split-Path $PSScriptRoot
++# Old types survive upgrades; a new import must use the corrected version.
++Add-Type 'namespace AiSop { public static class PhysicalPath { public static string Resolve(string path) { throw new System.Exception("old-type-selected"); } } }'
++. (Join-Path $scripts path-identity.ps1)
++. (Join-Path $scripts task-execution.ps1)
++$source=[IO.File]::ReadAllText((Join-Path $scripts native/PhysicalPath.cs)).Replace('namespace AiSop','namespace PathRaceFixture').Replace('public static string Resolve(string path)','public static Action OnOpened; public static string Resolve(string path)').Replace('uint capacity = 512;','if (OnOpened != null) OnOpened(); uint capacity = 512;')
++Add-Type -TypeDefinition $source
++$root=Join-Path ([IO.Path]::GetTempPath()) ('physical-race-'+[guid]::NewGuid().ToString('N'));[IO.Directory]::CreateDirectory($root)|Out-Null
++$target=Join-Path $root task.json;$replacement=Join-Path $root next.json
++$passed=$false
++try{
++    [IO.File]::WriteAllText($target,'old');$script:opens=0
++    [PathRaceFixture.PhysicalPathV2]::OnOpened=[Action]{
++        $script:opens++
++        if($script:opens -eq 1){[IO.File]::WriteAllText($replacement,'new');[AiSop.AtomicFile]::Publish($replacement,$target)}
++    }
++    $result=[PathRaceFixture.PhysicalPathV2]::Resolve($target)
++    if($script:opens -ne 2 -or $result -ne $target -or [IO.File]::ReadAllText($target) -ne 'new'){throw 'Replacement was not retried using current file identity'}
++    $script:opens=0
++    [PathRaceFixture.PhysicalPathV2]::OnOpened=[Action]{$script:opens++;[IO.File]::WriteAllText($replacement,[string]$script:opens);[AiSop.AtomicFile]::Publish($replacement,$target)}
++    $failure='';try{[void][PathRaceFixture.PhysicalPathV2]::Resolve($target)}catch{$failure=$_.Exception.Message}
++    if($script:opens -ne 3 -or $failure -notmatch 'PHYSICAL_PATH_CHANGED'){throw 'Continuous replacement did not fail within three observations'}
++    [PathRaceFixture.PhysicalPathV2]::OnOpened=$null
++    if((Resolve-PhysicalPathIdentity $target) -ne $target){throw 'Old loaded type affected upgraded path entry'}
++    $spec=Join-Path $root spec;$outside=Join-Path $root outside
++    [IO.Directory]::CreateDirectory((Join-Path $spec tasks))|Out-Null;[IO.Directory]::CreateDirectory($outside)|Out-Null
++    [IO.File]::WriteAllText((Join-Path $outside task.json),'{}')
++    $link=Join-Path $spec tasks/change
++    New-Item -ItemType Junction -Path $link -Value $outside|Out-Null
++    try{$failure='';try{Get-AiSopTaskPath $spec change|Out-Null}catch{$failure=$_.Exception.Message};if($failure -notmatch 'TASK_PATH_ESCAPE'){throw 'Real linked task escape was accepted'}}finally{Remove-Item -LiteralPath $link -Force}
++    $passed=$true
++    Write-Output 'PASS: atomic replacement retries by file identity; repeated changes bounded; old type upgrade and real linked escape refusal'
++}finally{
++    [PathRaceFixture.PhysicalPathV2]::OnOpened=$null
++    if($passed){[IO.Directory]::Delete($root,$true)}else{Write-Output "RETAINED_FIXTURE:$root"}
++}
+diff --git a/scripts/tests/process-facts.tests.ps1 b/scripts/tests/process-facts.tests.ps1
+new file mode 100644
+index 0000000..029fa6a
+--- /dev/null
++++ b/scripts/tests/process-facts.tests.ps1
+@@ -0,0 +1,44 @@
++#requires -Version 7.0
++$ErrorActionPreference='Stop'
++. (Join-Path (Split-Path $PSScriptRoot) hidden-process.ps1)
++. (Join-Path $PSScriptRoot fixtures/boundary-cases.ps1)
++foreach($case in Get-AiSopProcessContractCases){
++    $pending=if($case.pending){[Threading.Tasks.TaskCompletionSource[object]]::new().Task}else{$null}
++    $handle=[pscustomobject]@{ExitCode=$case.code;RawExitCode=0;Diagnostic=$case.diagnostic;Completed=$case.completed;Disposed=$case.disposed;Cleanup=@{confirmed=$case.confirmed;diagnostic='';pending=$pending}}
++    $facts=Get-AiSopProcessFacts $handle
++    if($facts.cleanupConfirmed -ne $case.expected -or $facts.exitCode -ne $case.code -or $facts.pendingIncomplete -ne $case.pending){throw "Contract failed: $($case.id)"}
++    if($handle.Disposed -ne $case.disposed -or $handle.Completed -ne $case.completed){throw 'Observation mutated handle'}
++    $json=$facts|ConvertTo-Json -Depth 5
++    if(@($facts.Values|Where-Object {$_ -is [Threading.Tasks.Task]}).Count){throw 'Snapshot exposed live asynchronous resources'}
++}
++$handle=[pscustomobject]@{ExitCode=0;RawExitCode=0;Diagnostic='';Completed=$true;Disposed=$true;Cleanup=@{confirmed=$true;diagnostic='';pending=$null}}
++if((Get-AiSopProcessFacts $handle -DisposeError 'injected disposal exception').cleanupConfirmed){throw 'Dispose exception erased'}
++Write-Output 'PASS: seven shared lifecycle contracts, pending serialization, pure observation and disposal exception'
++
++
++. (Join-Path (Split-Path $PSScriptRoot) test-execution-environment.ps1)
++$root=Join-Path ([IO.Path]::GetTempPath()) ('process-contract-'+[guid]::NewGuid().ToString('N'))
++[IO.Directory]::CreateDirectory($root)|Out-Null
++$start=(Get-Item Function:\Start-AiSopHiddenProcess).ScriptBlock
++try{
++    function Start-AiSopHiddenProcess {
++        param($FilePath,$ArgumentList,$Environment,$TimeoutSeconds,$RedirectStandardOutput,$RedirectStandardError,$FailurePath,[switch]$CloseStandardInput,[switch]$PassThru)
++        [IO.File]::WriteAllText($RedirectStandardOutput,'contract-version')
++        $pending=if($case.pending){[Threading.Tasks.TaskCompletionSource[object]]::new().Task}else{$null}
++        $h=[pscustomobject]@{Id=123;Inner=@{StartTime=[DateTime]::UtcNow};ExitCode=$case.code;RawExitCode=0;Diagnostic=$case.diagnostic;Completed=$case.completed;Disposed=$case.disposed;Cleanup=@{confirmed=$case.confirmed;diagnostic='';pending=$pending}}
++        $h|Add-Member ScriptMethod WaitForExit {}
++        $h|Add-Member ScriptMethod Dispose {}
++        return $h
++    }
++    foreach($case in Get-AiSopProcessContractCases){
++        $environment=Get-AiSopTestEnvironment -ReportDirectory $root -ReadVersions
++        $probed=@($environment.tools|Where-Object probe)
++        if(-not $probed.Count){throw 'No contract consumer executed'}
++        foreach($record in $probed){
++            if(($record.probe.cleanupStatus -eq 'CONFIRMED') -ne $case.expected){throw "Consumer cleanup contract failed: $($case.id)"}
++            $observed=($case.expected -and $case.code -eq 0 -and -not $case.diagnostic)
++            if(($record.versionStatus -eq 'OBSERVED') -ne $observed){throw "Consumer version policy failed: $($case.id)"}
++        }
++    }
++}finally{Set-Item Function:\Start-AiSopHiddenProcess -Value $start;[IO.Directory]::Delete($root,$true)}
++Write-Output 'PASS: shared declared contracts exercised through actual version consumer, independent of fact-reader expectations'
+diff --git a/scripts/tests/retained-fixture.tests.ps1 b/scripts/tests/retained-fixture.tests.ps1
+index 97d9e27..392fb85 100644
+--- a/scripts/tests/retained-fixture.tests.ps1
++++ b/scripts/tests/retained-fixture.tests.ps1
+@@ -27,7 +27,15 @@ Write-Output 'PASS: failure preservation, independent cleanup, failed compensati
+ # Inject only into an isolated copy; production tests have no failure bypass.
+ $copy=New-Fixture
+ $engine=Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+-foreach($dir in @('scripts','schemas')){Copy-Item -LiteralPath (Join-Path $engine $dir) -Destination $copy -Recurse}
++$prepareClock=[Diagnostics.Stopwatch]::StartNew()
++# Only runtime scripts plus this suite and its fixtures are needed in the isolated copy.
++[IO.Directory]::CreateDirectory((Join-Path $copy 'scripts/tests'))|Out-Null
++Get-ChildItem (Join-Path $engine scripts) -Force|Where-Object Name -ne tests|ForEach-Object {Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $copy scripts) -Recurse}
++Copy-Item -LiteralPath (Join-Path $engine schemas) -Destination $copy -Recurse
++Copy-Item -LiteralPath (Join-Path $PSScriptRoot fixtures) -Destination (Join-Path $copy 'scripts/tests') -Recurse
++Copy-Item -LiteralPath (Join-Path $PSScriptRoot workflow-evidence-safety.tests.ps1) -Destination (Join-Path $copy 'scripts/tests')
++Write-Output "RETAINED_PREPARE_MS=$($prepareClock.ElapsedMilliseconds)"
++$scenarioClock=[Diagnostics.Stopwatch]::StartNew()
+ $testPath=Join-Path $copy 'scripts/tests/workflow-evidence-safety.tests.ps1'
+ $source=[IO.File]::ReadAllText($testPath)
+ foreach($failureMode in @('active','wrapper-exited')){
+@@ -47,6 +55,7 @@ $out=Join-Path $copy "$failureMode.stdout.log";$err=Join-Path $copy "$failureMod
+ $process=Start-AiSopHiddenProcess -FilePath (Get-Process -Id $PID).Path -ArgumentList @('-NoProfile','-File',$testPath) -RedirectStandardOutput $out -RedirectStandardError $err -TimeoutSeconds 120 -PassThru
+ try{
+     $process.WaitForExit()
++    Write-Output "RETAINED_SCENARIO_MS=$($scenarioClock.ElapsedMilliseconds)";$scenarioClock.Restart()
+     Assert ($process.ExitCode -ne 0 -and $process.Cleanup.confirmed) 'Injected failure passed or outer cleanup unconfirmed'
+     $output=[IO.File]::ReadAllText($out)
+     Assert ($output -match 'RETAINED_FIXTURE:([^\r\n]+)') 'Real failed suite did not report its retained fixture'
+@@ -78,6 +87,7 @@ foreach($mode in @('cleanup','drain','pending')){
+     $process=Start-AiSopHiddenProcess -FilePath (Get-Process -Id $PID).Path -ArgumentList @('-NoProfile','-File',$testPath) -RedirectStandardOutput $out -RedirectStandardError $err -TimeoutSeconds 120 -PassThru
+     try{
+         $process.WaitForExit()
++    Write-Output "RETAINED_SCENARIO_MS=$($scenarioClock.ElapsedMilliseconds)";$scenarioClock.Restart()
+         Assert ($process.ExitCode -ne 0 -and $process.Cleanup.confirmed) 'Completed runner fault falsely passed'
+         $output=[IO.File]::ReadAllText($out)
+         Assert ($output -match 'RETAINED_FIXTURE:([^\r\n]+)') 'Completed runner fault lost fixture'
+@@ -108,6 +118,7 @@ foreach($mode in @('identity-mismatch','survivor')){
+         $out=Join-Path $copy "$mode.stdout.log";$err=Join-Path $copy "$mode.stderr.log"
+         $process=Start-AiSopHiddenProcess -FilePath (Get-Process -Id $PID).Path -ArgumentList @('-NoProfile','-File',$testPath) -RedirectStandardOutput $out -RedirectStandardError $err -TimeoutSeconds 120 -PassThru
+         $process.WaitForExit()
++    Write-Output "RETAINED_SCENARIO_MS=$($scenarioClock.ElapsedMilliseconds)";$scenarioClock.Restart()
+         Assert ($process.ExitCode -ne 0 -and $process.FailureCode -eq 0) 'Identity/survivor regression passed or timed out'
+         $output=[IO.File]::ReadAllText($out)
+         Assert ($output -match 'RETAINED_FIXTURE:([^\r\n]+)') 'Identity/survivor failure lost fixture'
+diff --git a/scripts/tests/workflow-state.tests.ps1 b/scripts/tests/workflow-state.tests.ps1
+index 0b3a0b9..6efeda0 100644
+--- a/scripts/tests/workflow-state.tests.ps1
++++ b/scripts/tests/workflow-state.tests.ps1
+@@ -2094,6 +2094,19 @@ try {
+             -Result INVALID -RecommendedPhase DONE
+     )
+ 
++    function Test-OwnerLockBusy([string]$LockPath) {
++        $probe=$null
++        try{$probe=[IO.File]::Open($LockPath,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None);return $false}
++        catch [IO.FileNotFoundException]{return $false}
++        catch [IO.IOException]{if(($_.Exception.GetBaseException().HResult -band 0xffff) -in @(11,32,33)){return $true};throw}
++        finally{if($probe){$probe.Dispose()}}
++    }
++    $ownerLockPath=Join-Path $env:SERVER_NEW_WORKFLOW_REGISTRY 'example.json.lock'
++    $staleLock=[IO.File]::Open($ownerLockPath,[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None);$staleLock.Dispose()
++    if(Test-OwnerLockBusy $ownerLockPath){throw 'An existing unheld lock was reported busy'}
++    $heldProbe=[IO.File]::Open($ownerLockPath,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
++    try{if(-not (Test-OwnerLockBusy $ownerLockPath)){throw 'An exclusively held lock was reported free'}}finally{$heldProbe.Dispose()}
++    if(Test-OwnerLockBusy $ownerLockPath){throw 'A released lock was reported busy'}
+     $approvalLockPath = $ApprovalPath + ".lock"
+     $heldApprovalLock = [System.IO.File]::Open(
+         $approvalLockPath,
+@@ -2129,7 +2142,8 @@ try {
+         $ownerLockPath = Join-Path $env:SERVER_NEW_WORKFLOW_REGISTRY "example.json.lock"
+         $ownerLockObserved = $false
+         for ($attempt = 0; $attempt -lt 100; $attempt++) {
+-            if (Test-Path -LiteralPath $ownerLockPath) {
++            if ($stateRaceProcess.HasExited) { throw "State mutation exited before acquiring lock: $($stateRaceProcess.ExitCode)" }
++            if (Test-OwnerLockBusy $ownerLockPath) {
+                 $ownerLockObserved = $true
+                 break
+             }

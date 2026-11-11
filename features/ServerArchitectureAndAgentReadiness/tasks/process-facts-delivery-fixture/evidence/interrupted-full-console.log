@@ -1,0 +1,48 @@
+Running 52 test suite(s), max concurrent=4; per-suite limit=900s
+Test logs: C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901
+START native-harness-adapters.tests pid=31112 limit=900s
+START retained-fixture.tests pid=28132 limit=900s
+START workflow-state.tests pid=28408 limit=900s
+WAIT native-harness-adapters.tests pid=31112 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\0.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\0.stderr.log
+WAIT retained-fixture.tests pid=28132 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\1.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\1.stderr.log
+WAIT workflow-state.tests pid=28408 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\2.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\2.stderr.log
+workflow-state.tests                       FAILED  50656 ms
+        Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-state.tests.ps1:2182
+        Line |
+        2182 |          throw "The guarded state mutation and subsequent completion m ��
+             |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             | The guarded state mutation and subsequent completion must both succeed. StateExit=1, CompleteExit=0 StateOut: 
+             | StateErr: Exception: D:\work-all\agent-sop-quality\scripts\workflow-state.ps1:928 Line |  928 |             
+             | throw "Workflow owner identity does not match the active  ??      |             
+             | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~      | Workflow owner identity does not match the
+             | active claim.  CompOut:
+             | C:\Users\jitaw\AppData\Local\Temp\workflow-state-tests-cb169db1420c484c8abb6685cddd3ec6\owner-registry\example.json  CompErr:
+Logs: stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\2.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\2.stderr.log
+START workflow-transaction.tests pid=3020 limit=900s
+WAIT native-harness-adapters.tests pid=31112 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\0.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\0.stderr.log
+WAIT retained-fixture.tests pid=28132 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\1.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\1.stderr.log
+retained-fixture.tests                     FAILED  62447 ms
+        RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-8463f9082ba846ea8c2583c3a7871359
+        RETAINED_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-d5f94f774fd343649b3a9eb6fb8b76c1
+        ����: FIXTURE_PATH_UNAVAILABLE: Unsafe test cleanup path
+        PASS: failure preservation, independent cleanup, failed compensation, capture failure and success deletion
+        RETAINED_PREPARE_MS=259
+        RETAINED_SCENARIO_MS=29962
+        INJECTED_ACTIVE_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\sop-evidence-safety-d50b4973f19440c6ab1d6f4b79e4c83a
+        INJECTION_CONTROLLER_FIXTURE:C:\Users\jitaw\AppData\Local\Temp\retained-fixture-30eb70a664fc44a7963cab643cb83911
+        PASS: real child-ready failure retained state and streamed output, terminated owned child and preserved primary error
+        RETAINED_SCENARIO_MS=31571
+        Exception: D:\work-all\agent-sop-quality\scripts\tests\retained-fixture.tests.ps1:4
+        Line |
+           4 |  function Assert($ok,$message){if(-not $ok){throw $message}}
+             |                                             ~~~~~~~~~~~~~~
+             | Real suite lost original error or failed cleanup
+Logs: stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\1.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\1.stderr.log
+START workflow-evidence-safety.tests pid=32000 limit=900s
+WAIT workflow-transaction.tests pid=3020 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\3.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\3.stderr.log
+WAIT native-harness-adapters.tests pid=31112 elapsed=90s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\0.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\0.stderr.log
+WAIT workflow-evidence-safety.tests pid=32000 elapsed=30s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\4.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\4.stderr.log
+WAIT workflow-transaction.tests pid=3020 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\3.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\3.stderr.log
+WAIT native-harness-adapters.tests pid=31112 elapsed=120s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\0.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\0.stderr.log
+WAIT workflow-evidence-safety.tests pid=32000 elapsed=60s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\4.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\4.stderr.log
+WAIT workflow-transaction.tests pid=3020 elapsed=90s limit=900s stdout=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\3.stdout.log stderr=C:\Users\jitaw\AppData\Local\Temp\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\3.stderr.log

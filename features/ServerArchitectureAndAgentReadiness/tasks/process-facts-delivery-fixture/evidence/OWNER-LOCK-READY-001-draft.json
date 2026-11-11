@@ -1,0 +1,15 @@
+{
+  "severity": "P2",
+  "title": "残留锁文件被误认为互斥已就绪",
+  "trigger": "前序事务保留空锁文件；测试只检查文件存在后启动竞争操作",
+  "impact": "测试排序不确定，可能让Complete先结束owner而状态操作报告身份不符",
+  "scope": [
+    ".ai-sop/scripts/tests/workflow-state.tests.ps1"
+  ],
+  "source": {
+    "repository": "https://github.com/jitawangzi/agent-sop.git",
+    "revision": "c2aae7573732dc4012a46144c82ecd38df82d4bf",
+    "taskId": "process-facts-delivery-fixture",
+    "path": "scripts/tests/workflow-state.tests.ps1"
+  }
+}

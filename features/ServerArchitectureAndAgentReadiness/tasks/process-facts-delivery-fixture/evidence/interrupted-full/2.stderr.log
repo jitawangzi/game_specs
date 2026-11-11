@@ -1,0 +1,10 @@
+Exception: D:\work-all\agent-sop-quality\scripts\tests\workflow-state.tests.ps1:2182
+Line |
+2182 |          throw "The guarded state mutation and subsequent completion m бн
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The guarded state mutation and subsequent completion must both succeed. StateExit=1, CompleteExit=0 StateOut: 
+     | StateErr: Exception: D:\work-all\agent-sop-quality\scripts\workflow-state.ps1:928 Line |  928 |             
+     | throw "Workflow owner identity does not match the active  ??      |             
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~      | Workflow owner identity does not match the
+     | active claim.  CompOut:
+     | C:\Users\jitaw\AppData\Local\Temp\workflow-state-tests-cb169db1420c484c8abb6685cddd3ec6\owner-registry\example.json  CompErr:

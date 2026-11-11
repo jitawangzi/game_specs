@@ -1,0 +1,10 @@
+{
+  "after": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\physical-original-proof-955e3be0e1c34de9914b706ce519f507\\task.json",
+  "before": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\physical-original-proof-955e3be0e1c34de9914b706ce519f507\\task.json",
+  "limits": "Callback inserted after old handle opened; actual original AtomicFile.Publish; Windows only",
+  "fixture": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\physical-original-proof-955e3be0e1c34de9914b706ce519f507",
+  "sourceCommit": "c2aae7573732dc4012a46144c82ecd38df82d4bf",
+  "result": "ORIGINAL_DEFECT_REPRODUCED",
+  "during": "C:\\$Extend\\$Deleted\\00070000000E1684535F92C7",
+  "content": "new"
+}

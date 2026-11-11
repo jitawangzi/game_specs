@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "environmentReport": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-edd3e328f7254f53a808426793a9b9f3\\environment.json",
+    "discovered": 53,
+    "maxParallel": 4,
+    "executed": 53,
+    "schedule": "LONGEST_FIRST",
+    "failed": 0,
+    "passed": 53,
+    "environmentCleanupUnconfirmed": 0,
+    "outcome": "PASSED",
+    "elapsedMs": 569634
+  },
+  "exitCode": 0,
+  "original": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-edd3e328f7254f53a808426793a9b9f3",
+  "archive": "evidence/final-full",
+  "sourceFreeze": "evidence/source-freeze.json",
+  "allInputs": "evidence/engine-inputs-during-final.json",
+  "frozenFiles": 254,
+  "command": "pwsh -NoProfile -File scripts/run-all-tests.ps1 -Parallel -MaxParallel 4 -ToolDirectory D:/work-all/.tmp/sop-svn-1.15.0/tools/bin -DurationReport <task>/evidence/initial-full/results.json",
+  "commit": "7931832068436f9b768dca158c24b4dcb7dd759e",
+  "normalization": "Git text normalization recorded separately by installed-all-source-check.json; actual clean checkout compilation passed"
+}

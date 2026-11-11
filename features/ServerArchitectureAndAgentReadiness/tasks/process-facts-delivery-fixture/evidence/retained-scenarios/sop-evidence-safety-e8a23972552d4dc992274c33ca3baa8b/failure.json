@@ -1,0 +1,6 @@
+{
+  "cleanupConfirmed": true,
+  "failure": "INJECTED_AFTER_CHILD_READY\r\n位于 <ScriptBlock>，C:\\Users\\jitaw\\AppData\\Local\\Temp\\retained-fixture-ff1170293845402089574aeb7b4bfd88\\scripts\\tests\\workflow-evidence-safety.tests.ps1: 行 188",
+  "diagnostics": [],
+  "succeeded": false
+}

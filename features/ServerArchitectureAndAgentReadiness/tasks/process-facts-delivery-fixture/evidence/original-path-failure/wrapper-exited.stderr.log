@@ -1,0 +1,5 @@
+Exception: C:\Users\jitaw\AppData\Local\Temp\retained-fixture-30eb70a664fc44a7963cab643cb83911\scripts\task-execution.ps1:10
+Line |
+  10 |  бн  $path.StartsWith($prefix, $comparison)) { throw 'TASK_PATH_ESCAPE' }
+     |                                               ~~~~~~~~~~~~~~~~~~~~~~~~
+     | TASK_PATH_ESCAPE

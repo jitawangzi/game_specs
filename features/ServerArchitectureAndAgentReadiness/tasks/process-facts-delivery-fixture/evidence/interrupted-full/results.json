@@ -1,0 +1,30 @@
+[
+  {
+    "Name": "workflow-state.tests",
+    "File": "D:\\work-all\\agent-sop-quality\\scripts\\tests\\workflow-state.tests.ps1",
+    "ExitCode": 1,
+    "Passed": false,
+    "Outcome": "FAILED",
+    "DurationMs": 50656,
+    "TimeoutSeconds": 900,
+    "Workers": 1,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\\2.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\\2.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\\2.failure.json"
+  },
+  {
+    "Name": "retained-fixture.tests",
+    "File": "D:\\work-all\\agent-sop-quality\\scripts\\tests\\retained-fixture.tests.ps1",
+    "ExitCode": 1,
+    "Passed": false,
+    "Outcome": "FAILED",
+    "DurationMs": 62447,
+    "TimeoutSeconds": 900,
+    "Workers": 1,
+    "Diagnostic": "",
+    "OutFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\\1.stdout.log",
+    "ErrFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\\1.stderr.log",
+    "FailureFile": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\ai-sop-tests-64130558f4c54b888d2d6481d1db8901\\1.failure.json"
+  }
+]
