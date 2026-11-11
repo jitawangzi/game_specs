@@ -1,0 +1,6 @@
+DELIVERY_CHECK: count=621 bad=5 report=D:\work-all\game\server\.ai-workspace\specs\features\ServerArchitectureAndAgentReadiness\tasks\process-delivery-bytes\evidence\byte-check-f153cc975b3343b9abe9e6532163f02f.jsonException: 
+
+Line |
+   8 |  �� ne 621 -or $bad.Count){throw 'DECLARED_DELIVERY_BYTES_NOT_COMMITTED'}
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | DECLARED_DELIVERY_BYTES_NOT_COMMITTED
