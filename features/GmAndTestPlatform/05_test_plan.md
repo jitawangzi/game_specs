@@ -1,0 +1,333 @@
+# 测试计划：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1`）
+
+- **Feature**: `GmAndTestPlatform`
+- **TaskId**: `gm-test-platform-v1`
+- **Tier**: `T3`（`PLAN` 阶段，TDD 前置测试计划与覆盖契约）
+- **依据需求**: [01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（`BR-01`~`BR-07`、`EX-01`~`EX-04`、`AC-01`~`AC-05`）
+- **依据设计**: [06_design_contract.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/06_design_contract.md)（`DC-01`~`DC-09`、`DR-01`~`DR-04`、`TW-01`~`TW-03`）
+- **影响契约**: [04_change_impact.json](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/04_change_impact.json)
+- **实施计划**: [08_implementation_plan.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/08_implementation_plan.md)
+
+---
+
+## 一、 功能点清单
+
+1. **构建参数与协议生成卫生（`AC-01` / `DC-02` / `DC-04` / `DC-08` / `DR-01`）**：
+   - 根 `pom.xml` 配置 `<parameters>true</parameters>` 支持运行时 `-parameters` 参数名反射。
+   - `TestMsg.proto` 新增 `0x6f000100`~`0x6f000109` 5 对结构化请求/响应消息，经 `protocol.bat` 编译生成且不破坏 `TestHandler` 既有协议处理方法。
+   - 清理 `TestHandler` 闲置 `1280` 线程池与 `MiscGm#ssss` 本地写文件及 `Thread.sleep` 阻塞测试代码。
+2. **注解自描述 GM 内核与 Schema 元测试（`BR-02` / `DC-02` / `DC-03` / `TW-01`）**：
+   - `@GmGroup`、`@GmAction`、`@GmParam` 驱动扫描与 `-parameters` 真实参数名绑定（禁止 `arg0`/`arg1`）。
+   - 启动期重名/别名冲突快速失败；生成带 `schemaVersion` 的 `GmSchemaCatalog` 并按 `RunMode` 裁剪。
+   - `GmCommandTokenizer` 支持单/双引号包裹、转义字符与未闭合引号明确报错；`GmResult`（`schemaVersion="1.0"`、`System.nanoTime()` 计算 `elapsedMs`、`dryRun`/`diff` 预留）；玩家队列 `Processor#process` + `PlayerWriteGuard` 路由与异常隔离。
+3. **`RunMode` 三级安全基线与 `0x77` 兼容收敛（`BR-01` / `EX-01` / `DC-01` / `DC-04` / `INV-PROD-GATE`）**：
+   - `GmSecurityTier`（`DEV_TEST_ONLY`、`OPS_SAFE`、`OPS_REPAIR`）分级管控；`RunMode.PRODUCTION` 硬拒绝 `DEV_TEST_ONLY`（`ErrorMsgEnum.production_gm_not_allow`）与 `0x6f` 测试协议，`0x77` 严格校验 `isGm`（未通过返回 `ErrorMsgEnum.gm_not`）；非生产模式放行任意账号/IP。
+   - `GmRegistry` / `AbstractGm` 兼容桥接既有 `*Gm` 文本命令与 `0x77` `GmHandler#tdLv` / `GmPlayerRequest_77000021` 行为不变。
+4. **通用配置表协议查询 `config.*`（`BR-03` / `EX-03` / `DC-05` / `DR-02`）**：
+   - 基于 `WatchServiceManager#getResources()` 自适应扫描 `MAP_BY_ID`（如 `ShopItemManager`）、`GROUPED_LIST`（如 `RandomGroupManager`）、`GLOBAL_CONST`（`GlobalConst`）三形态。
+   - `config.tables`、`config.list`（`pageSize` 默认 50、硬上限 200、合法/非法字段过滤）、`config.get`（缺失 ID/未知表返回 `config_data_not_found`），字段级 Jackson 一致序列化 `int[]`/`int[][]`/`Map`。
+5. **协议目录与错误码自描述 `proto.catalog`（`BR-04` / `EX-03` / `DC-06` / `DR-02`）**：
+   - 结合 `PbProtocol`、`DispatcherImpl#getModuleHandlers()`、`BaseHandler#getRegisteredCmds()` 与 `ErrorMsgEnum.values()` 导出带 `schemaVersion` 的协议目录。
+   - 校验 `Request + 1 = Response`（名称含 `Response` 才配对，否则 `null`）、`Push` 收集、Protobuf Descriptor 递归深度上限 `8`、无源码部署注释降级为空串 `""`。
+6. **只读白盒玩家态观测 `gm.inspect`（`BR-05` / `EX-04` / `DC-07` / `DR-03` / `INV-INSPECT-READONLY`）**：
+   - `BasePlayerModule#inspectState()` 字段级只读提取，不调用业务 getter、不触发懒写库。
+   - 独立分表 / `@JsonIgnore` 核心集合模块（`MailModule`、`FriendModule`、`BattleModule`、`InviteModule`、`AbstractItemNoStackModule`、`AttrModule`）覆写输出只读摘要。
+   - `gm.inspect` 在目标玩家虚拟线程只读采集，单模块异常隔离 `{"_inspectError": "..."}`，`scope="global"` 返回明确未支持错误。
+7. **`0x6f` 端到端协议、Trace 预留与 `simulationclient` 最小辅助（`BR-06` / `BR-07` / `DC-08` / `DC-09` / `TW-03` / `INV-RUNTIME-IDENTITY`）**：
+   - 完整驱动 `0x6f000100`~`0x6f000109` 与 `TestGmCmdRequest_6f000001`，校验 `TestGmExecResponse_6f000103` 关联元数据（`player_id`、`msg_id`、`msg_name`、`seq`、`timestamp_ms` 走 `DateUtil.currentTimeMillis()`、`trace_id`）。
+   - `runtimeIdentity <nonce>` 探针响应格式 `CHARACTERIZATION` 回归完全不变。
+   - `Client#gm(action, jsonArgs)` 及 `ServerTestContext` / `ClientBaseScenarioTest` 透传辅助验证。
+
+---
+
+## 二、 状态流转与安全门禁链路说明
+
+```mermaid
+flowchart TD
+    Entry["协议入口: 0x6f (TestHandler) / 0x77 (GmHandler) / 文本指令"] --> ModeCheck{"ServerContext.getRunMode()"}
+    ModeCheck -->|PRODUCTION & 0x6f| Deny0x6f["TestHandler 未注册 0x6f000100..108 / 6f000001; 若触达执行则返回 production_gm_not_allow"]
+    ModeCheck -->|PRODUCTION & 0x77| CheckIsGm{"player.getData().getIsGm()"}
+    CheckIsGm -->|false| DenyGm["返回 ErrorMsgEnum.gm_not"]
+    CheckIsGm -->|true| TierCheck
+    ModeCheck -->|DEV / TEST / CHECK / PRESSURE| ProbeCheck{"cmd 匹配 runtimeIdentity ?"}
+    ProbeCheck -->|Yes| LegacyIdentity["保持原节点身份 JSON 响应 (INV-RUNTIME-IDENTITY)"]
+    ProbeCheck -->|No| ParseInput["GmCommandTokenizer.tokenize / JSON params_json 绑定"]
+    ParseInput -->|解析或类型错误| FailParam["GmResult(ok=false, gm_cmd_param)"]
+    ParseInput -->|合法| TierCheck{"GmSecurityTier 校验"}
+    TierCheck -->|PRODUCTION & DEV_TEST_ONLY| DenyProd["返回 production_gm_not_allow (INV-PROD-GATE)"]
+    TierCheck -->|允许执行| ScopeCheck{"涉及特定玩家态?"}
+    ScopeCheck -->|全局只读 config.* / proto.catalog / gm.schema| DirectExec["只读服务执行并返回结构化 GmResult"]
+    ScopeCheck -->|玩家级动作 / gm.inspect| OnlineCheck{"目标玩家在线?"}
+    OnlineCheck -->|否| FailOffline["GmResult(ok=false, player_not_online)"]
+    OnlineCheck -->|是| QueueDispatch["Processor#process(playerId) + PlayerWriteGuard 队列串行"]
+    QueueDispatch -->|gm.inspect| ReadOnlyInspect["BasePlayerModule#inspectState() 零 getter / 零写库采集"]
+    QueueDispatch -->|状态变更 GM| LegacyOrNewMutate["执行业务变更 (0x77 / legacyTextGm / structuredGmExec) -> 原有保存契约"]
+```
+
+---
+
+## 三、 覆盖矩阵
+
+### 3.1 需求与设计条款覆盖表
+
+| 条款 ID | 摘要 | 覆盖 Case IDs | 自动化载体路径 |
+|---|---|---|---|
+| `BR-01` | `RunMode` 安全基线、分级与 `0x77` 收敛 | `TC-A02-PROD-SECURITY` | Path A JVM 单测 |
+| `BR-02` | 自描述 GM 内核、`-parameters`、分词、`GmResult`、元测试与历史清理 | `TC-A01-PROTO-COMPILE-HYGIENE`, `TC-A02-META-SCHEMA`, `TC-A02-TOKENIZER-AND-RESULT`, `TC-A02-LEGACY-TEXT-GM` | Path A JVM 单测 / 元测试 |
+| `BR-03` | 统一配置表查询 `config.*` 与一致性 JSON | `TC-A03-CONFIG-QUERY` | Path A JVM 单测 |
+| `BR-04` | 协议目录与 `ErrorMsgEnum` 错误码自描述 | `TC-A03-PROTO-CATALOG` | Path A JVM 单测 |
+| `BR-05` | `gm.inspect` 只读白盒与分表覆写 | `TC-A04-INSPECT-READONLY` | Path A JVM 单测 |
+| `BR-06` | `0x6f` 结构化测试协议、Trace 预留与 `runtimeIdentity` | `TC-A01-PROTO-COMPILE-HYGIENE`, `TC-A05-RUNTIME-IDENTITY`, `TC-A05-WS-END-TO-END` | Path A Handler 测试 (+ 可选 Path B) |
+| `BR-07` | `simulationclient` 最小 `gm(action, jsonArgs)` 辅助 | `TC-A05-WS-END-TO-END`, `TC-A05-CLIENT-GM-HELPER` | Path A 客户端封装单测 (+ 可选 Path B) |
+| `EX-01` | 生产环境硬拒绝 `0x6f`/`DEV_TEST_ONLY` 与 `0x77` `isGm` | `TC-A02-PROD-SECURITY` | Path A JVM 单测 |
+| `EX-02` | 参数/命令/目标玩家错误隔离，无脏写与线程中断 | `TC-A02-TOKENIZER-AND-RESULT`, `TC-A05-WS-END-TO-END` | Path A JVM 单测 |
+| `EX-03` | 未知表/非法过滤报错与 `pageSize <= 200` 体量保护 | `TC-A03-CONFIG-QUERY`, `TC-A03-PROTO-CATALOG` | Path A JVM 单测 |
+| `EX-04` | `inspectState`/`gm.inspect` 零副作用与单模块异常隔离 | `TC-A04-INSPECT-READONLY` | Path A JVM 单测 |
+| `AC-01` | `TestMsg.proto` 生成无冲突与全工程编译/测试编译通过 | `TC-A01-PROTO-COMPILE-HYGIENE` | Maven 构建检查 + Path A |
+| `AC-02` | 元测试、分词、参数绑定、`GmResult`、`RunMode` 与 `0x77` 一致性 | `TC-A02-META-SCHEMA`, `TC-A02-TOKENIZER-AND-RESULT`, `TC-A02-PROD-SECURITY`, `TC-A02-LEGACY-TEXT-GM` | Path A JVM 单测 / 元测试 |
+| `AC-03` | `config.tables`/`list`/`get` 与 `proto.catalog` 合约验证 | `TC-A03-CONFIG-QUERY`, `TC-A03-PROTO-CATALOG` | Path A JVM 单测 |
+| `AC-04` | `gm.inspect` 虚拟线程安全读取与多次调用状态零变化 | `TC-A04-INSPECT-READONLY` | Path A JVM 单测 |
+| `AC-05` | `0x6f` 端到端闭环、`Client#gm` 与 `runtimeIdentity` 回归 | `TC-A05-RUNTIME-IDENTITY`, `TC-A05-WS-END-TO-END`, `TC-A05-CLIENT-GM-HELPER` | Path A Handler/Client 测试 (+ 可选 Path B) |
+| `DC-01` | `GmSecurityTier`、`PRODUCTION` 裁剪/拦截与 `isRequireAuth` | `TC-A02-PROD-SECURITY`, `TC-A02-META-SCHEMA` | Path A JVM 单测 |
+| `DC-02` | `@GmGroup`/`@GmAction`/`@GmParam`、`-parameters` 与冲突快速失败 | `TC-A02-META-SCHEMA`, `TC-A02-TOKENIZER-AND-RESULT` | Path A JVM 单测 |
+| `DC-03` | `GmCommandTokenizer` 双模解析与 `GmResult` 字段/计时规范 | `TC-A02-TOKENIZER-AND-RESULT`, `TC-A02-LEGACY-TEXT-GM` | Path A JVM 单测 |
+| `DC-04` | `Processor#process` 队列串行、清理 `1280`/`MiscGm` 与 `0x77` 收敛 | `TC-A01-PROTO-COMPILE-HYGIENE`, `TC-A02-TOKENIZER-AND-RESULT`, `TC-A02-PROD-SECURITY`, `TC-A02-LEGACY-TEXT-GM` | Path A JVM 单测 |
+| `DC-05` | `ConfigQueryService` 三形态自适应、分页/过滤与字段序列化 | `TC-A03-CONFIG-QUERY` | Path A JVM 单测 |
+| `DC-06` | `ProtoCatalogService` 配对规则、深度 `8` 限制与注释降级 | `TC-A03-PROTO-CATALOG` | Path A JVM 单测 |
+| `DC-07` | `BasePlayerModule#inspectState` 覆写、`scope` 拒错与异常隔离 | `TC-A04-INSPECT-READONLY` | Path A JVM 单测 |
+| `DC-08` | `6f000100`~`6f000109` 协议、Trace 字段、`DateUtil` 时间戳与 `6f000001` | `TC-A01-PROTO-COMPILE-HYGIENE`, `TC-A05-RUNTIME-IDENTITY`, `TC-A05-WS-END-TO-END` | Path A Handler 测试 |
+| `DC-09` | `Client#gm` / `GmClientResult` 与 `ServerTestContext` 透传 | `TC-A05-WS-END-TO-END`, `TC-A05-CLIENT-GM-HELPER` | Path A Client 测试 |
+| `DR-01` | `protocol.bat` 生成不破坏既有 `TestHandler` 逻辑 | `TC-A01-PROTO-COMPILE-HYGIENE`, `TC-A05-RUNTIME-IDENTITY` | Path A + 生成产物校验 |
+| `DR-02` | 大表分页上限 `200` 与非贪婪字段序列化防内存冲击 | `TC-A03-CONFIG-QUERY`, `TC-A03-PROTO-CATALOG` | Path A JVM 单测 |
+| `DR-03` | `inspectState` 禁调 getter / 禁写库 / 禁状态自愈 | `TC-A04-INSPECT-READONLY` | Path A JVM 单测 |
+| `DR-04` | 玩家队列超时/异常捕获记录日志且不阻塞事件循环 | `TC-A02-TOKENIZER-AND-RESULT` | Path A JVM 单测 |
+| `TW-01` | GM Schema 元测试强制门禁 | `TC-A02-META-SCHEMA` | Path A 元测试 |
+| `TW-02` | 内核、分词、配置查询、协议目录与只读自省纯单元测试 | `TC-A02-TOKENIZER-AND-RESULT`, `TC-A03-CONFIG-QUERY`, `TC-A03-PROTO-CATALOG`, `TC-A04-INSPECT-READONLY` | Path A JVM 单测 |
+| `TW-03` | `0x6f` 端到端、`Client#gm` 与 `runtimeIdentity` 回归 | `TC-A05-RUNTIME-IDENTITY`, `TC-A05-WS-END-TO-END`, `TC-A05-CLIENT-GM-HELPER` | Path A (+ 可选 Path B 标注) |
+
+### 3.2 测试方法论维度检查（QA Skill §3）
+
+| 覆盖维度 | 适用性 | 覆盖说明 / 不适用原因 |
+|---|---|---|
+| 初始化与开启 | 适用 | `TC-A02-META-SCHEMA` 校验启动 `@PostConstruct` 扫描、`-parameters` 提取、重复动作快速失败与 `RunMode` 裁剪；`TC-A03-CONFIG-QUERY` / `TC-A03-PROTO-CATALOG` 校验启动期资源与处理器索引加载。 |
+| 主流程 | 适用 | `TC-A02-TOKENIZER-AND-RESULT`、`TC-A03-CONFIG-QUERY`、`TC-A03-PROTO-CATALOG`、`TC-A04-INSPECT-READONLY`、`TC-A05-WS-END-TO-END`、`TC-A05-CLIENT-GM-HELPER` 覆盖全部核心读/写/辅助主路径。 |
+| 状态流转 | 部分适用 | 覆盖 `RunMode`（`PRODUCTION` vs `DEV`/`TEST`）权限开关、`gm.inspect` 前后只读不变量、以及 `0x77`/`legacyTextGm` 变更后持久态流转；本批次无活动/任务多段领奖状态机。 |
+| 阶段/分组推进 | 不适用 | 不适用原因：本批次交付 GM 内核、只读查询、协议目录与自省协议底座，不存在任务/活动多阶段解锁推进逻辑。 |
+| 追补/补偿 | 不适用 | 不适用原因：同步/玩家虚拟线程内即时执行的指令与查询协议，无异步补偿或延迟开启条件追补链路（`04_change_impact.json` `COMPENSATE=N_A`）。 |
+| 显示与协议一致性 | 适用 | `TC-A03-CONFIG-QUERY` 校验三形态表结构化 JSON 输出、`TC-A03-PROTO-CATALOG` 校验协议/错误码 JSON Schema、`TC-A05-RUNTIME-IDENTITY` 校验 `debugInfo` 探针字节契约、`TC-A05-WS-END-TO-END` 校验 `6f000103` 关联元数据。 |
+| 副作用与联动 | 适用 | `TC-A02-LEGACY-TEXT-GM`、`TC-A02-PROD-SECURITY` 校验真实修改经 `Processor#process` + `PlayerWriteGuard` 落库联动及冷重载字段；`TC-A04-INSPECT-READONLY` 反向断言 `gm.inspect` 零副作用与零 DB 写入。 |
+| 边界与异常 | 适用 | `TC-A02-TOKENIZER-AND-RESULT`、`TC-A02-PROD-SECURITY`、`TC-A03-CONFIG-QUERY`、`TC-A04-INSPECT-READONLY` 全覆盖未闭合引号、生产越权、未知表、超分页与异常模块隔离。 |
+| 幂等与重复 | 适用 | `TC-A04-INSPECT-READONLY` 连续多次调用验证快照一致；`TC-A03-*` 重复查询稳定；拒绝重试无脏态。 |
+| 集合枚举全覆盖 | 适用 | `TC-A02-META-SCHEMA` 枚举全量 `@GmAction`；`TC-A03-CONFIG-QUERY` 覆盖 3 类配置形态；`TC-A03-PROTO-CATALOG` 全量导出 `ErrorMsgEnum`；`TC-A04-INSPECT-READONLY` 覆盖基类及全部 6 个覆写模块。 |
+| 旧类型差分回归与表征 | 适用 | 依据 `04_change_impact.json`，对 `runtimeIdentity`、`legacyTextGm` 与 `gm0x77` 设立路径 A `CHARACTERIZATION` 用例，含 `bypassesPriorQuery=true` 与冷重载校验。 |
+| `RESET` 维度 | 不适用 / 延期 | 本批次 `RESET`（`resetForTest`、`gm.snapshot`、`flushAndColdReload`）依 `01_server_rules.md` 边界推迟至批次 C（`04_change_impact.json` `RESET=N_A`）。 |
+
+### 3.3 `04_change_impact.json` 变体、入口、切面与不变量映射
+
+- **`entryPoints` 全覆盖**：8 个入口均已映射到对应 `TC-*`（`TestGmSchemaRequest_6f000100`、`TestGmExecRequest_6f000102`、`TestConfigQueryRequest_6f000104`、`TestProtoCatalogRequest_6f000106`、`TestInspectPlayerRequest_6f000108`、`TestGmCmdRequest_6f000001`、`GmPlayerRequest_77000021`、`GmPlayerTDLevelRequest_77000054`）。
+- **`behaviorVariants` 全覆盖**：`runtimeIdentity`、`legacyTextGm`、`gm0x77`（`IDENTICAL_TO_LEGACY`）及 `structuredGmExec`、`legacyTest1280PoolAndMiscSsss`（`INTENTIONAL_DIFF`）。
+- **`lifecycleFacets`**：`INIT`, `QUERY`, `VALIDATE`, `MUTATE`, `PERSIST`, `SERIALIZE`。
+- **`invariants`**：`INV-PROD-GATE`、`INV-INSPECT-READONLY`、`INV-RUNTIME-IDENTITY`。
+
+---
+
+## 四、 Case -> 自动化载体映射表
+
+| Case ID | 优先级 | 测试类型 | Path A 自动化载体 (`File#method`) |
+|---|---|---|---|
+| `TC-A01-PROTO-COMPILE-HYGIENE` | `P0` | `FUNCTIONAL`, `COMPATIBILITY` | `game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyLegacyPoolAndMiscSsssRemoved` |
+| `TC-A02-META-SCHEMA` | `P0` | `FUNCTIONAL`, `SECURITY` | `game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#verifyAllRegisteredGmActionsHaveCompleteMetadata` |
+| `TC-A02-TOKENIZER-AND-RESULT` | `P0` | `FUNCTIONAL`, `NEGATIVE`, `BOUNDARY`, `CONCURRENCY` | `game/src/test/java/cn/game/games/net/game/gm/GmCommandTokenizerAndDispatcherTest.java#verifyTokenizerBindingAndQueueErrorIsolation` |
+| `TC-A02-PROD-SECURITY` | `P0` | `SECURITY`, `NEGATIVE`, `CHARACTERIZATION`, `COMPATIBILITY` | `game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java#verifyRunModeSecurityAnd0x77Characterization` |
+| `TC-A02-LEGACY-TEXT-GM` | `P0` | `CHARACTERIZATION`, `COMPATIBILITY`, `STATE_TRANSITION` | `game/src/test/java/cn/game/games/net/game/gm/GmLegacyTextDispatchTest.java#verifyLegacyTextGmDispatchAndColdReload` |
+| `TC-A03-CONFIG-QUERY` | `P0` | `FUNCTIONAL`, `BOUNDARY`, `NEGATIVE` | `game/src/test/java/cn/game/games/net/game/gm/ConfigQueryServiceTest.java#verifyThreeTableKindsPaginationAndErrorProtection` |
+| `TC-A03-PROTO-CATALOG` | `P0` | `FUNCTIONAL`, `BOUNDARY` | `game/src/test/java/cn/game/games/net/game/gm/ProtoCatalogServiceTest.java#verifyProtocolPairingSchemasAndErrorDictionary` |
+| `TC-A04-INSPECT-READONLY` | `P0` | `FUNCTIONAL`, `NEGATIVE`, `IDEMPOTENCY`, `CONCURRENCY` | `game/src/test/java/cn/game/games/net/game/gm/PlayerInspectServiceTest.java#verifyInspectStateReadOnlyAndStandaloneModules` |
+| `TC-A05-RUNTIME-IDENTITY` | `P0` | `CHARACTERIZATION`, `COMPATIBILITY` | `game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyRuntimeIdentityProbeCharacterization` |
+| `TC-A05-WS-END-TO-END` | `P0` | `INTEGRATION`, `FUNCTIONAL`, `NEGATIVE` | `game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyStructured0x6fEndToEndFlow` |
+| `TC-A05-CLIENT-GM-HELPER` | `P1` | `INTEGRATION`, `FUNCTIONAL` | `simulationclient/src/test/java/cn/game/simulation/client/ClientGmHelperTest.java#verifyClientGmHelperRoundTrip` |
+---
+
+## 五、 测试用例详细定义（`TC-*`）
+
+### TC-A01-PROTO-COMPILE-HYGIENE 协议生成卫生、1280线程池与MiscGm硬编码清理校验
+<!-- meta: { "id": "TC-A01-PROTO-COMPILE-HYGIENE", "title": "协议生成卫生、1280线程池与MiscGm硬编码清理校验", "covers": ["BR-02", "BR-06", "AC-01", "DC-04", "DC-08", "DR-01"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyLegacyPoolAndMiscSsssRemoved" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, COMPATIBILITY]`；`variantKeys=[legacyTest1280PoolAndMiscSsss]`；`facetIds=[INIT]`；`entryPointIds=[]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 已完成 `protocol.bat` 对 `protocol/src/main/proto/TestMsg.proto` 的代码生成，且根 `pom.xml` 配置 `<parameters>true</parameters>`
+  - 加载重构后的 `TestHandler` 与 `MiscGm` 类元数据及反射成员
+- **When**:
+  - 执行 `mvn -B -DskipTests compile` 与 `mvn -B -DskipTests test-compile` 验证全模块编译
+  - 在 JVM Path A 测试中反射检查 `TestHandler` 字段与方法、检查 `PbProtocol` 注册映射、并尝试通过 `GmDispatcher` 调用已清理的历史 `ssss` 指令
+- **Then**:
+  - protocol: `PbProtocol.idNameMap` 包含 `0x6f000100`~`0x6f000109` 全部 10 条消息且满足 `Request + 1 = Response`（`EQ`），既有 `6f000001`/`6f000042`/`6f000028` 保留
+  - serverState: `TestHandler` 不存在 `Executors.newFixedThreadPool(1280)` 闲置 `executorService` 字段/线程池（`EMPTY`），`MiscGm` 不包含 `ssss` 硬编码本地文件阻塞逻辑
+  - sideEffects: `GmDispatcher` 调度已移除 `ssss` 返回 `GmResult(ok=false, gm_cmd_not_exist)` 且不写文件
+  - persistenceColdReload: `N_A`（本用例校验编译参数、协议生成产物完整性及历史死代码清理，无持久化实体写入）
+- **Cleanup**:
+  - 无持久状态或临时文件残留；确保静态 `TestHandler` 无新增未关闭线程
+
+### TC-A02-META-SCHEMA GM Schema 注解自描述完备性、-parameters 与冲突快速失败元测试
+<!-- meta: { "id": "TC-A02-META-SCHEMA", "title": "GM Schema 注解自描述完备性、-parameters 与冲突快速失败元测试", "covers": ["BR-02", "AC-02", "DC-01", "DC-02", "TW-01"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#verifyAllRegisteredGmActionsHaveCompleteMetadata" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, SECURITY]`；`entryPointIds=[QUERY:TestGmSchemaRequest_6f000100]`；`variantKeys=[structuredGmExec]`；`facetIds=[INIT, QUERY, VALIDATE, SERIALIZE]`；`invariantIds=[INV-PROD-GATE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 扫描 `cn.game.games.net.game.gm` 下全部 GM 处理器实现（`BattleGm`、`HeroGm`、`ItemGm`、`MiscGm`、`PlayerGm`、`QuestGm`、`RankGm` 及内置 `config.*`/`proto.*`/`gm.*`）
+  - 准备 `RunMode.DEV` 与 `RunMode.PRODUCTION` 上下文及重复动作名/别名冲突夹具类
+- **When**:
+  - 在 `RunMode.DEV` 下初始化 `GmDispatcher` 并调用 `QUERY:TestGmSchemaRequest_6f000100` 获取全量 `GmSchemaCatalog`
+  - 切换 `RunMode.PRODUCTION` 获取裁剪后目录，并以冲突夹具初始化 `GmDispatcher`
+- **Then**:
+  - protocol: `TestGmSchemaResponse_6f000101` 返回 `schema_version="1.0"` 与可解析 `schema_json`，支持 `group_filter` 精确过滤
+  - serverState: 全部注册 `@GmAction` 的 `action`/`group`/`description`/`tier` 非空，所有参数通过 `-parameters` 解析无 `arg\d+` 占位名，枚举自动展开 `options`；`PRODUCTION` 裁剪所有 `DEV_TEST_ONLY`（数量=0）；重名冲突抛 `IllegalStateException`
+  - sideEffects: Schema 扫描与 `TestGmSchemaRequest_6f000100` 零状态副作用与零队列写入
+  - persistenceColdReload: `N_A`（GM Schema 元测试仅检查编译期 `-parameters` 反射元数据、注册表与内存裁剪，无持久化实体）
+- **Cleanup**:
+  - 恢复测试进程 `ServerContext` 默认 `RunMode`，释放夹具 `GmDispatcher` 实例
+
+### TC-A02-TOKENIZER-AND-RESULT 双模分词解析、参数绑定、结构化 GmResult 与玩家队列异常隔离
+<!-- meta: { "id": "TC-A02-TOKENIZER-AND-RESULT", "title": "双模分词解析、参数绑定、结构化 GmResult 与玩家队列异常隔离", "covers": ["BR-02", "EX-02", "AC-02", "DC-02", "DC-03", "DC-04", "DR-04", "TW-02"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmCommandTokenizerAndDispatcherTest.java#verifyTokenizerBindingAndQueueErrorIsolation" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, NEGATIVE, BOUNDARY, CONCURRENCY]`；`entryPointIds=[MUTATE:TestGmExecRequest_6f000102]`；`variantKeys=[structuredGmExec]`；`facetIds=[VALIDATE, MUTATE, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 构造 `RunMode.DEV` 下绑定受控 `Processor` 的 `GmDispatcher`（支持玩家虚拟线程投递、离线缺失模拟、异常/超时夹具）
+  - 准备单/双引号及转义测试文本、未闭合引号、未知动作、缺参/错类型 `params_json`、离线玩家 ID、以及虚拟线程内抛异常/超时测试动作
+- **When**:
+  - 调用 `GmCommandTokenizer#tokenize` 与正式入口 `MUTATE:TestGmExecRequest_6f000102` 执行上述正反例
+- **Then**:
+  - protocol: 合法引号命令拆分为正确 token 列表；`TestGmExecResponse_6f000103` `GmResult` JSON 含 `schemaVersion="1.0"`、`ok`、`code`/`errorCode`、`message`、`data`、`warnings`、`elapsedMs>=0`（`System.nanoTime()`）、`traceId`、`dryRun=false`、`diff=null`；未闭合引号/缺参/类型错返回 `gm_cmd_param`，未知动作返回 `gm_cmd_not_exist`，离线玩家返回 `player_not_online`
+  - serverState: 玩家级动作在目标 `Processor#process(playerId, ...)` 虚拟线程与 `PlayerWriteGuard` 内执行；异常/超时夹具被隔离为 `GmResult(ok=false)`，队列后续请求继续正常处理
+  - sideEffects: 异常/超时路径记录包含 `Throwable` 与 `playerId` 的 `warn`/`error` 日志，不向事件循环抛出未捕获异常
+  - persistenceColdReload: `N_A`（本用例验证分词器、参数绑定、结构化错误隔离与队列调度异常处理，具体持久化落库冷重载由 `TC-A02-LEGACY-TEXT-GM` 与 `TC-A02-PROD-SECURITY` 覆盖）
+- **Cleanup**:
+  - 关闭测试夹具执行器并重置模拟在线表
+
+### TC-A02-PROD-SECURITY RunMode 安全基线、生产硬拒绝与 0x77 协议表征回归
+<!-- meta: { "id": "TC-A02-PROD-SECURITY", "title": "RunMode 安全基线、生产硬拒绝与 0x77 协议表征回归", "covers": ["BR-01", "EX-01", "AC-02", "DC-01", "DC-04"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java#verifyRunModeSecurityAnd0x77Characterization" } -->
+- **覆盖契约标签**：`testTypes=[SECURITY, NEGATIVE, CHARACTERIZATION, COMPATIBILITY]`；`entryPointIds=[QUERY:GmPlayerRequest_77000021, MUTATE:GmPlayerTDLevelRequest_77000054]`；`variantKeys=[gm0x77]`；`facetIds=[INIT, VALIDATE, MUTATE, PERSIST]`；`invariantIds=[INV-PROD-GATE]`；`bypassesPriorQuery=true`
+- **Setup**:
+  - 准备两个独立在线测试玩家及支持保存与按 `playerId` 冷重载 `selectById` 的存储替身：玩家 A（`isGm=false`）与玩家 B（`isGm=true`），初始 `tdLv=1`，且预先不调用 `QUERY:GmPlayerRequest_77000021`（`bypassesPriorQuery=true`）
+  - 准备 `TestHandler`、`GmHandler`（`0x77`）与 `GmSecurityPolicy`，覆盖 `RunMode.PRODUCTION` 与 `RunMode.TEST`
+- **When**:
+  - 在 `RunMode.PRODUCTION` 下检查 `TestHandler` 注册表、直调 `0x6f` / `DEV_TEST_ONLY`；用玩家 A（`isGm=false`）与玩家 B（`isGm=true`）分别发起 `QUERY:GmPlayerRequest_77000021` 与绕过查询直调 `MUTATE:GmPlayerTDLevelRequest_77000054`（目标 `5`）
+  - 切换 `RunMode.TEST` 验证非 GM 玩家 A 可正常调用 `0x6f` 与 `DEV_TEST_ONLY`
+- **Then**:
+  - protocol: `PRODUCTION` 下 `TestHandler` 不注册 `6f000001`/`6f000100..108`，触达 `DEV_TEST_ONLY` 或 `0x6f` 返回 `production_gm_not_allow`；非 GM 玩家 A 调 `0x77` 返回 `gm_not`；GM 玩家 B 调用 `0x77` 成功且回包与历史兼容；`TEST` 模式玩家 A 放行
+  - serverState: 玩家 A `tdLv` 维持 `1` 不变；玩家 B 内存 `tdLv` 变为 `5`；`GmSecurityPolicy.isRequireAuth()` 非生产默认 `false`
+  - sideEffects: `PRODUCTION` 拒绝不产生写事件；`0x77` 与 `GmDispatcher` 复用统一队列与安全策略
+  - persistenceColdReload: 保存并丢弃内存对象后通过 `selectById` 重新冷加载，玩家 B 持久化 `tdLv == 5`、玩家 A 持久化 `tdLv == 1`
+- **Cleanup**:
+  - 恢复 `ServerContext` `RunMode` 为默认测试态并清理存储替身
+
+### TC-A02-LEGACY-TEXT-GM 传统文本 GM 命令分发表征回归与冷重载验证
+<!-- meta: { "id": "TC-A02-LEGACY-TEXT-GM", "title": "传统文本 GM 命令分发表征回归与冷重载验证", "covers": ["BR-02", "AC-02", "DC-03", "DC-04"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmLegacyTextDispatchTest.java#verifyLegacyTextGmDispatchAndColdReload" } -->
+- **覆盖契约标签**：`testTypes=[CHARACTERIZATION, COMPATIBILITY, STATE_TRANSITION]`；`entryPointIds=[MUTATE:TestGmCmdRequest_6f000001]`；`variantKeys=[legacyTextGm]`；`facetIds=[INIT, VALIDATE, MUTATE, PERSIST]`；`bypassesPriorQuery=true`
+- **Setup**:
+  - 处于 `RunMode.TEST`，准备在线测试玩家（道具 `100001` 为 `0`、`tdLv=1`）及支持 `selectById` 冷重载的存储替身
+  - 不先调用查询协议（`bypassesPriorQuery=true`），准备通过 `MUTATE:TestGmCmdRequest_6f000001` 下发 `item 100001 100` 与 `tdlv 3`
+- **When**:
+  - 经 `TestHandler#gmCmd`（`MUTATE:TestGmCmdRequest_6f000001`）发送 `item 100001 100` 与 `tdlv 3`，等待队列完成保存后丢弃内存对象并用 `selectById` 冷加载
+- **Then**:
+  - protocol: `TestGmCmdResponse_6f000002` `debugInfo` 为合法 `GmResult` JSON（`ok=true`, `schemaVersion="1.0"`）
+  - serverState: 内存态道具 `100001` 增加 `100`、`tdLv == 3`，与旧 `GmRegistry` 命令语义完全一致
+  - sideEffects: 经 `GmRegistry` 兼容委托及 `GmDispatcher` 分发后沿用原 `PlayerHelper` 变更与队列串行约束
+  - persistenceColdReload: 冷加载 `selectById(playerId)` 持久化记录，确认持久化道具 `100001 == 100` 且 `tdLv == 3`
+- **Cleanup**:
+  - 清除测试玩家与存储替身数据
+
+### TC-A03-CONFIG-QUERY 统一配置表查询三形态自适应、分页上限与过滤契约验证
+<!-- meta: { "id": "TC-A03-CONFIG-QUERY", "title": "统一配置表查询三形态自适应、分页上限与过滤契约验证", "covers": ["BR-03", "EX-03", "AC-03", "DC-05", "DR-02", "TW-02"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/ConfigQueryServiceTest.java#verifyThreeTableKindsPaginationAndErrorProtection" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, BOUNDARY, NEGATIVE]`；`entryPointIds=[QUERY:TestConfigQueryRequest_6f000104]`；`variantKeys=[structuredGmExec]`；`facetIds=[QUERY, VALIDATE, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 初始化 `WatchServiceManager#getResources()` 并准备 3 种形态配置代表：`ShopItemManager`（`MAP_BY_ID`）、`RandomGroupManager`（`GROUPED_LIST`）与 `GlobalConst`（`GLOBAL_CONST`）
+- **When**:
+  - 经 `QUERY:TestConfigQueryRequest_6f000104` 调用 `tables`、`list`（含合法过滤与分页 `page=1, page_size=50`）、`get`（按 ID/分组键/常量 key）以及边界异常输入（`page_size=201`、`page_size=0`、未知过滤字段、未知表、缺失 ID、非法 `op`）
+- **Then**:
+  - protocol: `tables` 列出全表与形态；`list` 对 `int[]`/`int[][]` 序列化为 JSON 数组、`GlobalConst` 序列化 `key`/`type`/`value`；`page_size > 200` / 非法过滤字段 / 非法 `op` 返回错误；未知表 / 缺失 ID 返回 `config_data_not_found`
+  - serverState: `WatchServiceManager#getResources()` 返回不可变视图（`put` 抛 `UnsupportedOperationException`）；配置内存单例保持零改动
+  - sideEffects: 无配置热重载或内存尖峰
+  - persistenceColdReload: `N_A`（`config.*` 仅只读查询静态 XML 内存配置单例，不涉及数据库持久化）
+- **Cleanup**:
+  - 恢复测试注入的受控配置资源（如有）
+
+### TC-A03-PROTO-CATALOG 协议目录生成、Request+1=Response 配对、递归深度保护与错误码字典验证
+<!-- meta: { "id": "TC-A03-PROTO-CATALOG", "title": "协议目录生成、Request+1=Response 配对、递归深度保护与错误码字典验证", "covers": ["BR-04", "EX-03", "AC-03", "DC-06", "DR-02", "TW-02"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/ProtoCatalogServiceTest.java#verifyProtocolPairingSchemasAndErrorDictionary" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, BOUNDARY]`；`entryPointIds=[QUERY:TestProtoCatalogRequest_6f000106]`；`variantKeys=[structuredGmExec]`；`facetIds=[INIT, QUERY, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 装配包含真实 `PbProtocol`、`DispatcherImpl#getModuleHandlers()`、`BaseHandler#getRegisteredCmds()`、`ErrorMsgEnum.values()` 的 `ProtoCatalogService`
+  - 准备 `Request+1=Response` 正例、无 Response 边界、嵌套超 `8` 层 Descriptor 与无源码路径降级场景
+- **When**:
+  - 分别以 `module_filter=0, include_schemas=true`、`module_filter=0x6f, include_schemas=false` 及无源码环境调用 `QUERY:TestProtoCatalogRequest_6f000106`
+- **Then**:
+  - protocol: 返回 `schema_version="1.0"`；正确匹配 `Request + 1 = Response`（名称含 `Response` 才配对，否则 `null`）；`include_schemas=false` 省略 schema；`errorCodes` 条目数 `== ErrorMsgEnum.values().length`
+  - serverState: 递归深度在 `8` 处截断防栈溢出；无源码注释平稳降级为 `""`；`getModuleHandlers()`/`getRegisteredCmds()` 为不可变集合
+  - sideEffects: 不修改 `PbProtocol` 或 Handler 注册表
+  - persistenceColdReload: `N_A`（`proto.catalog` 仅读取内存协议注册表、Descriptor 与枚举，不涉及持久化存储）
+- **Cleanup**:
+  - 恢复可选源码注释路径属性
+
+### TC-A04-INSPECT-READONLY gm.inspect 只读白盒状态观测、分表覆写、并发安全与零副作用验证
+<!-- meta: { "id": "TC-A04-INSPECT-READONLY", "title": "gm.inspect 只读白盒状态观测、分表覆写、并发安全与零副作用验证", "covers": ["BR-05", "EX-04", "AC-04", "DC-07", "DR-03", "TW-02"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/PlayerInspectServiceTest.java#verifyInspectStateReadOnlyAndStandaloneModules" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, NEGATIVE, IDEMPOTENCY, CONCURRENCY]`；`entryPointIds=[QUERY:TestInspectPlayerRequest_6f000108]`；`variantKeys=[structuredGmExec]`；`facetIds=[QUERY, VALIDATE, MUTATE, SERIALIZE]`；`invariantIds=[INV-INSPECT-READONLY]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 构造挂载 `BasePlayerModule` 默认模块与全部 6 个覆写模块（`MailModule`、`FriendModule`、`BattleModule`、`InviteModule`、`AbstractItemNoStackModule`、`AttrModule`）及 1 个抛异常故障模块的测试 `Player`，并在业务 getter 与存储 DAO 写方法上植入调用计数探针
+- **When**:
+  - 从外部线程连续 3 次经 `QUERY:TestInspectPlayerRequest_6f000108` 调用 `gm.inspect`（覆盖全模块、指定 `modules`、未知模块、`scope="global"` 与异常模块）
+- **Then**:
+  - protocol: 6 个覆写模块完整返回分表/@JsonIgnore 摘要；`scope="global"` 返回明确未支持错误码与提示；异常模块返回 `{"_inspectError": "..."}` 且不中断其他模块返回
+  - serverState: 在目标玩家虚拟线程执行；所有业务 getter 调用计数 `== 0`；3 次返回快照完全一致，玩家字段与脏标记零变更
+  - sideEffects: DAO 写操作计数 `== 0`；单模块异常记录 `warn` 日志并附带 `Throwable`
+  - persistenceColdReload: 连续 `gm.inspect` 后通过 `selectById` / 存储快照比对，确认底层持久化记录零变更（`UNCHANGED`）
+- **Cleanup**:
+  - 移除故障模块夹具并清理测试 `Player` 与计数器
+
+### TC-A05-RUNTIME-IDENTITY TestGmCmdRequest_6f000001 runtimeIdentity 探针表征回归
+<!-- meta: { "id": "TC-A05-RUNTIME-IDENTITY", "title": "TestGmCmdRequest_6f000001 runtimeIdentity 探针表征回归", "covers": ["BR-06", "AC-05", "DC-08", "DR-01", "TW-03"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyRuntimeIdentityProbeCharacterization" } -->
+- **覆盖契约标签**：`testTypes=[CHARACTERIZATION, COMPATIBILITY]`；`entryPointIds=[MUTATE:TestGmCmdRequest_6f000001]`；`variantKeys=[runtimeIdentity]`；`facetIds=[QUERY, VALIDATE, PERSIST, SERIALIZE]`；`invariantIds=[INV-RUNTIME-IDENTITY]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 在 `RunMode.TEST` 且启用节点身份校验上下文中注入 `TestHandler`，准备在线玩家及可冷读 `selectById` 的持久化存储基准
+- **When**:
+  - 经 `TestHandler#gmCmd`（`MUTATE:TestGmCmdRequest_6f000001`）发送 `cmd="runtimeIdentity nonce-20261114-xyz"` 探针请求
+- **Then**:
+  - protocol: `TestGmCmdResponse_6f000002` `debugInfo` 严格保持原节点身份 JSON 契约不变（不包装 `GmResult` 外壳）
+  - serverState: 玩家等级、道具、区服内存状态完全不变
+  - sideEffects: 不触发 GM 修改与数据库写入
+  - persistenceColdReload: 冷读 `selectById(playerId)` 校验持久化数据与探针执行前一致（`UNCHANGED`）
+- **Cleanup**:
+  - 清理测试玩家会话与身份配置
+
+### TC-A05-WS-END-TO-END 0x6f 结构化协议全链路闭环与 Trace 关联元数据验证
+<!-- meta: { "id": "TC-A05-WS-END-TO-END", "title": "0x6f 结构化协议全链路闭环与 Trace 关联元数据验证", "covers": ["BR-06", "BR-07", "EX-02", "AC-05", "DC-08", "DC-09", "TW-03"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyStructured0x6fEndToEndFlow" } -->
+- **覆盖契约标签**：`testTypes=[INTEGRATION, FUNCTIONAL, NEGATIVE]`；`entryPointIds=[QUERY:TestGmSchemaRequest_6f000100, MUTATE:TestGmExecRequest_6f000102, QUERY:TestConfigQueryRequest_6f000104, QUERY:TestProtoCatalogRequest_6f000106, QUERY:TestInspectPlayerRequest_6f000108]`；`variantKeys=[structuredGmExec]`；`facetIds=[INIT, QUERY, VALIDATE, MUTATE, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 在 `RunMode.TEST` 装配完整 `TestHandler`、`GmDispatcher`、`ConfigQueryService`、`ProtoCatalogService`、`PlayerInspectService` 与在线玩家会话（含可控请求 `seq`）
+- **When**:
+  - 依次触发 `6f000100`、`6f000104`、`6f000106`、`6f000102`（带自定义 `trace_id` 与空 `trace_id`）及 `6f000108` 验证闭环
+- **Then**:
+  - protocol: 5 对响应均正确编解码；`TestGmExecResponse_6f000103` 包含准确 `player_id`、`msg_id=0x6f000102`、`msg_name="TestGmExecRequest_6f000102"`、`seq`、`timestamp_ms > 0`（来自 `DateUtil.currentTimeMillis()`）与 `trace_id`（透传或自动生成非空短 UUID）
+  - serverState: `6f000108` 观测态与 `6f000102` 合法操作结果吻合
+  - sideEffects: 无外部临时文件或非预期异常日志
+  - persistenceColdReload: `N_A`（本用例重点验证 5 对 `0x6f` 协议编解码与 Trace 元数据闭环，持久化冷重载已在 `TC-A02-LEGACY-TEXT-GM`/`TC-A02-PROD-SECURITY`/`TC-A04-INSPECT-READONLY` 覆盖）
+- **Cleanup**:
+  - 销毁测试会话与测试玩家
+
+### TC-A05-CLIENT-GM-HELPER simulationclient 最小通用辅助 Client#gm 协议封装验证
+<!-- meta: { "id": "TC-A05-CLIENT-GM-HELPER", "title": "simulationclient 最小通用辅助 Client#gm 协议封装验证", "covers": ["BR-07", "AC-05", "DC-09", "TW-03"], "priority": "P1", "carrier": "simulationclient/src/test/java/cn/game/simulation/client/ClientGmHelperTest.java#verifyClientGmHelperRoundTrip" } -->
+- **覆盖契约标签**：`testTypes=[INTEGRATION, FUNCTIONAL]`；`entryPointIds=[MUTATE:TestGmExecRequest_6f000102]`；`variantKeys=[structuredGmExec]`；`facetIds=[QUERY, VALIDATE, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 准备 `Client`（及 `ServerTestContext`/`ClientBaseScenarioTest`）测试实例并注入环回协议通道路由至 `TestHandler`
+- **When**:
+  - 调用 `client.gm("config.get", "{\"table\":\"ShopItem\",\"id\":1}")`、`client.gm("gm.schema")`、`client.gm("gm.inspect", ...)` 与失败响应解析
+- **Then**:
+  - protocol: 组装合法 `TestGmExecRequest_6f000102`，反序列化 `GmClientResult` 字段（`ok`、`code`、`message`、`data`、`traceId`、`elapsedMs`）与服务端 `result_json` 一致
+  - serverState: `Client#playerAllInfo` 不被 `gm()` 覆写
+  - sideEffects: 不触发额外隐式登录或全量同步请求
+  - persistenceColdReload: `N_A`（`Client#gm` 为客户端侧最小通信辅助封装，不持有服务端持久化存储）
+- **Cleanup**:
+  - 关闭测试客户端通道并重置桩响应
+
+---
+
+## 六、 风险点与执行边界声明
+
+1. **Path A 与 Path B 证据边界**：全部 11 个 `TC-*` 均绑定可执行 Path A JVM 测试文件与 `#methodName` 载体；真实跨进程 WS 联调（Path B：`run_server.ps1` + `run_client.ps1`）仅在联调环境就绪且经授权时作为补充执行，未启动完整业务环境时不得宣称已完成全服进程联调。
+2. **既有 `*Gm` 隐式副作用迁移风险**：迁移 `BattleGm`、`HeroGm`、`ItemGm`、`MiscGm`、`PlayerGm`、`QuestGm`、`RankGm` 注解时须核对 `sideEffects` 与 `DEV_TEST_ONLY`/`OPS_SAFE`，由 `TC-A02-META-SCHEMA` 兜底检查。
+3. **跨模块依赖编译**：修改涉及根 `pom.xml`、`util`、`core`、`protocol`、`game`、`simulationclient`，执行定向 `mvn test` 前须先完成全链路 `compile` / `test-compile`。

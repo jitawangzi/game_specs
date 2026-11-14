@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "name": "verifyLegacyPoolAndMiscSsssRemoved",
+      "id": "TC-A01-PROTO-COMPILE-HYGIENE",
+      "className": "cn.game.games.net.game.handler.TestHandler0x6fAndLegacyIdentityTest"
+    },
+    {
+      "name": "schemaCompletenessCoversAllRegisteredActions",
+      "id": "TC-A02-META-SCHEMA",
+      "className": "cn.game.games.net.game.gm.GmSchemaCompletenessTest"
+    },
+    {
+      "name": "verifyTokenizerBindingAndQueueErrorIsolation",
+      "id": "TC-A02-TOKENIZER-AND-RESULT",
+      "className": "cn.game.games.net.game.gm.GmCommandTokenizerAndDispatcherTest"
+    },
+    {
+      "name": "verifyRunModeSecurityAnd0x77Characterization",
+      "id": "TC-A02-PROD-SECURITY",
+      "className": "cn.game.games.net.game.gm.GmSecurityPolicyAnd0x77Test"
+    },
+    {
+      "name": "verifyLegacyTextGmDispatchAndColdReload",
+      "id": "TC-A02-LEGACY-TEXT-GM",
+      "className": "cn.game.games.net.game.gm.GmLegacyTextDispatchTest"
+    },
+    {
+      "name": "verifyThreeTableKindsPaginationAndErrorProtection",
+      "id": "TC-A03-CONFIG-QUERY",
+      "className": "cn.game.games.net.game.gm.ConfigQueryServiceTest"
+    },
+    {
+      "name": "verifyProtocolPairingSchemasAndErrorDictionary",
+      "id": "TC-A03-PROTO-CATALOG",
+      "className": "cn.game.games.net.game.gm.ProtoCatalogServiceTest"
+    },
+    {
+      "name": "verifyInspectStateReadOnlyAndStandaloneModules",
+      "id": "TC-A04-INSPECT-READONLY",
+      "className": "cn.game.games.net.game.gm.PlayerInspectServiceTest"
+    },
+    {
+      "name": "verifyRuntimeIdentityProbeCharacterization",
+      "id": "TC-A05-RUNTIME-IDENTITY",
+      "className": "cn.game.games.net.game.handler.TestHandler0x6fAndLegacyIdentityTest"
+    },
+    {
+      "name": "verifyStructured0x6fEndToEndFlow",
+      "id": "TC-A05-WS-END-TO-END",
+      "className": "cn.game.games.net.game.handler.TestHandler0x6fAndLegacyIdentityTest"
+    }
+  ],
+  "schemaVersion": "1.0"
+}

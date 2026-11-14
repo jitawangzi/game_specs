@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "GmAndTestPlatform",
+  "baseline": "e6d734258ed17839eba456c7c6a5a31a1ae77caa",
+  "changeSetDigest": "aa17b34417400e6049dda6f1f04b85df81fd0e7f75cef0e70099b35ec5f81836",
+  "taskId": "gm-test-platform-v1",
+  "changedFiles": [
+    "core/.settings/org.eclipse.jdt.core.prefs",
+    "core/src/main/java/cn/game/core/execute/MailboxProcessor.java",
+    "core/src/main/java/cn/game/core/net/socket/controller/DispatcherImpl.java",
+    "core/src/main/java/cn/game/core/net/socket/handler/BaseHandler.java",
+    "game/.settings/org.eclipse.jdt.core.prefs",
+    "game/src/main/java/cn/game/games/core/BasePlayerModule.java",
+    "game/src/main/java/cn/game/games/net/game/gm/AbstractGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/BattleGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/HeroGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/ItemGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/MiscGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/PlayerGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/QuestGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/RankGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/ConfigGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/ConfigQueryService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmAction.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmActionSchema.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmCommandTokenizer.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmDispatcher.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmExecContext.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmGroup.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmHandler.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmParam.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmParamSchema.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmParamType.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmRegistry.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmResult.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmSchemaCatalog.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmScope.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmSecurityPolicy.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmSecurityTier.java",
+    "game/src/main/java/cn/game/games/net/game/gm/PlayerInspectService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/ProtoCatalogService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/ProtoGm.java",
+    "game/src/main/java/cn/game/games/net/game/handler/GmBaseHandler.java",
+    "game/src/main/java/cn/game/games/net/game/handler/TestHandler.java",
+    "game/src/main/java/cn/game/games/net/game/module/battle/BattleModule.java",
+    "game/src/main/java/cn/game/games/net/game/module/develop/AttrModule.java",
+    "game/src/main/java/cn/game/games/net/game/module/friend/FriendModule.java",
+    "game/src/main/java/cn/game/games/net/game/module/invite/InviteModule.java",
+    "game/src/main/java/cn/game/games/net/game/module/item/AbstractItemNoStackModule.java",
+    "game/src/main/java/cn/game/games/net/game/module/mail/MailModule.java",
+    "game/src/test/java/cn/game/games/net/game/gm/ConfigQueryServiceTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/GmCommandTokenizerAndDispatcherTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/GmLegacyTextDispatchTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java",
+    "game/src/test/java/cn/game/games/net/game/gm/PlayerInspectServiceTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/ProtoCatalogServiceTest.java",
+    "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java",
+    "game/src/test/java/cn/game/testsupport/InspectTestModules.java",
+    "login/.settings/org.eclipse.jdt.core.prefs",
+    "pom.xml",
+    "protocol/.project",
+    "protocol/.settings/org.eclipse.jdt.core.prefs",
+    "protocol/src/main/java/cn/game/protocol/protobuf/PbProtocol.java",
+    "protocol/src/main/java/cn/game/protocol/protobuf/TestMsg.java",
+    "protocol/src/main/proto/TestMsg.proto",
+    "simulationclient/.settings/org.eclipse.core.resources.prefs",
+    "simulationclient/.settings/org.eclipse.jdt.core.prefs",
+    "simulationclient/src/main/java/cn/game/simulation/client/Client.java",
+    "simulationclient/src/main/java/cn/game/simulation/client/GmClientResult.java",
+    "simulationclient/src/main/java/cn/game/simulation/client/ServerTestContext.java",
+    "simulationclient/src/main/java/cn/game/simulation/test/ai/ClientBaseScenarioTest.java",
+    "simulationclient/src/test/java/cn/game/simulation/client/ClientGmHelperTest.java",
+    "util/.settings/org.eclipse.core.resources.prefs",
+    "util/.settings/org.eclipse.jdt.core.prefs",
+    "util/src/main/java/cn/game/util/file/WatchServiceManager.java"
+  ],
+  "changedSymbols": [
+    "WatchServiceManager#getResources",
+    "BaseHandler#getRegisteredCmds",
+    "DispatcherImpl#getModuleHandlers",
+    "GmSecurityTier",
+    "GmDispatcher",
+    "ConfigQueryService",
+    "ProtoCatalogService",
+    "PlayerInspectService",
+    "BasePlayerModule#inspectState",
+    "TestHandler#gmCmd",
+    "GmHandler#tdLv",
+    "Client#gm"
+  ],
+  "entryPoints": [
+    "QUERY:TestGmSchemaRequest_6f000100",
+    "QUERY:TestConfigQueryRequest_6f000104",
+    "QUERY:TestProtoCatalogRequest_6f000106",
+    "QUERY:TestInspectPlayerRequest_6f000108",
+    "MUTATE:TestGmExecRequest_6f000102",
+    "MUTATE:TestGmCmdRequest_6f000001",
+    "QUERY:GmPlayerRequest_77000021",
+    "MUTATE:GmPlayerTDLevelRequest_77000054"
+  ],
+  "upstreamCallers": [
+    "DispatcherImpl#dispatch",
+    "WebSocketClientHandler",
+    "ServerTestContext",
+    "ClientBaseScenarioTest"
+  ],
+  "downstreamEffects": [
+    {
+      "effectType": "MUTATION",
+      "targetSystem": "GmDispatcher",
+      "persistenceMethod": "Processor#process + PlayerWriteGuard",
+      "details": "Player-scoped GM mutations run serialized inside player virtual thread queue and rely on existing PlayerSaveCoordinator auto-save."
+    }
+  ],
+  "stateReadsWrites": [
+    {
+      "stateKey": "WatchServiceManager.resources",
+      "operation": "READ",
+      "persisted": false,
+      "persistenceTarget": "Xml static config memory singletons"
+    },
+    {
+      "stateKey": "BasePlayerModule.fields",
+      "operation": "READ",
+      "persisted": false,
+      "persistenceTarget": "Read-only field inspection via JsonUtil without triggering getters or DB writes"
+    }
+  ],
+  "behaviorVariants": [
+    {
+      "typeKey": "runtimeIdentity",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Legacy runtimeIdentity challenge-response in TestHandler.gmCmd preserving exact debugInfo JSON payload."
+    },
+    {
+      "typeKey": "legacyTextGm",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Existing *Gm text commands (item, tdlv, newday, hero, etc.) remain callable by text command with quoted tokenization and GmResult debugInfo."
+    },
+    {
+      "typeKey": "gm0x77",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Existing 0x77 GmHandler RPCs keep protocol contract and production isGm check, delegating overlapping mutations cleanly."
+    },
+    {
+      "typeKey": "structuredGmExec",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "New self-describing @GmAction/@GmParam annotation registry, config.*, proto.catalog, gm.inspect and 0x6f000100-6f000109 JSON protocols.",
+      "reason": "Per 01_server_rules.md BR-02..BR-07, replaces untyped split(\" \") parsing and adds structured self-discovery primitives in GmDispatcher and TestHandler."
+    },
+    {
+      "typeKey": "legacyTest1280PoolAndMiscSsss",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "Cleanup idle 1280 fixed thread pool in TestHandler and hardcoded local file loop in MiscGm#ssss.",
+      "reason": "Per 01_server_rules.md BR-02.6, removes legacy blocking Thread.sleep and idle pool in TestHandler#executorService and MiscGm#ssss."
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-03, uniform config.list/get inspection.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "ConfigQueryService table kind for single-id lookup managers.",
+      "typeKey": "MAP_BY_ID"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-03, uniform config.list/get inspection.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "ConfigQueryService table kind for grouped list managers.",
+      "typeKey": "GROUPED_LIST"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-03, uniform config.list/get inspection.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "ConfigQueryService table kind for GlobalConst static config.",
+      "typeKey": "GLOBAL_CONST"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, annotation-driven GM schema binding.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmParamType automatic parameter type inference.",
+      "typeKey": "AUTO"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, typed GM parameter binding.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmParamType 32-bit integer binding.",
+      "typeKey": "INT"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, typed GM parameter binding.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmParamType 64-bit integer binding.",
+      "typeKey": "LONG"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, typed GM parameter binding.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmParamType floating-point binding.",
+      "typeKey": "DOUBLE"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, typed GM parameter binding.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmParamType boolean binding.",
+      "typeKey": "BOOLEAN"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, typed GM parameter binding.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmParamType string binding.",
+      "typeKey": "STRING"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, typed GM parameter binding.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmParamType enum binding.",
+      "typeKey": "ENUM"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, typed GM parameter binding.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmParamType structured JSON binding.",
+      "typeKey": "JSON"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, typed GM parameter binding.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmParamType raw text binding.",
+      "typeKey": "TEXT"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, player virtual-thread serialization.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmScope player-targeted mailbox execution scope.",
+      "typeKey": "PLAYER"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-02, global read-only GM queries.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmScope global/stateless GM action scope.",
+      "typeKey": "GLOBAL"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-01, allows DEV_TEST_ONLY GM in DEV mode.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "RunMode.DEV non-production GM relaxation.",
+      "typeKey": "DEV"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-01, allows DEV_TEST_ONLY GM in TEST mode.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "RunMode.TEST non-production GM relaxation.",
+      "typeKey": "TEST"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-01, allows DEV_TEST_ONLY GM in CHECK mode.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "RunMode.CHECK non-production GM relaxation.",
+      "typeKey": "CHECK"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-01, allows DEV_TEST_ONLY GM in PRESSURE mode.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "RunMode.PRESSURE non-production GM relaxation.",
+      "typeKey": "PRESSURE"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-01/EX-01, hard-blocked in PRODUCTION.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmSecurityTier blocked in PRODUCTION.",
+      "typeKey": "DEV_TEST_ONLY"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-01, safe operational GM tier.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmSecurityTier read-only/safe ops tier.",
+      "typeKey": "OPS_SAFE"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-01, repair GM tier.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmSecurityTier data-repair ops tier.",
+      "typeKey": "OPS_REPAIR"
+    },
+    {
+      "reason": "Per 06_design_contract.md DC-05/DC-06, structured query option.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmAction/inspect fast mode option if referenced in catalog.",
+      "typeKey": "FAST"
+    },
+    {
+      "reason": "Per 01_server_rules.md BR-01, explicit safety policy classification.",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "GmSecurityPolicy safe/strict mode constant.",
+      "typeKey": "SAFE"
+    }
+  ],
+  "lifecycleFacets": [
+    {
+      "facetId": "INIT",
+      "coverage": "TOUCHED",
+      "evidence": "GmDispatcher#init and TestHandler#inititialize scan @GmAction metadata and enforce RunMode.PRODUCTION filtering."
+    },
+    {
+      "facetId": "QUERY",
+      "coverage": "TOUCHED",
+      "evidence": "ConfigQueryService#list, ProtoCatalogService#buildCatalog, PlayerInspectService#inspectPlayer, and TestHandler#gmSchema."
+    },
+    {
+      "facetId": "VALIDATE",
+      "coverage": "TOUCHED",
+      "evidence": "GmDispatcher#dispatch and GmBaseHandler#checkExt validate RunMode tier, required params and parameter types."
+    },
+    {
+      "facetId": "MUTATE",
+      "coverage": "TOUCHED",
+      "evidence": "GmDispatcher#dispatch submits player-targeted mutations through Processor#process and PlayerWriteGuard."
+    },
+    {
+      "facetId": "PERSIST",
+      "coverage": "INHERITED",
+      "evidence": "Existing PlayerSaveCoordinator#shared and BasePlayerModule#alwaysSave cycle in GameBaseHandler / PlayerHelper."
+    },
+    {
+      "facetId": "RESET",
+      "coverage": "N_A",
+      "evidence": "Deferred to Batch C per 01_server_rules.md; Batch A BasePlayerModule#inspectState and GmDispatcher#dispatch only add read-only inspection."
+    },
+    {
+      "facetId": "SERIALIZE",
+      "coverage": "TOUCHED",
+      "evidence": "BasePlayerModule#inspectState and overrides in MailModule, FriendModule, BattleModule, InviteModule, AttrModule use field-only serialization."
+    },
+    {
+      "facetId": "COMPENSATE",
+      "coverage": "N_A",
+      "evidence": "GmDispatcher#dispatch and TestHandler#gmExec return synchronous GmResult errors without async compensation replay."
+    }
+  ],
+  "invariants": [
+    {
+      "invariantId": "INV-PROD-GATE",
+      "statement": "RunMode.PRODUCTION must block 0x6f test protocols and all DEV_TEST_ONLY GM actions with production_gm_not_allow, and enforce isGm on 0x77.",
+      "violationRisk": "Unauthenticated or destructive test operations exposed in production."
+    },
+    {
+      "invariantId": "INV-INSPECT-READONLY",
+      "statement": "BasePlayerModule#inspectState and gm.inspect must never invoke state-mutating getters or trigger DB writes.",
+      "violationRisk": "Observer effect corrupts test state or production diagnostics."
+    },
+    {
+      "invariantId": "INV-RUNTIME-IDENTITY",
+      "statement": "TestGmCmdRequest_6f000001 runtimeIdentity probe must return unchanged debugInfo JSON format.",
+      "violationRisk": "Breaks runtime-verification.md automated node identity verification."
+    }
+  ],
+  "legacyPaths": [
+    {
+      "pathName": "TestHandler#gmCmd_runtimeIdentity",
+      "protectedBehavior": "Returns node runtime identity JSON for runtimeIdentity <nonce> probe without regression.",
+      "regressionCaseId": "TC-A05-RUNTIME-IDENTITY"
+    },
+    {
+      "pathName": "GmRegistry#dispatch",
+      "protectedBehavior": "Continues dispatching existing *Gm text command names such as item, tdlv and newday via GmDispatcher.",
+      "regressionCaseId": "TC-A02-LEGACY-TEXT-GM"
+    },
+    {
+      "pathName": "GmHandler#playerInfo_tdLv",
+      "protectedBehavior": "Preserves 0x77 Ops protocols and production isGm gate in GmBaseHandler.",
+      "regressionCaseId": "TC-A02-PROD-SECURITY"
+    }
+  ],
+  "requiredRegressionCases": [
+    "TC-A02-META-SCHEMA",
+    "TC-A02-PROD-SECURITY",
+    "TC-A02-LEGACY-TEXT-GM",
+    "TC-A03-CONFIG-QUERY",
+    "TC-A03-PROTO-CATALOG",
+    "TC-A04-INSPECT-READONLY",
+    "TC-A05-RUNTIME-IDENTITY",
+    "TC-A05-WS-END-TO-END"
+  ],
+  "baselineInputDigest": "4958179261038307d19f8dd7ac69a86b29d5e3e18f2f2122500b366619114c68"
+}

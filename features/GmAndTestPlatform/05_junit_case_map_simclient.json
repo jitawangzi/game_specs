@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {
+      "name": "verifyClientGmHelperRoundTrip",
+      "id": "TC-A05-CLIENT-GM-HELPER",
+      "className": "cn.game.simulation.client.ClientGmHelperTest"
+    }
+  ],
+  "schemaVersion": "1.0"
+}

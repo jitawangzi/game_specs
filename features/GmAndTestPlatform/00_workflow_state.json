@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "GmAndTestPlatform",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "1aa96968fe537dae0e15344230bfa26bcb8d132a423c4e6d8fbc39f395348446",
+    "approvedAt": "2026-11-14T17:26:32.6916539+08:00",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "f7939d9d63eac6ad078fde55e107c98e225360508d5f1e914dc23e33774313bd",
+    "approvedAt": "2026-11-14T09:55:02.1878451+00:00",
+    "approvedBy": "user"
+  },
+  "baseline": "e6d734258ed17839eba456c7c6a5a31a1ae77caa"
+}
