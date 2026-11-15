@@ -1,46 +1,52 @@
-# 技术设计契约：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1`）
+# 技术设计契约：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b`）
 
-> **依据需求**：[01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（已通过 `requirement` 门禁，`BR-01`~`BR-07`、`EX-01`~`EX-04`、`AC-01`~`AC-05`）。  
-> **调用模式**：`INCREMENTAL`（重构并扩展既有 `GmRegistry` / `AbstractGm` / `*Gm` / `TestHandler` / `GmHandler` / `BasePlayerModule` 与 `0x6f` 测试协议）。  
-> **非目标（显式推迟到后续批次）**：独立 `Test Agent`、YAML 场景引擎、MCP、虚拟时钟（批次 B）、Web 控制台（批次 B）、Trace 流水/ERROR 采集、默认反射 `resetForTest`、`gm.snapshot`、`gm.flushAndColdReload`、`gm.rng`、`OPS_REPAIR`（批次 C）。
+> **依据需求**：[01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（已通过 `requirement` 门禁，含批次 A `BR-01`~`BR-07`、`EX-01`~`EX-04`、`AC-01`~`AC-05` 与批次 B `BR-08`~`BR-11`、`EX-05`~`EX-08`、`AC-06`~`AC-10`）。  
+> **调用模式**：`INCREMENTAL`（在批次 A 已交付的 `GmDispatcher` / `GmSecurityPolicy` / `ConfigQueryService` / `ProtoCatalogService` / `PlayerInspectService` 基础上，增量扩展跨平台虚拟时钟 `DateUtil` + `VirtualClockService` 与 `GameServer` 内建 `vertx-web` 控制台 `GmWebConsoleServer`）。  
+> **非目标（显式推迟到后续批次）**：独立 `Test Agent`、YAML 场景引擎、MCP、Trace 流水/ERROR 采集、默认反射 `resetForTest`、`gm.snapshot`、`gm.flushAndColdReload`、`gm.rng`、`OPS_REPAIR` 具体修数动作（批次 C）。
 
 ---
 
 ## 一、 架构分层与受影响文件清单
 
-本批次严守 `Handler → Service/Dispatcher → Module/Helper` 分层，不新增数据库表或持久化字段：
+本功能严守 `Handler / HTTP Router → Service / Dispatcher → Module / Helper / Util` 分层，不新增数据库表或玩家业务持久化字段：
 
-1. **构建配置**：
-   - `pom.xml`：`maven-compiler-plugin` 增加 `<parameters>true</parameters>`，确保运行时反射 `Parameter#isNamePresent()` 与 `Parameter#getName()` 获取真实 Java 参数名。
-2. **基础组件最小只读扩展（`util` / `core`）**：
-   - `util/src/main/java/cn/game/util/file/WatchServiceManager.java`：新增只读方法 `getResources()` 返回 `Collections.unmodifiableMap(new LinkedHashMap<>(resources))`。
-   - `core/src/main/java/cn/game/core/net/socket/handler/BaseHandler.java`：新增只读方法 `getRegisteredCmds()` 返回 `Collections.unmodifiableSet(new HashSet<>(CMD_INVOKERS.keySet()))`。
-   - `core/src/main/java/cn/game/core/net/socket/controller/DispatcherImpl.java`：新增只读方法 `getModuleHandlers()` 返回 `Collections.unmodifiableMap(new HashMap<>(MODULE_HANDLERS))`。
-3. **协议定义与代码生成（`protocol`）**：
-   - `protocol/src/main/proto/TestMsg.proto`：新增 `0x6f000100`~`0x6f000109` 5 对结构化请求/响应消息，经根目录 `protocol.bat` 编译生成 `TestMsg.java` 与 `PbProtocol.java`。
-4. **GM 内核、观测与服务层（`game/.../gm/`）**：
-   - 注解与模型：`GmSecurityTier`（枚举：`DEV_TEST_ONLY` / `OPS_SAFE` / `OPS_REPAIR`）、`GmParamType`、`@GmGroup`、`@GmAction`、`@GmParam`、`GmParamMeta`、`GmActionMeta`、`GmSchemaCatalog`、`GmResult`、`GmExecContext`、`GmCommandTokenizer`。
-   - 调度内核：`GmDispatcher`（Spring 单例 + 兼容桥接 `GmRegistry` / `AbstractGm`）、统一内置动作注册（`gm.schema`、`gm.inspect`、`config.tables`、`config.list`、`config.get`、`proto.catalog`）。
-   - 核心服务：`ConfigQueryService`、`ProtoCatalogService`、`PlayerInspectService`。
-   - 已有命令迁移：`BattleGm`、`HeroGm`、`ItemGm`、`MiscGm`（移除硬编码 `D:\test\` 与 `Thread.sleep` 阻塞测试逻辑，保留干净 GM 能力或清理废代码）、`PlayerGm`、`QuestGm`、`RankGm` 逐步补齐 `@GmGroup`/`@GmAction`/`@GmParam` 元数据并延续原文本指令名兼容。
-5. **模块自省契约（`game/.../core/` 与分表模块）**：
-   - `BasePlayerModule#inspectState()`：基于 `JsonUtil` 已有字段级配置（`ANY` 字段可见、`NONE` getter 可见，零 getter 副作用）输出可读 `Map<String, Object>`/JSON 节点。
-   - 独立表 / `@JsonIgnore` 核心集合模块覆写 `inspectState()`：`MailModule`（`mails`、`notice`、`globalMailId`）、`FriendModule`（`friends`、`applications`、`myApplications` 与基础计数）、`BattleModule`（`helpData` 摘要 + 主状态）、`InviteModule`（邀请任务独立态摘要）、`AbstractItemNoStackModule`（补充 `uid_items` 清晰摘要）、`AttrModule`（标记 `@JsonIgnoreType`，覆写返回计算属性摘要而不触发序列化失效）。
-6. **协议入口与客户端最小辅助（`game` / `simulationclient`）**：
-   - `TestHandler.java`：清理未用的 `1280` 固定线程池，注册 `0x6f000100`~`0x6f000108` 处理器，重构 `gmCmd` (`6f000001`) 保留 `runtimeIdentity <nonce>` 原格式输出，其余文本通过 `GmCommandTokenizer` + `GmDispatcher` 分发。
-   - `GmHandler.java`（`0x77`）：不新增 `0x77` proto，共享 `RunMode` + `isGm` 检查并将重叠玩家修改指令（如 `tdLv`）委派到受统一 `GmSecurityTier` 与 `Processor` 约束的执行链。
-   - `simulationclient/.../Client.java` & `ServerTestContext.java` & `ClientBaseScenarioTest.java`：新增通用轻量方法 `gm(String action, String jsonArgs)`（走真实 WS `0x6f000102` 返回反序列化后的通用 `GmClientResult` / `Map` 视图）。
+### 1. 批次 A 已交付基线（保持兼容与复用）
+1. **构建配置**：`pom.xml`（`<parameters>true</parameters>`，且根 POM 已声明 `io.vertx:vertx-web` 依赖）。
+2. **基础组件只读扩展（`util` / `core`）**：`WatchServiceManager#getResources()`、`BaseHandler#getRegisteredCmds()`、`DispatcherImpl#getModuleHandlers()`。
+3. **协议定义（`protocol`）**：`TestMsg.proto`（`0x6f000100`~`0x6f000109` 5 对结构化请求/响应消息，批次 B 无需修改 `.proto`）。
+4. **GM 内核与观测服务（`game/.../gm/`）**：`GmSecurityTier`、`GmParamType`、`@GmGroup`、`@GmAction`、`@GmParam`、`GmParamSchema`、`GmActionSchema`、`GmSchemaCatalog`、`GmResult`、`GmExecContext`、`GmCommandTokenizer`、`GmDispatcher`、`GmSecurityPolicy`、`ConfigQueryService`、`ProtoCatalogService`、`PlayerInspectService`。
+5. **模块自省与客户端辅助**：`BasePlayerModule#inspectState()` 及 6 个特殊模块覆写、`TestHandler`、`GmHandler`、`Client#gm`。
+
+### 2. 批次 B 新增与修改文件清单（`gm-test-platform-b`）
+1. **跨平台虚拟时钟底座（`util` / `game`）**：
+   - [DateUtil.java](file:///D:/work-all/game/server/util/src/main/java/cn/game/util/DateUtil.java)：新增线程安全 `TIME_OFFSET_MILLIS`（`AtomicLong`）、`nowDateTime()`、`nowDate()`、`nowTime()`、`nowDateObj()` 及偏移量读写 API，并将内部全部 16 处无参当前时间方法统一收敛至虚拟时钟。
+   - [WeekSequenceUtils.java](file:///D:/work-all/game/server/util/src/main/java/cn/game/util/WeekSequenceUtils.java)：将 4 处 `LocalDate.now()` 收敛为 `DateUtil.nowDate()`。
+   - [MonthSequenceUtils.java](file:///D:/work-all/game/server/util/src/main/java/cn/game/util/MonthSequenceUtils.java)：将 4 处 `LocalDate.now()` 收敛为 `DateUtil.nowDate()`。
+   - [GuildManager.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/cross/guild/GuildManager.java)：将 `init()`、`timeCrossCheck()`、`saveAllGuildData()` 中的 `System.currentTimeMillis()` 收敛为 `DateUtil.currentTimeMillis()`。
+   - [PlayerHelper.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java)：在 `refreshDay(Player)` 中增加存档 `refreshDay > nowDay` 的超前时间 `WARN` 告警（满足 `BR-08.4`）。
+2. **虚拟时钟服务与 GM 动作（`game/.../gm/`）**：
+   - `game/src/main/java/cn/game/games/net/game/gm/VirtualClockService.java`（新增）：负责跨平台偏移解析、倒退拦截与 `warnings` 生成、非生产本地文件持久化（`logs/virtual-clock.properties` 或 `-Dgm.clock.stateFile`）、启动恢复及跨天/跨周/跨月一站式玩家与全局事件结算。
+   - [PlayerGm.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/gm/command/PlayerGm.java)：新增 `time.status`、`time.offset`、`time.set`、`time.reset` 四个结构化 `@GmAction`，并将原有 `time` 动作从调用 Linux root `LinuxTimeShift.main` 改造为委托 `VirtualClockService`（保持原参数签名并扩展可选 `allowBackward` / `kickClients`）。
+3. **Web 控制台服务端与静态资源（`game/.../gm/http/` & `resources/gm-console/`）**：
+   - [GmSecurityPolicy.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/gm/GmSecurityPolicy.java)：扩展 HTTP 控制台主机/端口/面板目录读取与安全收敛策略（`resolveHttpHost`、`resolveHttpPort` 拒绝 `17011`、常量时间 Token 校验 `verifyHttpToken`、兼容 `gm.http.opsToken` 与 `gm.http.token`）。
+   - [GmDispatcher.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/gm/GmDispatcher.java)：新增 `dispatchHttpText(long playerId, String rawCommand, String traceId, boolean dryRun)` 供已通过 HTTP 网关鉴权的命令行请求调用（走统一 `GmSecurityPolicy.isActionAllowed` 与玩家队列派发，不耦合聊天框 `Player` 实体 `isGm` 检查）。
+   - `game/src/main/java/cn/game/games/net/game/gm/http/GmConsolePanelLoader.java`（新增）：负责非生产环境自定义面板目录扫描、文件名白名单（`^[a-zA-Z0-9_-]+\.html$`）与 `Path.normalize()` 路径穿越防护、免缓存磁盘实时读取与类路径回退。
+   - `game/src/main/java/cn/game/games/net/game/gm/http/GmWebConsoleServer.java`（新增）：基于 `VxHolder.vertx.createHttpServer()` 与 `io.vertx.ext.web.Router` 提供 `/gm-console/api/bootstrap`、`/gm-console/api/execute`、`/gm-console/api/panels`、`/gm-console/panels/:name` 及 `/gm-console/*` 静态资源服务。
+   - [GameServer.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/GameServer.java)：在 `start()` 中 `ServerContext.getInstance().init()` 后调用 `VirtualClockService.getInstance().initOnStartup()`，在 `RuntimeIdentity.ready()` 旁启动 `GmWebConsoleServer.getInstance().startIfEnabled()`，并在 `shutdown()` 中优雅关闭 `GmWebConsoleServer.getInstance().stop()`。
+   - 前端资源与预置热重载面板：
+     - `game/src/main/resources/gm-console/index.html`、`app.js`、`styles.css`
+     - `game/src/main/resources/gm-console/panels/quick-test-panel.html` 及工作区 `gm-console/panels/quick-test-panel.html`。
 
 ---
 
 ## 二、 核心设计契约条款（`DC-*` / `DR-*` / `TW-*`）
 
-### 1. GM 内核、权限矩阵与调度契约（`DC-01` ~ `DC-07`）
+### 1. GM 内核、权限矩阵与调度契约（`DC-01` ~ `DC-07`，批次 A 基线）
 
 - **DC-01 `RunMode` 三级安全基线与生产硬拒绝（依据：`BR-01`, `EX-01`, `AC-02`）**：
   - 定义枚举 `GmSecurityTier`：`DEV_TEST_ONLY`、`OPS_SAFE`、`OPS_REPAIR`。
   - 启动及热重扫注册时，`GmDispatcher` 始终记录全量元数据，但对外生成 `GmSchemaCatalog` 与可执行集合按 `ServerContext.getInstance().getRunMode()` 严格裁剪：
-    - 若 `runMode.isProduction() == true`：Schema 目录排除所有 `DEV_TEST_ONLY` 动作；执行入口无论经由文本、`0x6f`、`0x77` 还是内部直调，只要目标动作 `tier == DEV_TEST_ONLY` 一律立即返回失败并抛出/封装 `ErrorMsgEnum.production_gm_not_allow`（错误码 `24`）；`TestHandler` 保持仅注册 `6f000042`/`6f000028`，不注册 `6f000001` 及新增 `6f000100`~`6f000108` 非生产协议；`GmBaseHandler` 对 `0x77` 严格校验 `player.getData().getIsGm()`。
+    - 若 `runMode.isProduction() == true`：Schema 目录排除所有 `DEV_TEST_ONLY` 动作；执行入口无论经由文本、`0x6f`、`0x77`、HTTP 还是内部直调，只要目标动作 `tier == DEV_TEST_ONLY` 一律立即返回失败并抛出/封装 `ErrorMsgEnum.production_gm_not_allow`（错误码 `24`）；`TestHandler` 保持仅注册 `6f000042`/`6f000028`，不注册 `6f000001` 及新增 `6f000100`~`6f000108` 非生产协议；`GmBaseHandler` 对 `0x77` 严格校验 `player.getData().getIsGm()`。
     - 若 `runMode.isProduction() == false`（`DEV`/`TEST`/`CHECK`/`PRESSURE`）：跳过 `isGm` 账号拦截与 IP 限制，开放全部分级动作与全部 `0x6f` 结构化协议；预留静态/配置开关读取辅助 `GmSecurityPolicy.isRequireAuth()`（读取 `gm.http.requireAuth`，非生产默认 `false`，供批次 B Web 控制台复用）。
 
 - **DC-02 注解驱动自描述与 `-parameters` 反射契约（依据：`BR-02`, `AC-02`）**：
@@ -60,43 +66,24 @@
   - 目标玩家不在线且需在线玩家对象时，直接返回 `GmResult` 错误码 `ErrorMsgEnum.player_not_online.ID`（不强行离线改库；离线修复留待批次 C `OPS_REPAIR`）。
   - 清理 `TestHandler` 中 `Executors.newFixedThreadPool(1280)` 及 `test()` 中对它的无效依赖；清理 `MiscGm` 中的 `D:\test\` 本地文件阻塞调试代码；`GmHandler`（`0x77`）保留既有消息 ID，重叠指令 `tdLv` 等经同一 `GmDispatcher` / `GmSecurityTier` 校验路径调度，不新增 `0x77` 协议。
 
-### 2. 配置查询、协议目录与白盒自省契约（`DC-08` ~ `DC-11`）
+### 2. 配置查询、协议目录与白盒自省契约（`DC-05` ~ `DC-07`，批次 A 基线）
 
 - **DC-05 通用配置表查询 `config.*` 与三形态自适应契约（依据：`BR-03`, `EX-03`, `AC-03`）[AUDIT-EXEMPT: BR-03 明确要求通过受控 GM 与 0x6f 协议按分页与过滤查询全量配置表，仅用于测试观测与未来测试 AI 驱动构包，禁止暴露给正式业务客户端]** ：
-  - `ConfigQueryService` 从 `WatchServiceManager.getInstance().getResources()` 获取全部已注册配置管理器，统一提取表名（优先 `ResourceListener#name()`），提供 3 个内建动作（安全等级 `OPS_SAFE`，生产下仅受控放行、`0x6f` 渠道生产禁调）：
-    - `config.tables`：列出全部表名、形态分类（`MAP_BY_ID` / `GROUPED_LIST` / `GLOBAL_CONST`）、行/项数量及主键或分组方法名；
-    - `config.list(table, page, pageSize, filterJson)`：
-      - **形态 1（标准主键表，如 `ShopItemManager`）**：调用 `list()` 取得全部 `*Config` 元素；
-      - **形态 2（分组列表表，如 `RandomGroupManager`）**：检测到 `list()` 元素本身是 `Collection` 时自动 `flatMap` 展平所有子集合；
-      - **形态 3（全局常量表，`GlobalConst`）**：检测到无 `list()` 方法时，反射遍历其 `public static` 配置字段（排除 `xmlFileName`、`instance`），构造统一行对象 `{"key": fieldName, "type": simpleTypeName, "value": fieldValue}`；
-      - `filterJson`（可选 JSON 对象）支持多字段精确等值或字符串包含匹配；非法/不存在的过滤字段名返回 `GmResult.fail(ErrorMsgEnum.request_parameter_error.ID, ...)`；
-      - 分页保护：`page >= 1`（默认 1），`pageSize` 默认 `50`、最大硬上限 **`200`**（超限返回参数错误或按契约拒绝，保护包体积）。
-    - `config.get(table, id, key)`：形态 1 先尝试 `getNullable(int)` 再兜底 `get(int)` 捕获空值返回 `config_data_not_found`；形态 2 查找单参 `get*List(int)` 返回该分组数组；形态 3 按字段名 `key` 返回单个常量项；找不到均返回 `ErrorMsgEnum.config_data_not_found.ID`。
-  - **统一序列化**：`ConfigQueryService` 使用定制非贪婪字段级 Jackson 配置（`ANY` 字段可见、`NONE` getter 可见，输出 `int[]` / `int[][]` 为 JSON 数组、`Map` 为 JSON 对象，且输出固定携带 `schemaVersion`、`table`、`kind`、`total`、`page`、`pageSize`、`rows`）。
+  - `ConfigQueryService` 从 `WatchServiceManager.getInstance().getResources()` 获取全部已注册配置管理器，统一提取表名（优先 `ResourceListener#name()`），提供 3 个内建动作（安全等级 `OPS_SAFE`，生产下仅受控放行、`0x6f` 渠道生产禁调）：`config.tables`、`config.list(table, page, pageSize, filterJson)`（最大上限 `200`）、`config.get(table, id, key)`。
+  - **统一序列化**：使用非贪婪字段级 Jackson 配置输出 `schemaVersion`、`table`、`kind`、`total`、`page`、`pageSize`、`rows`。
 
 - **DC-06 协议目录与错误码自描述 `proto.catalog`（依据：`BR-04`, `AC-03`）[AUDIT-EXEMPT: BR-04 明确要求服务端导出自身协议元信息与 ErrorMsgEnum 字典供测试平台/未来测试 AI 自发现，不涉及正式线上玩家业务数据]** ：
-  - `ProtoCatalogService`（`OPS_SAFE`）结合 `PbProtocol.idNameMap`、`PbProtocol.parsersMap`、`DispatcherImpl#getModuleHandlers()`、`BaseHandler#getRegisteredCmds()` 与 `ErrorMsgEnum.values()` 生成全服目录（携带 `schemaVersion = "1.0"`）：
-    - 按高 8 位模块号（`msgId >>> 24`）分组；
-    - 通过遍历 `DispatcherImpl#getModuleHandlers()` 获取每个 `BaseHandler#getRegisteredCmds()` 的已绑定 `Request` ID；配对响应时先查 `PbProtocol.idNameMap.containsKey(reqId + 1)` 且名称含 `"Response"` 才填入 `responseMsgId` 与 `responseMsgName`，否则置 `null`；同时收集该模块全部 `Push` 消息；
-    - 通过 Protobuf `Parser.parsePartialFrom(new byte[0]).getDescriptorForType()` 动态递归展开请求/响应的字段结构为紧凑 JSON Schema（含字段名、Protobuf 类型、repeated/enum 枚举名与值，限制递归深度上限 `8` 防止潜在自引用栈溢出）；
-    - 协议中文说明注释提取：若运行工作区存在源码/资源说明（如读取 `PbProtocol.java` 或预生成注解）则解析补充，无源码部署环境下平稳回退为空字符串 `""` 并仅记单次 `info` 日志，不得阻断目录生成；
-    - 导出 `errorCodes` 列表：包含 `ErrorMsgEnum` 每个条目的 `id`、`name`、`desc`、`disconnect`。
+  - `ProtoCatalogService`（`OPS_SAFE`）结合 `PbProtocol.idNameMap`、`PbProtocol.parsersMap`、`DispatcherImpl#getModuleHandlers()`、`BaseHandler#getRegisteredCmds()` 与 `ErrorMsgEnum.values()` 生成全服目录（携带 `schemaVersion = "1.0"`），递归深度上限 `8`，并导出全量 `errorCodes`。
 
 - **DC-07 `BasePlayerModule.inspectState()` 与 `gm.inspect` 只读白盒契约（依据：`BR-05`, `EX-04`, `AC-04`）**：
-  - 在 `BasePlayerModule` 新增 `public Object inspectState()`（默认通过字段级 `JsonUtil` 安全转树 `Map`/`JsonNode`，**绝不调用模块业务 getter**，显式跳过 `transient` 与 `Player` 引用防止循环引用）。
-  - 含 `@JsonIgnore` 核心业务集合或 `alwaysStoreDataInStandaloneTable() == true` 的模块（`MailModule`、`FriendModule`、`BattleModule`、`InviteModule`、`AbstractItemNoStackModule`、`AttrModule`）覆写 `inspectState()`，只读返回内存状态 Map 副本（如 `mails`、`friends`/`applications`、`helpData`、已计算属性摘要等），禁止触发数据库写入、懒初始化创建或 `PlayerWriteGuard` 异常状态更改。
-  - `gm.inspect`（`OPS_SAFE`）接收 `playerId`（0 时尝试取当前会话玩家）、`modules`（逗号分隔或 JSON 数组，空则汇总全模块摘要+指定详单大小保护）、`scope`（本期仅支持 `"player"`，若传入 `"global"` 返回清晰“预留待后续批次支持”说明与错误码 `gm_cmd_not_exist`/`unknown` 避免静默误解）。单模块 `inspectState()` 异常隔离为 `{"_inspectError": "..."}` 并在服务端日志 `warn` 保留异常对象，不影响其余模块观测。
+  - 在 `BasePlayerModule` 新增 `public Object inspectState()`（默认通过字段级 `JsonUtil` 安全转树 `Map`/`JsonNode`，绝不调用模块业务 getter，显式跳过 `transient` 与 `Player` 引用防止循环引用）。
+  - 含 `@JsonIgnore` 核心业务集合或独立分表的模块（`MailModule`、`FriendModule`、`BattleModule`、`InviteModule`、`AbstractItemNoStackModule`、`AttrModule`）覆写 `inspectState()`，只读返回内存状态 Map 副本，禁止触发数据库写入或懒初始化。
 
-### 3. `0x6f` 协议设计、字段核对表与兼容审查（`DC-08` ~ `DC-10`）
+### 3. `0x6f` 协议设计、字段核对表与兼容审查（`DC-08` ~ `DC-09`，批次 A 基线）
 
 - **DC-08 `TestMsg.proto` 新增结构化 `0x6f` 协议与 Trace 关联字段预留（依据：`BR-06`, `AC-01`, `AC-05`）**：
-  - 新增 5 对严格满足 `Request + 1 = Response`、全 `snake_case`、零 `map<K,V>` 的消息（避开 `6f000001`~`6f000091`）：
-    1. `TestGmSchemaRequest_6f000100` (`string group_filter = 1;`) / `TestGmSchemaResponse_6f000101` (`string schema_version = 1; string schema_json = 2;`)
-    2. `TestGmExecRequest_6f000102` (`string action = 1; string params_json = 2; int64 target_player_id = 3; string trace_id = 4;`) / `TestGmExecResponse_6f000103` (`string result_json = 1; int64 player_id = 2; int32 msg_id = 3; string msg_name = 4; int32 seq = 5; int64 timestamp_ms = 6; string trace_id = 7;`)
-    3. `TestConfigQueryRequest_6f000104` (`string op = 1; string table = 2; int32 id = 3; int32 page = 4; int32 page_size = 5; string filter_json = 6;`) / `TestConfigQueryResponse_6f000105` (`string schema_version = 1; string result_json = 2;`)
-    4. `TestProtoCatalogRequest_6f000106` (`int32 module_filter = 1; bool include_schemas = 2;`) / `TestProtoCatalogResponse_6f000107` (`string schema_version = 1; string catalog_json = 2;`)
-    5. `TestInspectPlayerRequest_6f000108` (`int64 target_player_id = 1; repeated string modules = 2; string scope = 3;`) / `TestInspectPlayerResponse_6f000109` (`string schema_version = 1; string result_json = 2;`)
-  - `TestGmExecResponse_6f000103` 的 `timestamp_ms` 必须使用 `DateUtil.currentTimeMillis()`，禁止 `System.currentTimeMillis()`；`trace_id` 优先透传请求值，为空则生成短 UUID 便于批次 C Trace 关联对齐。
+  - 5 对消息：`TestGmSchemaRequest_6f000100`/`6f000101`、`TestGmExecRequest_6f000102`/`6f000103`、`TestConfigQueryRequest_6f000104`/`6f000105`、`TestProtoCatalogRequest_6f000106`/`6f000107`、`TestInspectPlayerRequest_6f000108`/`6f000109`。
+  - `TestGmExecResponse_6f000103` 的 `timestamp_ms` 必须使用 `DateUtil.currentTimeMillis()`，禁止 `System.currentTimeMillis()`。
 
 #### 协议字段设计核对表（依据 `proto-rules.md` §7.2，覆盖全部新增字段）
 
@@ -127,73 +114,183 @@
 | `6f000106.module_filter` (#1) | 可选按高 8 位模块号筛选（如 `0x16`） | 动态过滤 | `int32`，`<0` 或 `0` 默认返回全部模块 | 非生产 GameServer | 新增消息独立收发 | 指定模块时仅返回对应模块 |
 | `6f000106.include_schemas` (#2) | 是否包含消息字段 JSON Schema | 动态开关 | `bool`，`true` 展开字段结构，`false` 仅清单 | 非生产 GameServer | 新增消息独立收发 | `false` 时不含冗余 schema 节点 |
 | `6f000107.schema_version` (#1) | `ProtoCatalogService` 版本号 | 静态契约版本号 | `string` (`"1.0"`) | 非生产测试端 | 首次发布 `"1.0"` | 非空 |
-| `6f000107.catalog_json` (#2) | `ProtoCatalogService` 生成目录与错误码 `[AUDIT-EXEMPT: BR-04 明确允许导出协议目录与 ErrorMsgEnum 给测试与调试控制台]` | 静态元信息目录 | `string`（含 `modules` 与 `errorCodes`） | 非生产测试端（禁止生产暴露） | 仅用于非生产 `0x6f` 测试 | 覆盖已绑定请求及全量 `ErrorMsgEnum` |
+| `6f000107.catalog_json` (#2) | `ProtoCatalogService` 生成目录与错误码 `[AUDIT-EXEMPT: BR-04 明确允许导出协议目录与 ErrorMsgEnum 字典供测试与调试控制台]` | 静态元信息目录 | `string`（含 `modules` 与 `errorCodes`） | 非生产测试端（禁止生产暴露） | 仅用于非生产 `0x6f` 测试 | 覆盖已绑定请求及全量 `ErrorMsgEnum` |
 | `6f000108.target_player_id` (#1) | 指定被观测在线玩家 | 动态目标 ID | `int64`，`0` 取当前玩家 | 非生产 GameServer | 新增消息独立收发 | 离线返回 `player_not_online` |
 | `6f000108.modules` (#2) | 可选指定观测模块简单类名列表 | 动态筛选列表 | `repeated string`，空则返回全量可观测模块 | 非生产 GameServer | 新增消息独立收发 | 未知模块明确标记或报参数错 |
 | `6f000108.scope` (#3) | 观测作用域扩展位 | 动态枚举串 | `string`，空默认 `"player"`（`"global"` 预留未实现） | 非生产 GameServer | 预留扩展点 | 传入 `"global"` 返回清晰未支持提示 |
 | `6f000109.schema_version` (#1) | `PlayerInspectService` 契约版本号 | 静态契约版本号 | `string` (`"1.0"`) | 非生产测试端 | 首次发布 `"1.0"` | 非空 |
 | `6f000109.result_json` (#2) | `PlayerInspectService` 只读采集玩家内存态 | 动态内存态快照 | `string`（仅只读内存态，绝不落库） | 非生产测试端 | 新增消息独立收发 | 多次调用无副作用，含独立分表集合 |
 
-#### 老协议修改五问（`proto-rules.md` §7：针对 `TestGmCmdRequest_6f000001` / `TestGmCmdResponse_6f000002`）
-1. **为何改**：复用既有 `TestGmCmdRequest_6f000001` 以保留 `runtimeIdentity <nonce>` 探针及快捷文本 GM 解析，无需改动 `.proto` 字段编号与签名。
-2. **字段来源**：沿用原 `cmd` 与 `debugInfo`（#1）。
-3. **兼容性处理**：当 `cmd` 以 `runtimeIdentity` 开头或相等时，`debugInfo` 保持原节点身份 JSON 完全不变；普通文本 GM 时，`debugInfo` 写入结构化 `GmResult` JSON 字符串；结构不变化，新老调用方可无感解析或直接读取结构化 JSON。
-4. **验证点**：`runtimeIdentity <nonce>` 回包字段与格式 100% 不变；含引号文本命令正确执行并返回 `GmResult` JSON。
-5. **回滚点**：所有新协议位于 `6f000100+` 独立消息对，不复用任何旧协议编号。
-
 - **DC-09 `simulationclient` 最小通用辅助契约（依据：`BR-07`, `AC-05`）**：
-  - 在 `Client.java` 新增公共阻塞辅助方法：`public GmClientResult gm(String action, String jsonArgs)`（及 `gm(String action)` / `gm(String action, Map<String, Object> args)` 便捷重载，在 `ServerTestContext` / `ClientBaseScenarioTest` 提供透传封装），底层发送 `TestGmExecRequest_6f000102` 并阻塞等待 `TestGmExecResponse_6f000103`，将 `result_json` 解析为强类型轻量 DTO `GmClientResult`（含 `ok`、`errorCode`、`summary`、`data`、`traceId`、`elapsedMs`）。
+  - 在 `Client.java` 新增公共阻塞辅助方法：`public GmClientResult gm(String action, String jsonArgs)`（及便捷重载），底层发送 `TestGmExecRequest_6f000102` 并阻塞等待 `TestGmExecResponse_6f000103`。
 
-### 4. 风险、兼容与性能契约（`DR-*`）
+---
 
-- **DR-01 `TestMsg.proto` 重新生成与既有 Handler 保护风险（依据：`BR-06`, `AC-01`）**：
-  - 执行 `protocol.bat` 时须核对生成 diff，确认 `PbProtocolGenerator` 仅追加新测试命令 invoker 或只读更新 `TestMsg.java` / `PbProtocol.java`，不覆盖或丢失 `TestHandler.java` 中已有 `runtimeIdentity` 与业务测试处理方法。
-- **DR-02 配置大表全量序列化与 WS 单帧内存冲击风险（依据：`EX-03`, `AC-03`）**：
-  - `config.list` 对未知表先拦截后遍历；分页 `pageSize` 强制上限 `200`；字段序列化禁止使用深度循环 getter。
-- **DR-03 只读 `gm.inspect` 对游戏业务状态污染风险（依据：`EX-04`, `AC-04`）**：
-  - 默认 `BasePlayerModule#inspectState()` 通过禁用 getter 的字段级 `ObjectMapper` 提取状态，并在 `AttrModule`、`MailModule`、`FriendModule`、`BattleModule`、`InviteModule` 等模块显式覆写或返回只读视图副本；严禁触发懒加载建表、时间字段自愈或数据库 `update/insert`。
-- **DR-04 未知线程异常与阻塞传播风险（依据：`EX-02`, `AC-04`）**：
-  - 玩家队列提交使用合理超时（如 `10s`）并在失败时记录 `warn`/`error`（含异常对象与 `playerId`）转化为 `GmResult` 失败响应，不阻塞 Vert.x / Netty 网络线程。
+### 4. 批次 B：跨平台虚拟时钟与跨周期结算设计契约（`DC-10` ~ `DC-11`）
 
-### 5. 测试性与验收入口约束（`TW-*`）
+- **DC-10 `DateUtil` / `WeekSequenceUtils` / `MonthSequenceUtils` / `GuildManager` 虚拟时钟底座收敛（依据：`BR-08`, `AC-06`）**：
+  1. 在 [DateUtil.java](file:///D:/work-all/game/server/util/src/main/java/cn/game/util/DateUtil.java) 中定义线程安全偏移量字段：`private static final AtomicLong TIME_OFFSET_MILLIS = new AtomicLong(0L);`，并提供标准虚拟时间方法：
+     - `public static long currentTimeMillis()`：返回 `System.currentTimeMillis() + TIME_OFFSET_MILLIS.get()`；
+     - `public static int currentTimeSeconds()`：返回 `(int) (currentTimeMillis() / 1000L)`；
+     - `public static LocalDateTime nowDateTime()`：返回 `LocalDateTime.ofInstant(Instant.ofEpochMilli(currentTimeMillis()), ZoneId.systemDefault())`；
+     - `public static LocalDateTime nowDateTime(ZoneId zoneId)`：返回基于 `currentTimeMillis()` 与指定 `zoneId`（空时取 `ZoneId.systemDefault()`）的 `LocalDateTime`；
+     - `public static LocalDate nowDate()`：返回 `nowDateTime().toLocalDate()`；
+     - `public static LocalTime nowTime()`：返回 `nowDateTime().toLocalTime()`；
+     - `public static Date nowDateObj()`：返回 `new Date(currentTimeMillis())`；
+     - 偏移量操作 API：`getTimeOffsetMillis()`、`setTimeOffsetMillis(long offsetMillis)`、`addTimeOffsetMillis(long deltaMillis)`、`resetTimeOffset()`。
+  2. **全量收敛 `DateUtil` 内部 16 处直调系统时间的方法**：
+     - `getStringDate()`（L124）：`LocalDateTime.now()` → `nowDateTime()`
+     - `nextDayStartTime(int days)`（L143）：`System.currentTimeMillis()` → `currentTimeMillis()`
+     - `nextDayStartTimeSecond(int days)`（L153）：`System.currentTimeMillis()` → `currentTimeMillis()`
+     - `getDayTimeBySet(int, int, int)`（L189）：`LocalDate.now()` → `nowDate()`
+     - `getDayCustom()`（L223）：`LocalDateTime.now()` → `nowDateTime()`（严格保留 5 点 `DAY_BOUNDARY_HOUR` 业务日规则，不与自然日 `getDay()` 混用）
+     - `getDay()`（L231）：`LocalDate.now()` → `nowDate()`（严格保留 0 点自然日规则）
+     - `addWeekBeginTimer(int)`（L275）：`LocalDateTime.now()` → `nowDateTime()`
+     - `nowDateStr()`（L291）：`LocalDate.now()` → `nowDate()`
+     - `between(Date, Date)`（L305）：`new Date()` → `nowDateObj()`
+     - `nowTimeStr()`（L322）：`LocalTime.now()` → `nowTime()`
+     - `diffDays(long)`（L331）：`LocalDate.now()` → `nowDate()`
+     - `diff(long, ChronoUnit)`（L377）：`LocalDateTime.now()` → `nowDateTime()`
+     - `getDayHourTimestamp(int)`（L407）：`LocalDateTime.now()` → `nowDateTime()`
+     - `diffDays(String)`（L434）：`LocalDate.now()` → `nowDate()`
+     - `currentTimeSeconds()`（L440）：`System.currentTimeMillis()` → `currentTimeMillis()`
+     - `currentTimeMillis()`（L445）：`System.currentTimeMillis() + TIME_OFFSET_MILLIS.get()`
+  3. **收敛周/月序号工具与跨服公会跨天检测**：
+     - [WeekSequenceUtils.java](file:///D:/work-all/game/server/util/src/main/java/cn/game/util/WeekSequenceUtils.java)：`getCurrentWeekIndex()`、`isSameWeekWithNow()`、`isCrossWeekWithNow()`、`diffWeeksWithNow()` 全部将 `LocalDate.now()` 替换为 `DateUtil.nowDate()`；
+     - [MonthSequenceUtils.java](file:///D:/work-all/game/server/util/src/main/java/cn/game/util/MonthSequenceUtils.java)：`getCurrentMonthIndex()`、`isSameMonthWithNow()`、`isCrossMonthWithNow()`、`diffMonthsWithNow()` 全部将 `LocalDate.now()` 替换为 `DateUtil.nowDate()`；
+     - [GuildManager.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/cross/guild/GuildManager.java)：将 `init()`、`timeCrossCheck()`、`saveAllGuildData()` 中的 `System.currentTimeMillis()` 替换为 `DateUtil.currentTimeMillis()`；
+     - [PlayerHelper.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java)：在 `refreshDay(Player)` 中，若检测到 `player.getData().getRefreshDay() > nowDay`，先输出 `log.warn("检测到玩家跨天刷新日超前于当前虚拟时钟 playerId={}, playerRefreshDay={}, currentDay={}", player.getData().getPlayerId(), player.getData().getRefreshDay(), nowDay)`。
 
-- **TW-01 元测试强制门禁（依据：`BR-02`, `AC-02`）**：
-  - 在 `game` 模块测试源新增纯单元测试，触发 Spring/包扫描或全量 `@Component` GM 实例注册后断言：1）每条注册动作拥有非空 `action`、`group`、`description`、`tier`；2）全部方法参数均存在显式名（`Parameter#isNamePresent()` 或 `@GmParam(name)` 非空，无 `arg0`）；3）`PRODUCTION` 裁剪目录中不含任何 `DEV_TEST_ONLY` 动作且调用被 `production_gm_not_allow` 拦截。
-- **TW-02 纯单元测试覆验证点（依据：`AC-02`, `AC-03`, `AC-04`）**：
-  - `GmCommandTokenizer` 引号、转义与未闭合引号异常测试；
-  - `ConfigQueryService` 三形态配置表测试：单主键表（`ShopItemManager`）、嵌套分组列表表（`RandomGroupManager`）、静态常量表（`GlobalConst`）及分页上限/未知字段过滤/缺失 ID 错误测试；
-  - `ProtoCatalogService` 验证 `Request + 1 = Response` 配对检验（含无对应 Response 置 null 边界）、递归深度保护、与 `ErrorMsgEnum` 字典完整导出；
-  - `PlayerInspectService` 验证标准模块 + `MailModule`/`FriendModule`/`AttrModule` 覆写输出，以及连续 `inspect` 前后 `Player` 状态零变更、不调用业务 getter、不触发 DB 写操作。
-- **TW-03 真实进程 WS `0x6f` 端到端与 `runtimeIdentity` 回归（依据：`BR-06`, `BR-07`, `AC-05`）**：
-  - 使用 `Client#gm(action, jsonArgs)` 或同链路 `TestGm*Request_6f00010x` 与 `TestGmCmdRequest_6f000001` 在真实运行服务（或本地闭环环境）验证 `gm.schema`、`config.list`、`proto.catalog`、`gm.inspect`、普通 GM 执行及 `runtimeIdentity <nonce>` 探针（若仅运行单元测试环境无法起全服多进程，在实现与集成验证记录中真实标注线上跨进程验证范围，禁止离线伪造）。
+- **DC-11 `VirtualClockService` 持久化、倒退门禁与一站式跨周期结算（依据：`BR-08`, `BR-09`, `EX-05`, `EX-06`, `AC-06`, `AC-07`）**：
+  1. **服务职责与生产硬阻断**：
+     - 新增 `cn.game.games.net.game.gm.VirtualClockService`（单例 + Spring `@Component` 可选注入）。
+     - 任何修改时钟偏移的方法（`applyOffset`、`setTargetTime`、`resetOffset`、`executeLegacyCommand`）入口第一步检查 `GmSecurityPolicy.currentRunMode().isProduction()`：若为生产模式，强制确保 `DateUtil.resetTimeOffset()` 并立即抛出 `new LogicException(ErrorMsgEnum.production_gm_not_allow.ID)`（`EX-05`）。
+  2. **非生产本地文件持久化与启动恢复**：
+     - 状态文件路径由系统属性 `gm.clock.stateFile`（或环境变量 `GM_CLOCK_STATE_FILE`）指定，默认相对路径为 `logs/virtual-clock.properties`（同时支持测试注入自定义 `Path`）。
+     - 持久化格式为标准 `java.util.Properties`（UTF-8）：记录 `offsetMillis`、`updatedAtPhysicalMs`、`virtualTimeText`。
+     - `initOnStartup()`：在 `GameServer.start()` 的 `ServerContext.getInstance().init()` 之后调用；若 `GmSecurityPolicy.currentRunMode().isProduction()` 为 `true`，直接清零偏移且不读取文件；若为非生产模式且状态文件存在，读取 `offsetMillis` 并设置 `DateUtil.setTimeOffsetMillis(offsetMillis)`，当 `offsetMillis != 0` 时输出 `WARN` 启动日志（提醒当前节点运行在非零虚拟时间偏移下）。若文件读取/解析失败，记录 `log.warn`（携带异常对象）并退化为 `0L` 内存模式，绝不阻塞启动（`EX-06`）。
+  3. **倒退拦截门禁（`allowBackward`）与风险告警**：
+     - 每次调整前记录 `beforeVirtualMs = DateUtil.currentTimeMillis()`，计算目标虚拟时间戳 `afterVirtualMs`。
+     - 若 `afterVirtualMs < beforeVirtualMs`（向后回退，含负偏移、`set` 到早于当前虚拟时间、或在 `offsetMillis > 0` 时执行 `reset` / `restore`）：
+       - 当 `allowBackward == false`（默认）时：不修改 `DateUtil`，直接抛出 `new LogicException(ErrorMsgEnum.gm_cmd_param.ID, "目标虚拟时间早于当前虚拟时间，默认禁止时间倒退；如确需回退请显式设置 allowBackward=true")`；
+       - 当 `allowBackward == true` 时：执行偏移修改与持久化，并向 `GmExecContext`（及返回的数据载荷 `warnings`）添加告警：`"虚拟时钟已向后回退，已触发过的跨天/跨周/跨月状态及一次性活动不会自动回滚"`。
+  4. **跨平台偏移解析与一站式跨周期结算**：
+     - 支持偏移表达式（如 `"+1d"`、`"+2h30m"`、`"-30m"`、`"+1w"`、`"3600s"` 或毫秒整数，大小写不敏感）与标准日期时间格式（`"yyyy-MM-dd HH:mm:ss"`），纯 Java 计算毫秒差，零操作系统命令调用。
+     - 当 `afterVirtualMs > beforeVirtualMs` 时，对比调整前后的自然日 `DateUtil.getDay()`、5点业务日 `DateUtil.getDayCustom()`、周序号 `DateUtil.getWeek()`、月序号 `DateUtil.getMonth()`：
+       - 若跨越自然日或 5点业务日（`crossedDay == true`）：遍历 `PlayerManager.getInstance().getAllPlayer().values()`，在每位在线玩家的虚拟线程写作用域（`Processor` / `PlayerWriteGuard`）内先设置 `p.getData().setOfflineTime(afterVirtualMs)`，再调用 `PlayerHelper.refresh(p)`；若 `!kickClients` 且客户端连接在线，向该客户端发送 `PlayerResetPush_01100016.getDefaultInstance()`；
+       - 向每位在线玩家触发 `p.fireAndHandleEvent(EventTypeEnum.SystemTimeChange)`，并向全局广播 `ServerContext.getInstance().fireEvent(ServerEventTypeEnum.SystemTimeChange)`；
+       - 若跨周（`afterWeek > beforeWeek`）：触发 `ServerContext.getInstance().fireEvent(ServerEventTypeEnum.NewWeek)` 与在线玩家 `EventTypeEnum.NewWeek`；
+       - 若跨月（`afterMonth > beforeMonth`）：触发 `ServerContext.getInstance().fireEvent(ServerEventTypeEnum.NewMonth)` 与在线玩家 `EventTypeEnum.NewMonth`；
+       - 若跨日（`afterDay > beforeDay`）：触发 `ServerContext.getInstance().fireEvent(ServerEventTypeEnum.NewDay)` 与在线玩家 `EventTypeEnum.NewDay`；
+       - 若 `kickClients == true`：调用 `GameClientManager.getInstance().logoutAll(LogoutType.TimeChange)`。
+  5. **`PlayerGm` 虚拟时钟动作集定义（`group = "player"`, `security = GmSecurityTier.DEV_TEST_ONLY`, `scope = GmScope.GLOBAL`）**：
+     - `time.status`（别名 `timestatus`，`idempotent = true`）：返回包含 `physicalTime`、`virtualTime`、`offsetMillis`、`offsetText`、`day`、`customDay`、`week`、`month`、`stateFile`、`scheduledTasksNotice` 的状态 Map；
+     - `time.offset`（别名 `timeoffset`）：参数 `offset`（必填 String）、`allowBackward`（可选 boolean，默认 `false`）、`kickClients`（可选 boolean，默认 `false`）；
+     - `time.set`（别名 `timeset`）：参数 `targetTime`（必填 String）、`allowBackward`（可选 boolean，默认 `false`）、`kickClients`（可选 boolean，默认 `false`）；
+     - `time.reset`（别名 `timereset`）：参数 `allowBackward`（可选 boolean，默认 `false`）、`kickClients`（可选 boolean，默认 `false`）；
+     - `time`（兼容既有命令）：参数 `opOrOffset`（必填 String）、`value`（可选 String，默认 `""`）、`allowBackward`（可选 boolean，默认 `false`）、`kickClients`（可选 boolean，默认 `false`），内部委托 `VirtualClockService#executeLegacyCommand`。
+
+---
+
+### 5. 批次 B：`GameServer` 内建纯前端 JSON 驱动 Web 控制台设计契约（`DC-12`）
+
+- **DC-12 `GmWebConsoleServer` 架构、端口隔离与生产安全收敛（依据：`BR-10`, `BR-11`, `EX-07`, `EX-08`, `AC-08`~`AC-10`）**：
+  1. **配置与端口/网络保护（扩展 `GmSecurityPolicy`）**：
+     - `gm.http.enabled`（`GM_HTTP_ENABLED`）：非生产默认 `true`，生产默认 `false`；
+     - `gm.http.port`（`GM_HTTP_PORT`）：默认 `18080`。**端口冲突硬保护（`EX-07`）**：若配置值等于 `17011`（`RuntimeIdentity.PORT`）或不在合法范围（`< 0` 或 `> 65535`，允许测试传入 `0` 由 OS 分配随机端口），`GmSecurityPolicy.resolveHttpPort()` 拒绝 `17011` 并抛出 `IllegalArgumentException`（或在启动时记录 `WARN` 回退至 `18080`），绝不抢占 `17011` 或覆盖 `/runtime-identity`；
+     - `gm.http.host`（`GM_HTTP_HOST`）：非生产默认 `"0.0.0.0"`；**生产模式网络收口（`BR-11.2`, `EX-08`）**：当 `runMode.isProduction() == true` 时，`GmSecurityPolicy.resolveHttpHost(runMode)` 仅允许绑定回环地址 `"127.0.0.1"` / `"localhost"`（若未配置或配置为 `"0.0.0.0"` 及非回环地址，强制降级为 `"127.0.0.1"` 并输出 `log.warn`）；
+     - `gm.http.requireAuth`（`GM_HTTP_REQUIRE_AUTH`）：非生产默认 `false`，**在 `RunMode.PRODUCTION` 下恒为 `true`**；
+     - `gm.http.opsToken` / `gm.http.token`（`GM_HTTP_OPS_TOKEN` / `GM_HTTP_TOKEN`）：当要求鉴权时，请求必须携带 `X-GM-Token` 或 `Authorization: Bearer <token>`，使用 `MessageDigest.isEqual` 常量时间比对；未配置服务端 Token 或比对失败时一律返回 HTTP `401` 与 `GmResult.fail(ErrorMsgEnum.gm_not, "GM HTTP 鉴权未通过")`。
+  2. **HTTP 路由与 `0x6f` 同源复用契约（基于 `io.vertx.ext.web.Router`）**：
+     - `GET /gm-console/api/bootstrap`：
+       - 返回 `GmResult.success("ok", map)`，内含：`serverId`、`runMode`、`production`、`requireAuth`、`virtualClock`（`VirtualClockService#getStatusMap()`）、`schema`（`GmDispatcher#getSchemaCatalog(runMode)`，在 `PRODUCTION` 下已物理剔除全部 `DEV_TEST_ONLY` 动作）、`panels`（非生产返回可用自定义面板元数据列表，`PRODUCTION` 下恒为空列表 `[]`）。
+     - `POST /gm-console/api/execute`：
+       - 接收 JSON 请求体：`{"action": "...", "cmd": "...", "playerId": 0, "args": {...}, "traceId": "...", "dryRun": false}`；
+       - 通过 `vertx.executeBlocking` 在非 EventLoop 线程调用 `GmDispatcher`：
+         - 当 `action` 非空时调用 `GmDispatcher.dispatchAction(action, playerId, args, traceId, dryRun)`；
+         - 当 `action` 为空且 `cmd` 非空时调用 `GmDispatcher.dispatchHttpText(playerId, cmd, traceId, dryRun)`（内部复用 `GmCommandTokenizer` 与 `executeResolvedAction`，source 标记为 `"http"`，遵循 `GmSecurityPolicy.isActionAllowed(runMode, tier)` 与玩家虚拟线程调度）；
+         - 统一返回标准 `GmResult` JSON（HTTP `200`，业务错误通过 `GmResult.ok=false` 与 `errorCode` 表达；若请求体非合法 JSON 则返回 HTTP `400` + `GmResult.fail(ErrorMsgEnum.request_parameter_error, ...)`）。
+     - `GET /gm-console/api/panels` 与 `GET /gm-console/panels/:panelFile`：
+       - 由 `GmConsolePanelLoader` 处理：在 `RunMode.PRODUCTION` 下，`/gm-console/api/panels` 返回空列表，`/gm-console/panels/:panelFile` 返回 HTTP `403` + `GmResult.fail(ErrorMsgEnum.production_gm_not_allow, ...)`；
+       - 在非生产模式下，实时扫描面板目录（系统属性 `gm.http.panelsDir`，默认 `gm-console/panels`）中的 `*.html`；对 `:panelFile` 严格校验正则 `^[a-zA-Z0-9_-]+\.html$` 且 `resolvedPath.normalize().startsWith(rootDir.normalize())`，阻断 `..` 路径穿越（非法文件名返回 HTTP `400` + `GmResult.fail(ErrorMsgEnum.request_parameter_error, ...)`），每次请求实时读盘并设置 `Cache-Control: no-store`。
+     - `GET /gm-console`、`/gm-console/`、`/gm-console/assets/:assetFile`：
+       - 提供内置单页控制台 HTML/JS/CSS（包含 Schema 自动表单、命令行执行器、虚拟时钟控制条、`gm.inspect` 玩家观测器、`config.*` 配置浏览器、`proto.catalog` 协议字典查阅器、以及 `Custom Panels` 热重载容器与 `window.GmConsole` SDK）。
+
+#### 批次 B HTTP JSON API 与虚拟时钟动作字段核对表
+
+| 接口 / 动作 | 字段名 | 来源与权威方 | 类型 / 缺省含义 | 接收方与权限 | 验证断言 |
+|---|---|---|---|---|---|
+| `GET /gm-console/api/bootstrap` | `data.serverId` / `data.runMode` / `data.production` | `ServerContext` / `GmSecurityPolicy` | `string` / `string` / `boolean` | Web 控制台前端（受 `requireAuth` 保护） | `PRODUCTION` 下 `production=true` |
+| `GET /gm-console/api/bootstrap` | `data.virtualClock` | `VirtualClockService#getStatusMap` | `object`（含 `physicalTime`、`virtualTime`、`offsetMillis`、`day`、`week`、`month`） | Web 控制台前端 | 偏移变化后实时反映最新虚拟时间 |
+| `GET /gm-console/api/bootstrap` | `data.schema` | `GmDispatcher#getSchemaCatalog` | `GmSchemaCatalog` JSON | Web 控制台前端 | `PRODUCTION` 下不含任何 `DEV_TEST_ONLY` 动作 |
+| `GET /gm-console/api/bootstrap` | `data.panels` | `GmConsolePanelLoader#listPanels` | `list<object>` | Web 控制台前端 | 非生产返回磁盘热重载面板列表，生产返回 `[]` |
+| `POST /gm-console/api/execute` | `action` / `cmd` / `playerId` / `args` | Web 控制台或测试客户端传入 | `string` / `string` / `long(0)` / `object({})` | `GmDispatcher` | 返回标准 `GmResult` JSON，与 `0x6f` 同源一致 |
+| `player.time.offset` | `offset` / `allowBackward` / `kickClients` | 调用端传入，`VirtualClockService` 权威校验 | `string`（必填） / `boolean(false)` / `boolean(false)` | 仅非生产（`DEV_TEST_ONLY`） | 负偏移且 `allowBackward=false` 报 `gm_cmd_param`；`true` 时成功且带 `warnings` |
+| `player.time.set` | `targetTime` / `allowBackward` / `kickClients` | 调用端传入，`VirtualClockService` 权威校验 | `string("yyyy-MM-dd HH:mm:ss")` / `boolean(false)` / `boolean(false)` | 仅非生产（`DEV_TEST_ONLY`） | 跨天/周/月时触发玩家与全局事件且默认不踢客户端 |
+| `player.time.reset` | `allowBackward` / `kickClients` | 调用端传入，`VirtualClockService` 权威校验 | `boolean(false)` / `boolean(false)` | 仅非生产（`DEV_TEST_ONLY`） | 正偏移归零在 `allowBackward=false` 时拦截，`true` 时归零并告警 |
+
+---
+
+### 6. 风险、兼容与性能契约（`DR-*`）
+
+- **DR-01 `TestMsg.proto` 重新生成与既有 Handler 保护风险（依据：`BR-06`, `AC-01`）**：保持 `TestHandler.java` 中已有 `runtimeIdentity` 与业务测试处理方法不变。
+- **DR-02 配置大表全量序列化与 WS 单帧内存冲击风险（依据：`EX-03`, `AC-03`）**：`config.list` 分页 `pageSize` 强制上限 `200`。
+- **DR-03 只读 `gm.inspect` 对游戏业务状态污染风险（依据：`EX-04`, `AC-04`）**：字段级只读提取，禁止触发 getter 副作用或数据库写入。
+- **DR-04 未知线程异常与阻塞传播风险（依据：`EX-02`, `AC-04`）**：玩家队列提交与 HTTP `executeBlocking` 均捕获异常并转化为结构化 `GmResult.fail`。
+- **DR-05 虚拟时钟快进后误触发物理时钟踢线或重启时间倒流风险（依据：`BR-08`, `BR-09`, `EX-05`, `EX-06`, `AC-06`, `AC-07`）**：
+  - `GameServer.kickClientsAfterChangeTime()` 保持读取物理 `System.currentTimeMillis()`，避免修改 `DateUtil` 虚拟偏移时误踢所有在线玩家；是否踢线统一由 `time.*` 的 `kickClients`（默认 `false`）控制；
+  - 非生产环境下每次修改虚拟偏移同步落盘至 `virtual-clock.properties` 并在启动时恢复，防止重启服务造成时间回退；玩家登录刷新若发现 `refreshDay > DateUtil.getDay()` 立即输出 `WARN` 日志。
+- **DR-06 Web 控制台端口冲突、路径穿越与生产暴露风险（依据：`BR-10`, `BR-11`, `EX-07`, `EX-08`, `AC-08`~`AC-10`）**：
+  - 严禁绑定 `17011` 端口，与 `RuntimeIdentity` 物理隔离；
+  - 面板文件读取执行正则白名单 + `Path.normalize().startsWith(rootDir)` 双重校验；
+  - `RunMode.PRODUCTION` 下强制回环地址 `127.0.0.1`、强制 Token 鉴权、物理裁剪 `DEV_TEST_ONLY` Schema 与动作、禁用外部面板。
+
+---
+
+### 7. 测试性与验收入口约束（`TW-*`）
+
+- **TW-01 元测试强制门禁（依据：`BR-02`, `AC-02`, `AC-06`）**：
+  - `GmSchemaCompletenessTest` 自动覆盖批次 B 新增的 `time.status`、`time.offset`、`time.set`、`time.reset` 与 `time` 动作，断言其分组、描述、安全等级（`DEV_TEST_ONLY`）与 `-parameters` 参数名完整无缺，且在 `PRODUCTION` Schema 中被彻底剔除。
+- **TW-02 纯单元测试覆盖验证点（依据：`AC-02`~`AC-04`, `AC-06`~`AC-07`）**：
+  - 虚拟时钟与工具类联动测试（`VirtualClockAndDateUtilTest`）：验证 `DateUtil`（全部 16 个当前时间方法）、`WeekSequenceUtils`（4 个方法）、`MonthSequenceUtils`（4 个方法）在设置偏移后全部按虚拟时间计算；测试结束在 `@AfterEach` 中强制调用 `DateUtil.resetTimeOffset()` 恢复 `0L`，保证测试间隔离；
+  - `VirtualClockServiceTest`：验证正向偏移/定点设置、跨天/跨周/跨月事件与在线玩家刷新触发（`kickClients=false` vs `true`）、向后回退在 `allowBackward=false` 下被拒绝而在 `allowBackward=true` 下成功并返回 `warnings`、本地临时文件持久化与重新加载恢复、损坏文件容错退化、存档 `refreshDay` 超前 `WARN` 告警、以及 `RunMode.PRODUCTION` 硬拒绝与不加载文件。
+- **TW-03 Web 控制台与 `0x6f` 端到端集成验证（依据：`AC-05`, `AC-08`~`AC-10`）**：
+  - `GmWebConsoleServerTest`：使用真实 Vert.x HTTP Server（绑定随机空闲端口 `0`）与 HTTP Client 发起真实网络请求，验证：
+    1. `GET /gm-console/api/bootstrap` 与 `POST /gm-console/api/execute`（执行 `gm.schema`、`time.status`、`time.offset`、`config.tables`、`proto.catalog`、`gm.inspect` 及快捷命令 `cmd`）返回结构化 `GmResult` JSON；
+    2. 端口冲突保护：传入 `17011` 端口时被拒绝/安全回退；
+    3. 自定义面板热重载与安全防护：在临时目录动态创建与修改 `custom-test.html`，验证无需重启即可通过 `/gm-console/api/panels` 与 `/gm-console/panels/custom-test.html` 读取最新内容，且请求 `../pom.xml` 或非法文件名被拦截（HTTP 400/403）；
+    4. `RunMode.PRODUCTION` 与 `gm.http.requireAuth` 验证：验证生产模式下 `0.0.0.0` 被强制收敛为 `127.0.0.1`、Schema 物理剔除 `DEV_TEST_ONLY`、执行 `time.offset` 被拒绝（`production_gm_not_allow`）、自定义面板被禁用，以及 Token 鉴权缺失/错误拒绝与正确 Token 放行。
 
 ---
 
 ## 三、 旧行为保护与 8 维差分矩阵（`LEGACY_EXTENSION` / `04_change_impact.json` 对齐）
 
-因本批次重构既有 `GmRegistry` / `AbstractGm` 分发体系与 `TestHandler` / `GmHandler` 公共入口，以下列出涉及公共分发与切面行为的变化对照：
-
 | 生命周期切面 | 状态 | 定位证据与保护结论 |
 |---|---|---|
-| `INIT` | `TOUCHED` | `GmDispatcher#init`（`@PostConstruct` 扫描 `@GmGroup`/`@GmAction` 并保留旧 `AbstractGm#register` 兼容注册）与 `TestHandler#inititialize`（非生产注册 `6f000100`~`6f000108`，移除 `1280` 线程池）；`RunMode.PRODUCTION` 下不注册 `0x6f` 测试与 `DEV_TEST_ONLY`。 |
-| `QUERY` | `TOUCHED` | 新增 `gm.schema` / `config.*` / `proto.catalog` / `gm.inspect` 只读查询（`6f000100`~`6f000109`）；保留既有 `TestGmCmdRequest_6f000001` 对 `runtimeIdentity` 查询与 `GmHandler#playerInfo` 查询行为不变（`IDENTICAL_TO_LEGACY`）。 |
-| `VALIDATE` | `TOUCHED` | 新增 `GmSecurityPolicy`（`RunMode` + `GmSecurityTier` 二次拦截）与 `GmDispatcher` 参数校验（`required` / 类型转换 / 玩家在线检查）；既有 `GmBaseHandler#checkExt` 生产 `isGm` 检查完整保留。 |
-| `MUTATE` | `TOUCHED` | `GmDispatcher#dispatch` 将需修改玩家态的 GM 动作统一经 `Processor` + `PlayerWriteGuard` 串行路由；既有 `*Gm`（`ItemGm`、`PlayerGm`、`BattleGm` 等）业务修改逻辑保持原有效果；`MiscGm` 清理遗留阻塞文件测试代码。 |
-| `PERSIST` | `INHERITED` | 本批次不新增持久化实体或手动写库调用，复用原有自动保存与 `PlayerWriteGuard` 生命周期；`gm.inspect` 严禁触发任何写库；`GmHandler` 既有持久化行为（`forbidAccount`/`gmSendMail`）原样继承。 |
-| `RESET` | `N_A` | 本批次（批次 A）范围显式不含 `resetForTest()`、`gm.snapshot` 与 `flushAndColdReload`（按 `01_server_rules.md` 边界归入批次 C）。 |
-| `SERIALIZE` | `TOUCHED` | 新增字段级 `JsonUtil` 视图提取（禁用 getter 触发副作用）、`ConfigQueryService` 三形态配置表 JSON 统一输出、`MailModule`/`FriendModule`/`AttrModule`/`BattleModule`/`InviteModule`/`AbstractItemNoStackModule` 覆写 `inspectState()` 导出可读副本。 |
-| `COMPENSATE` | `N_A` | GM/白盒查询协议属于即时指令执行，无失败补偿重放或异步补发链路；重试由调用端直接重发请求，失败不产生部分写状态（`PlayerHelper` / 单玩家邮箱原子性保护）。 |
+| `INIT` | `TOUCHED` | `GameServer#start` 新增 `VirtualClockService#initOnStartup`（非生产恢复本地时钟偏移，生产恒为 0）与 `GmWebConsoleServer#startIfEnabled`（端口避开 `17011`）；`GmDispatcher#init` 扫描新增 `time.*` 动作。 |
+| `QUERY` | `TOUCHED` | 新增 `time.status` 虚拟时钟查询与 Web 控制台 `GET /gm-console/api/bootstrap`、`GET /gm-console/api/panels`；复用批次 A `gm.schema` / `config.*` / `proto.catalog` / `gm.inspect`；保留 `runtimeIdentity` 与 `0x77` 查询不变（`IDENTICAL_TO_LEGACY`）。 |
+| `VALIDATE` | `TOUCHED` | 新增 `VirtualClockService` 生产阻断与 `allowBackward` 倒退拦截校验；新增 `GmSecurityPolicy` HTTP Token 鉴权、端口 `17011` 冲突校验、生产回环地址收敛与 `GmConsolePanelLoader` 路径穿越正则+`normalize` 校验。 |
+| `MUTATE` | `TOUCHED` | `DateUtil` / `WeekSequenceUtils` / `MonthSequenceUtils` / `GuildManager` 切换至 `DateUtil` 虚拟时间偏移；`VirtualClockService` 修改 `TIME_OFFSET_MILLIS` 并通过玩家队列触发跨天/周/月刷新与事件；`POST /gm-console/api/execute` 复用 `GmDispatcher` 派发。 |
+| `PERSIST` | `TOUCHED` | 玩家业务持久化继续沿用 `PlayerSaveCoordinator` 原有机制（`INHERITED`）；非生产模式下 `VirtualClockService` 将 `offsetMillis` 持久化至本地 `virtual-clock.properties` 文件，生产模式不读写该文件。 |
+| `RESET` | `TOUCHED` | 新增虚拟时钟偏移归零 `time.reset`（受 `allowBackward` 门禁保护）及跨天/周/月显式结算触发；模块级反射 `resetForTest` 与快照回滚仍归入批次 C。 |
+| `SERIALIZE` | `TOUCHED` | `GmWebConsoleServer` 复用 `JsonUtil` / Jackson 输出统一 `GmResult` JSON 与 `GmSchemaCatalog`；保持批次 A `BasePlayerModule#inspectState` 与 `ConfigQueryService` 序列化契约不变。 |
+| `COMPENSATE` | `N_A` | GM 与虚拟时钟调整为同步即时指令，倒退操作通过 `allowBackward` 门禁拦截与 `warnings` 风险提示处理，无异步补偿重放链路。 |
 
 ### 已有公共入口与兄弟键值登记（`behaviorVariants` 对齐）
-- `runtimeIdentity`（`TestGmCmdRequest_6f000001`）：`IDENTICAL_TO_LEGACY`（探针 JSON 格式、在线校验与响应完全不变）。
-- `legacyTextGm`（已有 `*Gm` 文本命令如 `item`、`tdlv`、`newday` 等）：`IDENTICAL_TO_LEGACY`（保留命令名与业务结果，仅补全注解元数据、支持带引号分词与结构化 `GmResult` JSON 填充到 `debugInfo`）。
-- `structuredGmExec`（新增 `6f000102`、`gm.*`、`config.*`、`proto.catalog`、`gm.inspect`）：`INTENTIONAL_DIFF`（新增结构化协议与自描述元数据契约，遵循 `BR-02`~`BR-07`）。
-- `gm0x77`（`GmHandler` `77000001`~`77000054`）：`IDENTICAL_TO_LEGACY`（保留既有全部运维协议行为与 `isGm` 校验，`tdLv` 等共享入口收敛走统一策略）。
-- `legacyTest1280PoolAndMiscSsss`（`TestHandler.executorService` `1280` 池与 `MiscGm.ssss` 本地写文件）：`INTENTIONAL_DIFF`（依据 `BR-02.6` 显式清理历史废弃测试遗留代码）。
+- `runtimeIdentity`（`TestGmCmdRequest_6f000001` 及端口 `17011` `/runtime-identity`）：`IDENTICAL_TO_LEGACY`（探针端口、路径与响应 JSON 格式 100% 不变）。
+- `legacyTextGm`（已有 `*Gm` 文本命令如 `item`、`tdlv`、`newday` 等）：`IDENTICAL_TO_LEGACY`。
+- `legacyTimeGm`（`PlayerGm#time`）：`INTENTIONAL_DIFF`（依据 `BR-08`/`BR-09`，将底层从依赖 Linux root 的 `LinuxTimeShift.main` 替换为跨平台 JVM `VirtualClockService`，保留 `set`/`add`/`sub`/`restore`/`status` 语法兼容并增加 `allowBackward` 保护与 `kickClients=false` 默认值）。
+- `virtualClockGm`（新增 `time.status`、`time.offset`、`time.set`、`time.reset`）：`INTENTIONAL_DIFF`（依据 `BR-08`/`BR-09` 新增结构化虚拟时钟控制动作与非生产本地文件持久化）。
+- `gmWebConsoleHttp`（新增 `/gm-console/api/bootstrap`、`/gm-console/api/execute`、`/gm-console/api/panels`、`/gm-console/*`）：`INTENTIONAL_DIFF`（依据 `BR-10`/`BR-11` 新增 `vertx-web` 纯前端 JSON 驱动控制台与磁盘面板热重载）。
+- `gm0x77`（`GmHandler` `77000001`~`77000054`）：`IDENTICAL_TO_LEGACY`。
 
 ---
 
 ## 四、 已确认决策汇总与遗留风险
 
-- **已确认方案取舍**：配置查询采用 `WatchServiceManager` 通用反射（兼容主键表、分组 Nested List、静态 `GlobalConst` 三形态），不手写表适配；`0x6f` 新增 `6f000100`~`6f000109` 结构化协议对而非强改已有 `TestGmCmdResponse_6f000002` 二进制格式，实现零破坏演进并预留批次 C Trace 字段。
-- **遗留风险**：部分已有 `*Gm` 旧指令（如 `PlayerGm.huanfu`、`RankGm` 等）若涉及未标注的隐式副作用或阻塞，将在迁移补注解期间逐一核对是否需要标注 `sideEffects=true` 及归属 `DEV_TEST_ONLY`。
+- **已确认方案取舍**：
+  1. **虚拟时钟实现方式**：采用 `DateUtil` 统一 `AtomicLong` 毫秒偏移 + `WeekSequenceUtils`/`MonthSequenceUtils`/`GuildManager` 全量收敛，替代 Linux 专属 `LinuxTimeShift` 系统时钟修改，实现 Windows/macOS/Linux 跨平台零特权运行；
+  2. **定时任务联动策略**：不侵入改造 Quartz / Spring Cron 底层线程等待机制，而是在 `VirtualClockService` 调整时间跨越日/周/月边界时一站式主动触发在线玩家 `PlayerHelper.refresh` 与全局/个人 `SystemTimeChange`、`NewDay`、`NewWeek`、`NewMonth` 事件；
+  3. **倒退与持久化保护**：默认拒绝向后回退时间（需显式 `allowBackward=true` 并产出 `GmResult.warnings`），非生产环境将偏移量落盘至 `logs/virtual-clock.properties` 避免重启造成时间大幅倒流；
+  4. **Web 控制台架构**：直接复用根 POM 已有的 `io.vertx:vertx-web`，后端仅做薄路由转发至 `GmDispatcher`，前端零业务逻辑，非生产支持 `gm-console/panels/*.html` 免重启热重载，生产强制回环绑定 + Token 鉴权 + 物理剔除 `DEV_TEST_ONLY`。
+- **遗留风险与后续批次边界**：虚拟时钟向后回退时，业务模块已写入的玩家周期计数（如 `refreshDay`）不会自动回滚（已通过默认拦截 + `allowBackward=true` 告警 + 登录超前 `WARN` 日志三重防护；完整的玩家状态重置与快照回滚将在批次 C 交付）。

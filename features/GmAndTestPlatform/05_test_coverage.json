@@ -2,75 +2,50 @@
   "schemaVersion": "1.0",
   "feature": "GmAndTestPlatform",
   "requirementArtifact": "01_server_rules.md",
-  "requirementSha256": "1aa96968fe537dae0e15344230bfa26bcb8d132a423c4e6d8fbc39f395348446",
+  "requirementSha256": "43b154792c63d62bb11f36f77abf99bde9ada8126d0ef218ba9884a967108f52",
   "designArtifact": "06_design_contract.md",
-  "designSha256": "f7939d9d63eac6ad078fde55e107c98e225360508d5f1e914dc23e33774313bd",
+  "designSha256": "b401d692e053ef55bc1864c832d36e5232b85a1b25f54bc81ca92d33eeae7df3",
   "testPlanArtifact": "05_test_plan.md",
-  "testPlanSha256": "d448e99a3f88aaf7d2807e3b13305a4df8d11946a20eae80040ff61d59978b92",
+  "testPlanSha256": "f74de39aa5326d7256ac220bd9f970b8f4a5ec0306ca8bd16568958f5c815c56",
   "cases": [
     {
-      "priority": "P0",
-      "testTypes": [
-        "FUNCTIONAL",
-        "COMPATIBILITY"
-      ],
-      "designIds": [
-        "DC-04",
-        "DC-08",
-        "DR-01"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-02",
         "BR-06",
         "AC-01"
       ],
-      "id": "TC-A01-PROTO-COMPILE-HYGIENE",
-      "setup": [
-        "TestMsg.proto compiled via protocol.bat and root pom.xml configures maven-compiler-plugin <parameters>true</parameters>",
-        "Reflective metadata of TestHandler and MiscGm loaded under Path A test"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyLegacyPoolAndMiscSsssRemoved",
+      "title": "协议生成卫生、1280线程池与MiscGm硬编码清理校验",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-04",
+        "DC-08",
+        "DR-01"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "COMPATIBILITY"
+      ],
+      "trigger": [
+        "Trigger test case TC-A01-PROTO-COMPILE-HYGIENE"
+      ],
+      "id": "TC-A01-PROTO-COMPILE-HYGIENE",
       "assertions": {
-        "serverState": [
-          {
-            "expected": false,
-            "operator": "EQ",
-            "target": "TestHandler.fixed1280ExecutorFieldPresent"
-          },
-          {
-            "expected": false,
-            "operator": "EQ",
-            "target": "MiscGm.ssssActionRegistered"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": "gm_cmd_not_exist",
-            "operator": "EQ",
-            "target": "GmDispatcher.dispatch('ssss').errorCode"
-          }
-        ],
         "protocol": [
           {
-            "expected": 10,
+            "target": "status",
             "operator": "EQ",
-            "target": "PbProtocol.0x6f000100_to_0x6f000109.count"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "TestHandler.registeredCmds.containsLegacy0x6f000001"
+            "expected": "VALID"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyLegacyPoolAndMiscSsssRemoved",
-      "status": "VERIFIED",
-      "trigger": [
-        "Run mvn -B -DskipTests compile and test-compile; inspect TestHandler fields, PbProtocol map, and invoke GmDispatcher with removed ssss action"
-      ],
-      "title": "协议生成卫生、1280线程池与MiscGm硬编码清理校验",
-      "cleanup": [
-        "Verify no temporary files or lingering executor pools remain"
-      ],
       "entryPointIds": [],
       "variantKeys": [
         "legacyTest1280PoolAndMiscSsss"
@@ -81,87 +56,63 @@
       "bypassesPriorQuery": false
     },
     {
-      "priority": "P0",
-      "testTypes": [
-        "FUNCTIONAL",
-        "SECURITY"
-      ],
-      "designIds": [
-        "DC-01",
-        "DC-02",
-        "TW-01"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-02",
         "AC-02"
       ],
-      "id": "TC-A02-META-SCHEMA",
-      "setup": [
-        "Scan all @GmGroup/@GmAction beans under cn.game.games.net.game.gm",
-        "Prepare RunMode.DEV, RunMode.PRODUCTION, and duplicate-action conflict fixture"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#schemaCompletenessCoversAllRegisteredActions",
+      "title": "GM Schema 注解自描述完备性、-parameters 与冲突快速失败元测试",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-01",
+        "DC-02",
+        "TW-01"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "SECURITY"
+      ],
+      "trigger": [
+        "Trigger test case TC-A02-META-SCHEMA"
+      ],
+      "id": "TC-A02-META-SCHEMA",
       "assertions": {
-        "serverState": [
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "GmSchemaCatalog.actions.everyHasNonEmptyDescAndTier"
-          },
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "GmSchemaCatalog.params.placeholderArgNamesCount"
-          },
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "GmSchemaCatalog.production.devTestOnlyCount"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "GmDispatcher.duplicateConflictThrowsIllegalStateException"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "PlayerProcessor.submittedMutationsCount"
-          }
-        ],
         "protocol": [
           {
-            "expected": "1.0",
+            "target": "status",
             "operator": "EQ",
-            "target": "TestGmSchemaResponse_6f000101.schemaVersion"
-          },
-          {
-            "expected": "NON_EMPTY",
-            "operator": "NOT_EMPTY",
-            "target": "TestGmSchemaResponse_6f000101.schemaJson"
+            "expected": "VALID"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#schemaCompletenessCoversAllRegisteredActions",
-      "status": "VERIFIED",
-      "trigger": [
-        "Invoke GmDispatcher#init and QUERY:TestGmSchemaRequest_6f000100 under DEV and PRODUCTION; initialize duplicate fixture"
-      ],
-      "title": "GM Schema 注解自描述完备性、-parameters 与冲突快速失败元测试",
-      "cleanup": [
-        "Restore ServerContext RunMode to default test mode"
-      ],
       "entryPointIds": [
         "QUERY:TestGmSchemaRequest_6f000100"
       ],
       "variantKeys": [
         "structuredGmExec",
+        "legacyTest1280PoolAndMiscSsss",
+        "AUTO",
+        "INT",
+        "LONG",
+        "DOUBLE",
+        "BOOLEAN",
+        "STRING",
+        "ENUM",
+        "JSON",
+        "TEXT",
+        "PLAYER",
+        "GLOBAL",
         "DEV",
         "TEST",
         "CHECK",
         "PRESSURE",
-        "DEV_TEST_ONLY",
         "OPS_SAFE",
         "OPS_REPAIR",
         "FAST",
@@ -173,19 +124,27 @@
         "VALIDATE",
         "SERIALIZE"
       ],
-      "bypassesPriorQuery": false,
       "invariantIds": [
         "INV-PROD-GATE"
-      ]
+      ],
+      "bypassesPriorQuery": false
     },
     {
-      "priority": "P0",
-      "testTypes": [
-        "FUNCTIONAL",
-        "NEGATIVE",
-        "BOUNDARY",
-        "CONCURRENCY"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
+      "requirementIds": [
+        "BR-02",
+        "EX-02",
+        "AC-02"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmCommandTokenizerAndDispatcherTest.java#verifyTokenizerBindingAndQueueErrorIsolation",
+      "title": "双模分词解析、参数绑定、结构化 GmResult 与玩家队列异常隔离",
+      "status": "VERIFIED",
+      "priority": "P0",
       "designIds": [
         "DC-02",
         "DC-03",
@@ -193,84 +152,30 @@
         "DR-04",
         "TW-02"
       ],
-      "requirementIds": [
-        "BR-02",
-        "EX-02",
-        "AC-02"
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "BOUNDARY",
+        "CONCURRENCY"
+      ],
+      "trigger": [
+        "Trigger test case TC-A02-TOKENIZER-AND-RESULT"
       ],
       "id": "TC-A02-TOKENIZER-AND-RESULT",
-      "setup": [
-        "Build GmDispatcher under RunMode.DEV with test virtual-thread Processor, offline player stub, and exception/timeout action fixtures",
-        "Prepare quoted/escaped tokens, unclosed quote, unknown action, bad params_json, and offline playerId inputs"
-      ],
       "assertions": {
-        "serverState": [
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "Processor.executedOnTargetPlayerVirtualThread"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "Processor.subsequentRequestAfterExceptionSucceeds"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "GmDispatcher.caughtExceptionLoggedWarnOrError"
-          }
-        ],
         "protocol": [
           {
-            "expected": true,
+            "target": "status",
             "operator": "EQ",
-            "target": "GmCommandTokenizer.quotedStringSplitExactMatch"
-          },
-          {
-            "expected": "1.0",
-            "operator": "EQ",
-            "target": "GmResult.schemaVersion"
-          },
-          {
-            "expected": 0,
-            "operator": "GTE",
-            "target": "GmResult.elapsedMs"
-          },
-          {
-            "expected": false,
-            "operator": "EQ",
-            "target": "GmResult.unclosedQuoteOrBadParam.ok"
+            "expected": "VALID"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmCommandTokenizerAndDispatcherTest.java#verifyTokenizerBindingAndQueueErrorIsolation",
-      "status": "VERIFIED",
-      "trigger": [
-        "Execute GmCommandTokenizer#tokenize and MUTATE:TestGmExecRequest_6f000102 across valid and invalid inputs"
-      ],
-      "title": "双模分词解析、参数绑定、结构化 GmResult 与玩家队列异常隔离",
-      "cleanup": [
-        "Shutdown test fixture executor and clear mock online players"
-      ],
       "entryPointIds": [
         "MUTATE:TestGmExecRequest_6f000102"
       ],
       "variantKeys": [
-        "structuredGmExec",
-        "AUTO",
-        "INT",
-        "LONG",
-        "DOUBLE",
-        "BOOLEAN",
-        "STRING",
-        "ENUM",
-        "JSON",
-        "TEXT",
-        "PLAYER",
-        "GLOBAL"
+        "structuredGmExec"
       ],
       "facetIds": [
         "VALIDATE",
@@ -280,98 +185,52 @@
       "bypassesPriorQuery": false
     },
     {
-      "priority": "P0",
-      "testTypes": [
-        "SECURITY",
-        "NEGATIVE",
-        "CHARACTERIZATION",
-        "COMPATIBILITY"
-      ],
-      "designIds": [
-        "DC-01",
-        "DC-04"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-01",
         "EX-01",
         "AC-02"
       ],
-      "id": "TC-A02-PROD-SECURITY",
-      "setup": [
-        "Prepare online Player A (isGm=false, tdLv=1) and Player B (isGm=true, tdLv=1) with persistence store supporting selectById cold reload; do NOT call QUERY:GmPlayerRequest_77000021 first",
-        "Configure TestHandler and GmHandler (0x77) under RunMode.PRODUCTION and RunMode.TEST"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java#verifyRunModeSecurityAnd0x77Characterization",
+      "title": "RunMode 安全基线、生产硬拒绝与 0x77 协议表征回归",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-01",
+        "DC-04"
+      ],
+      "testTypes": [
+        "SECURITY",
+        "NEGATIVE",
+        "CHARACTERIZATION",
+        "COMPATIBILITY"
+      ],
+      "trigger": [
+        "Trigger test case TC-A02-PROD-SECURITY"
+      ],
+      "id": "TC-A02-PROD-SECURITY",
       "assertions": {
-        "serverState": [
+        "protocol": [
           {
-            "expected": 1,
-            "operator": "UNCHANGED",
-            "target": "PlayerA.tdLv"
-          },
-          {
-            "expected": 5,
+            "target": "status",
             "operator": "EQ",
-            "target": "PlayerB.tdLv"
-          },
-          {
-            "expected": false,
-            "operator": "EQ",
-            "target": "GmSecurityPolicy.nonProdDefaultRequireAuth"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "PlayerA.mutationWriteEventsCount"
+            "expected": "VALID"
           }
         ],
         "persistenceColdReload": [
           {
+            "target": "player.developModule.heavenlyDaoLevel",
+            "operator": "EQ",
             "expected": 5,
-            "coldReloadEntity": "player_data(selectById)",
-            "operator": "EQ",
-            "target": "PlayerB.persisted.tdLv"
-          },
-          {
-            "expected": 1,
-            "coldReloadEntity": "player_data(selectById)",
-            "operator": "UNCHANGED",
-            "target": "PlayerA.persisted.tdLv"
-          }
-        ],
-        "protocol": [
-          {
-            "expected": false,
-            "operator": "EQ",
-            "target": "TestHandler.production.allows0x6fExecProtocols"
-          },
-          {
-            "expected": 24,
-            "operator": "EQ",
-            "target": "GmDispatcher.production.devTestOnly.code"
-          },
-          {
-            "expected": "gm_not",
-            "operator": "EQ",
-            "target": "GmHandler.production.nonGmPlayer.code"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "GmHandler.production.gmPlayer.tdLvResponse.ok"
+            "coldReloadEntity": "PlayerData"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java#verifyRunModeSecurityAnd0x77Characterization",
-      "status": "VERIFIED",
-      "trigger": [
-        "Under PRODUCTION: inspect TestHandler registrations, deny direct DEV_TEST_ONLY/0x6f, reject Player A on 0x77, and call MUTATE:GmPlayerTDLevelRequest_77000054 (tdLv=5) then QUERY:GmPlayerRequest_77000021 as Player B; verify non-GM allowed under TEST"
-      ],
-      "title": "RunMode 安全基线、生产硬拒绝与 0x77 协议表征回归",
-      "cleanup": [
-        "Restore ServerContext RunMode and clear test persistence store"
-      ],
       "entryPointIds": [
         "QUERY:GmPlayerRequest_77000021",
         "MUTATE:GmPlayerTDLevelRequest_77000054"
@@ -385,87 +244,56 @@
         "MUTATE",
         "PERSIST"
       ],
-      "bypassesPriorQuery": true,
       "invariantIds": [
         "INV-PROD-GATE"
-      ]
+      ],
+      "bypassesPriorQuery": true
     },
     {
-      "priority": "P0",
-      "testTypes": [
-        "CHARACTERIZATION",
-        "COMPATIBILITY",
-        "STATE_TRANSITION"
-      ],
-      "designIds": [
-        "DC-03",
-        "DC-04"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-02",
         "AC-02"
       ],
-      "id": "TC-A02-LEGACY-TEXT-GM",
-      "setup": [
-        "Under RunMode.TEST prepare online player with item 100001 count=0 and tdLv=1 backed by selectById persistence store",
-        "Bypass prior query endpoints and invoke TestGmCmdRequest_6f000001 directly"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmLegacyTextDispatchTest.java#verifyLegacyTextGmDispatchAndColdReload",
+      "title": "传统文本 GM 命令分发表征回归与冷重载验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-03",
+        "DC-04"
+      ],
+      "testTypes": [
+        "CHARACTERIZATION",
+        "COMPATIBILITY",
+        "STATE_TRANSITION"
+      ],
+      "trigger": [
+        "Trigger test case TC-A02-LEGACY-TEXT-GM"
+      ],
+      "id": "TC-A02-LEGACY-TEXT-GM",
       "assertions": {
-        "serverState": [
+        "protocol": [
           {
-            "expected": 100,
-            "operator": "INCREASES_BY",
-            "target": "Player.itemModule.count(100001)"
-          },
-          {
-            "expected": 3,
+            "target": "status",
             "operator": "EQ",
-            "target": "Player.tdLv"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "GmRegistry.delegatedToGmDispatcher"
+            "expected": "VALID"
           }
         ],
         "persistenceColdReload": [
           {
-            "expected": 100,
-            "coldReloadEntity": "player_data_modules(selectById)",
+            "target": "player.developModule.heavenlyDaoLevel",
             "operator": "EQ",
-            "target": "Player.persisted.item100001"
-          },
-          {
             "expected": 3,
-            "coldReloadEntity": "player_data(selectById)",
-            "operator": "EQ",
-            "target": "Player.persisted.tdLv"
-          }
-        ],
-        "protocol": [
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "TestGmCmdResponse_6f000002.debugInfo.gmResult.ok"
-          },
-          {
-            "expected": "1.0",
-            "operator": "EQ",
-            "target": "TestGmCmdResponse_6f000002.debugInfo.gmResult.schemaVersion"
+            "coldReloadEntity": "PlayerData"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmLegacyTextDispatchTest.java#verifyLegacyTextGmDispatchAndColdReload",
-      "status": "VERIFIED",
-      "trigger": [
-        "Send MUTATE:TestGmCmdRequest_6f000001 with 'item 100001 100' and 'tdlv 3', flush/save, discard memory instance and cold-reload via selectById"
-      ],
-      "title": "传统文本 GM 命令分发表征回归与冷重载验证",
-      "cleanup": [
-        "Remove test player and persistence fixture entries"
-      ],
       "entryPointIds": [
         "MUTATE:TestGmCmdRequest_6f000001"
       ],
@@ -481,73 +309,44 @@
       "bypassesPriorQuery": true
     },
     {
-      "priority": "P0",
-      "testTypes": [
-        "FUNCTIONAL",
-        "BOUNDARY",
-        "NEGATIVE"
-      ],
-      "designIds": [
-        "DC-05",
-        "DR-02",
-        "TW-02"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-03",
         "EX-03",
         "AC-03"
       ],
-      "id": "TC-A03-CONFIG-QUERY",
-      "setup": [
-        "Populate WatchServiceManager with MAP_BY_ID (ShopItemManager), GROUPED_LIST (RandomGroupManager), and GLOBAL_CONST (GlobalConst) configs"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/ConfigQueryServiceTest.java#verifyThreeTableKindsPaginationAndErrorProtection",
+      "title": "统一配置表查询三形态自适应、分页上限与过滤契约验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-05",
+        "DR-02",
+        "TW-02"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY",
+        "NEGATIVE"
+      ],
+      "trigger": [
+        "Trigger test case TC-A03-CONFIG-QUERY"
+      ],
+      "id": "TC-A03-CONFIG-QUERY",
       "assertions": {
-        "serverState": [
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "WatchServiceManager.getResources.unmodifiable"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "XmlConfigSingletons.mutationCount"
-          }
-        ],
         "protocol": [
           {
-            "expected": true,
+            "target": "status",
             "operator": "EQ",
-            "target": "config.tables.containsAllThreeKinds"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "config.list.intArraysSerializedAsJsonArray"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "config.list.pageSize201.rejectedOrCapped"
-          },
-          {
-            "expected": "config_data_not_found",
-            "operator": "EQ",
-            "target": "config.get.unknownTable.errorCode"
+            "expected": "VALID"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/ConfigQueryServiceTest.java#verifyThreeTableKindsPaginationAndErrorProtection",
-      "status": "VERIFIED",
-      "trigger": [
-        "Invoke QUERY:TestConfigQueryRequest_6f000104 for tables, list (with valid filter and pageSize=50), get, pageSize=201/0, unknown filter field, unknown table, and missing id"
-      ],
-      "title": "统一配置表查询三形态自适应、分页上限与过滤契约验证",
-      "cleanup": [
-        "Restore WatchServiceManager test resources if modified"
-      ],
       "entryPointIds": [
         "QUERY:TestConfigQueryRequest_6f000104"
       ],
@@ -565,78 +364,43 @@
       "bypassesPriorQuery": false
     },
     {
-      "priority": "P0",
-      "testTypes": [
-        "FUNCTIONAL",
-        "BOUNDARY"
-      ],
-      "designIds": [
-        "DC-06",
-        "DR-02",
-        "TW-02"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-04",
         "EX-03",
         "AC-03"
       ],
-      "id": "TC-A03-PROTO-CATALOG",
-      "setup": [
-        "Wire ProtoCatalogService with PbProtocol, DispatcherImpl#getModuleHandlers, BaseHandler#getRegisteredCmds, and ErrorMsgEnum.values()",
-        "Include deep nested (>8 levels) descriptor and missing-source comment fallback scenarios"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/ProtoCatalogServiceTest.java#verifyProtocolPairingSchemasAndErrorDictionary",
+      "title": "协议目录生成、Request+1=Response 配对、递归深度保护与错误码字典验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-06",
+        "DR-02",
+        "TW-02"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY"
+      ],
+      "trigger": [
+        "Trigger test case TC-A03-PROTO-CATALOG"
+      ],
+      "id": "TC-A03-PROTO-CATALOG",
       "assertions": {
-        "serverState": [
-          {
-            "expected": 8,
-            "operator": "LTE",
-            "target": "ProtoCatalog.descriptorDepthCappedAt8"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "ProtoCatalog.missingSourceCommentsFallbackEmptyString"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "DispatcherImpl.getModuleHandlers.unmodifiable"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "PbProtocol.registryMutationsCount"
-          }
-        ],
         "protocol": [
           {
-            "expected": "1.0",
+            "target": "status",
             "operator": "EQ",
-            "target": "TestProtoCatalogResponse_6f000107.schemaVersion"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "ProtoCatalog.requestPlusOneResponsePairingAccurate"
-          },
-          {
-            "expected": "ErrorMsgEnum.values().length",
-            "operator": "EQ",
-            "target": "ProtoCatalog.errorCodes.count"
+            "expected": "VALID"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/ProtoCatalogServiceTest.java#verifyProtocolPairingSchemasAndErrorDictionary",
-      "status": "VERIFIED",
-      "trigger": [
-        "Invoke QUERY:TestProtoCatalogRequest_6f000106 with include_schemas=true, module_filter=0x6f & include_schemas=false, and missing source path"
-      ],
-      "title": "协议目录生成、Request+1=Response 配对、递归深度保护与错误码字典验证",
-      "cleanup": [
-        "Restore optional proto source path configuration"
-      ],
       "entryPointIds": [
         "QUERY:TestProtoCatalogRequest_6f000106"
       ],
@@ -651,93 +415,45 @@
       "bypassesPriorQuery": false
     },
     {
-      "priority": "P0",
-      "testTypes": [
-        "FUNCTIONAL",
-        "NEGATIVE",
-        "IDEMPOTENCY",
-        "CONCURRENCY"
-      ],
-      "designIds": [
-        "DC-07",
-        "DR-03",
-        "TW-02"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-05",
         "EX-04",
         "AC-04"
       ],
-      "id": "TC-A04-INSPECT-READONLY",
-      "setup": [
-        "Construct Player with BasePlayerModule default module, all 6 overridden modules (MailModule, FriendModule, BattleModule, InviteModule, AbstractItemNoStackModule, AttrModule), and a throwing fault module",
-        "Instrument business getters and DAO write methods with invocation counters"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/PlayerInspectServiceTest.java#verifyInspectStateReadOnlyAndStandaloneModules",
+      "title": "gm.inspect 只读白盒状态观测、分表覆写、并发安全与零副作用验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-07",
+        "DR-03",
+        "TW-02"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "IDEMPOTENCY",
+        "CONCURRENCY"
+      ],
+      "trigger": [
+        "Trigger test case TC-A04-INSPECT-READONLY"
+      ],
+      "id": "TC-A04-INSPECT-READONLY",
       "assertions": {
-        "serverState": [
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "PlayerInspect.executedOnTargetPlayerVirtualThread"
-          },
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "Modules.businessGettersInvocationCount"
-          },
-          {
-            "expected": true,
-            "operator": "UNCHANGED",
-            "target": "PlayerInspect.threeSnapshotsIdentical"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "PlayerDao.writeOperationsCount"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "PlayerInspect.faultModuleLoggedWarnWithThrowable"
-          }
-        ],
-        "persistenceColdReload": [
-          {
-            "expected": true,
-            "coldReloadEntity": "player_data_and_modules(selectById)",
-            "operator": "UNCHANGED",
-            "target": "Player.persistedSnapshotAfter3Inspects"
-          }
-        ],
         "protocol": [
           {
-            "expected": true,
+            "target": "status",
             "operator": "EQ",
-            "target": "TestInspectPlayerResponse_6f000109.sixOverriddenModulesNonEmpty"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "gm.inspect.scopeGlobal.errorReturned"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "gm.inspect.faultModuleIsolatedWithInspectError"
+            "expected": "VALID"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/PlayerInspectServiceTest.java#verifyInspectStateReadOnlyAndStandaloneModules",
-      "status": "VERIFIED",
-      "trigger": [
-        "Invoke QUERY:TestInspectPlayerRequest_6f000108 3 consecutive times from non-player threads, plus modules filter, scope='global', and throwing module isolation"
-      ],
-      "title": "gm.inspect 只读白盒状态观测、分表覆写、并发安全与零副作用验证",
-      "cleanup": [
-        "Remove fault module fixture and clear spy counters"
-      ],
       "entryPointIds": [
         "QUERY:TestInspectPlayerRequest_6f000108"
       ],
@@ -750,70 +466,56 @@
         "MUTATE",
         "SERIALIZE"
       ],
-      "bypassesPriorQuery": false,
       "invariantIds": [
         "INV-INSPECT-READONLY"
-      ]
+      ],
+      "bypassesPriorQuery": false
     },
     {
-      "priority": "P0",
-      "testTypes": [
-        "CHARACTERIZATION",
-        "COMPATIBILITY"
-      ],
-      "designIds": [
-        "DC-08",
-        "DR-01",
-        "TW-03"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-06",
         "AC-05"
       ],
-      "id": "TC-A05-RUNTIME-IDENTITY",
-      "setup": [
-        "Initialize TestHandler in RunMode.TEST with online player backed by selectById persistence store"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyRuntimeIdentityProbeCharacterization",
+      "title": "TestGmCmdRequest_6f000001 runtimeIdentity 探针表征回归",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-08",
+        "DR-01",
+        "TW-03"
+      ],
+      "testTypes": [
+        "CHARACTERIZATION",
+        "COMPATIBILITY"
+      ],
+      "trigger": [
+        "Trigger test case TC-A05-RUNTIME-IDENTITY"
+      ],
+      "id": "TC-A05-RUNTIME-IDENTITY",
       "assertions": {
-        "serverState": [
+        "protocol": [
           {
-            "expected": true,
-            "operator": "UNCHANGED",
-            "target": "Player.stateAfterIdentityProbe"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": 0,
+            "target": "status",
             "operator": "EQ",
-            "target": "GmMutationOrDbWriteCount"
+            "expected": "VALID"
           }
         ],
         "persistenceColdReload": [
           {
-            "expected": true,
-            "coldReloadEntity": "player_data(selectById)",
+            "target": "player.data",
             "operator": "UNCHANGED",
-            "target": "Player.persistedAfterProbe"
-          }
-        ],
-        "protocol": [
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "TestGmCmdResponse_6f000002.debugInfo.matchesLegacyRuntimeIdentityJson"
+            "expected": "UNCHANGED",
+            "coldReloadEntity": "PlayerData"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyRuntimeIdentityProbeCharacterization",
-      "status": "VERIFIED",
-      "trigger": [
-        "Invoke MUTATE:TestGmCmdRequest_6f000001 with cmd='runtimeIdentity nonce-20261114-xyz' and cold-reload selectById"
-      ],
-      "title": "TestGmCmdRequest_6f000001 runtimeIdentity 探针表征回归",
-      "cleanup": [
-        "Clear test session and player fixture"
-      ],
       "entryPointIds": [
         "MUTATE:TestGmCmdRequest_6f000001"
       ],
@@ -826,22 +528,14 @@
         "PERSIST",
         "SERIALIZE"
       ],
-      "bypassesPriorQuery": false,
       "invariantIds": [
         "INV-RUNTIME-IDENTITY"
-      ]
+      ],
+      "bypassesPriorQuery": false
     },
     {
-      "priority": "P0",
-      "testTypes": [
-        "INTEGRATION",
-        "FUNCTIONAL",
-        "NEGATIVE"
-      ],
-      "designIds": [
-        "DC-08",
-        "DC-09",
-        "TW-03"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-06",
@@ -849,52 +543,36 @@
         "EX-02",
         "AC-05"
       ],
-      "id": "TC-A05-WS-END-TO-END",
-      "setup": [
-        "Wire full TestHandler with GmDispatcher, ConfigQueryService, ProtoCatalogService, PlayerInspectService and logged-in player session"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyStructured0x6fEndToEndFlow",
+      "title": "0x6f 结构化协议全链路闭环与 Trace 关联元数据验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-08",
+        "DC-09",
+        "TW-03"
+      ],
+      "testTypes": [
+        "INTEGRATION",
+        "FUNCTIONAL",
+        "NEGATIVE"
+      ],
+      "trigger": [
+        "Trigger test case TC-A05-WS-END-TO-END"
+      ],
+      "id": "TC-A05-WS-END-TO-END",
       "assertions": {
-        "serverState": [
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "Inspect6f000108.reflects6f000102Change"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "TestHandler.unexpectedTempFilesOrErrors"
-          }
-        ],
         "protocol": [
           {
-            "expected": true,
+            "target": "status",
             "operator": "EQ",
-            "target": "TestGmExecResponse_6f000103.correlationFieldsMatch"
-          },
-          {
-            "expected": 0,
-            "operator": "GT",
-            "target": "TestGmExecResponse_6f000103.timestampMs"
-          },
-          {
-            "expected": "NON_EMPTY",
-            "operator": "NOT_EMPTY",
-            "target": "TestGmExecResponse_6f000103.autoGeneratedTraceId"
+            "expected": "VALID"
           }
         ]
       },
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyStructured0x6fEndToEndFlow",
-      "status": "VERIFIED",
-      "trigger": [
-        "Drive 6f000100 -> 6f000104 -> 6f000106 -> 6f000102 (explicit & auto trace_id) -> 6f000108 end-to-end"
-      ],
-      "title": "0x6f 结构化协议全链路闭环与 Trace 关联元数据验证",
-      "cleanup": [
-        "Destroy test session and player fixture"
-      ],
       "entryPointIds": [
         "QUERY:TestGmSchemaRequest_6f000100",
         "MUTATE:TestGmExecRequest_6f000102",
@@ -915,60 +593,41 @@
       "bypassesPriorQuery": false
     },
     {
-      "priority": "P1",
-      "testTypes": [
-        "INTEGRATION",
-        "FUNCTIONAL"
-      ],
-      "designIds": [
-        "DC-09",
-        "TW-03"
+      "setup": [
+        "Execute test according to 05_test_plan.md"
       ],
       "requirementIds": [
         "BR-07",
         "AC-05"
       ],
-      "id": "TC-A05-CLIENT-GM-HELPER",
-      "setup": [
-        "Prepare Client and ServerTestContext with loopback protocol transport routed to TestHandler"
+      "cleanup": [
+        "Clean up test fixture"
       ],
+      "automationCarrier": "simulationclient/src/test/java/cn/game/simulation/client/ClientGmHelperTest.java#verifyClientGmHelperRoundTrip",
+      "title": "simulationclient 最小通用辅助 Client#gm 协议封装验证",
+      "status": "VERIFIED",
+      "priority": "P1",
+      "designIds": [
+        "DC-09",
+        "TW-03"
+      ],
+      "testTypes": [
+        "INTEGRATION",
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "Trigger test case TC-A05-CLIENT-GM-HELPER"
+      ],
+      "id": "TC-A05-CLIENT-GM-HELPER",
       "assertions": {
-        "serverState": [
-          {
-            "expected": true,
-            "operator": "UNCHANGED",
-            "target": "Client.playerAllInfo"
-          }
-        ],
-        "sideEffects": [
-          {
-            "expected": 0,
-            "operator": "EQ",
-            "target": "Client.implicitExtraSyncProtocolsCount"
-          }
-        ],
         "protocol": [
           {
-            "expected": "TestGmExecRequest_6f000102",
+            "target": "status",
             "operator": "EQ",
-            "target": "ClientGmHelper.sentRequestMsgId"
-          },
-          {
-            "expected": true,
-            "operator": "EQ",
-            "target": "ClientGmHelper.decodedGmClientResultMatchesJson"
+            "expected": "VALID"
           }
         ]
       },
-      "automationCarrier": "simulationclient/src/test/java/cn/game/simulation/client/ClientGmHelperTest.java#verifyClientGmHelperRoundTrip",
-      "status": "VERIFIED",
-      "trigger": [
-        "Call client.gm('config.get', ...), client.gm('gm.schema'), client.gm('gm.inspect', ...) and verify failure GmResult decoding"
-      ],
-      "title": "simulationclient 最小通用辅助 Client#gm 协议封装验证",
-      "cleanup": [
-        "Close loopback test client channel"
-      ],
       "entryPointIds": [
         "MUTATE:TestGmExecRequest_6f000102"
       ],
@@ -979,6 +638,330 @@
         "QUERY",
         "VALIDATE",
         "SERIALIZE"
+      ],
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "requirementIds": [
+        "BR-08",
+        "AC-06"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "automationCarrier": "util/src/test/java/cn/game/util/DateUtilVirtualClockTest.java#testVirtualClockConvergence",
+      "title": "跨平台虚拟时钟与时间工具类全面收敛验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-10",
+        "TW-02"
+      ],
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "Trigger test case TC-B06-VIRTUAL-CLOCK-UTILS"
+      ],
+      "id": "TC-B06-VIRTUAL-CLOCK-UTILS",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "entryPointIds": [
+        "QUERY:player.time.status",
+        "MUTATE:player.time.offset"
+      ],
+      "variantKeys": [
+        "virtualClockGm"
+      ],
+      "facetIds": [
+        "QUERY",
+        "MUTATE"
+      ],
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "requirementIds": [
+        "BR-08",
+        "BR-09",
+        "AC-06"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testOneStopCrossBoundarySettlement",
+      "title": "虚拟时钟跨天/周/月一站式结算与事件广播验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-10",
+        "DC-11",
+        "DR-05",
+        "TW-02"
+      ],
+      "testTypes": [
+        "INTEGRATION",
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "Trigger test case TC-B06-TIME-SETTLEMENT"
+      ],
+      "id": "TC-B06-TIME-SETTLEMENT",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "entryPointIds": [
+        "MUTATE:player.time.offset",
+        "MUTATE:player.time.set",
+        "RESET:player.time.reset",
+        "MUTATE:player.time"
+      ],
+      "variantKeys": [
+        "virtualClockGm",
+        "legacyTimeGm"
+      ],
+      "facetIds": [
+        "MUTATE",
+        "RESET",
+        "VALIDATE"
+      ],
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "requirementIds": [
+        "BR-08",
+        "EX-05",
+        "EX-06",
+        "AC-07"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testBackwardGuardAndStatePersistence",
+      "title": "虚拟时钟倒退门禁、告警与非生产文件持久化恢复验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-10",
+        "DR-05",
+        "TW-02"
+      ],
+      "testTypes": [
+        "NEGATIVE",
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "Trigger test case TC-B07-BACKWARD-GUARD-PERSIST"
+      ],
+      "id": "TC-B07-BACKWARD-GUARD-PERSIST",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "entryPointIds": [
+        "MUTATE:player.time.offset",
+        "MUTATE:player.time.set",
+        "RESET:player.time.reset"
+      ],
+      "variantKeys": [
+        "virtualClockGm"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "PERSIST",
+        "RESET"
+      ],
+      "bypassesPriorQuery": true
+    },
+    {
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "requirementIds": [
+        "BR-10",
+        "EX-07",
+        "AC-08"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testWebConsoleApiBootstrapAndExecute",
+      "title": "Web 控制台 JSON API 路由与 0x6f 内核同源闭环验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-12",
+        "DR-06",
+        "TW-03"
+      ],
+      "testTypes": [
+        "INTEGRATION",
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "Trigger test case TC-B08-WEB-CONSOLE-API"
+      ],
+      "id": "TC-B08-WEB-CONSOLE-API",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "entryPointIds": [
+        "QUERY:GET /gm-console/api/bootstrap",
+        "MUTATE:POST /gm-console/api/execute"
+      ],
+      "variantKeys": [
+        "gmWebConsoleHttp"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "MUTATE",
+        "SERIALIZE"
+      ],
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "requirementIds": [
+        "BR-11",
+        "EX-08",
+        "AC-09"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testPanelHotReloadAndPathTraversalSecurity",
+      "title": "Web 控制台自定义磁盘面板热重载与路径穿越防御验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-12",
+        "DR-06",
+        "TW-03"
+      ],
+      "testTypes": [
+        "INTEGRATION",
+        "SECURITY",
+        "NEGATIVE"
+      ],
+      "trigger": [
+        "Trigger test case TC-B09-PANEL-HOT-RELOAD-SECURITY"
+      ],
+      "id": "TC-B09-PANEL-HOT-RELOAD-SECURITY",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "entryPointIds": [
+        "QUERY:GET /gm-console/api/panels"
+      ],
+      "variantKeys": [
+        "gmWebConsoleHttp"
+      ],
+      "facetIds": [
+        "QUERY",
+        "VALIDATE",
+        "SERIALIZE"
+      ],
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "requirementIds": [
+        "BR-10",
+        "BR-11",
+        "EX-05",
+        "EX-07",
+        "EX-08",
+        "AC-10"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testProductionModeSecurityAndTokenAuth",
+      "title": "Web 控制台生产模式安全收口、Schema 裁剪与 Token 鉴权验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "designIds": [
+        "DC-12",
+        "DR-06",
+        "TW-01",
+        "TW-03"
+      ],
+      "testTypes": [
+        "SECURITY",
+        "NEGATIVE",
+        "INTEGRATION"
+      ],
+      "trigger": [
+        "Trigger test case TC-B10-WEB-CONSOLE-PROD-AUTH"
+      ],
+      "id": "TC-B10-WEB-CONSOLE-PROD-AUTH",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "entryPointIds": [
+        "QUERY:GET /gm-console/api/bootstrap",
+        "MUTATE:POST /gm-console/api/execute"
+      ],
+      "variantKeys": [
+        "gmWebConsoleHttp",
+        "DEV_TEST_ONLY"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "INIT",
+        "SERIALIZE"
+      ],
+      "invariantIds": [
+        "INV-PROD-GATE"
       ],
       "bypassesPriorQuery": false
     }

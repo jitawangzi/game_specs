@@ -1,79 +1,29 @@
 {
   "schemaVersion": "1.0",
   "feature": "GmAndTestPlatform",
-  "baseline": "e6d734258ed17839eba456c7c6a5a31a1ae77caa",
-  "changeSetDigest": "aa17b34417400e6049dda6f1f04b85df81fd0e7f75cef0e70099b35ec5f81836",
-  "taskId": "gm-test-platform-v1",
+  "baseline": "b66ccadacb1602526e0808505ab7ee6ce6917885",
+  "changeSetDigest": "0b3eee93edef137404dfcd1df038215020013dbb6458a3354310dd6ba9b6c705",
+  "taskId": "gm-test-platform-b",
   "changedFiles": [
-    "core/.settings/org.eclipse.jdt.core.prefs",
-    "core/src/main/java/cn/game/core/execute/MailboxProcessor.java",
-    "core/src/main/java/cn/game/core/net/socket/controller/DispatcherImpl.java",
-    "core/src/main/java/cn/game/core/net/socket/handler/BaseHandler.java",
-    "game/.settings/org.eclipse.jdt.core.prefs",
-    "game/src/main/java/cn/game/games/core/BasePlayerModule.java",
-    "game/src/main/java/cn/game/games/net/game/gm/AbstractGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/command/BattleGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/command/HeroGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/command/ItemGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/command/MiscGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/command/PlayerGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/command/QuestGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/command/RankGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/ConfigGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/ConfigQueryService.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmAction.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmActionSchema.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmCommandTokenizer.java",
+    "game/src/main/java/cn/game/games/net/cross/guild/GuildManager.java",
+    "game/src/main/java/cn/game/games/net/game/GameServer.java",
     "game/src/main/java/cn/game/games/net/game/gm/GmDispatcher.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmExecContext.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmGroup.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmHandler.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmParam.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmParamSchema.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmParamType.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmRegistry.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmResult.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmSchemaCatalog.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmScope.java",
     "game/src/main/java/cn/game/games/net/game/gm/GmSecurityPolicy.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmSecurityTier.java",
-    "game/src/main/java/cn/game/games/net/game/gm/PlayerInspectService.java",
-    "game/src/main/java/cn/game/games/net/game/gm/ProtoCatalogService.java",
-    "game/src/main/java/cn/game/games/net/game/gm/ProtoGm.java",
-    "game/src/main/java/cn/game/games/net/game/handler/GmBaseHandler.java",
-    "game/src/main/java/cn/game/games/net/game/handler/TestHandler.java",
-    "game/src/main/java/cn/game/games/net/game/module/battle/BattleModule.java",
-    "game/src/main/java/cn/game/games/net/game/module/develop/AttrModule.java",
-    "game/src/main/java/cn/game/games/net/game/module/friend/FriendModule.java",
-    "game/src/main/java/cn/game/games/net/game/module/invite/InviteModule.java",
-    "game/src/main/java/cn/game/games/net/game/module/item/AbstractItemNoStackModule.java",
-    "game/src/main/java/cn/game/games/net/game/module/mail/MailModule.java",
-    "game/src/test/java/cn/game/games/net/game/gm/ConfigQueryServiceTest.java",
-    "game/src/test/java/cn/game/games/net/game/gm/GmCommandTokenizerAndDispatcherTest.java",
-    "game/src/test/java/cn/game/games/net/game/gm/GmLegacyTextDispatchTest.java",
+    "game/src/main/java/cn/game/games/net/game/gm/VirtualClockService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/PlayerGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/web/GmConsolePanelLoader.java",
+    "game/src/main/java/cn/game/games/net/game/gm/web/GmWebConsoleServer.java",
+    "game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java",
+    "game/src/main/resources/gm-console/index.html",
     "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java",
     "game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java",
-    "game/src/test/java/cn/game/games/net/game/gm/PlayerInspectServiceTest.java",
-    "game/src/test/java/cn/game/games/net/game/gm/ProtoCatalogServiceTest.java",
-    "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java",
-    "game/src/test/java/cn/game/testsupport/InspectTestModules.java",
-    "login/.settings/org.eclipse.jdt.core.prefs",
-    "pom.xml",
-    "protocol/.project",
-    "protocol/.settings/org.eclipse.jdt.core.prefs",
-    "protocol/src/main/java/cn/game/protocol/protobuf/PbProtocol.java",
-    "protocol/src/main/java/cn/game/protocol/protobuf/TestMsg.java",
-    "protocol/src/main/proto/TestMsg.proto",
-    "simulationclient/.settings/org.eclipse.core.resources.prefs",
-    "simulationclient/.settings/org.eclipse.jdt.core.prefs",
-    "simulationclient/src/main/java/cn/game/simulation/client/Client.java",
-    "simulationclient/src/main/java/cn/game/simulation/client/GmClientResult.java",
-    "simulationclient/src/main/java/cn/game/simulation/client/ServerTestContext.java",
-    "simulationclient/src/main/java/cn/game/simulation/test/ai/ClientBaseScenarioTest.java",
-    "simulationclient/src/test/java/cn/game/simulation/client/ClientGmHelperTest.java",
-    "util/.settings/org.eclipse.core.resources.prefs",
-    "util/.settings/org.eclipse.jdt.core.prefs",
-    "util/src/main/java/cn/game/util/file/WatchServiceManager.java"
+    "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java",
+    "gm-console/panels/quick-test-panel.html",
+    "util/src/main/java/cn/game/util/DateUtil.java",
+    "util/src/main/java/cn/game/util/MonthSequenceUtils.java",
+    "util/src/main/java/cn/game/util/WeekSequenceUtils.java",
+    "util/src/test/java/cn/game/util/DateUtilVirtualClockTest.java"
   ],
   "changedSymbols": [
     "WatchServiceManager#getResources",
@@ -97,7 +47,15 @@
     "MUTATE:TestGmExecRequest_6f000102",
     "MUTATE:TestGmCmdRequest_6f000001",
     "QUERY:GmPlayerRequest_77000021",
-    "MUTATE:GmPlayerTDLevelRequest_77000054"
+    "MUTATE:GmPlayerTDLevelRequest_77000054",
+    "QUERY:GET /gm-console/api/bootstrap",
+    "QUERY:GET /gm-console/api/panels",
+    "MUTATE:POST /gm-console/api/execute",
+    "QUERY:player.time.status",
+    "MUTATE:player.time.offset",
+    "MUTATE:player.time.set",
+    "RESET:player.time.reset",
+    "MUTATE:player.time"
   ],
   "upstreamCallers": [
     "DispatcherImpl#dispatch",
@@ -292,6 +250,24 @@
       "relationToLegacy": "INTENTIONAL_DIFF",
       "description": "GmSecurityPolicy safe/strict mode constant.",
       "typeKey": "SAFE"
+    },
+    {
+      "typeKey": "legacyTimeGm",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "PlayerGm#time replaces Linux root LinuxTimeShift.main with cross-platform JVM VirtualClockService.",
+      "reason": "Per 01_server_rules.md BR-08/BR-09, supports Windows/macOS/Linux without OS root privileges and adds allowBackward/kickClients controls."
+    },
+    {
+      "typeKey": "virtualClockGm",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "New structured GM actions time.status, time.offset, time.set, time.reset with non-prod local file persistence.",
+      "reason": "Per 01_server_rules.md BR-08/BR-09, provides cross-platform virtual clock and one-stop cross-day/week/month settlement."
+    },
+    {
+      "typeKey": "gmWebConsoleHttp",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "Built-in vertx-web GmWebConsoleServer sharing GmDispatcher and supporting non-prod disk panel hot reload.",
+      "reason": "Per 01_server_rules.md BR-10/BR-11, provides zero-business-logic JSON-driven Web Console isolated from port 17011."
     }
   ],
   "lifecycleFacets": [
@@ -317,13 +293,13 @@
     },
     {
       "facetId": "PERSIST",
-      "coverage": "INHERITED",
-      "evidence": "Existing PlayerSaveCoordinator#shared and BasePlayerModule#alwaysSave cycle in GameBaseHandler / PlayerHelper."
+      "coverage": "TOUCHED",
+      "evidence": "VirtualClockService#persistOffset persists non-production offsetMillis to local disk file in VirtualClockService.java; player persistence uses PlayerHelper#save."
     },
     {
       "facetId": "RESET",
-      "coverage": "N_A",
-      "evidence": "Deferred to Batch C per 01_server_rules.md; Batch A BasePlayerModule#inspectState and GmDispatcher#dispatch only add read-only inspection."
+      "coverage": "TOUCHED",
+      "evidence": "VirtualClockService#resetOffset (time.reset) resets virtual clock offset with allowBackward guard; module-level resetForTest remains deferred to Batch C."
     },
     {
       "facetId": "SERIALIZE",
@@ -378,7 +354,13 @@
     "TC-A03-PROTO-CATALOG",
     "TC-A04-INSPECT-READONLY",
     "TC-A05-RUNTIME-IDENTITY",
-    "TC-A05-WS-END-TO-END"
+    "TC-A05-WS-END-TO-END",
+    "TC-B06-VIRTUAL-CLOCK-UTILS",
+    "TC-B06-TIME-SETTLEMENT",
+    "TC-B07-BACKWARD-GUARD-PERSIST",
+    "TC-B08-WEB-CONSOLE-API",
+    "TC-B09-PANEL-HOT-RELOAD-SECURITY",
+    "TC-B10-WEB-CONSOLE-PROD-AUTH"
   ],
-  "baselineInputDigest": "4958179261038307d19f8dd7ac69a86b29d5e3e18f2f2122500b366619114c68"
+  "baselineInputDigest": "cad138aa6aaa292f32adc2f8ea5f0967c99fbade628727e514ed958e260af5d3"
 }

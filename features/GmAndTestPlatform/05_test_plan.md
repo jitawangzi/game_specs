@@ -1,10 +1,10 @@
-# 测试计划：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1`）
+# 测试计划：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b`）
 
 - **Feature**: `GmAndTestPlatform`
-- **TaskId**: `gm-test-platform-v1`
+- **TaskId**: `gm-test-platform-b`
 - **Tier**: `T3`（`PLAN` 阶段，TDD 前置测试计划与覆盖契约）
-- **依据需求**: [01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（`BR-01`~`BR-07`、`EX-01`~`EX-04`、`AC-01`~`AC-05`）
-- **依据设计**: [06_design_contract.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/06_design_contract.md)（`DC-01`~`DC-09`、`DR-01`~`DR-04`、`TW-01`~`TW-03`）
+- **依据需求**: [01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（`BR-01`~`BR-11`、`EX-01`~`EX-08`、`AC-01`~`AC-10`）
+- **依据设计**: [06_design_contract.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/06_design_contract.md)（`DC-01`~`DC-12`、`DR-01`~`DR-06`、`TW-01`~`TW-03`）
 - **影响契约**: [04_change_impact.json](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/04_change_impact.json)
 - **实施计划**: [08_implementation_plan.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/08_implementation_plan.md)
 
@@ -37,6 +37,27 @@
    - 完整驱动 `0x6f000100`~`0x6f000109` 与 `TestGmCmdRequest_6f000001`，校验 `TestGmExecResponse_6f000103` 关联元数据（`player_id`、`msg_id`、`msg_name`、`seq`、`timestamp_ms` 走 `DateUtil.currentTimeMillis()`、`trace_id`）。
    - `runtimeIdentity <nonce>` 探针响应格式 `CHARACTERIZATION` 回归完全不变。
    - `Client#gm(action, jsonArgs)` 及 `ServerTestContext` / `ClientBaseScenarioTest` 透传辅助验证。
+8. **跨平台 JVM 虚拟时钟与工具类全面收敛（`BR-08` / `EX-05` / `EX-06` / `AC-06` / `AC-07` / `DC-10` / `DR-05` / `TW-02`）**：
+   - `DateUtil` 统一引入线程安全 `offsetMillis`，全量收敛 16 处直调系统时钟方法；
+   - `WeekSequenceUtils`（4 处）、`MonthSequenceUtils`（4 处）及 `GuildManager`（3 处）统一收敛至 `DateUtil` 虚拟时间；
+   - 非生产环境下 `VirtualClockService` 将虚拟时间偏移落盘至本地文件（默认 `logs/virtual-clock.properties`），启动期自动恢复，损坏时平稳退化为 0L；
+   - 生产环境（`RunMode.PRODUCTION`）硬阻断文件加载与任何修改时钟指令；
+   - 时间倒退（包含正偏移归零）默认拦截（`allowBackward=false`），需显式开启并在 `GmResult.warnings` 中生成不可逆风险告警；
+   - 玩家登录刷新若检测到 `refreshDay > DateUtil.getDay()` 输出 WARN 告警。
+9. **全局定时任务受影响边界与一站式跨周期结算动作（`BR-09` / `AC-06` / `DC-11` / `DR-05` / `TW-02`）**：
+   - 明确 JVM/Quartz/Spring Cron 基于物理时钟的线程唤醒边界，`GameServer.kickClientsAfterChangeTime` 保持物理时钟检测，避免虚拟调时误踢玩家；
+   - 提供跨平台 GM 动作集：`time.status`、`time.offset`、`time.set`、`time.reset`，并兼容保留 `PlayerGm#time`（摆脱 Linux root 依赖）；
+   - 当虚拟调时跨越日、周、月边界时，在玩家虚拟线程内有序触发 `PlayerHelper.refresh`，并广播 `SystemTimeChange`、`NewDay`、`NewWeek`、`NewMonth` 事件；
+   - `kickClients` 默认 `false`（推送 `PlayerResetPush_01100016`），显式 `true` 时断开连接。
+10. **`GameServer` 内建纯前端 JSON 驱动 Web 控制台（`BR-10` / `EX-07` / `AC-08` / `DC-12` / `DR-06` / `TW-03`）**：
+    - `game` 模块引入 `vertx-web`，启动 `GmWebConsoleServer`，支持配置 `gm.http.enabled`、`gm.http.port`（默认 `18080`，严禁使用 `17011`）、`gm.http.host`；
+    - 纯前端 JSON 驱动，100% 复用批次 A 内核服务：提供 `GET /gm-console/api/bootstrap`、`POST /gm-console/api/execute`、`GET /gm-console/api/panels` 与 `/gm-console` 静态资源单页；
+    - 提供 Schema 自动表单渲染、虚拟时钟快捷控制栏、以及白盒观测/配表/协议内置视图。
+11. **Web 控制台磁盘面板热重载与生产态安全隔离（`BR-11` / `EX-08` / `AC-09` / `AC-10` / `DC-12` / `DR-06` / `TW-03`）**：
+    - 非生产环境动态扫描磁盘 `gm-console/panels/*.html` 面板片段，免重启热重载；
+    - 面板文件读取严格执行正则安全字符匹配与 `Path.normalize()` 路径校验，阻断 `..` 路径穿越；
+    - 生产环境（`RunMode.PRODUCTION`）强制绑定回环地址 `127.0.0.1`、物理裁剪 `DEV_TEST_ONLY` 动作、硬拦截非授权调用、禁用外部磁盘面板；
+    - 鉴权开关 `gm.http.requireAuth`（生产强制，非生产可选）：比对 `X-GM-Token` 请求头，常量时间匹配，鉴权失败拒绝访问。
 
 ---
 
@@ -101,9 +122,27 @@ flowchart TD
 | `DR-02` | 大表分页上限 `200` 与非贪婪字段序列化防内存冲击 | `TC-A03-CONFIG-QUERY`, `TC-A03-PROTO-CATALOG` | Path A JVM 单测 |
 | `DR-03` | `inspectState` 禁调 getter / 禁写库 / 禁状态自愈 | `TC-A04-INSPECT-READONLY` | Path A JVM 单测 |
 | `DR-04` | 玩家队列超时/异常捕获记录日志且不阻塞事件循环 | `TC-A02-TOKENIZER-AND-RESULT` | Path A JVM 单测 |
-| `TW-01` | GM Schema 元测试强制门禁 | `TC-A02-META-SCHEMA` | Path A 元测试 |
-| `TW-02` | 内核、分词、配置查询、协议目录与只读自省纯单元测试 | `TC-A02-TOKENIZER-AND-RESULT`, `TC-A03-CONFIG-QUERY`, `TC-A03-PROTO-CATALOG`, `TC-A04-INSPECT-READONLY` | Path A JVM 单测 |
-| `TW-03` | `0x6f` 端到端、`Client#gm` 与 `runtimeIdentity` 回归 | `TC-A05-RUNTIME-IDENTITY`, `TC-A05-WS-END-TO-END`, `TC-A05-CLIENT-GM-HELPER` | Path A (+ 可选 Path B 标注) |
+| `TW-01` | GM Schema 元测试强制门禁 | `TC-A02-META-SCHEMA`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 元测试 |
+| `TW-02` | 内核、分词、配置查询、协议目录、只读自省与虚拟时钟纯单元测试 | `TC-A02-TOKENIZER-AND-RESULT`, `TC-A03-CONFIG-QUERY`, `TC-A03-PROTO-CATALOG`, `TC-A04-INSPECT-READONLY`, `TC-B06-VIRTUAL-CLOCK-UTILS`, `TC-B06-TIME-SETTLEMENT`, `TC-B07-BACKWARD-GUARD-PERSIST` | Path A JVM 单测 |
+| `TW-03` | `0x6f` 端到端、`Client#gm` 与 `runtimeIdentity` 回归 | `TC-A05-RUNTIME-IDENTITY`, `TC-A05-WS-END-TO-END`, `TC-A05-CLIENT-GM-HELPER`, `TC-B08-WEB-CONSOLE-API`, `TC-B09-PANEL-HOT-RELOAD-SECURITY`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A (+ 可选 Path B 标注) |
+| `BR-08` | 跨平台 JVM 虚拟时钟与时间工具类全面收敛 | `TC-B06-VIRTUAL-CLOCK-UTILS`, `TC-B06-TIME-SETTLEMENT`, `TC-B07-BACKWARD-GUARD-PERSIST` | Path A JVM 单测 |
+| `BR-09` | 全局定时任务边界与一站式跨周期结算动作 | `TC-B06-TIME-SETTLEMENT` | Path A JVM 单测 |
+| `BR-10` | `GameServer` 内建纯前端 JSON 驱动 Web 控制台架构与 API | `TC-B08-WEB-CONSOLE-API`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 集成测试 (真实 HTTP 端口) |
+| `BR-11` | Web 控制台磁盘面板免重启热重载与生产态安全隔离 | `TC-B09-PANEL-HOT-RELOAD-SECURITY`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 集成测试 |
+| `EX-05` | 虚拟时钟生产态硬阻断与向后倒退拦截防护 | `TC-B07-BACKWARD-GUARD-PERSIST`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A JVM 单测 |
+| `EX-06` | 虚拟时钟持久化状态文件缺失/损坏平稳容错降级 | `TC-B07-BACKWARD-GUARD-PERSIST` | Path A JVM 单测 |
+| `EX-07` | Web 控制台端口冲突保护（拒绝 17011）与非法请求隔离 | `TC-B08-WEB-CONSOLE-API`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 集成测试 |
+| `EX-08` | Web 控制台面板路径穿越严格防护与生产磁盘面板禁用 | `TC-B09-PANEL-HOT-RELOAD-SECURITY`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 集成测试 |
+| `AC-06` | 跨平台虚拟时钟与工具类联动收敛及无特权跨天结算验证 | `TC-B06-VIRTUAL-CLOCK-UTILS`, `TC-B06-TIME-SETTLEMENT` | Path A JVM 单测 |
+| `AC-07` | 虚拟时钟倒退拦截、告警、非生产本地持久化及生产硬拒绝验证 | `TC-B07-BACKWARD-GUARD-PERSIST` | Path A JVM 单测 |
+| `AC-08` | Web 控制台 JSON API 真实端口启动与 `0x6f` 内核同源验证 | `TC-B08-WEB-CONSOLE-API` | Path A 集成测试 |
+| `AC-09` | Web 控制台自定义面板动态热重载与路径穿越防御验证 | `TC-B09-PANEL-HOT-RELOAD-SECURITY` | Path A 集成测试 |
+| `AC-10` | Web 控制台生产态回环收敛、Schema 物理裁剪与 Token 鉴权验证 | `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 集成测试 |
+| `DC-10` | 跨平台虚拟时钟毫秒偏移量封装与工具类收敛契约 | `TC-B06-VIRTUAL-CLOCK-UTILS`, `TC-B06-TIME-SETTLEMENT`, `TC-B07-BACKWARD-GUARD-PERSIST` | Path A JVM 单测 |
+| `DC-11` | 定时任务受影响边界与一站式跨周期结算联动契约 | `TC-B06-TIME-SETTLEMENT` | Path A JVM 单测 |
+| `DC-12` | `GameServer` 内建 Web 控制台架构、API 契约与多重安全门禁 | `TC-B08-WEB-CONSOLE-API`, `TC-B09-PANEL-HOT-RELOAD-SECURITY`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 集成测试 |
+| `DR-05` | 虚拟时钟快进防误触物理踢线与非生产文件持久化防重启倒退 | `TC-B06-TIME-SETTLEMENT`, `TC-B07-BACKWARD-GUARD-PERSIST` | Path A JVM 单测 |
+| `DR-06` | Web 控制台端口冲突保护、路径穿越防护与生产态物理裁剪 | `TC-B08-WEB-CONSOLE-API`, `TC-B09-PANEL-HOT-RELOAD-SECURITY`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 集成测试 |
 
 ### 3.2 测试方法论维度检查（QA Skill §3）
 
@@ -120,7 +159,7 @@ flowchart TD
 | 幂等与重复 | 适用 | `TC-A04-INSPECT-READONLY` 连续多次调用验证快照一致；`TC-A03-*` 重复查询稳定；拒绝重试无脏态。 |
 | 集合枚举全覆盖 | 适用 | `TC-A02-META-SCHEMA` 枚举全量 `@GmAction`；`TC-A03-CONFIG-QUERY` 覆盖 3 类配置形态；`TC-A03-PROTO-CATALOG` 全量导出 `ErrorMsgEnum`；`TC-A04-INSPECT-READONLY` 覆盖基类及全部 6 个覆写模块。 |
 | 旧类型差分回归与表征 | 适用 | 依据 `04_change_impact.json`，对 `runtimeIdentity`、`legacyTextGm` 与 `gm0x77` 设立路径 A `CHARACTERIZATION` 用例，含 `bypassesPriorQuery=true` 与冷重载校验。 |
-| `RESET` 维度 | 不适用 / 延期 | 本批次 `RESET`（`resetForTest`、`gm.snapshot`、`flushAndColdReload`）依 `01_server_rules.md` 边界推迟至批次 C（`04_change_impact.json` `RESET=N_A`）。 |
+| `RESET` 维度 | 适用 | 新增虚拟时钟偏移归零 `time.reset`（受 `allowBackward` 门禁保护），由 `TC-B06-TIME-SETTLEMENT` 与 `TC-B07-BACKWARD-GUARD-PERSIST` 覆盖；业务模块级 `resetForTest` 与快照回滚仍归入批次 C。 |
 
 ### 3.3 `04_change_impact.json` 变体、入口、切面与不变量映射
 
@@ -136,7 +175,7 @@ flowchart TD
 | Case ID | 优先级 | 测试类型 | Path A 自动化载体 (`File#method`) |
 |---|---|---|---|
 | `TC-A01-PROTO-COMPILE-HYGIENE` | `P0` | `FUNCTIONAL`, `COMPATIBILITY` | `game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyLegacyPoolAndMiscSsssRemoved` |
-| `TC-A02-META-SCHEMA` | `P0` | `FUNCTIONAL`, `SECURITY` | `game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#verifyAllRegisteredGmActionsHaveCompleteMetadata` |
+| `TC-A02-META-SCHEMA` | `P0` | `FUNCTIONAL`, `SECURITY` | `game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#schemaCompletenessCoversAllRegisteredActions` |
 | `TC-A02-TOKENIZER-AND-RESULT` | `P0` | `FUNCTIONAL`, `NEGATIVE`, `BOUNDARY`, `CONCURRENCY` | `game/src/test/java/cn/game/games/net/game/gm/GmCommandTokenizerAndDispatcherTest.java#verifyTokenizerBindingAndQueueErrorIsolation` |
 | `TC-A02-PROD-SECURITY` | `P0` | `SECURITY`, `NEGATIVE`, `CHARACTERIZATION`, `COMPATIBILITY` | `game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java#verifyRunModeSecurityAnd0x77Characterization` |
 | `TC-A02-LEGACY-TEXT-GM` | `P0` | `CHARACTERIZATION`, `COMPATIBILITY`, `STATE_TRANSITION` | `game/src/test/java/cn/game/games/net/game/gm/GmLegacyTextDispatchTest.java#verifyLegacyTextGmDispatchAndColdReload` |
@@ -146,6 +185,12 @@ flowchart TD
 | `TC-A05-RUNTIME-IDENTITY` | `P0` | `CHARACTERIZATION`, `COMPATIBILITY` | `game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyRuntimeIdentityProbeCharacterization` |
 | `TC-A05-WS-END-TO-END` | `P0` | `INTEGRATION`, `FUNCTIONAL`, `NEGATIVE` | `game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyStructured0x6fEndToEndFlow` |
 | `TC-A05-CLIENT-GM-HELPER` | `P1` | `INTEGRATION`, `FUNCTIONAL` | `simulationclient/src/test/java/cn/game/simulation/client/ClientGmHelperTest.java#verifyClientGmHelperRoundTrip` |
+| `TC-B06-VIRTUAL-CLOCK-UTILS` | `P0` | `UNIT`, `FUNCTIONAL` | `util/src/test/java/cn/game/util/DateUtilVirtualClockTest.java#testVirtualClockConvergence` |
+| `TC-B06-TIME-SETTLEMENT` | `P0` | `INTEGRATION`, `FUNCTIONAL` | `game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testOneStopCrossBoundarySettlement` |
+| `TC-B07-BACKWARD-GUARD-PERSIST` | `P0` | `UNIT`, `NEGATIVE`, `PERSISTENCE` | `game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testBackwardGuardAndStatePersistence` |
+| `TC-B08-WEB-CONSOLE-API` | `P0` | `INTEGRATION`, `FUNCTIONAL` | `game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testWebConsoleApiBootstrapAndExecute` |
+| `TC-B09-PANEL-HOT-RELOAD-SECURITY` | `P0` | `INTEGRATION`, `SECURITY`, `NEGATIVE` | `game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testPanelHotReloadAndPathTraversalSecurity` |
+| `TC-B10-WEB-CONSOLE-PROD-AUTH` | `P0` | `SECURITY`, `NEGATIVE`, `INTEGRATION` | `game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testProductionModeSecurityAndTokenAuth` |
 ---
 
 ## 五、 测试用例详细定义（`TC-*`）
@@ -168,7 +213,7 @@ flowchart TD
   - 无持久状态或临时文件残留；确保静态 `TestHandler` 无新增未关闭线程
 
 ### TC-A02-META-SCHEMA GM Schema 注解自描述完备性、-parameters 与冲突快速失败元测试
-<!-- meta: { "id": "TC-A02-META-SCHEMA", "title": "GM Schema 注解自描述完备性、-parameters 与冲突快速失败元测试", "covers": ["BR-02", "AC-02", "DC-01", "DC-02", "TW-01"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#verifyAllRegisteredGmActionsHaveCompleteMetadata" } -->
+<!-- meta: { "id": "TC-A02-META-SCHEMA", "title": "GM Schema 注解自描述完备性、-parameters 与冲突快速失败元测试", "covers": ["BR-02", "AC-02", "DC-01", "DC-02", "TW-01"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#schemaCompletenessCoversAllRegisteredActions" } -->
 - **覆盖契约标签**：`testTypes=[FUNCTIONAL, SECURITY]`；`entryPointIds=[QUERY:TestGmSchemaRequest_6f000100]`；`variantKeys=[structuredGmExec]`；`facetIds=[INIT, QUERY, VALIDATE, SERIALIZE]`；`invariantIds=[INV-PROD-GATE]`；`bypassesPriorQuery=false`
 - **Setup**:
   - 扫描 `cn.game.games.net.game.gm` 下全部 GM 处理器实现（`BattleGm`、`HeroGm`、`ItemGm`、`MiscGm`、`PlayerGm`、`QuestGm`、`RankGm` 及内置 `config.*`/`proto.*`/`gm.*`）
@@ -325,6 +370,107 @@ flowchart TD
   - 关闭测试客户端通道并重置桩响应
 
 ---
+
+### TC-B06-VIRTUAL-CLOCK-UTILS 跨平台虚拟时钟与时间工具类全面收敛验证
+<!-- meta: { "id": "TC-B06-VIRTUAL-CLOCK-UTILS", "title": "跨平台虚拟时钟与时间工具类全面收敛验证", "covers": ["BR-08", "AC-06", "DC-10", "TW-02"], "priority": "P0", "carrier": "util/src/test/java/cn/game/util/DateUtilVirtualClockTest.java#testVirtualClockConvergence" } -->
+- **覆盖契约标签**：`testTypes=[UNIT, FUNCTIONAL]`；`entryPointIds=[QUERY:player.time.status, MUTATE:player.time.offset]`；`variantKeys=[virtualClockGm]`；`facetIds=[QUERY, MUTATE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 重置 `DateUtil.resetTimeOffset()` 确保初始偏移量为 `0L`；记录测试起始物理时钟时间戳
+- **When**:
+  - 调用 `DateUtil.setTimeOffsetMillis(3600000L)` 设置 `+1h` 偏移，依次调用 `DateUtil` 全部 16 个当前时间方法（`currentTimeMillis`、`currentTimeSeconds`、`nowDateTime`、`nowDate`、`nowTime`、`nowDateObj`、`getStringDate`、`nextDayStartTime`、`nextDayStartTimeSecond`、`getDayTimeBySet`、`getDayCustom`、`getDay`、`addWeekBeginTimer`、`nowDateStr`、`nowTimeStr`、`getDayHourTimestamp`）、`WeekSequenceUtils`（`getCurrentWeekIndex`、`isSameWeekWithNow`、`isCrossWeekWithNow`、`diffWeeksWithNow`）与 `MonthSequenceUtils`（`getCurrentMonthIndex`、`isSameMonthWithNow`、`isCrossMonthWithNow`、`diffMonthsWithNow`）
+- **Then**:
+  - protocol: `N_A`（JVM 内部基础工具类方法，无网络协议交互）
+  - serverState: `DateUtil.currentTimeMillis()` 严格等于物理时间 + 3600000L；`nowDateTime()`、`nowDate()`、`nowTime()` 同步前进 1 小时；`WeekSequenceUtils` 与 `MonthSequenceUtils` 计算结果完全依据虚拟时间更新
+  - sideEffects: 纯内存原子偏移量计算，零磁盘 I/O 读写
+  - persistenceColdReload: `N_A`（纯工具类无实体存储）
+- **Cleanup**:
+  - 在 `@AfterEach` 中调用 `DateUtil.resetTimeOffset()` 恢复为 `0L`，确保测试间完全隔离
+
+### TC-B06-TIME-SETTLEMENT 虚拟时钟跨天/周/月一站式结算与事件广播验证
+<!-- meta: { "id": "TC-B06-TIME-SETTLEMENT", "title": "虚拟时钟跨天/周/月一站式结算与事件广播验证", "covers": ["BR-08", "BR-09", "AC-06", "DC-10", "DC-11", "DR-05", "TW-02"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testOneStopCrossBoundarySettlement" } -->
+- **覆盖契约标签**：`testTypes=[INTEGRATION, FUNCTIONAL]`；`entryPointIds=[MUTATE:player.time.offset, MUTATE:player.time.set, RESET:player.time.reset, MUTATE:player.time]`；`variantKeys=[virtualClockGm, legacyTimeGm]`；`facetIds=[MUTATE, RESET, VALIDATE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 初始化 `VirtualClockService`，注入模拟在线 `Player` 并记录其跨天前 `offlineTime` 与跨天标记；注册 `SystemTimeChange`、`NewDay`、`NewWeek`、`NewMonth` 事件监听计数器
+- **When**:
+  - 通过 `MUTATE:player.time.offset`（下发 `offset="+1d"`）与兼容文本命令 `time add 1 0`（`MUTATE:player.time`）将虚拟时间快进跨越凌晨 5 点业务日边界与周一 0 点边界（`kickClients=false` 默认）；随后再执行带有 `kickClients=true` 的 `time.set`
+- **Then**:
+  - protocol: GM 执行返回标准 `GmResult(ok=true)`；客户端收到 `PlayerResetPush_01100016` 推送而非强制断开
+  - serverState: 目标玩家虚拟线程（`Processor#process` / `PlayerWriteGuard`）内有序触发 `PlayerHelper.refresh`，`refreshDay` 更新为当前虚拟日；全局广播 `ServerEventTypeEnum.SystemTimeChange`、`NewDay`、`NewWeek`；当 `kickClients=true` 时触发踢线
+  - sideEffects: `GameServer.kickClientsAfterChangeTime` 保持读取物理时钟，不因虚拟调时误踢玩家
+  - persistenceColdReload: 校验 `PlayerSaveCoordinator` 正常触发，玩家新跨天刷新状态持久化
+- **Cleanup**:
+  - 重置 `VirtualClockService` 偏移并清理监听器与测试玩家
+
+### TC-B07-BACKWARD-GUARD-PERSIST 虚拟时钟倒退门禁、告警与非生产文件持久化恢复验证
+<!-- meta: { "id": "TC-B07-BACKWARD-GUARD-PERSIST", "title": "虚拟时钟倒退门禁、告警与非生产文件持久化恢复验证", "covers": ["BR-08", "EX-05", "EX-06", "AC-07", "DC-10", "DR-05", "TW-02"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testBackwardGuardAndStatePersistence" } -->
+- **覆盖契约标签**：`testTypes=[UNIT, NEGATIVE, PERSISTENCE]`；`entryPointIds=[MUTATE:player.time.offset, MUTATE:player.time.set, RESET:player.time.reset]`；`variantKeys=[virtualClockGm]`；`facetIds=[VALIDATE, PERSIST, RESET]`；`bypassesPriorQuery=true`
+- **Setup**:
+  - 配置临时文件路径 `-Dgm.clock.stateFile=build/tmp/test-virtual-clock.properties`，初始化非生产模式 `VirtualClockService`；设置初始正向偏移 `+2h`
+- **When**:
+  - 1. 执行向后倒退 `time.offset "-1h"` 且不传 `allowBackward`（默认 `false`）；
+  - 2. 传入 `allowBackward=true` 再次执行回退；
+  - 3. 销毁服务实例并重新初始化，验证从本地文件恢复偏移；
+  - 4. 模拟损坏文件，验证容错降级为 `0L`；
+  - 5. 模拟玩家 `refreshDay > DateUtil.getDay()`，验证登录输出 WARN 告警；
+  - 6. 切换为 `RunMode.PRODUCTION`，验证禁止读取文件且调用修改指令直接抛出 `production_gm_not_allow`
+- **Then**:
+  - protocol: 步骤 1 返回 `GmResult(ok=false, errorCode=gm_cmd_param)`；步骤 2 返回 `ok=true` 且 `warnings` 包含时间倒退风险说明；步骤 6 抛出 `LogicException(production_gm_not_allow)`
+  - serverState: 步骤 1 状态未变；步骤 2 偏移量减小 1 小时；步骤 3 成功恢复；步骤 4 降级为 0L 且不抛未捕获异常；步骤 5 捕获到 WARN 日志
+  - sideEffects: 生产模式下零磁盘读写
+  - persistenceColdReload: 校验本地属性文件正确持久化与清理
+- **Cleanup**:
+  - 删除临时属性文件并重置为物理时钟
+
+### TC-B08-WEB-CONSOLE-API Web 控制台 JSON API 路由与 0x6f 内核同源闭环验证
+<!-- meta: { "id": "TC-B08-WEB-CONSOLE-API", "title": "Web 控制台 JSON API 路由与 0x6f 内核同源闭环验证", "covers": ["BR-10", "EX-07", "AC-08", "DC-12", "DR-06", "TW-03"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testWebConsoleApiBootstrapAndExecute" } -->
+- **覆盖契约标签**：`testTypes=[INTEGRATION, FUNCTIONAL]`；`entryPointIds=[QUERY:GET /gm-console/api/bootstrap, MUTATE:POST /gm-console/api/execute]`；`variantKeys=[gmWebConsoleHttp]`；`facetIds=[INIT, QUERY, MUTATE, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 在非生产模式启动 `GmWebConsoleServer`，绑定随机空闲端口，装配 `GmDispatcher`、`ConfigQueryService`、`ProtoCatalogService`、`PlayerInspectService` 与 `VirtualClockService`
+- **When**:
+  - 发送 HTTP `GET /gm-console/api/bootstrap`、`GET /gm-console`、`POST /gm-console/api/execute`（分别执行结构化 `{"action":"time.status"}`、`{"action":"config.tables"}`、`{"action":"gm.inspect"}` 及文本快捷命令 `{"cmd":"time status"}`）；并测试端口设为 `17011` 时的冲突防护
+- **Then**:
+  - protocol: HTTP 200；`bootstrap` 返回包含 `serverId`、`runMode`、`schemaVersion` 与完整动作 Schema；`execute` 返回的标准 `GmResult` JSON 字段与通过 `0x6f` 执行完全一致；首页 HTML 正常返回
+  - serverState: 服务端状态变更与直接调用内核一致；配置端口 17011 时拒绝启动或安全回退，保护 `RuntimeIdentity`
+  - sideEffects: 无未捕获 Vert.x EventLoop 异常
+  - persistenceColdReload: `N_A`（API 路由层验证，持久化由底层服务保证）
+- **Cleanup**:
+  - 停止测试 WebConsoleServer 实例
+
+### TC-B09-PANEL-HOT-RELOAD-SECURITY Web 控制台自定义磁盘面板热重载与路径穿越防御验证
+<!-- meta: { "id": "TC-B09-PANEL-HOT-RELOAD-SECURITY", "title": "Web 控制台自定义磁盘面板热重载与路径穿越防御验证", "covers": ["BR-11", "EX-08", "AC-09", "DC-12", "DR-06", "TW-03"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testPanelHotReloadAndPathTraversalSecurity" } -->
+- **覆盖契约标签**：`testTypes=[INTEGRATION, SECURITY, NEGATIVE]`；`entryPointIds=[QUERY:GET /gm-console/api/panels]`；`variantKeys=[gmWebConsoleHttp]`；`facetIds=[QUERY, VALIDATE, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 启动非生产 WebConsole，指定临时面板目录 `build/tmp/test-panels`；先写入初始 `test-panel.html`
+- **When**:
+  - 1. 发起 `GET /gm-console/api/panels` 与 `GET /gm-console/panels/test-panel.html` 获取初始内容；
+  - 2. 在不重启服务的情况下直接修改 `test-panel.html` 并增加 `quick-panel.html`，再次请求；
+  - 3. 请求非法文件名与路径穿越如 `GET /gm-console/panels/..%2F..%2Fpom.xml` 或带特殊字符的文件
+- **Then**:
+  - protocol: 步骤 1 正常返回；步骤 2 无需重启立即返回修改后的最新 HTML；步骤 3 返回 HTTP 400/403/404 错误
+  - serverState: 路径穿越请求被 `Path.normalize()` 与正则白名单彻底阻断，不泄露服务端任何非面板文件
+  - sideEffects: 无文件句柄泄露
+  - persistenceColdReload: `N_A`（静态资源与热重载测试）
+- **Cleanup**:
+  - 清理临时面板目录并关闭服务
+
+### TC-B10-WEB-CONSOLE-PROD-AUTH Web 控制台生产模式安全收口、Schema 裁剪与 Token 鉴权验证
+<!-- meta: { "id": "TC-B10-WEB-CONSOLE-PROD-AUTH", "title": "Web 控制台生产模式安全收口、Schema 裁剪与 Token 鉴权验证", "covers": ["BR-10", "BR-11", "EX-05", "EX-07", "EX-08", "AC-10", "DC-12", "DR-06", "TW-01", "TW-03"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testProductionModeSecurityAndTokenAuth" } -->
+- **覆盖契约标签**：`testTypes=[SECURITY, NEGATIVE, INTEGRATION]`；`entryPointIds=[QUERY:GET /gm-console/api/bootstrap, MUTATE:POST /gm-console/api/execute]`；`variantKeys=[gmWebConsoleHttp, DEV_TEST_ONLY]`；`facetIds=[VALIDATE, INIT, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 在 `RunMode.PRODUCTION` 模式启动 WebConsole，配置 `gm.http.host=0.0.0.0`，启用 `gm.http.token="secret-token-2026"`；装配全量 GM 动作
+- **When**:
+  - 1. 检查 Server 绑定的实际主机地址；
+  - 2. 未携带 Token 请求 `GET /gm-console/api/bootstrap` 与携带错误 Token 请求；
+  - 3. 携带正确 `X-GM-Token: secret-token-2026` 请求 `bootstrap` 检查返回的 Schema 动作列表；
+  - 4. 携带正确 Token 尝试 `POST /gm-console/api/execute` 执行 `time.offset` 或其他 `DEV_TEST_ONLY` 动作；
+  - 5. 尝试在生产模式请求外部自定义磁盘面板
+- **Then**:
+  - protocol: 步骤 1 强制降级绑定 `127.0.0.1`；步骤 2 返回 HTTP 401/403 未授权；步骤 3 授权成功，返回的 Schema 中所有 `DEV_TEST_ONLY` 动作被物理裁剪消失；步骤 4 即使授权通过亦返回 `ErrorMsgEnum.production_gm_not_allow`；步骤 5 外部磁盘面板被禁用返回 404
+  - serverState: 生产安全门禁无任何穿透；常量时间对比防时序攻击
+  - sideEffects: 记录越权报警日志
+  - persistenceColdReload: `N_A`
+- **Cleanup**:
+  - 停止服务并恢复非生产配置
 
 ## 六、 风险点与执行边界声明
 
