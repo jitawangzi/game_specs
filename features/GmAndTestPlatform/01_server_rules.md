@@ -1,9 +1,10 @@
-# 服务端业务与平台规则：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b`）
+# 服务端业务与平台规则：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b` + 批次 C：`gm-test-platform-c`）
 
 > **功能演进与当前任务定位**：
 > - **批次 A（`gm-test-platform-v1`，已完成）**：交付纯服务端底层契约与白盒协议底座——注解自描述 GM 内核、`RunMode` 安全矩阵与 `0x77` 薄转发、统一配置表查询 `config.*`、协议目录 `proto.catalog`、只读状态观测 `gm.inspect`、`0x6f` 结构化测试协议（含 Trace 关联字段预留）、以及 `simulationclient` 最小调用辅助与 Schema 元测试。
-> - **批次 B（`gm-test-platform-b`，当前任务）**：在批次 A 底座之上交付 **跨平台 JVM 虚拟时钟（`DateUtil` / `WeekSequenceUtils` / `MonthSequenceUtils` 统一偏移、非生产本地持久化、倒退门禁与跨天/跨周/跨月一站式结算）** 与 **`GameServer` 纯前端 JSON 驱动 Web 控制台（基于 `vertx-web`，与 `0x6f` 共享同一套 `GmDispatcher` / `ConfigQueryService` / `ProtoCatalogService` / `PlayerInspectService`，支持 Schema 自动表单、磁盘面板热重载与生产态安全裁剪）**。
-> - **后续分期边界**：请求 Trace（资源流水 + ERROR 采集）、默认反射重置、非生产快照冷重载、可控随机 `gm.rng` 与生产 `OPS_REPAIR` 修数归入后续 **批次 C**；独立 `Test Agent` / AI 自动写用例与执行体系整体延后。
+> - **批次 B（`gm-test-platform-b`，已完成）**：在批次 A 底座之上交付 **跨平台 JVM 虚拟时钟（`DateUtil` / `WeekSequenceUtils` / `MonthSequenceUtils` 统一偏移、非生产本地持久化、倒退门禁与跨天/跨周/跨月一站式结算）** 与 **`GameServer` 纯前端 JSON 驱动 Web 控制台（基于 `vertx-web`，与 `0x6f` 共享同一套 `GmDispatcher` / `ConfigQueryService` / `ProtoCatalogService` / `PlayerInspectService`，支持 Schema 自动表单、磁盘面板热重载与生产态安全裁剪）**。
+> - **批次 C（`gm-test-platform-c`，当前任务）**：完成测试与运维闭环的最后五项核心能力——**非生产请求 `Trace` 录制（资源变动流水 + 请求期 `ERROR` 日志采集 + 索引查询）**、**模块默认反射 `resetForTest()` 与特例覆写**、**非生产玩家本地快照 `gm.snapshot.*` 与强制落盘冷重载 `gm.flushAndColdReload`**、**非生产可控随机 `gm.rng`（收敛 `cn.game.util.Rnd`）**、以及 **生产 `OPS_REPAIR` 具名修数体系（在线/离线防并发互斥、`dryRun=true` 零副作用 JSON Diff 预览、热更新重扫联动、持久化审计日志）与 `ai-coding.md` 第 12 节同步**。
+> - **后续分期边界**：独立 `Test Agent` / AI 自动写用例与执行体系整体延后，不在本功能三批次范围内。
 > - **兼容声明**：当前工程暂未运行于生产环境，优先采用简洁干净的新方案；保留 `runtime-verification.md` 依赖的 `runtimeIdentity <nonce>` 探针（端口 `17011`、路径 `/runtime-identity`）与既有测试基础入口。
 
 ---
@@ -149,6 +150,78 @@
 
 ---
 
+### BR-12 非生产请求 `Trace` 录制（资源变动流水 + 请求期 `ERROR` 日志采集 + 多维索引查询，批次 C 新增）
+1. **生产零开销与非生产开关受控**：
+   - 请求 `Trace` 录制仅在非生产模式（`!GmSecurityPolicy.currentRunMode().isProduction()`）下允许开启，所有 `gm.trace.*` 动作均声明为 `GmSecurityTier.DEV_TEST_ONLY`、`scope = GLOBAL`；
+   - 在 `RunMode.PRODUCTION` 下，录制开关恒为 `false`，采集钩子快速短路零分配，且任何调用 `gm.trace.*` 的请求均立即拒绝并返回 `ErrorMsgEnum.production_gm_not_allow`。
+2. **全链路采集范围（协议请求 / GM 执行 + 资源变动流水 + 请求期 `ERROR` 采集）**：
+   - **请求级上下文绑定**：在 [`GameBaseHandler.dispatch`](game/src/main/java/cn/game/games/net/game/handler/GameBaseHandler.java) 与 [`GmDispatcher`](game/src/main/java/cn/game/games/net/game/gm/GmDispatcher.java) 执行期间，当录制处于开启状态（或按 `targetPlayerId` 过滤开启）时，自动开启线程绑定的 `TraceSpan`，采集 `traceId`、`playerId`、`msgId`、`msgName`、`seq`、`timestampMs`、`elapsedMs`、`errorCode`；
+   - **资源变动流水采集**：在 [`PlayerHelper.addResources(Player, int, int, OpType, boolean)`](game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java) 与 [`PlayerHelper.delResources(Player, int, long, OpType, boolean)`](game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java) 统一挂载轻量非生产钩子，记录每次资源增加/扣除的 `(configId, delta, opType, timestampMs)`（增加时 `delta > 0`，扣除时 `delta < 0`），自动归集到当前活动 `Trace` 记录的 `resourceEvents` 列表中；
+   - **请求期 `ERROR` 日志与异常采集**：在协议/GM 执行期间捕获未处理异常、业务错误码及通过 Log4j2 Appender / 请求期错误钩子捕获的当前线程 `ERROR` 日志事件（含 `loggerName`、`message`、`exceptionClass`、`timestampMs`），归集到当前 `Trace` 记录的 `errorEvents` 列表中；
+   - **有界环形缓冲存储**：采用线程安全的有界环形缓冲区（默认上限 `500` 条，支持配置或参数调整）保存已完成的 `TraceRecord`，超出容量自动淘汰最早记录，严禁无界增长导致内存泄漏。
+3. **Trace 控制与多维索引查询动作集（`gm.trace.*`）**：
+   - `gm.trace.start`：开启 Trace 录制（可选参数 `playerId` 限定仅录制指定玩家，`maxRecords` 调整环形缓冲区容量，`clearExisting` 是否清空旧记录）；
+   - `gm.trace.stop`：停止 Trace 录制（保留已录制缓冲区数据供后续查询）；
+   - `gm.trace.status`：查询当前录制状态（`enabled`、`filterPlayerId`、`bufferedCount`、`maxRecords`、`totalRecorded`）；
+   - `gm.trace.query`：支持按 `playerId`、`msgId`、`msgName`、`seq`、`traceId`、`onlyErrors`、`limit` 组合过滤查询已录制的 Trace 流水；
+   - `gm.trace.clear`：清空当前已录制的全部 Trace 记录。
+
+### BR-13 模块默认反射 `resetForTest()` 与特例覆写（批次 C 新增）
+1. **`BasePlayerModule.resetForTest()` 默认反射清理机制**：
+   - 在 [`BasePlayerModule`](game/src/main/java/cn/game/games/core/BasePlayerModule.java) 新增 `public void resetForTest()` 方法：遍历当前模块类直至 `BasePlayerModule` 的非静态、非 `transient`、非合成业务字段（跳过 `player`、`log`/`logger` 引用）；
+   - 对 `Collection`、`Map`、`MapWrapper`、`IntMapWrapper`、`LongMapWrapper`、`FloatMapWrapper` 等容器字段，若引用非空则原地调用 `clear()`（兼容 `final` 容器字段）；对非 `final` 的数值型（`int`/`long`/`float`/`double`/`short`/`byte` 及其包装类）重置为 `0`，`boolean`/`Boolean` 重置为 `false`，其他非 `final` 可变业务对象引用重置为初始默认值，并在清理后按需重新执行模块轻量默认初始化，确保不破坏 `player` 宿主绑定与事件总线注册。
+2. **特例模块覆写保障状态自洽**：
+   - 对包含二级索引缓存、初始必备状态或特殊容器的模块（如 `CurrencyModule`、`ItemModule`、`HeroModule`、`BattleModule`、`QuestModule`、`DevelopModule` 等）提供显式覆写或钩子清理，确保重置后再次调用 `inspectState()`、发放资源或执行业务协议时不会出现空指针或索引不一致。
+3. **模块重置 GM 动作（`gm.resetModule`）**：
+   - 提供 `DEV_TEST_ONLY`、`scope = PLAYER` 的 GM 动作 `gm.resetModule`（别名 `resetmodule`），支持参数 `modules`（逗号分隔或 JSON 数组格式的模块类名/简名，传入 `"all"` 或留空表示重置全部已加载模块）；
+   - 必须在目标玩家邮箱虚拟线程与 `PlayerWriteGuard` 写保护作用域内执行，返回被重置的模块清单与耗时；若包含未知模块名则拒绝执行并返回明确参数错误（`ErrorMsgEnum.request_parameter_error`），不发生部分重置。
+
+### BR-14 非生产玩家本地快照 `gm.snapshot.*` 与强制落盘冷重载 `gm.flushAndColdReload`（批次 C 新增）
+1. **非生产玩家快照管理（`gm.snapshot.*`，全部标记为 `DEV_TEST_ONLY`）**：
+   - `gm.snapshot.save`（`scope = PLAYER`）：在目标玩家邮箱与 `PlayerWriteGuard` 保护下，捕获当前玩家 `PlayerData` 核心标量属性与 `CborSnappyUtil.compress(player.getModules())` 序列化字节流，以具名 `snapshotName`（默认 `"default"`）保存到非生产玩家快照仓库（每玩家有界上限如 `20` 个快照，同时支持可选本地测试目录持久化与内存快速存取），返回快照元数据（`snapshotName`、`playerId`、`createdAt`、`modulesCompressedBytes`、`level`、`exp`）；
+   - `gm.snapshot.restore`（`scope = PLAYER`）：在目标玩家邮箱与 `PlayerWriteGuard` 保护下，根据 `snapshotName` 查找已保存的快照字节流，通过 `CborSnappyUtil.decompress` 反序列化模块图并恢复 `PlayerData` 核心属性，重绑 `player.setModules(...)`、`goodsModules` 与各模块 `initDefault(player)`，使玩家内存状态精确回滚至快照时刻；
+   - `gm.snapshot.list`（`scope = PLAYER`）：列出目标玩家当前已保存的全部快照元数据列表；
+   - `gm.snapshot.delete`（`scope = PLAYER`）：删除目标玩家指定 `snapshotName`（或 `all=true` 全部）快照。
+2. **强制落盘与数据库冷重载（`gm.flushAndColdReload`，`DEV_TEST_ONLY`、`scope = GLOBAL`）**：
+   - 接收目标 `playerId`（必填或取当前玩家），按严格顺序执行持久化闭环验证：
+     1. 若目标玩家在线，先在玩家串行上下文中触发 `PlayerHelper.saveClientCache(playerId)` 并等待 `PlayerSaveCoordinator` 真实写库提交完成（若保存失败则立即中止并返回失败详情）；
+     2. 安全取消旧 `Player` 内存对象的定时器（`cancelAllTimer()`）并通过 `PlayerManager.getInstance().deletePlayer(oldPlayer)` 驱逐内存缓存（保留原 `GameClient` 连接引用）；
+     3. 调用 `PlayerHelper.loadPlayerFromDb(playerId)` 从数据库冷加载构造全新的 `Player` 实例（触发完整的 DB 读取 + `CborSnappyUtil.decompress` 模块反序列化 + 独立分表加载）；
+     4. 将新 `Player` 实例重新注册回 `PlayerManager.getInstance().initAdd(newPlayer)` 并重绑原 `GameClient` 会话，返回新旧实例 `identityHashCode` 对比、模块数量与冷重载耗时，一键验证“内存修改 → 落库 → 驱逐 → 冷重载”全链路无损。
+
+### BR-15 非生产可控随机 `gm.rng`（收敛 `cn.game.util.Rnd`，批次 C 新增）
+1. **收敛 `Rnd` 全量随机源入口**：
+   - 清理 [`Rnd`](util/src/main/java/cn/game/util/Rnd.java) 中绕过 `getRandom()` 的遗留调用：将 `getOdd(int, int)` 中的 `Math.random()`、`getRandomNumbers(int[], int)` 与 `random(int[], int, int)` / `random(List<Integer>, int, int)` 中的 `new Random()`、以及 `randomSubList(List<E>, int)` 与 `generateRandomNumbers(int, int, int)` 中的 `Collections.shuffle(list)` 全部收敛为使用 `getRandom()`；
+   - 默认状态下（未启用可控随机或处于生产环境），`getRandom()` 直接返回 `ThreadLocalRandom.current()`，保持生产环境零锁竞争与零额外开销。
+2. **非生产可控随机源与 `gm.rng.*` 动作集（全部标记为 `DEV_TEST_ONLY`、`scope = GLOBAL`）**：
+   - `gm.rng.seed`：设置确定性随机种子 `seed`（`long`），底层注入线程安全的确定性 `Random` 实例，使抽奖、掉落、暴击、洗牌等随机逻辑完全可复现；
+   - `gm.rng.sequence`：注入预设整数序列 `intValues`（逗号分隔或 JSON 数组）及可选预设浮点序列 `doubleValues`（`[0.0, 1.0)` 范围），当业务调用 `Rnd.nextInt(bound)` / `Rnd.get(min, max)` / `Rnd.nextDouble()` 等方法时优先按序消费预设值（对带 `bound` 的调用自动按 `Math.floorMod(val, bound)` 或范围夹逼安全映射），序列耗尽后平稳回退至固定种子或默认 `ThreadLocalRandom`；
+   - `gm.rng.status`：查询当前随机控制模式（`DEFAULT` / `SEED` / `SEQUENCE`）、当前 `seed`、剩余未消费序列长度与累计已消费次数；
+   - `gm.rng.reset`：立即清除可控随机源，恢复默认 `ThreadLocalRandom.current()`。
+
+### BR-16 生产 `OPS_REPAIR` 具名修数体系、热更新重扫与文档同步（批次 C 新增）
+1. **统一 `OPS_REPAIR` 具名修数服务与动作集**：
+   - 建立生产可用的具名修数注册与执行服务（`OpsRepairService` 及 `@GmGroup(name = "repair")`），开放 `OPS_REPAIR` 安全等级动作：
+     - `repair.list`（`OPS_SAFE`，`scope = GLOBAL`）：列出全部已注册的具名修数任务元数据（`repairId`、`description`、`supportsOffline`、`supportsDryRun`、`paramSchemas`）及最近修数审计摘要；
+     - `repair.execute`（`OPS_REPAIR`，`scope = GLOBAL`）：按 `repairId`、`playerId`、结构化参数 `params`（JSON）、修复原因 `reason` 以及 `dryRun`（布尔值）执行具名修数；
+     - `repair.rescan`（别名 `gm.hotReloadScan`，`OPS_REPAIR`，`scope = GLOBAL`）：配合 `ServerContext.initHotUpdate`（`hotupdate-1.0.jar` Java Agent 类热更）或 [`DataFixManager`](game/src/main/java/cn/game/games/net/game/manager/DataFixManager.java)，支持在热更新修改/新增 `@GmGroup` Bean 方法或修数处理器后，无需重启服务器即可幂等重扫并刷新 `GmDispatcher` 动作注册表与具名修数目录；
+   - 内置提供标准化具名修数任务（如 `tdlv` 天道修为修复、`questState` 任务状态修复、`battleHighest` 主线最高关卡进度修复、以及兼容调用 `DataFixManager` 指定非废弃修数项）。
+2. **在线与离线玩家并发安全互斥**：
+   - **在线玩家**：若 `PlayerManager.getInstance().getPlayer(playerId)` 在线，真实修数（`dryRun=false`）必须投递至目标玩家的 `Processor` 邮箱串行线程并在 `PlayerWriteGuard` 作用域内执行，严禁跨线程裸写在线玩家模块；
+   - **离线玩家**：若目标玩家不在线，必须通过分布式锁（`LockUtil.tryLockSync(CacheType.PLAYER_SERVER_ID.key(playerId))`）与离线加载保护流程互斥：加锁成功后二次检查玩家是否已在当前服或其他服上线（若已上线则中止离线修数并提示按在线路由重试），确认离线后从 DB 加载 `PlayerData` 构造离线 `Player`，在 `PlayerWriteGuard` 保护下执行修数、等待 `PlayerHelper.saveClientCache(playerId)` 落库确认、更新 `SimplePlayer` Redis 缓存并彻底清理临时 `Player` 实例与锁，防止离线修数与玩家登录并发产生脏覆盖。
+3. **`dryRun=true` 零副作用沙箱预览与结构化 JSON Diff**：
+   - 当 `dryRun=true` 时，无论目标玩家在线还是离线，**绝对不得修改在线权威 `Player` 内存对象、不得写入数据库、不得修改 Redis**：
+     - 对在线玩家：先在玩家邮箱内通过 `PlayerDataSnapshot` / `CborSnappyUtil` 克隆构造隔离的沙箱 `Player` 副本，在沙箱副本上捕获修数前状态快照（`before`），执行具名修数逻辑后捕获修数后状态快照（`after`）；
+     - 对离线玩家：在临时加载的离线 `Player` 实例上捕获 `before`、执行修数逻辑并捕获 `after`，随后直接丢弃该临时实例而不调用 `saveClientCache`；
+   - 自动对比 `before` 与 `after` 生成字段级结构化差异对象（包含变更路径 `path`、`beforeValue`、`afterValue`），写入 `GmResult.diff` 并标记 `GmResult.dryRun = true`。
+4. **持久化修数审计日志**：
+   - 每次执行 `OPS_REPAIR` 动作（包括 `repair.execute`、`player.tdlv` 等所有 `GmSecurityTier.OPS_REPAIR` 动作）均自动记录结构化修数审计记录（含 `auditId`、`timestampMs`、`traceId`、`operatorId`、`source`、`action`、`targetPlayerId`、`dryRun`、`ok`、`summary`、`diff`），写入服务端日志与有界审计历史兼本地审计日志文件（`logs/ops-repair-audit.jsonl`），支持通过 `repair.auditLog`（`OPS_SAFE`）查询最近修数流水。
+5. **同步更新 `.ai-workspace/context/ai-coding.md` 第 12 节与收尾修缮**：
+   - 更新 [`.ai-workspace/context/ai-coding.md`](.ai-workspace/context/ai-coding.md) 第 12 节（GM 指令添加指南），完整反映注解式 `@GmGroup`/`@GmAction`/`@GmParam`、`GmSecurityTier` 三级权限、`0x6f` 结构化自省协议、虚拟时钟、`gm.trace.*`、`resetForTest`、`gm.snapshot.*`、`gm.rng.*` 及 `OPS_REPAIR` 具名修数规范；
+   - 同步修复批次 B 遗留的 Web 控制台 [`index.html`](game/src/main/resources/gm-console/index.html) 快速命令引号转义细节与 [`GmConsolePanelLoader`](game/src/main/java/cn/game/games/net/game/gm/web/GmConsolePanelLoader.java) 多工作目录回退解析。
+
+---
+
 ## 2. 异常与边界规则（EX-*）
 
 - **EX-01 生产环境硬拒绝与权限兜底（批次 A 基线）**：在 `RunMode.PRODUCTION` 下，禁止暴露与调用 `0x6f` 非生产测试协议及所有 `DEV_TEST_ONLY` 动作；任何绕过触达执行入口均强制抛出 `ErrorMsgEnum.production_gm_not_allow`。`0x77` 运维协议在 `PRODUCTION` 下必须严格校验 `player.getData().getIsGm()`，未通过抛出 `ErrorMsgEnum.gm_not`。
@@ -165,6 +238,19 @@
 - **EX-08 Web 控制台面板路径穿越防护与生产裁剪（批次 B 新增）**：
   - `/gm-console/panels/<name>` 必须严格校验文件名仅匹配安全字符（如 `^[a-zA-Z0-9_-]+\.html$`）且规范化路径（`Path.normalize()`）必须位于受控面板根目录内，彻底阻断 `..` 路径穿越读取任意服务端文件；
   - 在 `RunMode.PRODUCTION` 下，若配置 `gm.http.host` 为 `0.0.0.0` 或非内网/回环地址，必须强制降级绑定为 `127.0.0.1` 并记录 `WARN` 日志，且禁用外部磁盘自定义面板加载。
+- **EX-09 非生产 `Trace`、重置、快照与可控随机的生产态硬阻断（批次 C 新增）**：
+  - 在 `RunMode.PRODUCTION` 下，`gm.trace.*`、`gm.resetModule`、`gm.snapshot.*`、`gm.flushAndColdReload`、`gm.rng.*` 必须从外部 Schema 物理裁剪，且任何执行入口及 `Rnd` 可控随机注入 API、`RequestTraceService` 录制入口均执行生产态硬阻断（返回 `ErrorMsgEnum.production_gm_not_allow` 或直接忽略），确保生产环境零性能损耗与零安全敞口；
+  - `RequestTraceService` 环形缓冲区与 `PlayerSnapshotService` 快照槽位必须强制执行容量上限保护，拒绝负数或超界容量参数，防止测试脚本误传超大容量引发 OOM。
+- **EX-10 模块重置与快照冷重载异常隔离（批次 C 新增）**：
+  - `gm.resetModule` 遇到不存在的模块名、`gm.snapshot.restore` 遇到不存在的 `snapshotName` 或玩家 ID 不匹配时，必须立即拒绝并返回 `ErrorMsgEnum.request_parameter_error`，保持玩家原有内存状态不变；
+  - `gm.flushAndColdReload` 若在落盘阶段（`saveClientCache`）或 DB 重载阶段失败，必须中止后续驱逐/替换动作并返回明确失败 `GmResult(ok=false)`，严禁在未确认落盘成功前提前删除在线 `Player` 导致未保存数据丢失。
+- **EX-11 可控随机参数边界与耗尽回退保护（批次 C 新增）**：
+  - `gm.rng.sequence` 传入空序列、非法非数字格式或超出 `[0.0, 1.0)` 的 `doubleValues` 时，必须返回 `ErrorMsgEnum.request_parameter_error` 且不污染当前随机源；
+  - 当预设序列被业务消耗完毕后，必须无异常地自动回退至配置的备用 `seed` 或默认 `ThreadLocalRandom.current()`，严禁抛出 `NoSuchElementException` / `IndexOutOfBoundsException` 中断业务请求。
+- **EX-12 `OPS_REPAIR` 离线锁冲突、在线沙箱隔离与热更重扫幂等保护（批次 C 新增）**：
+  - 离线修数获取玩家分布式锁失败，或加锁后二次检查发现玩家已在任意节点上线时，必须立即释放锁并返回明确冲突提示，严禁无锁强改离线存档；
+  - `dryRun=true` 执行期间若修数方法内部抛出业务异常或运行时异常，必须捕获并封装为 `GmResult(ok=false)`，且不得对在线权威 `Player` 对象产生任何字段污染；
+  - `GmDispatcher` 热更重扫（`repair.rescan` / `gm.hotReloadScan`）刷新已注册 `@GmGroup` Bean 时，允许同 Bean 既有动作签名刷新，但若不同 Bean 之间出现命令名或别名冲突，仍必须拒绝冲突注册并保留原有效路由表。
 
 ---
 
@@ -194,3 +280,19 @@
 - **AC-10 Web 控制台生产态网络收口、Schema 物理裁剪与 HTTP 鉴权验证（批次 B 新增）**：
   - 验证在 `RunMode.PRODUCTION` 下，即使配置 `0.0.0.0` 亦强制收敛绑定至 `127.0.0.1`，`/gm-console/api/bootstrap` 返回的动作列表物理剔除全部 `DEV_TEST_ONLY` 动作，且 `/gm-console/api/execute` 调用 `DEV_TEST_ONLY` 动作被拒绝；
   - 验证开启 `gm.http.requireAuth=true`（或处于 `PRODUCTION` 模式）时，缺失或错误的 `X-GM-Token` 被拒绝（HTTP 401/403 + `GmResult(ok=false)`），携带正确 Token 时放行。
+- **AC-11 非生产请求 `Trace` 录制与多维索引查询验证（批次 C 新增）**：
+  - 验证在非生产模式下开启 `gm.trace.start` 后，执行玩家协议请求或 GM 动作（触发 `PlayerHelper.addResources` / `delResources` 及请求期 `ERROR` 异常）可完整录制 `traceId`、`playerId`、`msgId`、`msgName`、`seq`、资源增减流水（含 `OpType`）与错误摘要；
+  - 验证通过 `gm.trace.query` 按 `playerId`、`msgId`、`traceId`、`onlyErrors` 过滤查询结果准确，环形缓冲区超出上限时自动淘汰最旧记录，且 `RunMode.PRODUCTION` 下录制硬禁用。
+- **AC-12 模块 `resetForTest()` 与 `gm.resetModule` 验证（批次 C 新增）**：
+  - 验证玩家模块写入业务数据（如货币、道具、任务、关卡等）后，调用 `gm.resetModule`（单模块及 `all` 全模块）可安全清空模块数据并恢复初始状态，且 `player` 引用与后续资源添加/自省功能正常；
+  - 验证传入未知模块名时返回 `ok=false` 且不破坏现有模块状态，`RunMode.PRODUCTION` 下拒绝调用。
+- **AC-13 玩家快照 `gm.snapshot.*` 与强制落盘冷重载 `gm.flushAndColdReload` 验证（批次 C 新增）**：
+  - 验证在线玩家通过 `gm.snapshot.save` 保存快照、修改玩家状态后再通过 `gm.snapshot.restore` 恢复，玩家等级/货币/模块状态精确回滚至快照时刻，且 `list` / `delete` 及容量上限淘汰正常；
+  - 验证 `gm.flushAndColdReload` 先完成落盘再驱逐旧 `Player` 并从 DB 反序列化加载全新 `Player` 实例（`identityHashCode` 变化而持久化数据完整保留），当落盘失败时中止驱逐并保留原在线实例。
+- **AC-14 非生产可控随机 `gm.rng` 确定性与边界回退验证（批次 C 新增）**：
+  - 验证 `gm.rng.seed` 下连续执行 `Rnd.nextInt`、`Rnd.get`、`Rnd.hit`、`Rnd.randomIndex`、`Rnd.randomSubList` 等方法产生完全一致的可复现随机序列；
+  - 验证 `gm.rng.sequence` 精确按预设序列返回结果，序列耗尽后平稳回退，调用 `gm.rng.reset` 后恢复默认随机，且 `RunMode.PRODUCTION` 下拒绝注入可控随机源。
+- **AC-15 生产 `OPS_REPAIR` 具名修数、`dryRun` 零副作用 Diff、热更重扫与文档同步验证（批次 C 新增）**：
+  - 验证 `repair.execute` 对在线玩家与离线玩家（含分布式锁与防登录并发检查）均可正确执行具名修数；
+  - 验证 `dryRun=true` 时在线权威 `Player` 内存状态与离线 DB 存档零修改，且 `GmResult.diff` 准确返回修数前后字段级 JSON Diff；
+  - 验证 `dryRun=false` 时产出结构化修数审计记录并可通过 `repair.auditLog` 查询；验证 `repair.rescan` 可幂等刷新 `@GmGroup` 动作与修数注册表；验证 `.ai-workspace/context/ai-coding.md` 第 12 节已同步更新。

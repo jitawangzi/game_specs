@@ -5,16 +5,37 @@
   "requirement": {
     "artifact": "01_server_rules.md",
     "status": "APPROVED",
-    "sha256": "43b154792c63d62bb11f36f77abf99bde9ada8126d0ef218ba9884a967108f52",
-    "approvedAt": "2026-11-15T02:37:58.8472446+08:00",
+    "sha256": "e3ecd34632687cc839177037000d8202f2a190f485898465cc9f1123e3d9c08f",
+    "approvedAt": "2026-11-15T15:42:05.7901007+08:00",
     "approvedBy": "user"
   },
   "design": {
     "artifact": "06_design_contract.md",
     "status": "APPROVED",
-    "sha256": "b401d692e053ef55bc1864c832d36e5232b85a1b25f54bc81ca92d33eeae7df3",
-    "approvedAt": "2026-11-14T18:58:59.4000200+00:00",
+    "sha256": "ea22a90bde70a80cbcd9d3dbb4b2b5c2dd8f9329852a5cd0df95acc45a536cfb",
+    "approvedAt": "2026-11-15T08:43:07.6620413+00:00",
     "approvedBy": "user"
   },
-  "baseline": "e6d734258ed17839eba456c7c6a5a31a1ae77caa"
+  "baseline": "e6d734258ed17839eba456c7c6a5a31a1ae77caa",
+  "inferredRisk": {
+    "baseline": "e6d734258ed17839eba456c7c6a5a31a1ae77caa",
+    "changeSetDigest": "e92d6fb2d23606fc54367745c8b1f81aef4a7637ea1ac88e906069adac434433",
+    "declaredTier": "T2",
+    "minRequiredTier": "T3",
+    "hasHighRisk": true,
+    "triggersHit": [
+      "TYPE_EXTENSION",
+      "PUBLIC_ROUTING",
+      "STATE_PERSISTENCE_MUTATION",
+      "COMPAT_CONCURRENCY"
+    ],
+    "details": [
+      "Feature-scoped semantic scan: kept 114 of 153 production diff files matching spec locators (core/src/main/java/cn/game/core/base/ServerContext.java, ServerContext, game/src/main/java/cn/game/games/net/game/gm/GmHandler.java, GmHandler, util/src/main/java/cn/game/util/file/WatchServiceManager.java, WatchServiceManager, protocol/src/main/java/cn/game/protocol/protobuf/PbProtocol.java, PbProtocol). Excluded 39 unrelated workspace files.",
+      "Type/enum/strategy/handler extension detected in diff",
+      "Public routing / dispatcher / entry point switch-case or branch modified",
+      "State / persistence mutation or resource reset/grant detected",
+      "Concurrency / lock / serialization logic modified"
+    ],
+    "evaluatedAt": "2026-11-15T07:56:47Z"
+  }
 }

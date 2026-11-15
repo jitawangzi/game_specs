@@ -1,10 +1,10 @@
-# 测试计划：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b`）
+# 测试计划：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b` + 批次 C：`gm-test-platform-c`）
 
 - **Feature**: `GmAndTestPlatform`
-- **TaskId**: `gm-test-platform-b`
+- **TaskId**: `gm-test-platform-c`
 - **Tier**: `T3`（`PLAN` 阶段，TDD 前置测试计划与覆盖契约）
-- **依据需求**: [01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（`BR-01`~`BR-11`、`EX-01`~`EX-08`、`AC-01`~`AC-10`）
-- **依据设计**: [06_design_contract.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/06_design_contract.md)（`DC-01`~`DC-12`、`DR-01`~`DR-06`、`TW-01`~`TW-03`）
+- **依据需求**: [01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（`BR-01`~`BR-16`、`EX-01`~`EX-12`、`AC-01`~`AC-15`）
+- **依据设计**: [06_design_contract.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/06_design_contract.md)（`DC-01`~`DC-18`、`DR-01`~`DR-10`、`TW-01`~`TW-06`）
 - **影响契约**: [04_change_impact.json](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/04_change_impact.json)
 - **实施计划**: [08_implementation_plan.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/08_implementation_plan.md)
 
@@ -58,6 +58,29 @@
     - 面板文件读取严格执行正则安全字符匹配与 `Path.normalize()` 路径校验，阻断 `..` 路径穿越；
     - 生产环境（`RunMode.PRODUCTION`）强制绑定回环地址 `127.0.0.1`、物理裁剪 `DEV_TEST_ONLY` 动作、硬拦截非授权调用、禁用外部磁盘面板；
     - 鉴权开关 `gm.http.requireAuth`（生产强制，非生产可选）：比对 `X-GM-Token` 请求头，常量时间匹配，鉴权失败拒绝访问。
+12. **非生产请求 `Trace` 录制与多维索引查询（`BR-12` / `EX-09` / `AC-11` / `DC-13` / `DR-07` / `TW-05`）**：
+    - 非生产开启（生产硬阻断零开销）；
+    - 请求级上下文（`traceId`、`playerId`、`msgId`、`seq`、`elapsedMs`）；
+    - `PlayerHelper` 挂钩采集资源增减流水 `(configId, delta, opType)`；
+    - 采集业务异常与 Log4j2 `ERROR` 日志（`loggerName`、`message`、`exceptionClass`）；
+    - 有界环形缓冲（默认 500、上限 2000）；`gm.trace.start`/`stop`/`status`/`query`/`clear` 多维查询。
+13. **模块默认反射 `resetForTest()` 与特例覆写（`BR-13` / `EX-09` / `EX-10` / `AC-12` / `DC-14` / `DR-08` / `TW-04`）**：
+    - `BasePlayerModule.resetForTest()`：跳过 `static`/`transient`/`synthetic`/`Logger`/`Player`；容器原地 `.clear()`，原子类归零，非 final 标量归默认值；
+    - 覆写钩子 `afterResetForTest()` 适配 `BattleModule`、`ItemModule`、`CurrencyModule`；
+    - `gm.resetModule`（`scope=PLAYER`）支持模块名或 `"all"`，未知模块明确报错。
+14. **非生产玩家本地快照 `gm.snapshot.*` 与强制落盘冷重载 `gm.flushAndColdReload`（`BR-14` / `EX-09` / `EX-10` / `AC-13` / `DC-15` / `DR-07` / `TW-05`）**：
+    - 快照管理：`PlayerData` 标量 + `CborSnappyUtil.compress(modules)`，支持 `save`/`restore`/`list`/`delete`（单玩家上限 20 槽位，LRU 淘汰）；
+    - `gm.flushAndColdReload`：先 `saveClientCache` 落盘（失败中止不驱逐），成功后从 `PlayerManager` 驱逐旧实例，再 `loadPlayerFromDb` 冷重载新实例并恢复在线会话。
+15. **`cn.game.util.Rnd` 随机源全量收敛与可控随机 `gm.rng.*`（`BR-15` / `EX-09` / `EX-11` / `AC-14` / `DC-16` / `DR-08` / `TW-04`）**：
+    - 收敛 6 处绕过 `getRandom()` 的方法；
+    - 可控随机控制器（零生产开销）：支持固定种子 `seed`、预设整数/浮点序列 `sequence` 消费与耗尽回退；
+    - `gm.rng.seed`/`sequence`/`status`/`reset`。
+16. **生产受控 `OPS_REPAIR` 具名修数服务、在线/离线互斥、`dryRun` Diff、审计日志与热重载重扫（`BR-16` / `EX-12` / `AC-15` / `DC-17` / `DC-18` / `DR-09` / `DR-10` / `TW-06`）**：
+    - `@GmGroup(name="repair")`，具名修数算子（`tdlv`、`questState`、`battleHighest`、`recalcPower`、`deductDuplicateItem`、`dataFix`）；
+    - 在线投递玩家虚拟线程；离线分布式锁 `LockUtil` + 二次在线检查 + `loadPlayerFromDb` + `finally` 强制 `PlayerHelper.clearPlayer`；
+    - `dryRun=true` 零副作用沙箱克隆与字段级 JSON Diff（填充 `GmResult.diff`）；
+    - 持久化 JSONL 审计日志（`logs/ops-repair-audit.jsonl`）；
+    - `repair.rescan`（别名 `gm.hotReloadScan`）热更新重扫。
 
 ---
 
@@ -143,6 +166,33 @@ flowchart TD
 | `DC-12` | `GameServer` 内建 Web 控制台架构、API 契约与多重安全门禁 | `TC-B08-WEB-CONSOLE-API`, `TC-B09-PANEL-HOT-RELOAD-SECURITY`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 集成测试 |
 | `DR-05` | 虚拟时钟快进防误触物理踢线与非生产文件持久化防重启倒退 | `TC-B06-TIME-SETTLEMENT`, `TC-B07-BACKWARD-GUARD-PERSIST` | Path A JVM 单测 |
 | `DR-06` | Web 控制台端口冲突保护、路径穿越防护与生产态物理裁剪 | `TC-B08-WEB-CONSOLE-API`, `TC-B09-PANEL-HOT-RELOAD-SECURITY`, `TC-B10-WEB-CONSOLE-PROD-AUTH` | Path A 集成测试 |
+| `BR-12` | 非生产请求 `Trace` 录制与多维索引查询 | `TC-C11-TRACE-RECORDING` | Path A JVM 单测 |
+| `BR-13` | 模块默认反射 `resetForTest()` 与特例覆写 | `TC-C12-MODULE-RESET` | Path A JVM 单测 |
+| `BR-14` | 非生产玩家快照 `gm.snapshot.*` 与强制落盘冷重载 `gm.flushAndColdReload` | `TC-C13-SNAPSHOT-COLD-RELOAD` | Path A 集成测试 (真实写库冷重载) |
+| `BR-15` | `cn.game.util.Rnd` 随机源全量收敛与可控随机 `gm.rng.*` | `TC-C14-CONTROLLED-RNG` | Path A JVM 单测 |
+| `BR-16` | 生产受控 `OPS_REPAIR` 具名修数、`dryRun` Diff、审计日志与热重扫 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | Path A 集成测试 |
+| `EX-09` | 非生产 Trace/重置/快照/随机的生产态硬阻断 | `TC-C11-TRACE-RECORDING`, `TC-C12-MODULE-RESET`, `TC-C13-SNAPSHOT-COLD-RELOAD`, `TC-C14-CONTROLLED-RNG`, `TC-C15-OPS-REPAIR-AND-PROD-GATE` | Path A JVM 单测 |
+| `EX-10` | 模块重置与快照冷重载异常隔离与参数保护 | `TC-C12-MODULE-RESET`, `TC-C13-SNAPSHOT-COLD-RELOAD` | Path A JVM 单测 |
+| `EX-11` | 可控随机参数边界与耗尽回退保护 | `TC-C14-CONTROLLED-RNG` | Path A JVM 单测 |
+| `EX-12` | `OPS_REPAIR` 离线锁冲突、在线沙箱隔离与热更重扫幂等保护 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | Path A 集成测试 |
+| `AC-11` | 非生产 Trace 录制、资源变动流水与请求期 ERROR 采集多维查询验证 | `TC-C11-TRACE-RECORDING` | Path A JVM 单测 |
+| `AC-12` | 模块默认反射 resetForTest()、特例覆写与 gm.resetModule 验证 | `TC-C12-MODULE-RESET` | Path A JVM 单测 |
+| `AC-13` | 非生产玩家快照 gm.snapshot.* 存取与强制落盘冷重载验证 | `TC-C13-SNAPSHOT-COLD-RELOAD` | Path A 集成测试 |
+| `AC-14` | Rnd 随机源全量收敛、固定种子与预设序列消费验证 | `TC-C14-CONTROLLED-RNG` | Path A JVM 单测 |
+| `AC-15` | 生产受控 OPS_REPAIR 具名修数、在线/离线互斥、dryRun Diff 与重扫验证 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | Path A 集成测试 |
+| `DC-13` | 非生产请求 Trace 录制器与全链路钩子契约 | `TC-C11-TRACE-RECORDING` | Path A JVM 单测 |
+| `DC-14` | BasePlayerModule.resetForTest() 反射重置与 gm.resetModule 契约 | `TC-C12-MODULE-RESET` | Path A JVM 单测 |
+| `DC-15` | 非生产玩家快照与强制落盘冷重载契约 | `TC-C13-SNAPSHOT-COLD-RELOAD` | Path A 集成测试 |
+| `DC-16` | cn.game.util.Rnd 随机源全量收敛与可控随机 gm.rng.* 契约 | `TC-C14-CONTROLLED-RNG` | Path A JVM 单测 |
+| `DC-17` | 生产 OPS_REPAIR 具名修数、在线/离线并发保护、dryRun Diff 与重扫契约 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | Path A 集成测试 |
+| `DC-18` | 项目上下文文档同步与 Web 控制台细节修复契约 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | 构建与规范检查 |
+| `DR-07` | 环形缓冲容量有界防 OOM 与冷重载落盘失败提前中止保护 | `TC-C11-TRACE-RECORDING`, `TC-C13-SNAPSHOT-COLD-RELOAD` | Path A JVM 单测 |
+| `DR-08` | 模块反射跳过框架字段与随机序列耗尽平滑回退保护 | `TC-C12-MODULE-RESET`, `TC-C14-CONTROLLED-RNG` | Path A JVM 单测 |
+| `DR-09` | 具名修数离线分布式锁防并发与临时实例强制清理保证 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | Path A 集成测试 |
+| `DR-10` | dryRun=true 零副作用沙箱克隆与持久化修数审计日志契约 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | Path A 集成测试 |
+| `TW-04` | 模块重置与可控随机纯单元测试 | `TC-C12-MODULE-RESET`, `TC-C14-CONTROLLED-RNG` | Path A JVM 单测 |
+| `TW-05` | Trace 录制与快照冷重载集成测试 | `TC-C11-TRACE-RECORDING`, `TC-C13-SNAPSHOT-COLD-RELOAD` | Path A 集成测试 |
+| `TW-06` | OPS_REPAIR 具名修数与热更重扫集成测试 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | Path A 集成测试 |
 
 ### 3.2 测试方法论维度检查（QA Skill §3）
 
@@ -191,6 +241,11 @@ flowchart TD
 | `TC-B08-WEB-CONSOLE-API` | `P0` | `INTEGRATION`, `FUNCTIONAL` | `game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testWebConsoleApiBootstrapAndExecute` |
 | `TC-B09-PANEL-HOT-RELOAD-SECURITY` | `P0` | `INTEGRATION`, `SECURITY`, `NEGATIVE` | `game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testPanelHotReloadAndPathTraversalSecurity` |
 | `TC-B10-WEB-CONSOLE-PROD-AUTH` | `P0` | `SECURITY`, `NEGATIVE`, `INTEGRATION` | `game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testProductionModeSecurityAndTokenAuth` |
+| `TC-C11-TRACE-RECORDING` | `P0` | `FUNCTIONAL`, `INTEGRATION` | `game/src/test/java/cn/game/games/net/game/gm/RequestTraceServiceTest.java#testRequestTraceRecordingAndQuery` |
+| `TC-C12-MODULE-RESET` | `P0` | `FUNCTIONAL`, `UNIT` | `game/src/test/java/cn/game/games/net/game/module/PlayerModuleResetTest.java#testModuleResetDefaultAndSpecialized` |
+| `TC-C13-SNAPSHOT-COLD-RELOAD` | `P0` | `CHARACTERIZATION`, `FUNCTIONAL`, `INTEGRATION` | `game/src/test/java/cn/game/games/net/game/gm/PlayerSnapshotServiceTest.java#testSnapshotLifecycleAndFlushColdReload` |
+| `TC-C14-CONTROLLED-RNG` | `P0` | `FUNCTIONAL`, `UNIT` | `util/src/test/java/cn/game/util/RndControlledRandomTest.java#testControlledRngConvergenceAndSequences` |
+| `TC-C15-OPS-REPAIR-AND-PROD-GATE` | `P0` | `FUNCTIONAL`, `SECURITY`, `INTEGRATION` | `game/src/test/java/cn/game/games/net/game/gm/OpsRepairServiceTest.java#testOpsRepairExecutionDryRunDiffAndRescan` |
 ---
 
 ## 五、 测试用例详细定义（`TC-*`）
@@ -471,6 +526,117 @@ flowchart TD
   - persistenceColdReload: `N_A`
 - **Cleanup**:
   - 停止服务并恢复非生产配置
+
+### TC-C11-TRACE-RECORDING 非生产请求 Trace 录制、资源变动流水与请求期 ERROR 采集多维查询验证
+<!-- meta: { "id": "TC-C11-TRACE-RECORDING", "title": "非生产请求 Trace 录制、资源变动流水与请求期 ERROR 采集多维查询验证", "covers": ["BR-12", "EX-09", "AC-11", "DC-13", "DR-07", "TW-05"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/RequestTraceServiceTest.java#testRequestTraceRecordingAndQuery" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, INTEGRATION]`；`entryPointIds=[MUTATE:player.gm.trace.start, MUTATE:player.gm.trace.stop, QUERY:player.gm.trace.status, QUERY:player.gm.trace.query, RESET:player.gm.trace.clear]`；`variantKeys=[requestTraceGm, DEV_TEST_ONLY]`；`facetIds=[INIT, QUERY, VALIDATE, MUTATE, RESET, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 在非生产模式初始化 `RequestTraceService`，调用 `gm.trace.clear` 清空历史缓冲区；准备模拟在线玩家 `Player`
+- **When**:
+  - 1. 调用 `gm.trace.start` 开启全量录制（`maxRecords=10` 用于测试环形缓冲溢出）；
+  - 2. 模拟发起业务协议调用，触发 `PlayerHelper.addResources` 发放金币与 `PlayerHelper.delResources` 扣除道具；
+  - 3. 模拟在请求期间通过 `log.error(...)` 打印错误日志或抛出业务异常；
+  - 4. 连续生成 15 条 Trace 记录，触发环形缓冲滚动淘汰；
+  - 5. 调用 `gm.trace.query` 分别按 `playerId`、`msgId`、`onlyErrors=true` 执行多维过滤；
+  - 6. 切换到 `RunMode.PRODUCTION` 模式，尝试调用 `gm.trace.start` 与 `isRecording`
+- **Then**:
+  - protocol: `gm.trace.start`/`stop`/`query` 返回标准 `GmResult(ok=true)`；生产模式下返回 `ErrorMsgEnum.production_gm_not_allow`
+  - serverState: 缓冲区记录严格保持 `<= 10` 条；`query` 能正确筛选包含资源变更流水 `(configId, delta, opType)` 的记录；`onlyErrors=true` 精确过滤出含 Log4j2 `ERROR` 日志事件（`loggerName`、`message`）的条目；生产模式下 `isRecording` 快速返回 `false`
+  - sideEffects: 生产模式零内存分配与零锁竞争
+  - persistenceColdReload: `N_A`（纯内存有界环形缓冲测试）
+- **Cleanup**:
+  - 调用 `gm.trace.clear` 并 `stop` 录制，恢复默认配置
+
+### TC-C12-MODULE-RESET BasePlayerModule.resetForTest() 默认反射清理、特例覆写与 gm.resetModule 验证
+<!-- meta: { "id": "TC-C12-MODULE-RESET", "title": "BasePlayerModule.resetForTest() 默认反射清理、特例覆写与 gm.resetModule 验证", "covers": ["BR-13", "EX-09", "EX-10", "AC-12", "DC-14", "DR-08", "TW-04"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/module/PlayerModuleResetTest.java#testModuleResetDefaultAndSpecialized" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, UNIT]`；`entryPointIds=[RESET:player.gm.resetModule]`；`variantKeys=[moduleResetAndSnapshotGm, DEV_TEST_ONLY]`；`facetIds=[INIT, RESET, SERIALIZE, VALIDATE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 初始化测试玩家 `Player`，向 `CurrencyModule`、`ItemModule`、`BattleModule` 填充非空测试数据（金币、背包物品、战斗关卡进度）
+- **When**:
+  - 1. 在玩家虚拟线程内直接对模块调用 `BasePlayerModule.resetForTest()`；
+  - 2. 通过 `gm.resetModule` 传入 `modules="ItemModule,CurrencyModule"` 局部重置；
+  - 3. 通过 `gm.resetModule` 传入 `modules="all"` 全量重置；
+  - 4. 传入未知模块名 `modules="UnknownModule"`；
+  - 5. 切换到生产模式尝试执行 `resetForTest()` 或 `gm.resetModule`
+- **Then**:
+  - protocol: 步骤 2、3 返回 `GmResult(ok=true)` 及被重置模块列表；步骤 4 立即拒绝返回 `ErrorMsgEnum.request_parameter_error`；步骤 5 抛出 `production_gm_not_allow`
+  - serverState: 容器字段原地 `.clear()` 保持实例引用不为 null；数值标量归零；特例模块（`ItemModule`、`CurrencyModule`）通过 `afterResetForTest()` 恢复合法初始状态，再次调用 `inspectState()` 零空指针；`Player`、`Logger` 与事件监听器引用完好未被置 null
+  - sideEffects: 仅在内存中清理测试数据，未提交写库
+  - persistenceColdReload: `N_A`
+- **Cleanup**:
+  - 销毁测试玩家实例
+
+### TC-C13-SNAPSHOT-COLD-RELOAD 非生产玩家快照 gm.snapshot.* 存取回滚与强制落盘冷重载 gm.flushAndColdReload 验证
+<!-- meta: { "id": "TC-C13-SNAPSHOT-COLD-RELOAD", "title": "非生产玩家快照 gm.snapshot.* 存取回滚与强制落盘冷重载 gm.flushAndColdReload 验证", "covers": ["BR-14", "EX-09", "EX-10", "AC-13", "DC-15", "DR-07", "TW-05"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/PlayerSnapshotServiceTest.java#testSnapshotLifecycleAndFlushColdReload" } -->
+- **覆盖契约标签**：`testTypes=[CHARACTERIZATION, FUNCTIONAL, INTEGRATION]`；`entryPointIds=[MUTATE:player.gm.snapshot.save, RESET:player.gm.snapshot.restore, QUERY:player.gm.snapshot.list, MUTATE:player.gm.snapshot.delete, MUTATE:player.gm.flushAndColdReload]`；`variantKeys=[moduleResetAndSnapshotGm, DEV_TEST_ONLY]`；`facetIds=[QUERY, MUTATE, PERSIST, RESET, SERIALIZE, VALIDATE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 准备在线测试玩家 `Player`（初始等级 10，金币 1000）；初始化 `PlayerSnapshotService`
+- **When**:
+  - 1. 调用 `gm.snapshot.save` 保存命名快照 `snapshotName="snap1"`；
+  - 2. 修改玩家等级为 20，发放金币 +9999；
+  - 3. 调用 `gm.snapshot.list` 确认快照列表；
+  - 4. 调用 `gm.snapshot.restore` 恢复 `snapshotName="snap1"`；
+  - 5. 连续保存 25 个快照，测试单玩家 20 个快照上限的 LRU 淘汰；
+  - 6. 调用 `gm.flushAndColdReload` 执行强制落盘与冷重载；记录重载前后的 `identityHashCode`；
+  - 7. 模拟 `PlayerHelper.saveClientCache` 落盘失败异常，验证 `gm.flushAndColdReload` 立即中止并返回 `ok=false`，原在线 `Player` 实例未被驱逐，定时器未被取消，未调用 `loadPlayerFromDb`；
+  - 8. 切换到 `RunMode.PRODUCTION` 模式，尝试调用 `gm.snapshot.save`、`gm.snapshot.restore` 与 `gm.flushAndColdReload` 验证均被硬阻断并返回 `ErrorMsgEnum.production_gm_not_allow`
+- **Then**:
+  - protocol: 步骤 1~6 返回标准 `GmResult(ok=true)`；步骤 7 返回 `ok=false`；步骤 8 返回 `ErrorMsgEnum.production_gm_not_allow`
+  - serverState: 步骤 4 恢复后玩家等级精准回滚为 10，金币精准回滚为 1000；步骤 5 快照数严格保持 20 个，最旧快照被淘汰；步骤 6 `oldIdentityHash != newIdentityHash`，新 `Player` 实例从数据库冷加载生成并保持 `online=true` 与网络连接重绑；步骤 7 原在线 `Player` 实例完整保留（`identityHashCode` 未变），定时器未受损，未产生半落盘半重载脏数据；步骤 8 生产环境硬阻断所有快照与冷重载操作
+  - sideEffects: 数据落盘与冷重载前后模块数量与业务一致
+  - persistenceColdReload:
+    - required: true
+    - coldReloadEntity: "cn.game.games.net.game.module.player.Player"
+    - verificationPattern: "reloadFresh"
+    - details: "flushAndColdReload verifies that PlayerHelper.saveClientCache commits to DB, old instance is evicted, and PlayerHelper.loadPlayerFromDb reloads the player fresh from storage."
+- **Cleanup**:
+  - 调用 `gm.snapshot.delete`（`all=true`）清空快照槽位并清理测试玩家
+
+### TC-C14-CONTROLLED-RNG cn.game.util.Rnd 随机源全量收敛、固定种子可复现与 gm.rng.* 预设序列消费验证
+<!-- meta: { "id": "TC-C14-CONTROLLED-RNG", "title": "cn.game.util.Rnd 随机源全量收敛、固定种子可复现与 gm.rng.* 预设序列消费验证", "covers": ["BR-15", "EX-09", "EX-11", "AC-14", "DC-16", "DR-08", "TW-04"], "priority": "P0", "carrier": "util/src/test/java/cn/game/util/RndControlledRandomTest.java#testControlledRngConvergenceAndSequences" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, UNIT]`；`entryPointIds=[MUTATE:player.gm.rng.seed, MUTATE:player.gm.rng.sequence, QUERY:player.gm.rng.status, RESET:player.gm.rng.reset]`；`variantKeys=[controlledRngGm, DEV_TEST_ONLY]`；`facetIds=[INIT, QUERY, MUTATE, RESET, VALIDATE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 调用 `Rnd.resetControlledRandom()` 确保处于默认 `ThreadLocalRandom` 模式
+- **When**:
+  - 1. 调用 `gm.rng.seed` 设置 `seed=123456789L`，调用 `Rnd.getOdd`、`Rnd.getRandomNumbers`、`Rnd.random`、`Rnd.randomSubList`、`Rnd.generateRandomNumbers` 各自采样，重置后再设相同 seed 再次采样对比；
+  - 2. 调用 `gm.rng.sequence` 注入预设整数序列 `intValues="3,7,1"` 与浮点序列 `doubleValues="0.1,0.9"`；
+  - 3. 连续调用 `Rnd.nextInt(10)` 消费整数序列；连续调用 `Rnd.nextDouble()` 消费浮点序列；
+  - 4. 序列耗尽后继续调用 `Rnd.nextInt(10)`，验证耗尽平稳回退；
+  - 5. 传入非法参数（如 `doubleValues="1.5"` 超界或空序列），验证参数错误拒绝；
+  - 6. 切换为生产模式验证可控随机注入直接被硬阻断
+- **Then**:
+  - protocol: `gm.rng.*` 返回标准 `GmResult(ok=true)`；步骤 5 返回 `ErrorMsgEnum.request_parameter_error`；步骤 6 返回 `production_gm_not_allow`
+  - serverState: 步骤 1 两次采样数值与洗牌结果 100% 完全相同（完全可复现）；步骤 3 `Rnd.nextInt(10)` 依次返回 3, 7, 1；`Rnd.nextDouble()` 依次返回 0.1, 0.9；步骤 4 不抛任何越界异常，平稳走回退随机源；默认模式下仅一次 volatile 读，零额外对象分配
+  - sideEffects: 生产模式零锁竞争与零性能损耗
+  - persistenceColdReload: `N_A`
+- **Cleanup**:
+  - 调用 `gm.rng.reset` 恢复默认随机源
+
+### TC-C15-OPS-REPAIR-AND-PROD-GATE 生产受控 OPS_REPAIR 具名修数、在线/离线互斥、dryRun JSON Diff、审计日志与热重载重扫验证
+<!-- meta: { "id": "TC-C15-OPS-REPAIR-AND-PROD-GATE", "title": "生产受控 OPS_REPAIR 具名修数、在线/离线互斥、dryRun JSON Diff、审计日志与热重载重扫验证", "covers": ["BR-16", "EX-09", "EX-12", "AC-15", "DC-17", "DC-18", "DR-09", "DR-10", "TW-06"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/OpsRepairServiceTest.java#testOpsRepairExecutionDryRunDiffAndRescan" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, SECURITY, INTEGRATION]`；`entryPointIds=[QUERY:repair.repair.list, MUTATE:repair.repair.execute, QUERY:repair.repair.auditLog, MUTATE:repair.repair.rescan]`；`variantKeys=[opsRepairGm, OPS_REPAIR]`；`facetIds=[INIT, QUERY, VALIDATE, MUTATE, PERSIST, COMPENSATE, SERIALIZE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 初始化 `OpsRepairService`，准备在线测试玩家与离线玩家各一名；配置审计日志输出到临时文件
+- **When**:
+  - 1. 调用 `repair.list` 获取当前全部具名修数算子元数据；
+  - 2. 对在线玩家执行 `repair.execute`（`repairId="tdlv"`, `dryRun=true`）；
+  - 3. 检查在线玩家真实内存数据，核对返回的 `diff` 结构化对象；
+  - 4. 对在线玩家执行 `repair.execute`（`dryRun=false`），落盘持久化；
+  - 5. 对离线玩家执行 `repair.execute`（测试分布式锁获取；模拟分布式锁加锁冲突立即拒绝并返回冲突错误；模拟加锁成功后玩家已在其他节点上线，二次检查检测到上线后释放分布式锁并中止离线修数；正常离线修数 DB 加载并在 `finally` 强制清理 `PlayerHelper.clearPlayer`）；
+  - 6. 调用 `repair.auditLog` 查询修数审计流水，核对本地 JSONL 审计文件；
+  - 7. 调用 `repair.rescan` 触发热更重扫；
+  - 8. 在 `RunMode.PRODUCTION` 模式下验证 `repair.execute`（`OPS_REPAIR`）允许在安全授权下执行，但 `DEV_TEST_ONLY` 动作依然严格阻断
+- **Then**:
+  - protocol: `repair.*` 返回标准 `GmResult(ok=true)`，`dryRun=true` 时返回详细字段级 `diff` 清单；生产模式下 `OPS_REPAIR` 安全可控
+  - serverState: 步骤 2 在线玩家真实属性零变化（零副作用沙箱克隆）；步骤 4 真实修数成功落盘；步骤 5 离线修数结束后临时 `Player` 实例被强制完全清理，无内存泄漏与锁残留；步骤 6 审计记录与 JSONL 文件包含操作人、原因、时间与 diff；步骤 7 动作注册表原子重扫刷新成功
+  - sideEffects: 离线玩家分布式锁正常释放，不阻塞后续玩家登录
+  - persistenceColdReload:
+    - required: true
+    - coldReloadEntity: "cn.game.games.net.game.module.player.Player"
+    - verificationPattern: "reloadFresh"
+    - details: "Non-dryRun repair persists player state via saveClientCache and verifies changes in database reload."
+- **Cleanup**:
+  - 清理临时审计文件与测试玩家
 
 ## 六、 风险点与执行边界声明
 

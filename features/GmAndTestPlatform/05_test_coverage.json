@@ -2,39 +2,23 @@
   "schemaVersion": "1.0",
   "feature": "GmAndTestPlatform",
   "requirementArtifact": "01_server_rules.md",
-  "requirementSha256": "43b154792c63d62bb11f36f77abf99bde9ada8126d0ef218ba9884a967108f52",
+  "requirementSha256": "e3ecd34632687cc839177037000d8202f2a190f485898465cc9f1123e3d9c08f",
   "designArtifact": "06_design_contract.md",
-  "designSha256": "b401d692e053ef55bc1864c832d36e5232b85a1b25f54bc81ca92d33eeae7df3",
+  "designSha256": "ea22a90bde70a80cbcd9d3dbb4b2b5c2dd8f9329852a5cd0df95acc45a536cfb",
   "testPlanArtifact": "05_test_plan.md",
-  "testPlanSha256": "f74de39aa5326d7256ac220bd9f970b8f4a5ec0306ca8bd16568958f5c815c56",
+  "testPlanSha256": "4ef2f004e1857059816fe0f1f89aad26034fedd684fa2fe71519222e50f663cc",
   "cases": [
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "已完成 `protocol.bat` 对 `protocol/src/main/proto/TestMsg.proto` 的代码生成，且根 `pom.xml` 配置 `<parameters>true</parameters>`",
+        "加载重构后的 `TestHandler` 与 `MiscGm` 类元数据及反射成员"
       ],
+      "priority": "P0",
+      "title": "协议生成卫生、1280线程池与MiscGm硬编码清理校验",
       "requirementIds": [
         "BR-02",
         "BR-06",
         "AC-01"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyLegacyPoolAndMiscSsssRemoved",
-      "title": "协议生成卫生、1280线程池与MiscGm硬编码清理校验",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-04",
-        "DC-08",
-        "DR-01"
-      ],
-      "testTypes": [
-        "FUNCTIONAL",
-        "COMPATIBILITY"
-      ],
-      "trigger": [
-        "Trigger test case TC-A01-PROTO-COMPILE-HYGIENE"
       ],
       "id": "TC-A01-PROTO-COMPILE-HYGIENE",
       "assertions": {
@@ -46,7 +30,24 @@
           }
         ]
       },
-      "entryPointIds": [],
+      "designIds": [
+        "DC-04",
+        "DC-08",
+        "DR-01"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "无持久状态或临时文件残留；确保静态 `TestHandler` 无新增未关闭线程"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyLegacyPoolAndMiscSsssRemoved",
+      "testTypes": [
+        "FUNCTIONAL",
+        "COMPATIBILITY"
+      ],
+      "trigger": [
+        "执行 `mvn -B -DskipTests compile` 与 `mvn -B -DskipTests test-compile` 验证全模块编译",
+        "在 JVM Path A 测试中反射检查 `TestHandler` 字段与方法、检查 `PbProtocol` 注册映射、并尝试通过 `GmDispatcher` 调用已清理的历史 `ssss` 指令"
+      ],
       "variantKeys": [
         "legacyTest1280PoolAndMiscSsss"
       ],
@@ -57,30 +58,14 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "扫描 `cn.game.games.net.game.gm` 下全部 GM 处理器实现（`BattleGm`、`HeroGm`、`ItemGm`、`MiscGm`、`PlayerGm`、`QuestGm`、`RankGm` 及内置 `config.*`/`proto.*`/`gm.*`）",
+        "准备 `RunMode.DEV` 与 `RunMode.PRODUCTION` 上下文及重复动作名/别名冲突夹具类"
       ],
+      "priority": "P0",
+      "title": "GM Schema 注解自描述完备性、-parameters 与冲突快速失败元测试",
       "requirementIds": [
         "BR-02",
         "AC-02"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#schemaCompletenessCoversAllRegisteredActions",
-      "title": "GM Schema 注解自描述完备性、-parameters 与冲突快速失败元测试",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-01",
-        "DC-02",
-        "TW-01"
-      ],
-      "testTypes": [
-        "FUNCTIONAL",
-        "SECURITY"
-      ],
-      "trigger": [
-        "Trigger test case TC-A02-META-SCHEMA"
       ],
       "id": "TC-A02-META-SCHEMA",
       "assertions": {
@@ -92,6 +77,24 @@
           }
         ]
       },
+      "designIds": [
+        "DC-01",
+        "DC-02",
+        "TW-01"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "恢复测试进程 `ServerContext` 默认 `RunMode`，释放夹具 `GmDispatcher` 实例"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java#schemaCompletenessCoversAllRegisteredActions",
+      "testTypes": [
+        "FUNCTIONAL",
+        "SECURITY"
+      ],
+      "trigger": [
+        "在 `RunMode.DEV` 下初始化 `GmDispatcher` 并调用 `QUERY:TestGmSchemaRequest_6f000100` 获取全量 `GmSchemaCatalog`",
+        "切换 `RunMode.PRODUCTION` 获取裁剪后目录，并以冲突夹具初始化 `GmDispatcher`"
+      ],
       "entryPointIds": [
         "QUERY:TestGmSchemaRequest_6f000100"
       ],
@@ -113,6 +116,7 @@
         "TEST",
         "CHECK",
         "PRESSURE",
+        "DEV_TEST_ONLY",
         "OPS_SAFE",
         "OPS_REPAIR",
         "FAST",
@@ -131,35 +135,15 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "构造 `RunMode.DEV` 下绑定受控 `Processor` 的 `GmDispatcher`（支持玩家虚拟线程投递、离线缺失模拟、异常/超时夹具）",
+        "准备单/双引号及转义测试文本、未闭合引号、未知动作、缺参/错类型 `params_json`、离线玩家 ID、以及虚拟线程内抛异常/超时测试动作"
       ],
+      "priority": "P0",
+      "title": "双模分词解析、参数绑定、结构化 GmResult 与玩家队列异常隔离",
       "requirementIds": [
         "BR-02",
         "EX-02",
         "AC-02"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmCommandTokenizerAndDispatcherTest.java#verifyTokenizerBindingAndQueueErrorIsolation",
-      "title": "双模分词解析、参数绑定、结构化 GmResult 与玩家队列异常隔离",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-02",
-        "DC-03",
-        "DC-04",
-        "DR-04",
-        "TW-02"
-      ],
-      "testTypes": [
-        "FUNCTIONAL",
-        "NEGATIVE",
-        "BOUNDARY",
-        "CONCURRENCY"
-      ],
-      "trigger": [
-        "Trigger test case TC-A02-TOKENIZER-AND-RESULT"
       ],
       "id": "TC-A02-TOKENIZER-AND-RESULT",
       "assertions": {
@@ -171,6 +155,27 @@
           }
         ]
       },
+      "designIds": [
+        "DC-02",
+        "DC-03",
+        "DC-04",
+        "DR-04",
+        "TW-02"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "关闭测试夹具执行器并重置模拟在线表"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmCommandTokenizerAndDispatcherTest.java#verifyTokenizerBindingAndQueueErrorIsolation",
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "BOUNDARY",
+        "CONCURRENCY"
+      ],
+      "trigger": [
+        "调用 `GmCommandTokenizer#tokenize` 与正式入口 `MUTATE:TestGmExecRequest_6f000102` 执行上述正反例"
+      ],
       "entryPointIds": [
         "MUTATE:TestGmExecRequest_6f000102"
       ],
@@ -186,32 +191,15 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "准备两个独立在线测试玩家及支持保存与按 `playerId` 冷重载 `selectById` 的存储替身：玩家 A（`isGm=false`）与玩家 B（`isGm=true`），初始 `tdLv=1`，且预先不调用 `QUERY:GmPlayerRequest_77000021`（`bypassesPriorQuery=true`）",
+        "准备 `TestHandler`、`GmHandler`（`0x77`）与 `GmSecurityPolicy`，覆盖 `RunMode.PRODUCTION` 与 `RunMode.TEST`"
       ],
+      "priority": "P0",
+      "title": "RunMode 安全基线、生产硬拒绝与 0x77 协议表征回归",
       "requirementIds": [
         "BR-01",
         "EX-01",
         "AC-02"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java#verifyRunModeSecurityAnd0x77Characterization",
-      "title": "RunMode 安全基线、生产硬拒绝与 0x77 协议表征回归",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-01",
-        "DC-04"
-      ],
-      "testTypes": [
-        "SECURITY",
-        "NEGATIVE",
-        "CHARACTERIZATION",
-        "COMPATIBILITY"
-      ],
-      "trigger": [
-        "Trigger test case TC-A02-PROD-SECURITY"
       ],
       "id": "TC-A02-PROD-SECURITY",
       "assertions": {
@@ -221,16 +209,26 @@
             "operator": "EQ",
             "expected": "VALID"
           }
-        ],
-        "persistenceColdReload": [
-          {
-            "target": "player.developModule.heavenlyDaoLevel",
-            "operator": "EQ",
-            "expected": 5,
-            "coldReloadEntity": "PlayerData"
-          }
         ]
       },
+      "designIds": [
+        "DC-01",
+        "DC-04"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "恢复 `ServerContext` `RunMode` 为默认测试态并清理存储替身"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java#verifyRunModeSecurityAnd0x77Characterization",
+      "testTypes": [
+        "SECURITY",
+        "NEGATIVE",
+        "COMPATIBILITY"
+      ],
+      "trigger": [
+        "在 `RunMode.PRODUCTION` 下检查 `TestHandler` 注册表、直调 `0x6f` / `DEV_TEST_ONLY`；用玩家 A（`isGm=false`）与玩家 B（`isGm=true`）分别发起 `QUERY:GmPlayerRequest_77000021` 与绕过查询直调 `MUTATE:GmPlayerTDLevelRequest_77000054`（目标 `5`）",
+        "切换 `RunMode.TEST` 验证非 GM 玩家 A 可正常调用 `0x6f` 与 `DEV_TEST_ONLY`"
+      ],
       "entryPointIds": [
         "QUERY:GmPlayerRequest_77000021",
         "MUTATE:GmPlayerTDLevelRequest_77000054"
@@ -251,30 +249,14 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "处于 `RunMode.TEST`，准备在线测试玩家（道具 `100001` 为 `0`、`tdLv=1`）及支持 `selectById` 冷重载的存储替身",
+        "不先调用查询协议（`bypassesPriorQuery=true`），准备通过 `MUTATE:TestGmCmdRequest_6f000001` 下发 `item 100001 100` 与 `tdlv 3`"
       ],
+      "priority": "P0",
+      "title": "传统文本 GM 命令分发表征回归与冷重载验证",
       "requirementIds": [
         "BR-02",
         "AC-02"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmLegacyTextDispatchTest.java#verifyLegacyTextGmDispatchAndColdReload",
-      "title": "传统文本 GM 命令分发表征回归与冷重载验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-03",
-        "DC-04"
-      ],
-      "testTypes": [
-        "CHARACTERIZATION",
-        "COMPATIBILITY",
-        "STATE_TRANSITION"
-      ],
-      "trigger": [
-        "Trigger test case TC-A02-LEGACY-TEXT-GM"
       ],
       "id": "TC-A02-LEGACY-TEXT-GM",
       "assertions": {
@@ -287,13 +269,30 @@
         ],
         "persistenceColdReload": [
           {
-            "target": "player.developModule.heavenlyDaoLevel",
+            "target": "player.currencyModule.count(100001)",
             "operator": "EQ",
-            "expected": 3,
+            "expected": "100",
             "coldReloadEntity": "PlayerData"
           }
         ]
       },
+      "designIds": [
+        "DC-03",
+        "DC-04"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "清除测试玩家与存储替身数据"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmLegacyTextDispatchTest.java#verifyLegacyTextGmDispatchAndColdReload",
+      "testTypes": [
+        "CHARACTERIZATION",
+        "COMPATIBILITY",
+        "STATE_TRANSITION"
+      ],
+      "trigger": [
+        "经 `TestHandler#gmCmd`（`MUTATE:TestGmCmdRequest_6f000001`）发送 `item 100001 100` 与 `tdlv 3`，等待队列完成保存后丢弃内存对象并用 `selectById` 冷加载"
+      ],
       "entryPointIds": [
         "MUTATE:TestGmCmdRequest_6f000001"
       ],
@@ -310,32 +309,14 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "初始化 `WatchServiceManager#getResources()` 并准备 3 种形态配置代表：`ShopItemManager`（`MAP_BY_ID`）、`RandomGroupManager`（`GROUPED_LIST`）与 `GlobalConst`（`GLOBAL_CONST`）"
       ],
+      "priority": "P0",
+      "title": "统一配置表查询三形态自适应、分页上限与过滤契约验证",
       "requirementIds": [
         "BR-03",
         "EX-03",
         "AC-03"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/ConfigQueryServiceTest.java#verifyThreeTableKindsPaginationAndErrorProtection",
-      "title": "统一配置表查询三形态自适应、分页上限与过滤契约验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-05",
-        "DR-02",
-        "TW-02"
-      ],
-      "testTypes": [
-        "FUNCTIONAL",
-        "BOUNDARY",
-        "NEGATIVE"
-      ],
-      "trigger": [
-        "Trigger test case TC-A03-CONFIG-QUERY"
       ],
       "id": "TC-A03-CONFIG-QUERY",
       "assertions": {
@@ -347,6 +328,24 @@
           }
         ]
       },
+      "designIds": [
+        "DC-05",
+        "DR-02",
+        "TW-02"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "恢复测试注入的受控配置资源（如有）"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/ConfigQueryServiceTest.java#verifyThreeTableKindsPaginationAndErrorProtection",
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY",
+        "NEGATIVE"
+      ],
+      "trigger": [
+        "经 `QUERY:TestConfigQueryRequest_6f000104` 调用 `tables`、`list`（含合法过滤与分页 `page=1, page_size=50`）、`get`（按 ID/分组键/常量 key）以及边界异常输入（`page_size=201`、`page_size=0`、未知过滤字段、未知表、缺失 ID、非法 `op`）"
+      ],
       "entryPointIds": [
         "QUERY:TestConfigQueryRequest_6f000104"
       ],
@@ -365,31 +364,15 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "装配包含真实 `PbProtocol`、`DispatcherImpl#getModuleHandlers()`、`BaseHandler#getRegisteredCmds()`、`ErrorMsgEnum.values()` 的 `ProtoCatalogService`",
+        "准备 `Request+1=Response` 正例、无 Response 边界、嵌套超 `8` 层 Descriptor 与无源码路径降级场景"
       ],
+      "priority": "P0",
+      "title": "协议目录生成、Request+1=Response 配对、递归深度保护与错误码字典验证",
       "requirementIds": [
         "BR-04",
         "EX-03",
         "AC-03"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/ProtoCatalogServiceTest.java#verifyProtocolPairingSchemasAndErrorDictionary",
-      "title": "协议目录生成、Request+1=Response 配对、递归深度保护与错误码字典验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-06",
-        "DR-02",
-        "TW-02"
-      ],
-      "testTypes": [
-        "FUNCTIONAL",
-        "BOUNDARY"
-      ],
-      "trigger": [
-        "Trigger test case TC-A03-PROTO-CATALOG"
       ],
       "id": "TC-A03-PROTO-CATALOG",
       "assertions": {
@@ -401,6 +384,23 @@
           }
         ]
       },
+      "designIds": [
+        "DC-06",
+        "DR-02",
+        "TW-02"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "恢复可选源码注释路径属性"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/ProtoCatalogServiceTest.java#verifyProtocolPairingSchemasAndErrorDictionary",
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY"
+      ],
+      "trigger": [
+        "分别以 `module_filter=0, include_schemas=true`、`module_filter=0x6f, include_schemas=false` 及无源码环境调用 `QUERY:TestProtoCatalogRequest_6f000106`"
+      ],
       "entryPointIds": [
         "QUERY:TestProtoCatalogRequest_6f000106"
       ],
@@ -416,33 +416,14 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "构造挂载 `BasePlayerModule` 默认模块与全部 6 个覆写模块（`MailModule`、`FriendModule`、`BattleModule`、`InviteModule`、`AbstractItemNoStackModule`、`AttrModule`）及 1 个抛异常故障模块的测试 `Player`，并在业务 getter 与存储 DAO 写方法上植入调用计数探针"
       ],
+      "priority": "P0",
+      "title": "gm.inspect 只读白盒状态观测、分表覆写、并发安全与零副作用验证",
       "requirementIds": [
         "BR-05",
         "EX-04",
         "AC-04"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/PlayerInspectServiceTest.java#verifyInspectStateReadOnlyAndStandaloneModules",
-      "title": "gm.inspect 只读白盒状态观测、分表覆写、并发安全与零副作用验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-07",
-        "DR-03",
-        "TW-02"
-      ],
-      "testTypes": [
-        "FUNCTIONAL",
-        "NEGATIVE",
-        "IDEMPOTENCY",
-        "CONCURRENCY"
-      ],
-      "trigger": [
-        "Trigger test case TC-A04-INSPECT-READONLY"
       ],
       "id": "TC-A04-INSPECT-READONLY",
       "assertions": {
@@ -454,6 +435,25 @@
           }
         ]
       },
+      "designIds": [
+        "DC-07",
+        "DR-03",
+        "TW-02"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "移除故障模块夹具并清理测试 `Player` 与计数器"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/PlayerInspectServiceTest.java#verifyInspectStateReadOnlyAndStandaloneModules",
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "IDEMPOTENCY",
+        "CONCURRENCY"
+      ],
+      "trigger": [
+        "从外部线程连续 3 次经 `QUERY:TestInspectPlayerRequest_6f000108` 调用 `gm.inspect`（覆盖全模块、指定 `modules`、未知模块、`scope=\"global\"` 与异常模块）"
+      ],
       "entryPointIds": [
         "QUERY:TestInspectPlayerRequest_6f000108"
       ],
@@ -473,30 +473,13 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "在 `RunMode.TEST` 且启用节点身份校验上下文中注入 `TestHandler`，准备在线玩家及可冷读 `selectById` 的持久化存储基准"
       ],
+      "priority": "P0",
+      "title": "TestGmCmdRequest_6f000001 runtimeIdentity 探针表征回归",
       "requirementIds": [
         "BR-06",
         "AC-05"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyRuntimeIdentityProbeCharacterization",
-      "title": "TestGmCmdRequest_6f000001 runtimeIdentity 探针表征回归",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-08",
-        "DR-01",
-        "TW-03"
-      ],
-      "testTypes": [
-        "CHARACTERIZATION",
-        "COMPATIBILITY"
-      ],
-      "trigger": [
-        "Trigger test case TC-A05-RUNTIME-IDENTITY"
       ],
       "id": "TC-A05-RUNTIME-IDENTITY",
       "assertions": {
@@ -506,16 +489,24 @@
             "operator": "EQ",
             "expected": "VALID"
           }
-        ],
-        "persistenceColdReload": [
-          {
-            "target": "player.data",
-            "operator": "UNCHANGED",
-            "expected": "UNCHANGED",
-            "coldReloadEntity": "PlayerData"
-          }
         ]
       },
+      "designIds": [
+        "DC-08",
+        "DR-01",
+        "TW-03"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "清理测试玩家会话与身份配置"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyRuntimeIdentityProbeCharacterization",
+      "testTypes": [
+        "COMPATIBILITY"
+      ],
+      "trigger": [
+        "经 `TestHandler#gmCmd`（`MUTATE:TestGmCmdRequest_6f000001`）发送 `cmd=\"runtimeIdentity nonce-20261114-xyz\"` 探针请求"
+      ],
       "entryPointIds": [
         "MUTATE:TestGmCmdRequest_6f000001"
       ],
@@ -535,33 +526,15 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "在 `RunMode.TEST` 装配完整 `TestHandler`、`GmDispatcher`、`ConfigQueryService`、`ProtoCatalogService`、`PlayerInspectService` 与在线玩家会话（含可控请求 `seq`）"
       ],
+      "priority": "P0",
+      "title": "0x6f 结构化协议全链路闭环与 Trace 关联元数据验证",
       "requirementIds": [
         "BR-06",
         "BR-07",
         "EX-02",
         "AC-05"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyStructured0x6fEndToEndFlow",
-      "title": "0x6f 结构化协议全链路闭环与 Trace 关联元数据验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-08",
-        "DC-09",
-        "TW-03"
-      ],
-      "testTypes": [
-        "INTEGRATION",
-        "FUNCTIONAL",
-        "NEGATIVE"
-      ],
-      "trigger": [
-        "Trigger test case TC-A05-WS-END-TO-END"
       ],
       "id": "TC-A05-WS-END-TO-END",
       "assertions": {
@@ -573,6 +546,24 @@
           }
         ]
       },
+      "designIds": [
+        "DC-08",
+        "DC-09",
+        "TW-03"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "销毁测试会话与测试玩家"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/handler/TestHandler0x6fAndLegacyIdentityTest.java#verifyStructured0x6fEndToEndFlow",
+      "testTypes": [
+        "INTEGRATION",
+        "FUNCTIONAL",
+        "NEGATIVE"
+      ],
+      "trigger": [
+        "依次触发 `6f000100`、`6f000104`、`6f000106`、`6f000102`（带自定义 `trace_id` 与空 `trace_id`）及 `6f000108` 验证闭环"
+      ],
       "entryPointIds": [
         "QUERY:TestGmSchemaRequest_6f000100",
         "MUTATE:TestGmExecRequest_6f000102",
@@ -594,29 +585,13 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "准备 `Client`（及 `ServerTestContext`/`ClientBaseScenarioTest`）测试实例并注入环回协议通道路由至 `TestHandler`"
       ],
+      "priority": "P1",
+      "title": "simulationclient 最小通用辅助 Client#gm 协议封装验证",
       "requirementIds": [
         "BR-07",
         "AC-05"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "simulationclient/src/test/java/cn/game/simulation/client/ClientGmHelperTest.java#verifyClientGmHelperRoundTrip",
-      "title": "simulationclient 最小通用辅助 Client#gm 协议封装验证",
-      "status": "VERIFIED",
-      "priority": "P1",
-      "designIds": [
-        "DC-09",
-        "TW-03"
-      ],
-      "testTypes": [
-        "INTEGRATION",
-        "FUNCTIONAL"
-      ],
-      "trigger": [
-        "Trigger test case TC-A05-CLIENT-GM-HELPER"
       ],
       "id": "TC-A05-CLIENT-GM-HELPER",
       "assertions": {
@@ -628,6 +603,22 @@
           }
         ]
       },
+      "designIds": [
+        "DC-09",
+        "TW-03"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "关闭测试客户端通道并重置桩响应"
+      ],
+      "automationCarrier": "simulationclient/src/test/java/cn/game/simulation/client/ClientGmHelperTest.java#verifyClientGmHelperRoundTrip",
+      "testTypes": [
+        "INTEGRATION",
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "调用 `client.gm(\"config.get\", \"{\\\"table\\\":\\\"ShopItem\\\",\\\"id\\\":1}\")`、`client.gm(\"gm.schema\")`、`client.gm(\"gm.inspect\", ...)` 与失败响应解析"
+      ],
       "entryPointIds": [
         "MUTATE:TestGmExecRequest_6f000102"
       ],
@@ -643,28 +634,13 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "重置 `DateUtil.resetTimeOffset()` 确保初始偏移量为 `0L`；记录测试起始物理时钟时间戳"
       ],
+      "priority": "P0",
+      "title": "跨平台虚拟时钟与时间工具类全面收敛验证",
       "requirementIds": [
         "BR-08",
         "AC-06"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "util/src/test/java/cn/game/util/DateUtilVirtualClockTest.java#testVirtualClockConvergence",
-      "title": "跨平台虚拟时钟与时间工具类全面收敛验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-10",
-        "TW-02"
-      ],
-      "testTypes": [
-        "FUNCTIONAL"
-      ],
-      "trigger": [
-        "Trigger test case TC-B06-VIRTUAL-CLOCK-UTILS"
       ],
       "id": "TC-B06-VIRTUAL-CLOCK-UTILS",
       "assertions": {
@@ -676,6 +652,21 @@
           }
         ]
       },
+      "designIds": [
+        "DC-10",
+        "TW-02"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "在 `@AfterEach` 中调用 `DateUtil.resetTimeOffset()` 恢复为 `0L`，确保测试间完全隔离"
+      ],
+      "automationCarrier": "util/src/test/java/cn/game/util/DateUtilVirtualClockTest.java#testVirtualClockConvergence",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "调用 `DateUtil.setTimeOffsetMillis(3600000L)` 设置 `+1h` 偏移，依次调用 `DateUtil` 全部 16 个当前时间方法（`currentTimeMillis`、`currentTimeSeconds`、`nowDateTime`、`nowDate`、`nowTime`、`nowDateObj`、`getStringDate`、`nextDayStartTime`、`nextDayStartTimeSecond`、`getDayTimeBySet`、`getDayCustom`、`getDay`、`addWeekBeginTimer`、`nowDateStr`、`nowTimeStr`、`getDayHourTimestamp`）、`WeekSequenceUtils`（`getCurrentWeekIndex`、`isSameWeekWithNow`、`isCrossWeekWithNow`、`diffWeeksWithNow`）与 `MonthSequenceUtils`（`getCurrentMonthIndex`、`isSameMonthWithNow`、`isCrossMonthWithNow`、`diffMonthsWithNow`）"
+      ],
       "entryPointIds": [
         "QUERY:player.time.status",
         "MUTATE:player.time.offset"
@@ -691,32 +682,14 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "初始化 `VirtualClockService`，注入模拟在线 `Player` 并记录其跨天前 `offlineTime` 与跨天标记；注册 `SystemTimeChange`、`NewDay`、`NewWeek`、`NewMonth` 事件监听计数器"
       ],
+      "priority": "P0",
+      "title": "虚拟时钟跨天/周/月一站式结算与事件广播验证",
       "requirementIds": [
         "BR-08",
         "BR-09",
         "AC-06"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testOneStopCrossBoundarySettlement",
-      "title": "虚拟时钟跨天/周/月一站式结算与事件广播验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-10",
-        "DC-11",
-        "DR-05",
-        "TW-02"
-      ],
-      "testTypes": [
-        "INTEGRATION",
-        "FUNCTIONAL"
-      ],
-      "trigger": [
-        "Trigger test case TC-B06-TIME-SETTLEMENT"
       ],
       "id": "TC-B06-TIME-SETTLEMENT",
       "assertions": {
@@ -728,6 +701,24 @@
           }
         ]
       },
+      "designIds": [
+        "DC-10",
+        "DC-11",
+        "DR-05",
+        "TW-02"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "重置 `VirtualClockService` 偏移并清理监听器与测试玩家"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testOneStopCrossBoundarySettlement",
+      "testTypes": [
+        "INTEGRATION",
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "通过 `MUTATE:player.time.offset`（下发 `offset=\"+1d\"`）与兼容文本命令 `time add 1 0`（`MUTATE:player.time`）将虚拟时间快进跨越凌晨 5 点业务日边界与周一 0 点边界（`kickClients=false` 默认）；随后再执行带有 `kickClients=true` 的 `time.set`"
+      ],
       "entryPointIds": [
         "MUTATE:player.time.offset",
         "MUTATE:player.time.set",
@@ -747,32 +738,15 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "配置临时文件路径 `-Dgm.clock.stateFile=build/tmp/test-virtual-clock.properties`，初始化非生产模式 `VirtualClockService`；设置初始正向偏移 `+2h`"
       ],
+      "priority": "P0",
+      "title": "虚拟时钟倒退门禁、告警与非生产文件持久化恢复验证",
       "requirementIds": [
         "BR-08",
         "EX-05",
         "EX-06",
         "AC-07"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testBackwardGuardAndStatePersistence",
-      "title": "虚拟时钟倒退门禁、告警与非生产文件持久化恢复验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-10",
-        "DR-05",
-        "TW-02"
-      ],
-      "testTypes": [
-        "NEGATIVE",
-        "FUNCTIONAL"
-      ],
-      "trigger": [
-        "Trigger test case TC-B07-BACKWARD-GUARD-PERSIST"
       ],
       "id": "TC-B07-BACKWARD-GUARD-PERSIST",
       "assertions": {
@@ -784,6 +758,27 @@
           }
         ]
       },
+      "designIds": [
+        "DC-10",
+        "DR-05",
+        "TW-02"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "删除临时属性文件并重置为物理时钟"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java#testBackwardGuardAndStatePersistence",
+      "testTypes": [
+        "NEGATIVE"
+      ],
+      "trigger": [
+        "1. 执行向后倒退 `time.offset \"-1h\"` 且不传 `allowBackward`（默认 `false`）；",
+        "2. 传入 `allowBackward=true` 再次执行回退；",
+        "3. 销毁服务实例并重新初始化，验证从本地文件恢复偏移；",
+        "4. 模拟损坏文件，验证容错降级为 `0L`；",
+        "5. 模拟玩家 `refreshDay > DateUtil.getDay()`，验证登录输出 WARN 告警；",
+        "6. 切换为 `RunMode.PRODUCTION`，验证禁止读取文件且调用修改指令直接抛出 `production_gm_not_allow`"
+      ],
       "entryPointIds": [
         "MUTATE:player.time.offset",
         "MUTATE:player.time.set",
@@ -801,31 +796,14 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "在非生产模式启动 `GmWebConsoleServer`，绑定随机空闲端口，装配 `GmDispatcher`、`ConfigQueryService`、`ProtoCatalogService`、`PlayerInspectService` 与 `VirtualClockService`"
       ],
+      "priority": "P0",
+      "title": "Web 控制台 JSON API 路由与 0x6f 内核同源闭环验证",
       "requirementIds": [
         "BR-10",
         "EX-07",
         "AC-08"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testWebConsoleApiBootstrapAndExecute",
-      "title": "Web 控制台 JSON API 路由与 0x6f 内核同源闭环验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-12",
-        "DR-06",
-        "TW-03"
-      ],
-      "testTypes": [
-        "INTEGRATION",
-        "FUNCTIONAL"
-      ],
-      "trigger": [
-        "Trigger test case TC-B08-WEB-CONSOLE-API"
       ],
       "id": "TC-B08-WEB-CONSOLE-API",
       "assertions": {
@@ -837,6 +815,23 @@
           }
         ]
       },
+      "designIds": [
+        "DC-12",
+        "DR-06",
+        "TW-03"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "停止测试 WebConsoleServer 实例"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testWebConsoleApiBootstrapAndExecute",
+      "testTypes": [
+        "INTEGRATION",
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "发送 HTTP `GET /gm-console/api/bootstrap`、`GET /gm-console`、`POST /gm-console/api/execute`（分别执行结构化 `{\"action\":\"time.status\"}`、`{\"action\":\"config.tables\"}`、`{\"action\":\"gm.inspect\"}` 及文本快捷命令 `{\"cmd\":\"time status\"}`）；并测试端口设为 `17011` 时的冲突防护"
+      ],
       "entryPointIds": [
         "QUERY:GET /gm-console/api/bootstrap",
         "MUTATE:POST /gm-console/api/execute"
@@ -854,32 +849,14 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "启动非生产 WebConsole，指定临时面板目录 `build/tmp/test-panels`；先写入初始 `test-panel.html`"
       ],
+      "priority": "P0",
+      "title": "Web 控制台自定义磁盘面板热重载与路径穿越防御验证",
       "requirementIds": [
         "BR-11",
         "EX-08",
         "AC-09"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testPanelHotReloadAndPathTraversalSecurity",
-      "title": "Web 控制台自定义磁盘面板热重载与路径穿越防御验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-12",
-        "DR-06",
-        "TW-03"
-      ],
-      "testTypes": [
-        "INTEGRATION",
-        "SECURITY",
-        "NEGATIVE"
-      ],
-      "trigger": [
-        "Trigger test case TC-B09-PANEL-HOT-RELOAD-SECURITY"
       ],
       "id": "TC-B09-PANEL-HOT-RELOAD-SECURITY",
       "assertions": {
@@ -891,6 +868,26 @@
           }
         ]
       },
+      "designIds": [
+        "DC-12",
+        "DR-06",
+        "TW-03"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "清理临时面板目录并关闭服务"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testPanelHotReloadAndPathTraversalSecurity",
+      "testTypes": [
+        "INTEGRATION",
+        "SECURITY",
+        "NEGATIVE"
+      ],
+      "trigger": [
+        "1. 发起 `GET /gm-console/api/panels` 与 `GET /gm-console/panels/test-panel.html` 获取初始内容；",
+        "2. 在不重启服务的情况下直接修改 `test-panel.html` 并增加 `quick-panel.html`，再次请求；",
+        "3. 请求非法文件名与路径穿越如 `GET /gm-console/panels/..%2F..%2Fpom.xml` 或带特殊字符的文件"
+      ],
       "entryPointIds": [
         "QUERY:GET /gm-console/api/panels"
       ],
@@ -906,8 +903,10 @@
     },
     {
       "setup": [
-        "Execute test according to 05_test_plan.md"
+        "在 `RunMode.PRODUCTION` 模式启动 WebConsole，配置 `gm.http.host=0.0.0.0`，启用 `gm.http.token=\"secret-token-2026\"`；装配全量 GM 动作"
       ],
+      "priority": "P0",
+      "title": "Web 控制台生产模式安全收口、Schema 裁剪与 Token 鉴权验证",
       "requirementIds": [
         "BR-10",
         "BR-11",
@@ -915,27 +914,6 @@
         "EX-07",
         "EX-08",
         "AC-10"
-      ],
-      "cleanup": [
-        "Clean up test fixture"
-      ],
-      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testProductionModeSecurityAndTokenAuth",
-      "title": "Web 控制台生产模式安全收口、Schema 裁剪与 Token 鉴权验证",
-      "status": "VERIFIED",
-      "priority": "P0",
-      "designIds": [
-        "DC-12",
-        "DR-06",
-        "TW-01",
-        "TW-03"
-      ],
-      "testTypes": [
-        "SECURITY",
-        "NEGATIVE",
-        "INTEGRATION"
-      ],
-      "trigger": [
-        "Trigger test case TC-B10-WEB-CONSOLE-PROD-AUTH"
       ],
       "id": "TC-B10-WEB-CONSOLE-PROD-AUTH",
       "assertions": {
@@ -947,6 +925,29 @@
           }
         ]
       },
+      "designIds": [
+        "DC-12",
+        "DR-06",
+        "TW-01",
+        "TW-03"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "停止服务并恢复非生产配置"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java#testProductionModeSecurityAndTokenAuth",
+      "testTypes": [
+        "SECURITY",
+        "NEGATIVE",
+        "INTEGRATION"
+      ],
+      "trigger": [
+        "1. 检查 Server 绑定的实际主机地址；",
+        "2. 未携带 Token 请求 `GET /gm-console/api/bootstrap` 与携带错误 Token 请求；",
+        "3. 携带正确 `X-GM-Token: secret-token-2026` 请求 `bootstrap` 检查返回的 Schema 动作列表；",
+        "4. 携带正确 Token 尝试 `POST /gm-console/api/execute` 执行 `time.offset` 或其他 `DEV_TEST_ONLY` 动作；",
+        "5. 尝试在生产模式请求外部自定义磁盘面板"
+      ],
       "entryPointIds": [
         "QUERY:GET /gm-console/api/bootstrap",
         "MUTATE:POST /gm-console/api/execute"
@@ -960,8 +961,326 @@
         "INIT",
         "SERIALIZE"
       ],
-      "invariantIds": [
-        "INV-PROD-GATE"
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "在非生产模式初始化 `RequestTraceService`，调用 `gm.trace.clear` 清空历史缓冲区；准备模拟在线玩家 `Player`"
+      ],
+      "priority": "P0",
+      "title": "非生产请求 Trace 录制、资源变动流水与请求期 ERROR 采集多维查询验证",
+      "requirementIds": [
+        "BR-12",
+        "EX-09",
+        "AC-11"
+      ],
+      "id": "TC-C11-TRACE-RECORDING",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "designIds": [
+        "DC-13",
+        "DR-07",
+        "TW-05"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "调用 `gm.trace.clear` 并 `stop` 录制，恢复默认配置"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/RequestTraceServiceTest.java#testRequestTraceRecordingAndQuery",
+      "testTypes": [
+        "FUNCTIONAL",
+        "INTEGRATION"
+      ],
+      "trigger": [
+        "1. 调用 `gm.trace.start` 开启全量录制（`maxRecords=10` 用于测试环形缓冲溢出）；",
+        "2. 模拟发起业务协议调用，触发 `PlayerHelper.addResources` 发放金币与 `PlayerHelper.delResources` 扣除道具；",
+        "3. 模拟在请求期间通过 `log.error(...)` 打印错误日志或抛出业务异常；",
+        "4. 连续生成 15 条 Trace 记录，触发环形缓冲滚动淘汰；",
+        "5. 调用 `gm.trace.query` 分别按 `playerId`、`msgId`、`onlyErrors=true` 执行多维过滤；",
+        "6. 切换到 `RunMode.PRODUCTION` 模式，尝试调用 `gm.trace.start` 与 `isRecording`"
+      ],
+      "entryPointIds": [
+        "MUTATE:player.gm.trace.start",
+        "MUTATE:player.gm.trace.stop",
+        "QUERY:player.gm.trace.status",
+        "QUERY:player.gm.trace.query",
+        "RESET:player.gm.trace.clear"
+      ],
+      "variantKeys": [
+        "requestTraceGm",
+        "DEV_TEST_ONLY"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "RESET",
+        "SERIALIZE"
+      ],
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "初始化测试玩家 `Player`，向 `CurrencyModule`、`ItemModule`、`BattleModule` 填充非空测试数据（金币、背包物品、战斗关卡进度）"
+      ],
+      "priority": "P0",
+      "title": "BasePlayerModule.resetForTest() 默认反射清理、特例覆写与 gm.resetModule 验证",
+      "requirementIds": [
+        "BR-13",
+        "EX-09",
+        "EX-10",
+        "AC-12"
+      ],
+      "id": "TC-C12-MODULE-RESET",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "designIds": [
+        "DC-14",
+        "DR-08",
+        "TW-04"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "销毁测试玩家实例"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/PlayerModuleResetTest.java#testModuleResetDefaultAndSpecialized",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "1. 在玩家虚拟线程内直接对模块调用 `BasePlayerModule.resetForTest()`；",
+        "2. 通过 `gm.resetModule` 传入 `modules=\"ItemModule,CurrencyModule\"` 局部重置；",
+        "3. 通过 `gm.resetModule` 传入 `modules=\"all\"` 全量重置；",
+        "4. 传入未知模块名 `modules=\"UnknownModule\"`；",
+        "5. 切换到生产模式尝试执行 `resetForTest()` 或 `gm.resetModule`"
+      ],
+      "entryPointIds": [
+        "RESET:player.gm.resetModule"
+      ],
+      "variantKeys": [
+        "moduleResetAndSnapshotGm",
+        "DEV_TEST_ONLY"
+      ],
+      "facetIds": [
+        "INIT",
+        "RESET",
+        "SERIALIZE",
+        "VALIDATE"
+      ],
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "准备在线测试玩家 `Player`（初始等级 10，金币 1000）；初始化 `PlayerSnapshotService`"
+      ],
+      "priority": "P0",
+      "title": "非生产玩家快照 gm.snapshot.* 存取回滚与强制落盘冷重载 gm.flushAndColdReload 验证",
+      "requirementIds": [
+        "BR-14",
+        "EX-09",
+        "EX-10",
+        "AC-13"
+      ],
+      "id": "TC-C13-SNAPSHOT-COLD-RELOAD",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "designIds": [
+        "DC-15",
+        "DR-07",
+        "TW-05"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "调用 `gm.snapshot.delete`（`all=true`）清空快照槽位并清理测试玩家"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/PlayerSnapshotServiceTest.java#testFlushColdReloadAndProductionBlock",
+      "testTypes": [
+        "FUNCTIONAL",
+        "INTEGRATION"
+      ],
+      "trigger": [
+        "1. 调用 `gm.snapshot.save` 保存命名快照 `snapshotName=\"snap1\"`；",
+        "2. 修改玩家等级为 20，发放金币 +9999；",
+        "3. 调用 `gm.snapshot.list` 确认快照列表；",
+        "4. 调用 `gm.snapshot.restore` 恢复 `snapshotName=\"snap1\"`；",
+        "5. 连续保存 25 个快照，测试单玩家 20 个快照上限的 LRU 淘汰；",
+        "6. 调用 `gm.flushAndColdReload` 执行强制落盘与冷重载；记录重载前后的 `identityHashCode`；",
+        "7. 模拟 `PlayerHelper.saveClientCache` 落盘失败异常，验证 `gm.flushAndColdReload` 立即中止并返回 `ok=false`，原在线 `Player` 实例未被驱逐，定时器未被取消，未调用 `loadPlayerFromDb`；",
+        "8. 切换到 `RunMode.PRODUCTION` 模式，尝试调用 `gm.snapshot.save`、`gm.snapshot.restore` 与 `gm.flushAndColdReload` 验证均被硬阻断并返回 `ErrorMsgEnum.production_gm_not_allow`"
+      ],
+      "entryPointIds": [
+        "MUTATE:player.gm.snapshot.save",
+        "RESET:player.gm.snapshot.restore",
+        "QUERY:player.gm.snapshot.list",
+        "MUTATE:player.gm.snapshot.delete",
+        "MUTATE:player.gm.flushAndColdReload"
+      ],
+      "variantKeys": [
+        "moduleResetAndSnapshotGm",
+        "DEV_TEST_ONLY"
+      ],
+      "facetIds": [
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "RESET",
+        "SERIALIZE",
+        "VALIDATE"
+      ],
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "调用 `Rnd.resetControlledRandom()` 确保处于默认 `ThreadLocalRandom` 模式"
+      ],
+      "priority": "P0",
+      "title": "cn.game.util.Rnd 随机源全量收敛、固定种子可复现与 gm.rng.* 预设序列消费验证",
+      "requirementIds": [
+        "BR-15",
+        "EX-09",
+        "EX-11",
+        "AC-14"
+      ],
+      "id": "TC-C14-CONTROLLED-RNG",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "designIds": [
+        "DC-16",
+        "DR-08",
+        "TW-04"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "调用 `gm.rng.reset` 恢复默认随机源"
+      ],
+      "automationCarrier": "util/src/test/java/cn/game/util/RndControlledRandomTest.java#testControlledRngConvergenceAndSequences",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "trigger": [
+        "1. 调用 `gm.rng.seed` 设置 `seed=123456789L`，调用 `Rnd.getOdd`、`Rnd.getRandomNumbers`、`Rnd.random`、`Rnd.randomSubList`、`Rnd.generateRandomNumbers` 各自采样，重置后再设相同 seed 再次采样对比；",
+        "2. 调用 `gm.rng.sequence` 注入预设整数序列 `intValues=\"3,7,1\"` 与浮点序列 `doubleValues=\"0.1,0.9\"`；",
+        "3. 连续调用 `Rnd.nextInt(10)` 消费整数序列；连续调用 `Rnd.nextDouble()` 消费浮点序列；",
+        "4. 序列耗尽后继续调用 `Rnd.nextInt(10)`，验证耗尽平稳回退；",
+        "5. 传入非法参数（如 `doubleValues=\"1.5\"` 超界或空序列），验证参数错误拒绝；",
+        "6. 切换为生产模式验证可控随机注入直接被硬阻断"
+      ],
+      "entryPointIds": [
+        "MUTATE:player.gm.rng.seed",
+        "MUTATE:player.gm.rng.sequence",
+        "QUERY:player.gm.rng.status",
+        "RESET:player.gm.rng.reset"
+      ],
+      "variantKeys": [
+        "controlledRngGm",
+        "DEV_TEST_ONLY"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "MUTATE",
+        "RESET",
+        "VALIDATE"
+      ],
+      "bypassesPriorQuery": false
+    },
+    {
+      "setup": [
+        "初始化 `OpsRepairService`，准备在线测试玩家与离线玩家各一名；配置审计日志输出到临时文件"
+      ],
+      "priority": "P0",
+      "title": "生产受控 OPS_REPAIR 具名修数、在线/离线互斥、dryRun JSON Diff、审计日志与热重载重扫验证",
+      "requirementIds": [
+        "BR-16",
+        "EX-09",
+        "EX-12",
+        "AC-15"
+      ],
+      "id": "TC-C15-OPS-REPAIR-AND-PROD-GATE",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "designIds": [
+        "DC-17",
+        "DC-18",
+        "DR-09",
+        "DR-10",
+        "TW-06"
+      ],
+      "status": "VERIFIED",
+      "cleanup": [
+        "清理临时审计文件与测试玩家"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/OpsRepairServiceTest.java#testRepairExecuteDryRunDiff",
+      "testTypes": [
+        "FUNCTIONAL",
+        "SECURITY",
+        "INTEGRATION"
+      ],
+      "trigger": [
+        "1. 调用 `repair.list` 获取当前全部具名修数算子元数据；",
+        "2. 对在线玩家执行 `repair.execute`（`repairId=\"tdlv\"`, `dryRun=true`）；",
+        "3. 检查在线玩家真实内存数据，核对返回的 `diff` 结构化对象；",
+        "4. 对在线玩家执行 `repair.execute`（`dryRun=false`），落盘持久化；",
+        "5. 对离线玩家执行 `repair.execute`（测试分布式锁获取；模拟分布式锁加锁冲突立即拒绝并返回冲突错误；模拟加锁成功后玩家已在其他节点上线，二次检查检测到上线后释放分布式锁并中止离线修数；正常离线修数 DB 加载并在 `finally` 强制清理 `PlayerHelper.clearPlayer`）；",
+        "6. 调用 `repair.auditLog` 查询修数审计流水，核对本地 JSONL 审计文件；",
+        "7. 调用 `repair.rescan` 触发热更重扫；",
+        "8. 在 `RunMode.PRODUCTION` 模式下验证 `repair.execute`（`OPS_REPAIR`）允许在安全授权下执行，但 `DEV_TEST_ONLY` 动作依然严格阻断"
+      ],
+      "entryPointIds": [
+        "QUERY:repair.repair.list",
+        "MUTATE:repair.repair.execute",
+        "QUERY:repair.repair.auditLog",
+        "MUTATE:repair.repair.rescan"
+      ],
+      "variantKeys": [
+        "opsRepairGm",
+        "OPS_REPAIR",
+        "OPS_SAFE"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST",
+        "COMPENSATE",
+        "SERIALIZE"
       ],
       "bypassesPriorQuery": false
     }

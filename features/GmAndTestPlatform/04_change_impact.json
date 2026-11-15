@@ -1,29 +1,32 @@
 {
   "schemaVersion": "1.0",
   "feature": "GmAndTestPlatform",
-  "baseline": "b66ccadacb1602526e0808505ab7ee6ce6917885",
-  "changeSetDigest": "0b3eee93edef137404dfcd1df038215020013dbb6458a3354310dd6ba9b6c705",
-  "taskId": "gm-test-platform-b",
+  "baseline": "cf6d57474bdb0a853e58c1f013fc3949807bc808",
+  "changeSetDigest": "867358aef649052b8ff9aed9b009182b90beb546137de6138fab22c87204f28c",
+  "taskId": "gm-test-platform-c",
   "changedFiles": [
-    "game/src/main/java/cn/game/games/net/cross/guild/GuildManager.java",
-    "game/src/main/java/cn/game/games/net/game/GameServer.java",
+    ".ai-workspace/context/ai-coding.md",
+    "game/logs/ops-repair-audit.jsonl",
+    "game/src/main/java/cn/game/games/core/BasePlayerModule.java",
     "game/src/main/java/cn/game/games/net/game/gm/GmDispatcher.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmSecurityPolicy.java",
-    "game/src/main/java/cn/game/games/net/game/gm/VirtualClockService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/PlayerSnapshotService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/RequestTraceService.java",
     "game/src/main/java/cn/game/games/net/game/gm/command/PlayerGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/web/GmConsolePanelLoader.java",
-    "game/src/main/java/cn/game/games/net/game/gm/web/GmWebConsoleServer.java",
+    "game/src/main/java/cn/game/games/net/game/gm/repair/OpsRepairService.java",
+    "game/src/main/java/cn/game/games/net/game/handler/GameBaseHandler.java",
     "game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java",
-    "game/src/main/resources/gm-console/index.html",
+    "game/src/main/java/cn/game/games/net/game/module/activity/ActivityModule.java",
+    "game/src/main/java/cn/game/games/net/game/module/battle/BattleModule.java",
+    "game/src/main/java/cn/game/games/net/game/module/currency/CurrencyModule.java",
+    "game/src/main/java/cn/game/games/net/game/module/item/ItemModule.java",
     "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java",
-    "game/src/test/java/cn/game/games/net/game/gm/GmSecurityPolicyAnd0x77Test.java",
-    "game/src/test/java/cn/game/games/net/game/gm/GmWebConsoleServerTest.java",
-    "game/src/test/java/cn/game/games/net/game/gm/VirtualClockServiceTest.java",
-    "gm-console/panels/quick-test-panel.html",
-    "util/src/main/java/cn/game/util/DateUtil.java",
-    "util/src/main/java/cn/game/util/MonthSequenceUtils.java",
-    "util/src/main/java/cn/game/util/WeekSequenceUtils.java",
-    "util/src/test/java/cn/game/util/DateUtilVirtualClockTest.java"
+    "game/src/test/java/cn/game/games/net/game/gm/OpsRepairServiceTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/PlayerSnapshotServiceTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/RequestTraceServiceTest.java",
+    "game/src/test/java/cn/game/games/net/game/module/PlayerModuleResetTest.java",
+    "test.txt",
+    "util/src/main/java/cn/game/util/Rnd.java",
+    "util/src/test/java/cn/game/util/RndControlledRandomTest.java"
   ],
   "changedSymbols": [
     "WatchServiceManager#getResources",
@@ -37,7 +40,27 @@
     "BasePlayerModule#inspectState",
     "TestHandler#gmCmd",
     "GmHandler#tdLv",
-    "Client#gm"
+    "Client#gm",
+    "DateUtil#currentTimeMillis",
+    "VirtualClockService",
+    "GmWebConsoleServer",
+    "GmConsolePanelLoader#resolvePanelsRoot",
+    "Rnd#getRandom",
+    "Rnd#getOdd",
+    "Rnd#getRandomNumbers",
+    "Rnd#random",
+    "Rnd#randomSubList",
+    "Rnd#generateRandomNumbers",
+    "BasePlayerModule#resetForTest",
+    "BasePlayerModule#afterResetForTest",
+    "GameBaseHandler#dispatch",
+    "PlayerHelper#addResources",
+    "PlayerHelper#delResources",
+    "GmDispatcher#rescan",
+    "RequestTraceService",
+    "PlayerSnapshotService",
+    "OpsRepairService",
+    "PlayerGm"
   ],
   "entryPoints": [
     "QUERY:TestGmSchemaRequest_6f000100",
@@ -55,7 +78,26 @@
     "MUTATE:player.time.offset",
     "MUTATE:player.time.set",
     "RESET:player.time.reset",
-    "MUTATE:player.time"
+    "MUTATE:player.time",
+    "MUTATE:player.gm.trace.start",
+    "MUTATE:player.gm.trace.stop",
+    "QUERY:player.gm.trace.status",
+    "QUERY:player.gm.trace.query",
+    "RESET:player.gm.trace.clear",
+    "RESET:player.gm.resetModule",
+    "MUTATE:player.gm.snapshot.save",
+    "RESET:player.gm.snapshot.restore",
+    "QUERY:player.gm.snapshot.list",
+    "MUTATE:player.gm.snapshot.delete",
+    "MUTATE:player.gm.flushAndColdReload",
+    "MUTATE:player.gm.rng.seed",
+    "MUTATE:player.gm.rng.sequence",
+    "QUERY:player.gm.rng.status",
+    "RESET:player.gm.rng.reset",
+    "QUERY:repair.repair.list",
+    "MUTATE:repair.repair.execute",
+    "QUERY:repair.repair.auditLog",
+    "MUTATE:repair.repair.rescan"
   ],
   "upstreamCallers": [
     "DispatcherImpl#dispatch",
@@ -68,7 +110,13 @@
       "effectType": "MUTATION",
       "targetSystem": "GmDispatcher",
       "persistenceMethod": "Processor#process + PlayerWriteGuard",
-      "details": "Player-scoped GM mutations run serialized inside player virtual thread queue and rely on existing PlayerSaveCoordinator auto-save."
+      "details": "Player-scoped GM mutations, resetForTest, and snapshot restores run serialized inside player virtual thread queue."
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "PlayerSnapshotService / OpsRepairService",
+      "persistenceMethod": "PlayerHelper#saveClientCache + PlayerHelper#loadPlayerFromDb + logs/ops-repair-audit.jsonl",
+      "details": "Cold reload flushes cache before DB reload; OpsRepairService persists non-dryRun repairs and appends JSONL audit records."
     }
   ],
   "stateReadsWrites": [
@@ -80,9 +128,21 @@
     },
     {
       "stateKey": "BasePlayerModule.fields",
-      "operation": "READ",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Read-only inspectState via JsonUtil; non-prod resetForTest and CborSnappyUtil snapshot restore; OpsRepairService named repairs persisted via PlayerSaveCoordinator"
+    },
+    {
+      "stateKey": "RequestTraceService.buffer",
+      "operation": "WRITE",
       "persisted": false,
-      "persistenceTarget": "Read-only field inspection via JsonUtil without triggering getters or DB writes"
+      "persistenceTarget": "Non-production bounded in-memory ring buffer (maxRecords <= 2000)"
+    },
+    {
+      "stateKey": "OpsRepairService.auditLog",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Local JSONL file logs/ops-repair-audit.jsonl and bounded in-memory queue"
     }
   ],
   "behaviorVariants": [
@@ -268,6 +328,30 @@
       "relationToLegacy": "INTENTIONAL_DIFF",
       "description": "Built-in vertx-web GmWebConsoleServer sharing GmDispatcher and supporting non-prod disk panel hot reload.",
       "reason": "Per 01_server_rules.md BR-10/BR-11, provides zero-business-logic JSON-driven Web Console isolated from port 17011."
+    },
+    {
+      "typeKey": "requestTraceGm",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "New non-production bounded ring-buffer RequestTraceService recording resource deltas and errors per request.",
+      "reason": "Per 01_server_rules.md BR-12, enables deterministic white-box assertion of resource flows and unhandled errors in tests."
+    },
+    {
+      "typeKey": "moduleResetAndSnapshotGm",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "BasePlayerModule#resetForTest reflective container clear, PlayerSnapshotService CBOR+Snappy snapshots, and flushAndColdReload.",
+      "reason": "Per 01_server_rules.md BR-13/BR-14, enables millisecond-level test state isolation and real DB persistence round-trip verification."
+    },
+    {
+      "typeKey": "controlledRngGm",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "Converges all 5 bypass sites in Rnd.java to Rnd#getRandom and adds non-production seed/sequence injection.",
+      "reason": "Per 01_server_rules.md BR-15, guarantees zero-overhead ThreadLocalRandom by default and 100% deterministic replay in non-prod tests."
+    },
+    {
+      "typeKey": "opsRepairGm",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "Production-safe named repair tasks in OpsRepairService with online mailbox / offline LockUtil mutex, dryRun JSON diff, and JSONL audit log.",
+      "reason": "Per 01_server_rules.md BR-16/EX-12, provides the sole controlled state-repair mechanism allowed in RunMode.PRODUCTION."
     }
   ],
   "lifecycleFacets": [
@@ -299,17 +383,17 @@
     {
       "facetId": "RESET",
       "coverage": "TOUCHED",
-      "evidence": "VirtualClockService#resetOffset (time.reset) resets virtual clock offset with allowBackward guard; module-level resetForTest remains deferred to Batch C."
+      "evidence": "BasePlayerModule#resetForTest, PlayerSnapshotService#restoreSnapshot, Rnd#resetControlledRandom, and RequestTraceService#clear in PlayerGm.java."
     },
     {
       "facetId": "SERIALIZE",
       "coverage": "TOUCHED",
-      "evidence": "BasePlayerModule#inspectState and overrides in MailModule, FriendModule, BattleModule, InviteModule, AttrModule use field-only serialization."
+      "evidence": "BasePlayerModule#inspectState and PlayerSnapshotService#saveSnapshot use field-only Jackson and CborSnappyUtil serialization."
     },
     {
       "facetId": "COMPENSATE",
-      "coverage": "N_A",
-      "evidence": "GmDispatcher#dispatch and TestHandler#gmExec return synchronous GmResult errors without async compensation replay."
+      "coverage": "TOUCHED",
+      "evidence": "OpsRepairService#execute provides named repair/compensation tasks with dryRun JSON diff and JSONL audit trail in OpsRepairService.java."
     }
   ],
   "invariants": [
@@ -360,7 +444,26 @@
     "TC-B07-BACKWARD-GUARD-PERSIST",
     "TC-B08-WEB-CONSOLE-API",
     "TC-B09-PANEL-HOT-RELOAD-SECURITY",
-    "TC-B10-WEB-CONSOLE-PROD-AUTH"
+    "TC-B10-WEB-CONSOLE-PROD-AUTH",
+    "TC-C11-TRACE-RECORDING",
+    "TC-C12-MODULE-RESET",
+    "TC-C13-SNAPSHOT-COLD-RELOAD",
+    "TC-C14-CONTROLLED-RNG",
+    "TC-C15-OPS-REPAIR-AND-PROD-GATE"
   ],
-  "baselineInputDigest": "cad138aa6aaa292f32adc2f8ea5f0967c99fbade628727e514ed958e260af5d3"
+  "baselineInputDigest": "59227bc0a4ada8943be61202b4c0c6a055de315e4c35c39700e1beb27fef8ce4",
+  "excludedWithReason": [
+    {
+      "symbol": "NONE",
+      "reason": "Internal ControlledRngMode enum constant representing standard unseeded ThreadLocalRandom default mode in cn.game.util.Rnd."
+    },
+    {
+      "symbol": "SEED",
+      "reason": "Internal ControlledRngMode enum constant representing fixed seed PRNG mode in cn.game.util.Rnd."
+    },
+    {
+      "symbol": "SEQUENCE",
+      "reason": "Internal ControlledRngMode enum constant representing pre-set queue sequence consumption mode in cn.game.util.Rnd."
+    }
+  ]
 }
