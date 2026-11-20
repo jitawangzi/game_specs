@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ModuleAcceptancePlatform",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "3f7cab83ac5354012bfea17272fd21239375ddd31afd93ec5a7951c5c90334aa",
+    "approvedAt": "2026-11-20T04:13:11.1113538+08:00",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "fa713b6b95c75b1ca4dc6cdc40c61646530aec1f7bffc41795f801664149c599",
+    "approvedAt": "2026-11-19T20:39:16.8413033+00:00",
+    "approvedBy": "user"
+  },
+  "baseline": "260054e80824c5eefa2adf8ad9308a4d6c66fde8"
+}

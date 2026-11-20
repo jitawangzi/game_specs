@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ModuleAcceptancePlatform",
+  "baseline": "be2c982111c929c2825cb24b6f7c4db66845642f",
+  "baselineInputDigest": "317275d91e1f57c4a2952976669f0899361b01fd6415354520b03841ac004a1b",
+  "changeSetDigest": "65303eec119ce5b96c38565a0409bcbdbbfe2c9fc3e0799d479b646cce9b8e87",
+  "taskId": "module-acceptance-v1",
+  "changedFiles": [
+    ".ai-workspace/context/test-suites/module-acceptance-platform.json",
+    ".ai-workspace/context/verification-commands.json",
+    "game/src/main/java/cn/game/games/core/push/PushService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/AcceptanceCaseResult.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/AcceptanceCaseStatus.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/AcceptanceContext.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/AcceptanceFixtureException.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/AcceptanceRunMode.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/ConditionSatisfier.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/CostProvisioner.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/InProcessAcceptanceKit.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptanceEngine.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptanceReport.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptanceSuite.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/SandboxExecutionGuard.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/SandboxResetter.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/suites/ItemModuleAcceptanceSuite.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/suites/ShopModuleAcceptanceSuite.java",
+    "game/src/main/java/cn/game/games/net/game/gm/proto/ProtocolSimulationService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/web/FeatureWorkbenchService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/web/GmWebConsoleServer.java",
+    "game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java",
+    "game/src/main/java/cn/game/games/net/game/helper/PlayerSaveCoordinator.java",
+    "game/src/main/java/cn/game/games/net/game/module/rank/RankService.java",
+    "game/src/main/java/cn/game/games/util/DAO.java",
+    "game/src/main/resources/gm-console/workbench.js",
+    "game/src/test/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptancePlatformTest.java",
+    "tools/ai-sop/ai-sop.lock.json"
+  ],
+  "changedSymbols": [
+    "PlayerSaveCoordinator#isSandboxPlayerId",
+    "PlayerSaveCoordinator#Mutation#close",
+    "PlayerSaveCoordinator#markDirty",
+    "PlayerSaveCoordinator#submit",
+    "PlayerHelper#checkCondition",
+    "DAO#execute",
+    "DAO#executeDbTaskList",
+    "PushService#pushMessage",
+    "RankService#setScore",
+    "RankService#setScoreAsyncInternal",
+    "RankService#updateScore",
+    "RankService#updateScoreAsync",
+    "FeatureWorkbenchService#buildCatalog",
+    "GmWebConsoleServer#buildRouter",
+    "SandboxExecutionGuard",
+    "ModuleAcceptanceEngine",
+    "InProcessAcceptanceKit",
+    "ConditionSatisfier",
+    "CostProvisioner",
+    "SandboxResetter",
+    "ItemModuleAcceptanceSuite",
+    "ShopModuleAcceptanceSuite"
+  ],
+  "entryPoints": [
+    "QUERY:GET /gm-console/api/workbench/modules",
+    "QUERY:GET /gm-console/api/workbench/acceptance/suites",
+    "MUTATE:POST /gm-console/api/workbench/acceptance/run",
+    "MUTATE:ItemUseRequest_0b000003",
+    "MUTATE:ItemSellRequest_0b000007",
+    "QUERY:ShopItemListRequest_15000001",
+    "MUTATE:ShopItemBuyRequest_15000003",
+    "RESET:ShopHeishiRefreshRequest_15000005",
+    "MUTATE:MonthCardBuyRequest_15000010",
+    "MUTATE:ShopChapterPacksBuyRequest_15000020",
+    "MUTATE:ShopFundPassBuyRequest_15000030",
+    "MUTATE:ShopFundPassRewardRequest_15000032"
+  ],
+  "upstreamCallers": [
+    "GmWebConsoleServer",
+    "FeatureWorkbenchService",
+    "ModuleAcceptancePlatformTest"
+  ],
+  "downstreamEffects": [
+    {
+      "effectType": "MUTATION",
+      "targetSystem": "Sandbox Player (playerId >= 900_000_000_000L)",
+      "persistenceMethod": "In-memory hermetic sandbox with PlayerSaveCoordinator virtual confirmation (zero MySQL/Redis persistence)",
+      "details": "ModuleAcceptanceEngine executes contract and matrix scan cases inside sandbox player mailbox and rolls back state after each case."
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "PlayerSaveCoordinator / DAO / PushService / RankService",
+      "persistenceMethod": "SandboxExecutionGuard bypass",
+      "details": "Suppresses DB writes, global marquee broadcasts, and Redis ZSET rank updates for sandbox player IDs and sandbox execution threads."
+    }
+  ],
+  "stateReadsWrites": [
+    {
+      "stateKey": "PlayerSaveCoordinator.lanes",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "For sandbox playerId >= 900_000_000_000L, confirmedVersion is immediately aligned with version without invoking PlayerSnapshotWriter"
+    },
+    {
+      "stateKey": "SandboxPlayer.modules",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "In-memory sandbox player modules reset per case via SandboxResetter / PlayerSnapshotService"
+    },
+    {
+      "stateKey": "ModuleAcceptanceEngine.suites",
+      "operation": "READ",
+      "persisted": false,
+      "persistenceTarget": "In-memory registered ModuleAcceptanceSuite catalog"
+    }
+  ],
+  "behaviorVariants": [
+    {
+      "typeKey": "normalPlayerSaveAndBroadcast",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Normal players (playerId < 900_000_000_000L) retain 100% original PlayerSaveCoordinator persistence, DAO execution, PushService broadcasts, and RankService Redis writes."
+    },
+    {
+      "typeKey": "legacyProtoInvokeAndWorkbench",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Existing /gm-console/api/proto/invoke and /gm-console/api/workbench/modules endpoints preserve all existing response fields and behavior."
+    },
+    {
+      "typeKey": "sandboxPlayerVirtualConfirm",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "Sandbox players (playerId >= 900_000_000_000L) auto-confirm mutations in PlayerSaveCoordinator without DB/Redis writes and suppress DAO, PushService, and RankService side effects.",
+      "reason": "Per 01_server_rules.md BR-02/EX-02, prevents WRITE_PROTECTED lockups, DB pollution, marquee spam, and rank corruption during exhaustive matrix scans."
+    },
+    {
+      "typeKey": "CONTRACT",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "AcceptanceRunMode.CONTRACT executes functional contract and negative boundary cases without auto-bypassing tested limits.",
+      "reason": "Per 01_server_rules.md BR-01, verifies business logic, error codes, cross-day resets, and idempotency."
+    },
+    {
+      "typeKey": "MATRIX_SCAN",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "AcceptanceRunMode.MATRIX_SCAN iterates all formal config table rows with auto-provisioning and constraint bypassing.",
+      "reason": "Per 01_server_rules.md BR-01/BR-03/BR-04, verifies polymorphic handler branches against 100% of formal config entries."
+    },
+    {
+      "typeKey": "ALL",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "AcceptanceRunMode.ALL runs both CONTRACT and MATRIX_SCAN in sequence and aggregates the report.",
+      "reason": "Per 01_server_rules.md BR-01/BR-05, supports one-click comprehensive module acceptance."
+    },
+    {
+      "typeKey": "PASSED",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "AcceptanceCaseStatus.PASSED indicates case setup, protocol execution, and all semantic assertions succeeded.",
+      "reason": "Per 01_server_rules.md BR-03.3, four-state failure attribution model."
+    },
+    {
+      "typeKey": "PROVISION_FAILED",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "AcceptanceCaseStatus.PROVISION_FAILED indicates GM command or provisioning helper threw an error during ARRANGE.",
+      "reason": "Per 01_server_rules.md BR-03.3/EX-03, isolates test tool failures from business defects."
+    },
+    {
+      "typeKey": "FIXTURE_DEFECT",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "AcceptanceCaseStatus.FIXTURE_DEFECT indicates provisioning succeeded but PRE_CHECK state verification failed.",
+      "reason": "Per 01_server_rules.md BR-03.3/EX-03, triggers circuit breaker after 3 consecutive fixture defects."
+    },
+    {
+      "typeKey": "SUT_FAILURE",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "AcceptanceCaseStatus.SUT_FAILURE indicates target business protocol threw an unhandled exception, logged an ERROR event, or returned an unexpected errorCode.",
+      "reason": "Per 01_server_rules.md BR-03.3/EX-04, pinpoints real code or config table defects."
+    },
+    {
+      "typeKey": "ASSERTION_FAILED",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "AcceptanceCaseStatus.ASSERTION_FAILED indicates protocol returned ok but resource delta or module state violated expected conservation invariants.",
+      "reason": "Per 01_server_rules.md BR-03.3, catches silent semantic bugs where rewards or state changes are missing."
+    },
+    {
+      "typeKey": "itemAcceptanceSuite0x0b",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "ItemModuleAcceptanceSuite covering ItemUse polymorphic enum branches and ItemSell decompose scan across ItemManager.",
+      "reason": "Per 01_server_rules.md BR-07.1, flagship acceptance suite for module 0x0b."
+    },
+    {
+      "typeKey": "shopAcceptanceSuite0x15",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "ShopModuleAcceptanceSuite covering shop contract cases and exhaustive purchase scan across ShopItemManager, MonthCardManager, ChapterPacksManager, and RechargeManager.",
+      "reason": "Per 01_server_rules.md BR-07.2, flagship acceptance suite for module 0x15."
+    },
+    {
+      "typeKey": "COMMITTED",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "PlayerSaveCoordinator.Outcome.COMMITTED and Resolution.COMMITTED retain 100% legacy behavior for normal player save confirmation."
+    },
+    {
+      "typeKey": "NOT_WRITTEN",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "PlayerSaveCoordinator.Outcome.NOT_WRITTEN retains 100% legacy error propagation when normal player save fails without writing."
+    },
+    {
+      "typeKey": "UNKNOWN",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "PlayerSaveCoordinator.Outcome.UNKNOWN retains 100% legacy circuit-breaker and lockup protection for normal players."
+    },
+    {
+      "typeKey": "NOT_COMMITTED",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "PlayerSaveCoordinator.Resolution.NOT_COMMITTED retains 100% legacy manual operational reconciliation semantics."
+    }
+  ],
+  "lifecycleFacets": [
+    {
+      "facetId": "INIT",
+      "coverage": "TOUCHED",
+      "evidence": "ModuleAcceptanceEngine#init and SandboxExecutionGuard#getOrCreateSandboxPlayer initialize registered ModuleAcceptanceSuite instances and sandbox Player with default Account and VirtualGameClient."
+    },
+    {
+      "facetId": "QUERY",
+      "coverage": "TOUCHED",
+      "evidence": "FeatureWorkbenchService#buildCatalog attaches acceptanceSuite metadata; GmWebConsoleServer serves GET /gm-console/api/workbench/acceptance/suites; ShopModuleAcceptanceSuite verifies ShopItemListRequest_15000001."
+    },
+    {
+      "facetId": "VALIDATE",
+      "coverage": "TOUCHED",
+      "evidence": "ModuleAcceptanceEngine#runSuite enforces RunMode.PRODUCTION hard block (ErrorMsgEnum.production_gm_not_allow), sandbox playerId >= 900_000_000_000L range check, PRE_CHECK fixture verification, and 3-failure circuit breaker."
+    },
+    {
+      "facetId": "MUTATE",
+      "coverage": "TOUCHED",
+      "evidence": "InProcessAcceptanceKit#invokeProto dispatches formal requests (ItemUseRequest_0b000003, ItemSellRequest_0b000007, ShopItemBuyRequest_15000003, etc.) inside the sandbox player mailbox with CostProvisioner and ConditionSatisfier."
+    },
+    {
+      "facetId": "PERSIST",
+      "coverage": "TOUCHED",
+      "evidence": "PlayerSaveCoordinator#isSandboxPlayerId virtual-confirms mutations for playerId >= 900_000_000_000L without calling PlayerSnapshotWriter, while keeping normal player persistence 100% unchanged; DAO bypasses standalone table writes in sandbox scope."
+    },
+    {
+      "facetId": "RESET",
+      "coverage": "TOUCHED",
+      "evidence": "SandboxResetter#resetModules invokes BasePlayerModule#resetForTest and PlayerSnapshotService#restore in the per-case TEARDOWN finally block; ShopModuleAcceptanceSuite verifies cross-day quota reset and ShopHeishiRefreshRequest_15000005."
+    },
+    {
+      "facetId": "SERIALIZE",
+      "coverage": "TOUCHED",
+      "evidence": "ModuleAcceptanceReport#toMap and AcceptanceCaseResult#toMap serialize structured execution reports, branchCoverage, and failedItems for POST /gm-console/api/workbench/acceptance/run."
+    },
+    {
+      "facetId": "COMPENSATE",
+      "coverage": "TOUCHED",
+      "evidence": "AcceptanceContext#executeContractCase finally block unconditionally restores sandbox module state via SandboxResetter#resetModules, stops forced RequestTraceService recording, and resets virtual time/RNG overrides even when a config row throws NullPointerException."
+    }
+  ],
+  "invariants": [
+    {
+      "invariantId": "INV-PROD-ACCEPTANCE-BLOCKED",
+      "statement": "All ModuleAcceptanceEngine methods and /gm-console/api/workbench/acceptance/* HTTP routes must fail immediately with ErrorMsgEnum.production_gm_not_allow in RunMode.PRODUCTION.",
+      "violationRisk": "Arbitrary item provisioning or config scanning executed in production."
+    },
+    {
+      "invariantId": "INV-SANDBOX-ZERO-PERSISTENCE-AND-RELEASABLE",
+      "statement": "Sandbox players (playerId >= 900_000_000_000L) must never trigger DB/Redis writes, never enter WRITE_PROTECTED state, never pollute PushService or RankService, and must be cleanly removable via PlayerManager#deletePlayer.",
+      "violationRisk": "Test database pollution, 5-minute write-protection deadlock, marquee broadcast storm, or permanent memory leak in PlayerManager."
+    },
+    {
+      "invariantId": "INV-PER-CASE-HERMETIC-ROLLBACK",
+      "statement": "Each contract case and matrix config row must execute in an isolated micro-loop that resets affected module state in finally and attributes tool errors (PROVISION_FAILED/FIXTURE_DEFECT) separately from business errors (SUT_FAILURE/ASSERTION_FAILED).",
+      "violationRisk": "Cascading false failures across config rows or masking real business/config defects."
+    }
+  ],
+  "legacyPaths": [
+    {
+      "pathName": "PlayerSaveCoordinator#submit",
+      "protectedBehavior": "Normal players (playerId < 900_000_000_000L) continue to submit snapshots to PlayerSnapshotWriter and track dirty/risk state identically to legacy.",
+      "regressionCaseId": "TC-MAP-02"
+    },
+    {
+      "pathName": "QUERY:GET /gm-console/api/workbench/modules",
+      "protectedBehavior": "Existing workbench module catalog and protocol simulation fields remain intact while adding acceptanceSuite metadata.",
+      "regressionCaseId": "TC-MAP-05"
+    }
+  ],
+  "requiredRegressionCases": [
+    "TC-MAP-02",
+    "TC-MAP-05"
+  ],
+  "excludedWithReason": []
+}

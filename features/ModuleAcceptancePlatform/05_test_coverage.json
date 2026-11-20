@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ModuleAcceptancePlatform",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "3f7cab83ac5354012bfea17272fd21239375ddd31afd93ec5a7951c5c90334aa",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "fa713b6b95c75b1ca4dc6cdc40c61646530aec1f7bffc41795f801664149c599",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "6e68903c7b022cc537de6f85c9d5ef51f1c0810d82fdfeeeb9b243c55b30a5a5",
+  "cases": [
+    {
+      "id": "TC-MAP-01",
+      "title": "项目自建独立 Skill 真源落位、Spec-Code 双源交叉比对与三级冲突裁决规范验证",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-06",
+        "AC-01"
+      ],
+      "designIds": [
+        "DR-06",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-PROD-ACCEPTANCE-BLOCKED"
+      ],
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "entryPointIds": [
+        "QUERY:GET /gm-console/api/workbench/acceptance/suites"
+      ],
+      "variantKeys": [
+        "ALL"
+      ],
+      "facetIds": [
+        "INIT",
+        "VALIDATE"
+      ],
+      "bypassesPriorQuery": false,
+      "setup": [
+        "定位工作区根目录与 `.ai-workspace/skills/module-acceptance-tester/SKILL.md` 真源文件路径"
+      ],
+      "trigger": [
+        "读取 `.ai-workspace/skills/module-acceptance-tester/SKILL.md` 全文并校验 YAML Frontmatter、Spec-Code 双源交叉比对章节、三级冲突裁决表与四步生成 SOP"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "SKILL.md.exists",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "SKILL.md.content",
+            "operator": "CONTAINS",
+            "expected": "SPEC_CODE_MISMATCH"
+          },
+          {
+            "target": "SKILL.md.content",
+            "operator": "CONTAINS",
+            "expected": "DOC_DRIFT_WARNING"
+          }
+        ]
+      },
+      "cleanup": [
+        "关闭只读文件流"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptancePlatformTest.java#testSkillSourceOfTruthAndDualSourceRules"
+    },
+    {
+      "id": "TC-MAP-02",
+      "title": "沙盒玩家免落盘虚拟确认、副作用静默与常规玩家 PlayerSaveCoordinator 表征回归验证",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-02",
+        "EX-02",
+        "AC-02"
+      ],
+      "designIds": [
+        "DC-02",
+        "DC-03",
+        "DR-01",
+        "DR-03",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-SANDBOX-ZERO-PERSISTENCE-AND-RELEASABLE"
+      ],
+      "testTypes": [
+        "CHARACTERIZATION",
+        "FUNCTIONAL",
+        "INTEGRATION"
+      ],
+      "entryPointIds": [
+        "MUTATE:POST /gm-console/api/workbench/acceptance/run"
+      ],
+      "variantKeys": [
+        "normalPlayerSaveAndBroadcast",
+        "sandboxPlayerVirtualConfirm"
+      ],
+      "facetIds": [
+        "INIT",
+        "MUTATE",
+        "PERSIST",
+        "RESET",
+        "VALIDATE"
+      ],
+      "bypassesPriorQuery": true,
+      "setup": [
+        "初始化带计数桩 Writer 的 PlayerSaveCoordinator、沙盒玩家 sandboxPlayerId = 900_000_000_015L（含默认 Account 与 VirtualGameClient）与常规玩家 normalPlayerId = 10001L"
+      ],
+      "trigger": [
+        "对沙盒玩家连续执行 50 次 beginMutation 与 submit，检查 status 并调用 PlayerManager.deletePlayer 释放",
+        "在 SandboxExecutionGuard 静默作用域内调用 DAO.execute、PushService.pushMessage 与 RankService.setScore/updateScore",
+        "对常规玩家（normalPlayerSaveAndBroadcast）执行 beginMutation 与 submit 持久化写入并通过 reloadFresh / selectById 冷读验证"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "sandboxSubmission.succeeded",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "sandboxWriterCallCount",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "sandboxStatus.observedDirty",
+            "operator": "EQ",
+            "expected": false
+          },
+          {
+            "target": "sandboxStatus.writeProtected",
+            "operator": "EQ",
+            "expected": false
+          },
+          {
+            "target": "normalWriterCallCount",
+            "operator": "EQ",
+            "expected": 1
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "PlayerManager.deletePlayer(sandboxPlayer)",
+            "operator": "NE",
+            "expected": "null"
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "PlayerData",
+            "operator": "UNCHANGED",
+            "expected": "reloadFresh",
+            "coldReloadEntity": "PlayerData"
+          }
+        ]
+      },
+      "cleanup": [
+        "清理测试 PlayerManager 中的临时玩家并复位 SandboxExecutionGuard 作用域"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptancePlatformTest.java#testSandboxPlayerVirtualConfirmSideEffectMuteAndLegacySaveCharacterization"
+    },
+    {
+      "id": "TC-MAP-03",
+      "title": "五阶段单用例沙盒微环、三大通用造数破障器、四态精准归因与连续 3 次夹具失败熔断验证",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-01",
+        "BR-03",
+        "EX-03",
+        "EX-04",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-04",
+        "DC-05",
+        "DC-06",
+        "DR-02",
+        "DR-05",
+        "TW-03"
+      ],
+      "invariantIds": [
+        "INV-PER-CASE-HERMETIC-ROLLBACK"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE"
+      ],
+      "entryPointIds": [
+        "MUTATE:POST /gm-console/api/workbench/acceptance/run"
+      ],
+      "variantKeys": [
+        "PASSED",
+        "PROVISION_FAILED",
+        "FIXTURE_DEFECT",
+        "SUT_FAILURE",
+        "ASSERTION_FAILED"
+      ],
+      "facetIds": [
+        "INIT",
+        "VALIDATE",
+        "MUTATE",
+        "RESET",
+        "COMPENSATE",
+        "SERIALIZE"
+      ],
+      "bypassesPriorQuery": true,
+      "setup": [
+        "获取沙盒测试玩家 Player，初始化 InProcessAcceptanceKit 与 AcceptanceContext"
+      ],
+      "trigger": [
+        "调用 CostProvisioner.provisionShopPayment 准备 RMB 直购代金券并调用 player.pay(PayType.ShopItem, ...)",
+        "调用 ConditionSatisfier.satisfyAllFunctionsAndBaseLevel 与 setSandboxGuildContext",
+        "在 AcceptanceContext 中分别执行触发 PROVISION_FAILED、FIXTURE_DEFECT、SUT_FAILURE(NPE)、ASSERTION_FAILED、PASSED 的微环用例，以及连续 3 次 FIXTURE_DEFECT 熔断用例"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "rmbVoucherPayFuture.result",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "fourStateAttribution",
+            "operator": "EQ",
+            "expected": "PROVISION_FAILED,FIXTURE_DEFECT,SUT_FAILURE,ASSERTION_FAILED,PASSED"
+          },
+          {
+            "target": "circuitBrokenAfterThreeFixtureFailures",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "player.guildIdAfterTeardown",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ]
+      },
+      "cleanup": [
+        "调用 SandboxExecutionGuard.releaseSandboxPlayer 清理沙盒玩家"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptancePlatformTest.java#testFiveStageMicroLoopFourStateAttributionCircuitBreakerAndProvisioners"
+    },
+    {
+      "id": "TC-MAP-04",
+      "title": "道具模块（0x0b）与商店模块（0x15）双轨验收套件实测、多态分支覆盖度与单条重试验证",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-04",
+        "BR-07",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-07",
+        "DC-08",
+        "TW-04"
+      ],
+      "invariantIds": [
+        "INV-PER-CASE-HERMETIC-ROLLBACK"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "INTEGRATION"
+      ],
+      "entryPointIds": [
+        "MUTATE:ItemUseRequest_0b000003",
+        "MUTATE:ItemSellRequest_0b000007",
+        "QUERY:ShopItemListRequest_15000001",
+        "MUTATE:ShopItemBuyRequest_15000003",
+        "RESET:ShopHeishiRefreshRequest_15000005",
+        "MUTATE:MonthCardBuyRequest_15000010",
+        "MUTATE:ShopChapterPacksBuyRequest_15000020",
+        "MUTATE:ShopFundPassBuyRequest_15000030",
+        "MUTATE:ShopFundPassRewardRequest_15000032"
+      ],
+      "variantKeys": [
+        "CONTRACT",
+        "MATRIX_SCAN",
+        "ALL",
+        "itemAcceptanceSuite0x0b",
+        "shopAcceptanceSuite0x15"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "RESET",
+        "SERIALIZE",
+        "COMPENSATE"
+      ],
+      "bypassesPriorQuery": true,
+      "setup": [
+        "初始化 ManagerHelper.init() 加载正式 XML 配置表，注册 ItemModuleAcceptanceSuite 与 ShopModuleAcceptanceSuite 至 ModuleAcceptanceEngine"
+      ],
+      "trigger": [
+        "调用 ModuleAcceptanceEngine.runSuite 执行 0x0b 与 0x15 的 CONTRACT 与 MATRIX_SCAN 模式",
+        "传入单个 caseId 调用 runSuite 验证单条重试，以及验证未命中多态分支产出 UNCOVERED_BRANCH 告警"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "contractReport.failedCases",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "matrixReport.totalCases",
+            "operator": "GT",
+            "expected": 0
+          }
+        ],
+        "serverState": [
+          {
+            "target": "matrixReport.provisionFailures",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "singleRetryReport.totalCases",
+            "operator": "EQ",
+            "expected": 1
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "uncoveredBranchWarningPresent",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "清理沙盒玩家与临时注册的测试套件"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptancePlatformTest.java#testItemAndShopAcceptanceSuitesDualTrackAndSingleCaseRetry"
+    },
+    {
+      "id": "TC-MAP-05",
+      "title": "GM Web 工作台验收 HTTP API、生产态双重硬阻断与模块目录表征回归验证",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-05",
+        "EX-01",
+        "EX-05",
+        "AC-05"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-09",
+        "DC-10",
+        "DR-04",
+        "TW-05"
+      ],
+      "invariantIds": [
+        "INV-PROD-ACCEPTANCE-BLOCKED"
+      ],
+      "testTypes": [
+        "CHARACTERIZATION",
+        "FUNCTIONAL",
+        "SECURITY"
+      ],
+      "entryPointIds": [
+        "QUERY:GET /gm-console/api/workbench/modules",
+        "QUERY:GET /gm-console/api/workbench/acceptance/suites",
+        "MUTATE:POST /gm-console/api/workbench/acceptance/run"
+      ],
+      "variantKeys": [
+        "legacyProtoInvokeAndWorkbench",
+        "CONTRACT",
+        "MATRIX_SCAN",
+        "ALL"
+      ],
+      "facetIds": [
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST",
+        "SERIALIZE"
+      ],
+      "bypassesPriorQuery": false,
+      "setup": [
+        "在 RunMode.DEV 下启动 GmWebConsoleServer（绑定 127.0.0.1、端口 0 动态分配）"
+      ],
+      "trigger": [
+        "请求 GET /gm-console/api/workbench/modules 表征验证 legacyProtoInvokeAndWorkbench 既有字段并核验 acceptanceSuite 元数据",
+        "请求 GET /gm-console/api/workbench/acceptance/suites、POST /gm-console/api/workbench/acceptance/run 及 GET /gm-console/workbench.js",
+        "切换至 RunMode.PRODUCTION 验证引擎与 HTTP 路由双重硬阻断（返回 ErrorMsgEnum.production_gm_not_allow = 24），并通过 reloadFresh / selectById 验证常规玩家持久化状态无污染"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "devAcceptanceRunHttp.ok",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "prodAcceptanceRunHttp.errorCode",
+            "operator": "EQ",
+            "expected": 24
+          }
+        ],
+        "serverState": [
+          {
+            "target": "workbenchModulesCatalog.0x0b.acceptanceSuite.available",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "workbenchJs.containsRunAcceptance",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "unknownModuleErrorCode",
+            "operator": "EQ",
+            "expected": "ErrorMsgEnum.request_parameter_error"
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "PlayerData",
+            "operator": "UNCHANGED",
+            "expected": "reloadFresh",
+            "coldReloadEntity": "PlayerData"
+          }
+        ]
+      },
+      "cleanup": [
+        "恢复 RunMode.DEV 并停止测试 GmWebConsoleServer"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptancePlatformTest.java#testWorkbenchAcceptanceHttpApiProductionHardBlockAndLegacyCatalogCharacterization"
+    }
+  ],
+  "riskExemptions": []
+}
