@@ -1,7 +1,0 @@
-{
-  "workingTreeDigest": "e4581288e6dcaf12c580c04c618978590829cb14f994ab579e199b612d2d917f",
-  "details": "compileJava compileTestJava exit 0 after persisting the daily free-refresh flag on the caravan player model.",
-  "exitCode": 0,
-  "command": ".\\gradlew.bat compileJava compileTestJava --offline -q",
-  "executedAt": "2026-10-15T02:35:30Z"
-}
