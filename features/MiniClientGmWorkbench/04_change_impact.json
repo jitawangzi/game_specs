@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "MiniClientGmWorkbench",
+  "baseline": "5eecf671280f4f8356ed6001dc06bdab967d2dbe",
+  "baselineInputDigest": "ac1491869f6d7c97e6257ff5014ea21a0a81c5d5914c9a818a0377121d7eb035",
+  "changeSetDigest": "30b8319afb32067d07970090dc3a6fe53ff1f5783d2767ebc4b969b388703edc",
+  "taskId": "mini-client-gm-v1",
+  "changedFiles": [
+    "game/src/main/java/cn/game/games/net/client/GameClient.java",
+    "game/src/main/java/cn/game/games/net/game/gm/GmStateDiffUtil.java",
+    "game/src/main/java/cn/game/games/net/game/gm/PlayerInspectService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/ProtoCatalogService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/RequestTraceService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/proto/ProtoJsonCodec.java",
+    "game/src/main/java/cn/game/games/net/game/gm/proto/ProtocolCaptureSession.java",
+    "game/src/main/java/cn/game/games/net/game/gm/proto/ProtocolSimulationService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/proto/VirtualGameClient.java",
+    "game/src/main/java/cn/game/games/net/game/gm/repair/OpsRepairService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/web/FeatureWorkbenchService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/web/GmWebConsoleServer.java",
+    "game/src/main/java/cn/game/games/net/game/handler/GameBaseHandler.java",
+    "game/src/main/java/cn/game/games/net/game/manager/GameClientManager.java",
+    "game/src/main/resources/gm-console/index.html",
+    "game/src/main/resources/gm-console/workbench.js",
+    "game/src/test/java/cn/game/games/net/game/gm/proto/ProtoJsonCodecTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/web/FeatureWorkbenchServiceTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/web/MiniClientGmWorkbenchHttpTest.java"
+  ],
+  "changedSymbols": [
+    "GameClient#sendProtocol",
+    "GameClient#needProcess",
+    "GameClient#toDetailString",
+    "GameClient#close",
+    "GameClient#beginThreadLocalCapture",
+    "GameClient#endThreadLocalCapture",
+    "GameClientManager#removeGameClient",
+    "GameBaseHandler#dispatch",
+    "ProtoCatalogService#listCatalog",
+    "RequestTraceService#beginForcedTrace",
+    "RequestTraceService#endForcedTrace",
+    "PlayerInspectService#inspectSnapshot",
+    "OpsRepairService#computeStateDiff",
+    "GmStateDiffUtil#computeFlatDiff",
+    "GmStateDiffUtil#computeNestedDiff",
+    "ProtoJsonCodec#fromJson",
+    "ProtoJsonCodec#toMap",
+    "VirtualGameClient",
+    "ProtocolSimulationService#invoke",
+    "FeatureWorkbenchService#buildCatalog",
+    "GmWebConsoleServer#createRouter",
+    "GmWebConsoleServer#executeBlocking"
+  ],
+  "entryPoints": [
+    "QUERY:GET /gm-console/api/bootstrap",
+    "QUERY:GET /gm-console/api/panels",
+    "QUERY:GET /gm-console/panels/:panelFile",
+    "QUERY:GET /gm-console/api/workbench/modules",
+    "QUERY:GET /gm-console/api/workbench/players",
+    "MUTATE:POST /gm-console/api/proto/invoke",
+    "MUTATE:POST /gm-console/api/workbench/test-login",
+    "MUTATE:POST /gm-console/api/execute",
+    "QUERY:GET /gm-console",
+    "QUERY:GET /gm-console/workbench.js"
+  ],
+  "upstreamCallers": [
+    "GmWebConsoleServer",
+    "ProtoJsonCodec",
+    "FeatureWorkbenchService",
+    "ProtocolSimulationService"
+  ],
+  "downstreamEffects": [
+    {
+      "effectType": "MUTATION",
+      "targetSystem": "DispatcherImpl / GameBaseHandler",
+      "persistenceMethod": "Processor#process(playerId, Runnable)",
+      "details": "Simulated protocol requests execute serialized inside target player's virtual thread mailbox using authentic handler chain."
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "BasePlayerModule / PlayerSaveCoordinator",
+      "persistenceMethod": "Framework scheduled dirty save (unchanged)",
+      "details": "Player module changes produced by simulated requests reuse normal player persistence without creating half-initialized players."
+    }
+  ],
+  "stateReadsWrites": [
+    {
+      "stateKey": "GameClient.ACTIVE_CAPTURE",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "Per-thread ThreadLocal capture probe bound only inside non-prod invoke window and unconditionally removed in finally"
+    },
+    {
+      "stateKey": "RequestTraceService.currentBuilder",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "Per-thread isolated TraceBuilder for forced trace capture without mutating global RequestTraceService.enabled"
+    },
+    {
+      "stateKey": "PlayerManager.id_players",
+      "operation": "READ",
+      "persisted": false,
+      "persistenceTarget": "Read-only online player lookup and sanitized workbench summary list"
+    }
+  ],
+  "behaviorVariants": [
+    {
+      "typeKey": "legacyGmConsoleEndpoints",
+      "relationToLegacy": "N_A",
+      "description": "Existing /gm-console/api/bootstrap, /execute, /panels, /panels/:panelFile endpoints and 17011 port conflict guard keep exact contract and behavior.",
+      "reason": "GmWebConsoleServer#createRouter preserves existing /bootstrap, /execute, and /panels endpoints identically without modification."
+    },
+    {
+      "typeKey": "websocketGameClientSend",
+      "relationToLegacy": "N_A",
+      "description": "Normal GameClient WebSocket protocol sends and needProcess sequence/rate checks outside an active ThreadLocal capture window remain completely unchanged.",
+      "reason": "GameClient#sendProtocol preserves normal WebSocket sending path outside active ThreadLocal capture sessions without modification."
+    },
+    {
+      "typeKey": "globalRingTrace",
+      "relationToLegacy": "N_A",
+      "description": "Existing gm.trace.start/stop/query ring buffer behavior and enabled/filterPlayerId toggles remain unchanged.",
+      "reason": "RequestTraceService#startRingTrace preserves global request trace ring buffer operation untouched by per-request forced trace sessions."
+    },
+    {
+      "typeKey": "miniClientProtoSimulate",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "New HTTP protocol simulator routes any registered Request into online player virtual thread via ProtocolSimulationService with single-choke capture, needProcess bypass, and optional mirrorToRealClient.",
+      "reason": "Per 01_server_rules.md BR-04..BR-06, enables typed form-driven mini-client debugging and Test AI protocol invocation through GmWebConsoleServer."
+    },
+    {
+      "typeKey": "workbenchTestLogin",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "New POST /gm-console/api/workbench/test-login drives authentic PlayerHandler#login via VirtualGameClient (null-channel guarded) and awaits async Future completion before setting GameClientState.IN_GAME.",
+      "reason": "Per 01_server_rules.md BR-05 & EX-04, allows non-production testing without external WS clients while refusing to fabricate partial uninitialized Player instances."
+    },
+    {
+      "typeKey": "isolatedRequestTrace",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "RequestTraceService#beginForcedTrace/endForcedTrace captures per-invoke resources and ERROR logs without mutating global RequestTraceService.enabled.",
+      "reason": "Per 01_server_rules.md BR-06 & EX-06, provides synchronized TraceRecord on simulated calls without interfering with standing trace sessions."
+    }
+  ],
+  "lifecycleFacets": [
+    {
+      "facetId": "INIT",
+      "coverage": "TOUCHED",
+      "evidence": "ProtoCatalogService#listCatalog parses .proto module headers; FeatureWorkbenchService initializes aggregated module workbench catalog; VirtualGameClient safely initializes with null ws."
+    },
+    {
+      "facetId": "QUERY",
+      "coverage": "TOUCHED",
+      "evidence": "GmWebConsoleServer adds executeBlocking GET /gm-console/api/workbench/modules and players while keeping /api/bootstrap, /api/panels and PlayerInspectService#inspectSnapshot read-only."
+    },
+    {
+      "facetId": "VALIDATE",
+      "coverage": "TOUCHED",
+      "evidence": "ProtocolSimulationService#invoke enforces RunMode.PRODUCTION rejection, online player checks, Request whitelist, and ProtoJsonCodec strict field validation; GameClient#needProcess bypasses seq/rate checks during capture."
+    },
+    {
+      "facetId": "MUTATE",
+      "coverage": "INHERITED",
+      "evidence": "ProtocolSimulationService delegates execution into Processor and DispatcherImpl#dispatch so existing Handler/Module mutations run untouched."
+    },
+    {
+      "facetId": "PERSIST",
+      "coverage": "INHERITED",
+      "evidence": "OpsRepairService#computeStateDiff delegates diff computation to shared GmStateDiffUtil; Player module persistence reuses BasePlayerModule framework saves."
+    },
+    {
+      "facetId": "RESET",
+      "coverage": "INHERITED",
+      "evidence": "GmWebConsoleServer#createRouter and FeatureWorkbenchService action bindings reuse existing GmDispatcher#execute actions such as gm.resetModule and time.reset without altering module reset semantics."
+    },
+    {
+      "facetId": "SERIALIZE",
+      "coverage": "TOUCHED",
+      "evidence": "ProtoJsonCodec provides protobuf-java 3.12.2 JSON bidirectional conversion; GameClient#sendProtocol(int,int,byte[],int,boolean) intercepts at single entry before isActive/recentMessages."
+    },
+    {
+      "facetId": "COMPENSATE",
+      "coverage": "TOUCHED",
+      "evidence": "ProtocolSimulationService#invoke, GameBaseHandler#dispatch and GameClientManager#removeGameClient clear ThreadLocal ACTIVE_CAPTURE/TraceBuilder in finally and guard null channel."
+    }
+  ],
+  "invariants": [
+    {
+      "invariantId": "INV-PROD-SIMULATION-BLOCKED",
+      "statement": "RunMode.PRODUCTION rejects all protocol simulation and test-login invocations before payload parsing or player lookup and returns simulationEnabled=false.",
+      "violationRisk": "Production server exposure allowing unauthorized arbitrary protocol replay or test login."
+    },
+    {
+      "invariantId": "INV-CAPTURE-HOOK-CLEANUP",
+      "statement": "GameClient ThreadLocal ProtocolCaptureSession and forced TraceBuilder are always cleared in finally regardless of handler outcome or exception, without mutating curMessageSeq, rate counters, or recentMessages.",
+      "violationRisk": "Swallowed/corrupted WebSocket sequence or swallowed real responses on subsequent player requests."
+    },
+    {
+      "invariantId": "INV-ONLINE-PLAYER-REQUIRED",
+      "statement": "ProtocolSimulationService and test-login never construct a partial uninitialized Player instance and safely guard null VirtualGameClient channels across GameClientManager.",
+      "violationRisk": "NPE in GameClientManager#removeGameClient or corrupted cache/DB state from partial Player objects."
+    },
+    {
+      "invariantId": "INV-LEGACY-GM-CONSOLE-INTACT",
+      "statement": "Existing GmWebConsoleServer endpoints (/bootstrap, /execute, /panels), 17011 port guard, and OpsRepairService diff contract remain backward compatible.",
+      "violationRisk": "Regression in existing GM console automation or repair audit diffs."
+    }
+  ],
+  "legacyPaths": [
+    {
+      "pathName": "GmWebConsoleServer#executeAndBootstrap",
+      "protectedBehavior": "Existing /gm-console/api/bootstrap, /execute, /panels and X-GM-Token auth enforcement behave identically.",
+      "regressionCaseId": "TC-LEGACY-GM-CONSOLE"
+    },
+    {
+      "pathName": "GameClient#sendProtocolAndNeedProcess",
+      "protectedBehavior": "Normal WebSocket client responses, curMessageSeq, and rate limits outside ThreadLocal capture session execute unchanged.",
+      "regressionCaseId": "TC-LEGACY-WS-CLIENT-SEND"
+    },
+    {
+      "pathName": "OpsRepairService#computeStateDiff",
+      "protectedBehavior": "Delegating diff calculation to GmStateDiffUtil produces identical flat path/before/after entries for repair audits.",
+      "regressionCaseId": "TC-LEGACY-REPAIR-DIFF"
+    }
+  ],
+  "excludedWithReason": [
+    {
+      "symbol": "Protocol *.proto files",
+      "reason": "MiniClientGmWorkbench simulates existing protobuf Request/Response/Push messages dynamically without adding or modifying any .proto message definitions."
+    },
+    {
+      "symbol": "CONNECTED",
+      "reason": "Existing GameClientState enum constant untouched by MiniClientGmWorkbench."
+    },
+    {
+      "symbol": "OFFCONNECTED",
+      "reason": "Existing GameClientState enum constant untouched by MiniClientGmWorkbench."
+    },
+    {
+      "symbol": "AUTHED",
+      "reason": "Existing GameClientState enum constant untouched by MiniClientGmWorkbench."
+    },
+    {
+      "symbol": "IN_GAME",
+      "reason": "Existing GameClientState enum constant used by VirtualGameClient to indicate authenticated state."
+    },
+    {
+      "symbol": "MANAGER",
+      "reason": "Existing GameClientState enum constant untouched by MiniClientGmWorkbench."
+    },
+    {
+      "symbol": "LOGOUT",
+      "reason": "Existing GameClientState enum constant untouched by MiniClientGmWorkbench."
+    }
+  ],
+  "requiredRegressionCases": [
+    "TC-LEGACY-GM-CONSOLE",
+    "TC-LEGACY-WS-CLIENT-SEND",
+    "TC-LEGACY-REPAIR-DIFF"
+  ]
+}

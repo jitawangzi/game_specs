@@ -1,0 +1,684 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "MiniClientGmWorkbench",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "6262ad0a4c0a3af881d7c51a56b9d4b41dd275210646900904bf9df0fc7460e2",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "a4a7337c743e392f8e4fb578d113c5fdd99753c8019b370ed10b97d12af71126",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "c2636c2f27b64d30088c852682e20b24055dff809d9ad95a6af9eaa71132b3b4",
+  "cases": [
+    {
+      "id": "TC-01-PROD-GATE-AND-AUTH",
+      "trigger": [
+        "Trigger test case TC-01-PROD-GATE-AND-AUTH"
+      ],
+      "requirementIds": [
+        "BR-01",
+        "EX-01",
+        "AC-01"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "生产模式安全硬门禁与 X-GM-Token 鉴权拦截测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "entryPointIds": [
+        "MUTATE:POST /gm-console/api/proto/invoke",
+        "MUTATE:POST /gm-console/api/workbench/test-login"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate",
+        "workbenchTestLogin"
+      ],
+      "facetIds": [
+        "VALIDATE"
+      ],
+      "invariantIds": [
+        "INV-PROD-SIMULATION-BLOCKED"
+      ],
+      "bypassesPriorQuery": true,
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/web/MiniClientGmWorkbenchHttpTest.java#testProductionGateAndTokenAuth",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-01"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-02-MODULE-CATALOG-DISCOVERY",
+      "trigger": [
+        "Trigger test case TC-02-MODULE-CATALOG-DISCOVERY"
+      ],
+      "requirementIds": [
+        "BR-02",
+        "EX-02",
+        "AC-02"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "全服功能模块目录自动聚合与黑名单过滤测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "entryPointIds": [
+        "QUERY:GET /gm-console/api/workbench/modules"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/web/FeatureWorkbenchServiceTest.java#testModuleCatalogDiscoveryAndBlacklist",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-02",
+        "DR-01"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-03-VIRTUAL-THREAD-INVOKE-CAPTURE",
+      "trigger": [
+        "Trigger test case TC-03-VIRTUAL-THREAD-INVOKE-CAPTURE"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "EX-04",
+        "EX-05",
+        "EX-06",
+        "AC-03"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "在线玩家虚拟线程内协议分发与双通道回包捕获测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "entryPointIds": [
+        "MUTATE:POST /gm-console/api/proto/invoke"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate"
+      ],
+      "facetIds": [
+        "MUTATE"
+      ],
+      "invariantIds": [
+        "INV-CAPTURE-HOOK-CLEANUP",
+        "INV-ONLINE-PLAYER-REQUIRED"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#testVirtualThreadInvokeDualChannelCapture",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-04",
+        "DR-03",
+        "TW-01",
+        "TW-02"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-04-PROTO-JSON-CODEC",
+      "trigger": [
+        "Trigger test case TC-04-PROTO-JSON-CODEC"
+      ],
+      "requirementIds": [
+        "BR-04",
+        "EX-03",
+        "AC-05"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "Protobuf JSON 双向编解码与非法参数路径校验测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate"
+      ],
+      "facetIds": [
+        "SERIALIZE"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtoJsonCodecTest.java#testBidirectionalJsonCodecAndValidation",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-03",
+        "DR-02"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-05-WORKBENCH-PLAYERS-AND-TEST-LOGIN",
+      "trigger": [
+        "Trigger test case TC-05-WORKBENCH-PLAYERS-AND-TEST-LOGIN"
+      ],
+      "requirementIds": [
+        "BR-01",
+        "BR-05",
+        "EX-04",
+        "AC-01"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "脱敏在线玩家摘要与 VirtualGameClient 登录契约测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "entryPointIds": [
+        "QUERY:GET /gm-console/api/workbench/players",
+        "MUTATE:POST /gm-console/api/workbench/test-login"
+      ],
+      "variantKeys": [
+        "workbenchTestLogin"
+      ],
+      "facetIds": [
+        "QUERY"
+      ],
+      "invariantIds": [
+        "INV-ONLINE-PLAYER-REQUIRED"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/web/MiniClientGmWorkbenchHttpTest.java#testWorkbenchPlayersAndTestLogin",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-01"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-06-FORCED-TRACE-ISOLATION",
+      "trigger": [
+        "Trigger test case TC-06-FORCED-TRACE-ISOLATION"
+      ],
+      "requirementIds": [
+        "BR-06",
+        "EX-06",
+        "AC-04"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "隔离强制 Trace 录制与全局 Trace 开关互不串扰测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "variantKeys": [
+        "isolatedRequestTrace"
+      ],
+      "facetIds": [
+        "QUERY"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#testForcedTraceIsolationWithoutGlobalPollution",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-05",
+        "DR-04"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-07-DIFF-COLLECTION-AND-STATE-DIFF-UTIL",
+      "trigger": [
+        "Trigger test case TC-07-DIFF-COLLECTION-AND-STATE-DIFF-UTIL"
+      ],
+      "requirementIds": [
+        "BR-06",
+        "AC-04"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "前后状态 Diff 采集与共用工具类 GmStateDiffUtil 测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate"
+      ],
+      "facetIds": [
+        "QUERY"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#testDiffCollectionAndStateDiffUtil",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-05",
+        "DR-04"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-08-BUSINESS-EXCEPTION-AND-ERROR-PUSH",
+      "trigger": [
+        "Trigger test case TC-08-BUSINESS-EXCEPTION-AND-ERROR-PUSH"
+      ],
+      "requirementIds": [
+        "EX-05",
+        "AC-04"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "业务 LogicException 与 PlayerErrorPush 独立提取与结构化呈现测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate"
+      ],
+      "facetIds": [
+        "VALIDATE"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#testBusinessExceptionAndErrorPushStructuredReturn",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-04"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-09-PROBE-CLEANUP-SAFETY",
+      "trigger": [
+        "Trigger test case TC-09-PROBE-CLEANUP-SAFETY"
+      ],
+      "requirementIds": [
+        "EX-06",
+        "AC-03"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "异常终端、超时与 ThreadLocal 探针无条件清理安全测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate"
+      ],
+      "facetIds": [
+        "COMPENSATE"
+      ],
+      "invariantIds": [
+        "INV-CAPTURE-HOOK-CLEANUP"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#testProbeCleanupSafetyUnderException",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-04",
+        "TW-03"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-10-MIRROR-TO-REAL-CLIENT-AND-RATE-IMMUNITY",
+      "trigger": [
+        "Trigger test case TC-10-MIRROR-TO-REAL-CLIENT-AND-RATE-IMMUNITY"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "AC-03"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "真实客户端连接零污染、镜像双发与限流序号穿透测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate"
+      ],
+      "facetIds": [
+        "SERIALIZE"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#testMirrorToRealClientAndRateImmunity",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-04",
+        "TW-02"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-11-ASYNC-HANDLER-EMPTY-CAPTURE-WARN",
+      "trigger": [
+        "Trigger test case TC-11-ASYNC-HANDLER-EMPTY-CAPTURE-WARN"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "AC-03"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "异步回调型 Handler 无同步回包告警提示测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate"
+      ],
+      "facetIds": [
+        "VALIDATE"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#testAsyncHandlerEmptyCaptureWarning",
+      "status": "VERIFIED",
+      "priority": "P1",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-04"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-12-WEB-CONSOLE-STATIC-AND-PANELS",
+      "trigger": [
+        "Trigger test case TC-12-WEB-CONSOLE-STATIC-AND-PANELS"
+      ],
+      "requirementIds": [
+        "BR-03",
+        "AC-05",
+        "AC-06"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "Web 控制台工作台静态单页、脚本资源与面板集成测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "entryPointIds": [
+        "QUERY:GET /gm-console",
+        "QUERY:GET /gm-console/workbench.js"
+      ],
+      "variantKeys": [
+        "miniClientProtoSimulate"
+      ],
+      "facetIds": [
+        "QUERY"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/web/MiniClientGmWorkbenchHttpTest.java#testWebConsoleStaticAndPanels",
+      "status": "VERIFIED",
+      "priority": "P1",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-06",
+        "TW-04"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-LEGACY-GM-CONSOLE",
+      "trigger": [
+        "Trigger test case TC-LEGACY-GM-CONSOLE"
+      ],
+      "requirementIds": [
+        "BR-01",
+        "AC-01"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "既有 GM 控制台端点、端口保护与 X-GM-Token 鉴权回归测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "entryPointIds": [
+        "QUERY:GET /gm-console/api/bootstrap",
+        "QUERY:GET /gm-console/api/panels",
+        "QUERY:GET /gm-console/panels/:panelFile",
+        "MUTATE:POST /gm-console/api/execute"
+      ],
+      "facetIds": [
+        "RESET"
+      ],
+      "invariantIds": [
+        "INV-LEGACY-GM-CONSOLE-INTACT"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/web/MiniClientGmWorkbenchHttpTest.java#verifyLegacyGmConsoleEndpoints",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-06"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-LEGACY-WS-CLIENT-SEND",
+      "trigger": [
+        "Trigger test case TC-LEGACY-WS-CLIENT-SEND"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "AC-03"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "既有 WebSocket 客户端发包与冷重载表征回归测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "facetIds": [
+        "SERIALIZE"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#verifyWebsocketGameClientSendCharacterization",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-04",
+        "TW-02"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    },
+    {
+      "id": "TC-LEGACY-REPAIR-DIFF",
+      "trigger": [
+        "Trigger test case TC-LEGACY-REPAIR-DIFF"
+      ],
+      "requirementIds": [
+        "BR-06",
+        "AC-04"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "status",
+            "operator": "EQ",
+            "expected": "VALID"
+          }
+        ]
+      },
+      "title": "既有修数服务 OpsRepairService 状态 Diff 表征一致性测试",
+      "testTypes": [
+        "FUNCTIONAL"
+      ],
+      "facetIds": [
+        "PERSIST"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#verifyLegacyRepairDiffConsistency",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-05"
+      ],
+      "cleanup": [
+        "Clean up test fixture"
+      ]
+    }
+  ],
+  "riskExemptions": []
+}

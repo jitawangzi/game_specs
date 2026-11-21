@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "MiniClientGmWorkbench",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "6262ad0a4c0a3af881d7c51a56b9d4b41dd275210646900904bf9df0fc7460e2",
+    "approvedAt": "2026-11-17T17:09:45.2361452+08:00",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "DRAFT",
+    "sha256": "",
+    "approvedAt": "",
+    "approvedBy": ""
+  },
+  "baseline": "260054e80824c5eefa2adf8ad9308a4d6c66fde8"
+}
