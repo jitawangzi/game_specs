@@ -16,6 +16,7 @@
 ### 1. 本服业务与研发测试平台
 | 目录 | 定位与核心内容 |
 |---|---|
+| [ActivitySystem](features/ActivitySystem/) | 跨服活动体系（`CrossActivity` 生命周期、Redis 目录路由、存储 SPI、双轨绑定与跨服 RPC） |
 | [GmAndTestPlatform](features/GmAndTestPlatform/) | 注解自描述 GM 内核、`RunMode` 安全矩阵、`0x6f` 结构化测试协议、虚拟时钟、`gm.inspect`/`gm.trace`/快照与 `simulationclient` 白盒 SDK |
 | [MiniClientGmWorkbench](features/MiniClientGmWorkbench/) | GM 主页模块自动发现、单功能专属工作台、Protobuf 动态表单发包、回包/Push/Trace/Diff 观测 |
 | [ModuleAcceptancePlatform](features/ModuleAcceptancePlatform/) | 进程内模块级双轨自动化验收（`CONTRACT` + `MATRIX_SCAN` 全量配表矩阵扫描）与沙盒虚拟存盘 |
