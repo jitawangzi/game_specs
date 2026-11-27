@@ -134,7 +134,7 @@
 | `GET /modules` Resp: `runMode` | `GmSecurityPolicy.currentRunMode()` | 动态配置 | `string`；枚举名（`DEV`/`TEST`/`PRODUCTION` 等） | 同上 | 同上 | 与 JVM 当前 `RunMode` 一致 |
 | `GET /modules` Resp: `simulationEnabled` | `!currentRunMode().isProduction()` | 动态 | `boolean`；`PRODUCTION` 恒 `false` | 同上 | 同上 | `PRODUCTION` 为 `false`，`DEV/TEST` 为 `true` |
 | `GET /modules` Resp: `modules` | `FeatureWorkbenchService` 聚合 | 动态目录 | `object[]`；每项含 `moduleId`/`moduleIdHex`/`moduleKey`/`title`/`functionName`/`moduleClassHint`/`requests`/`pushes`/`errors`/`actions`/`matchedPanels` | 同上 | 新增包装结构，不影响旧 `proto.catalog` | 自动覆盖代表模块，无重名键 |
-| `GET /modules` Resp: `commonActions` | `GmDispatcher` 通用辅助过滤 | 动态配置 | `object[]`；跨模块共用动作定义列表（`time.*`/`gm.inspect` 等） | 同上 | 同上 | 生产模式物理剔除 `DEV_TEST_ONLY` |
+| `GET /modules` Resp: `commonActions` | `FeatureWorkbenchService` 双键（`id` / `action`）通用辅助过滤 | 动态配置 | `object[]`；跨模块共用动作定义列表（`time.*`/`gm.inspect`/`gm.trace.*`/`gm.resetModule`） | 同上 | 同上 | 生产模式物理剔除 `DEV_TEST_ONLY` |
 | `GET /players` Resp: `simulationEnabled` | `!currentRunMode().isProduction()` | 动态 | `boolean`；`PRODUCTION` 恒 `false` | Web 工作台；同 GM 鉴权 | 新增只读端点 | `PRODUCTION` 必为 `false` |
 | `GET /players` Resp: `players` | `PlayerManager.getAllPlayer()` 脱敏投影 | 动态运行时 | `object[]`；每项仅含 `playerId`/`name`/`level`/`hasRealWsClient`/`isVirtualClient`，空表示无在线玩家，上限 100 | 同上（生产返回空列表） | 仅新增读接口 | 不含 `Account`/IP/Token 隐私字段，生产恒空 |
 | `POST /proto/invoke` Req: `playerId` | 调用方指定目标在线玩家 ID | 动态输入 | `long`；必填，`>0` | 服务端校验；非生产且已过 GM 鉴权 | 新增端点 | `<=0` 或离线/`islogouting` 直接拒绝 |
