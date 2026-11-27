@@ -341,6 +341,19 @@
 - **Cleanup**:
   - 清理测试玩家存储。
 
+### TC-13-PLATFORM-FULL-OPTIMIZATION GM 平台全链路增强（RBAC+审计、并发防刷、快照Diff、活动调度、全模式运维诊断）测试
+<!-- meta: { "id": "TC-13-PLATFORM-FULL-OPTIMIZATION", "title": "GM 平台全链路增强测试", "covers": ["BR-07", "AC-01", "AC-05", "AC-06"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/GmPlatformOptimizationTest.java" } -->
+- **覆盖契约标签**：`testTypes=[UNIT, INTEGRATION, SECURITY]`；`entryPointIds=[MUTATE:POST /gm-console/api/proto/invoke-concurrent, QUERY:GET /gm-console/api/ops/health, QUERY:GET /gm-console/api/ops/audit]`
+- **Setup**: 加载配置管理器与测试玩家，配置临时 `@TempDir` JSONL 审计路径及多角色 RBAC Token。
+- **When**: 执行 RBAC 授权/越权拒绝、审计写入筛选、并发 5 线程模拟协议防刷对比、快照保存与跨步 Diff 对比、`ActivityGm` 开启/结束/销毁/触发周期事件、`ServerDiagnosticsService`/`ConfigHealthService`/`OpsPlayerQueryService`/`CrossClusterDiagnosticsService` 调用与 HTTP 端点安全检查。
+- **Then**:
+  - `READONLY`/`OPERATOR`/`REPAIR`（限定 `OPS_SAFE + OPS_REPAIR`）/`ADMIN` 角色分级拦截、引号命令绕过防护（fail-closed）与 401/403 审计持久化生效；
+  - 并发连发正确聚合错误码与 `aggregateDiff` 并识别多成功防刷风险；
+  - `gm.snapshot.diff` 准确输出字段级变化；
+  - `sendOpsMail` 校验附件物品有效性并经玩家队列修改；离线检索 `PRODUCTION` 仅精确查、`DEV` 全库轻量模糊查；
+  - 畸形 JSON 返回 HTTP 400；三套新面板（`player_inspector.html`/`activity_scheduler.html`/`config_center.html`）可热读取、JS 语法零错误且全模式诊断接口行为受控。
+- **Cleanup**: 清理临时系统属性、测试玩家及内存审计缓冲。
+
 ### TC-LEGACY-REPAIR-DIFF 既有修数服务 OpsRepairService 状态 Diff 表征一致性测试
 <!-- meta: { "id": "TC-LEGACY-REPAIR-DIFF", "title": "既有修数服务 OpsRepairService 状态 Diff 表征一致性测试", "covers": ["BR-06", "AC-04", "DC-05", "INV-LEGACY-GM-CONSOLE-INTACT"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/gm/proto/ProtocolSimulationServiceTest.java#verifyLegacyRepairDiffConsistency" } -->
 - **覆盖契约标签**：`testTypes=[CHARACTERIZATION, COMPATIBILITY]`；`entryPointIds=[MUTATE:POST /gm-console/api/execute]`；`variantKeys=[legacyGmConsoleEndpoints]`；`facetIds=[PERSIST]`；`invariantIds=[INV-LEGACY-GM-CONSOLE-INTACT]`；`bypassesPriorQuery=false`

@@ -111,3 +111,10 @@
 - **AC-06 全工程编译与既有契约兼容性验证**：
   - 全工程执行 `mvn -B -DskipTests compile` 与 `mvn -B -DskipTests test-compile` 全部通过；
   - 本功能新增单元测试/集成测试与已有 `GmAndTestPlatform` 核心测试套件（及 `simulationclient` 编译与兼容性校验）全部执行通过。
+
+### BR-07 平台全链路增强能力（场景录制回放 / 并发防刷 / 活动调度 / 白盒快照Diff / RBAC+审计 / 生产运维诊断）
+1. **多步场景录制导出与一键回放（P0）**：诊断抽屉记录每次经 `window.GmConsole` 发出的 GM/协议步骤，支持导出标准步骤 JSON 与按顺序延时回放。
+2. **并发协议连发幂等与防刷测试（P0）**：支持 `POST /gm-console/api/proto/invoke-concurrent`（2~20 并发虚拟线程同步起跑），返回逐次错误码统计、`aggregateDiff` 与多成功防刷风险告警（`PRODUCTION` 硬拒）。
+3. **活动生命周期与全服周期事件控制中心（P0）**：新增 `@GmGroup("activity")` 动作（`status`/`open`/`end`/`destroy`/`reset`/`triggerEvent`）及 `activity_scheduler.html` 面板，免等物理时间触发活动开闭与跨日/跨周/跨月事件。
+4. **白盒玩家数据树透视与跨步快照 Diff（P0）**：新增 `gm.snapshot.diff` 及 `player_inspector.html`，可按模块树查看与跨快照比对差异。
+5. **RBAC 细粒度权限、JSONL 操作审计与全模式运维诊断（P1/P2）**：引入 `GmRole` (`READONLY < OPERATOR < REPAIR < ADMIN`，其中 `REPAIR` 严格限定为 `OPS_SAFE + OPS_REPAIR`，`DEV_TEST_ONLY` 仅 `ADMIN`；非 `ADMIN` 对未识别命令或非 `/api/execute` 写/调试接口采用 fail-closed 拦截)、`GmAuditLogService` 与 `/gm-console/api/ops/*`（运行健康、分模式轻量离线/在线玩家检索与一致性核对、玩家线程安全补发补偿邮件、审计检索、配表摘要/热更新同步递增 `resourceVersion`/外键完整性巡检、跨服活动/排行调试），其中只读运维能力与审计在 `PRODUCTION` 模式下凭借合法 RBAC Token 保持可用且禁止离线全表模糊扫描。
