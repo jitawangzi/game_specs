@@ -1,0 +1,339 @@
+{
+  "changes": [
+    {
+      "status": "MODIFIED",
+      "path": ".ai-workspace/context/dev-recipes.md",
+      "before": "c78a6085bb2c8c82c06a76d959d08fb5320e93d834a34aafdbcc710b3a7453c6",
+      "after": "2dbe57463b12223b0b3650d09cbb938c9b5a79980176586aff24d907bed82589"
+    },
+    {
+      "status": "ADDED",
+      "path": ".ai-workspace/skills/feature-test-panel-generator/SKILL.md",
+      "before": null,
+      "after": "c9c2bee5919156e010e68084e5d9e6db76bb8492cb5d465eb40a791064090396"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/common/module/activity/ActivityScopeResolver.java",
+      "before": "26568a02c5e8f4ab588667ad326286e3cf8373f993daa7792933808826f35f24",
+      "after": "cc5763e397f7cca69057136550dc398ea5a6c1873a711f7dfc332a69f865129e"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/common/module/activity/CrossGuildWarConfigValidator.java",
+      "before": null,
+      "after": "0cca7b4ec368e76a08fd36fdc78fb890420dc37abdb726ddf136059deecb6b22"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/common/module/activity/CrossWorldBossConfigValidator.java",
+      "before": null,
+      "after": "ac36e03e786508e66ff6d156f819280679951d720e810bc0d0eb8b084b2c4bd6"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/common/module/activity/DefaultActivityScopeResolver.java",
+      "before": "9563f7cf99dbe7abc147fd4983fa452233dbd5100185414a846208c3f13619c8",
+      "after": "cb8cf531e784ec6c8a1133077141956c7f4b9d25d9a6be3253cb60b56da120ce"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/cross/CrossServer.java",
+      "before": "a1312a7008847661d76c1c827224cdac3a6207a523d293b05f6b5dd0e09fbd81",
+      "after": "ea5054a4f458776fe824194bfa6e27aeabd8f07b46a1c0dff9613afd5da9ffe4"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/CrossActivityStore.java",
+      "before": "b5b706eeee06de9a7ccca98ea390be662ba2a3443001a06fd22afe9d03efb9e0",
+      "after": "7129943ade95ca35d7883d4b2c50857c2ebc3e2dab2262f85c2587807f9a26d1"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/DefaultCrossActivityStore.java",
+      "before": "181fd569d2e49e65766ae920d427a879df4919d9e01c18992ecbb668a9bc2c38",
+      "after": "9899d370957454b22a9f49026f04482a9bcc213f616e8758ea97643d14757cfe"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/InMemoryCrossActivityStore.java",
+      "before": "0db2b5b606c7f19b18ace3f8ea28aba15ca2c24f667d18e893be0e876a9837cc",
+      "after": "094c53c4936f01b35a885c092cafb58b57c0c293b6a5f55d276c089b83136871"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/dto/CrossGuildWarPayloads.java",
+      "before": null,
+      "after": "faaf819abb46555026a109b95e7c1a5e307facf4b456c5b0d030f950193287ab"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/dto/CrossWorldBossPayloads.java",
+      "before": null,
+      "after": "ac3a70833c2690cfe89b3ce62389dc4dd815b8699e5f9d6272340d8dfcb5c52d"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossGuildWarActivity.java",
+      "before": null,
+      "after": "a5300623b1ea1cd9411f7e162db857bf1ee2db097b74435f5ab4dc986bb0f61c"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossGuildWarMailSender.java",
+      "before": null,
+      "after": "99de590d994943af937eb011943e5d6314edc1d1c2887806bb58083c397af1e0"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossWorldBossActivity.java",
+      "before": null,
+      "after": "95dd99121212c822efcbd5c71a89acabe7c5f8e29c82bb07422f7ec5664a3f6f"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossWorldBossMailSender.java",
+      "before": null,
+      "after": "bf8892a1fde54f99e484da324ee3d6bed837891dba49aa7946b2b6ad0ccd61a5"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/cross/activity/service/CrossActivityService.java",
+      "before": "0f56343735f8a71f3cde7b1a1c181ca2e56bf98306cfb940d8c6c023cab8d6cb",
+      "after": "fb1de196b80a6c06a4f94ff78433ccaedf7e817235ee57768cf00d206e308e96"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/game/GameServer.java",
+      "before": "ececee8c051574b7750d3927bfb1173997e84a8ebff6d295dd97c57b99e170d7",
+      "after": "52e5b2dc233d22ac95bc1aa7ee964af6b9e3c1e59e7d9407a7eea3b6729db3cc"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptanceEngine.java",
+      "before": "e688b47aeeb5549323d1ea3fc47618d590b76e453b0ed7185ca60581348ceaa5",
+      "after": "c3b323d2a2f7a7f8620988b36e8593babe663b00595430e77bd29cb1d2244b83"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/game/gm/acceptance/suites/CrossGuildWarModuleAcceptanceSuite.java",
+      "before": null,
+      "after": "c5ac98616cdd42ceedbd855094ae3c751ec62e1e3167f8140b516fd86a521e23"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/game/gm/acceptance/suites/CrossWorldBossModuleAcceptanceSuite.java",
+      "before": null,
+      "after": "3631059f362d096ed241622a4c2e6bf744da3f7662afd6a173d1212ff1a4bfc4"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/game/gm/web/FeatureWorkbenchService.java",
+      "before": "30a0b2ee045d1a6e0e46ef6bee524f4d9dffbd249a75e2d619f52d74a2c36eab",
+      "after": "e85781c15f31f69543fe1de473e943e1c5b5e0978dddc55aad14787ea9e1ce2a"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/game/gm/web/GmConsolePanelLoader.java",
+      "before": "cbe55ffac7ae077bc4ac5e3107951979e6e4b3ccb4d2b97da5be211839628885",
+      "after": "1445a4cbf5403d799ff3b3b33557ec3d21a5a028e675e5079f68d027b5e3be35"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/game/module/activity/ActivityHandler.java",
+      "before": "703d81502d5c07027f8a7bd62aa48686304b12cdf6deaffcb17ad62173006e95",
+      "after": "3083ecc31bb6ec24e2f6cdc763339acf613afd446cd6e247ac38a09f440513a3"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/java/cn/game/games/net/game/module/activity/PlayerActivityManager.java",
+      "before": "23bede7fc75cad001d9ba5c998e6c8c0489b46a700874fe33ef9a170e958678b",
+      "after": "ceacf076585f4d9cf97531d1e8244494da72d721c662ece6476e55a9aab0c675"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/CrossGuildWarPlayerActivity.java",
+      "before": null,
+      "after": "7e1e5816ffb54ff287ec2d4487816313080728b29576c37853ea49b95e45b6cd"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/CrossWorldBossPlayerActivity.java",
+      "before": null,
+      "after": "ae350ca4fceb8c0028f962f6efbaf64423f0558ef812f89ac06f91b904c824e5"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/resources/gm-console/index.html",
+      "before": "5bf3f36ce1001a7921a803976667444e1c305f10912976de40694d533120f9d7",
+      "after": "cfe92bb051a4c1d6f154ba144abc04287c059a5aa6d7edcfbb808cd23cedf393"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/resources/gm-console/workbench.js",
+      "before": "06a1f89683dd39a424c5cef9f29ade04f838754e8336812cd23f9671c3b0d6e5",
+      "after": "59f998dc7b16daf72ec9e2d23f0b7660373152c0991bd56a6d9556b4e5a066c3"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/resources/xml/Activity.xml",
+      "before": "31f054e361e59d73c06558cf7be19862dbec1a0f51ee488c3db560ece84caf7c",
+      "after": "bc29d027d27098ebfdb444a9a04d42fa7b055460d9aa765a4c8934ba26bb5f70"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/resources/xml/ActivityCrossGuildWar.xml",
+      "before": null,
+      "after": "1ef24f5f5467cb18ecf6cac53f64353a5c2bd3cfd037f6bf8717ff6990c1e9bb"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/main/resources/xml/ActivityCrossWorldBoss.xml",
+      "before": null,
+      "after": "a9305a9d0335bf3c01188946d75404f8f093a691b0fa1726fd3eedf857370caf"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/main/resources/xml/Mail.xml",
+      "before": "c1e9f3a53c51e116698194e2604d4b048dea649aa9e7948cc39a40aeba4d1cb2",
+      "after": "b8b9258baa7881fedebf31cf70341d1261e2ddd78fbf6e9f060a839900489d0e"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/test/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptancePlatformTest.java",
+      "before": "1ae7e339ebbd4a51424adb24a2e61b0c474fa0085c4f7963f2d9cb35b993e140",
+      "after": "e9eace2d69883eba716308c863616c3b24161a0f560666baff672a099f204fe2"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "game/src/test/java/cn/game/games/net/game/gm/web/MiniClientGmWorkbenchHttpTest.java",
+      "before": "bb2f3e7629eb0cea254144c810aa4a2179adf85c7c4bcb7b2912364ffe0063c2",
+      "after": "6233ee06513cd8c247b6437cdf64fbba414d870475ba6c49eb2a5c7c745c391d"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/test/java/cn/game/games/net/game/module/activity/CrossGuildWarActivityTest.java",
+      "before": null,
+      "after": "ba742b4da8e749ba00f0f435b02368f4387ccbcfba9e6f994d3791e1dcf1a131"
+    },
+    {
+      "status": "ADDED",
+      "path": "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java",
+      "before": null,
+      "after": "ae678db3d374036294b4abedaa9e4cbebeed8dc343cd08a44601f60c51ae1ada"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "gm-console/panels/quick-test-panel.html",
+      "before": "ec7c68db37eb0b0aba43eea09cafbcd009e3fee31ec361bd22fc45b9db991e2f",
+      "after": "d72549c733626318e3b307ddf31d595634ad1874cccf335d959997eae76fd639"
+    },
+    {
+      "status": "ADDED",
+      "path": "gm-console/panels/shop.html",
+      "before": null,
+      "after": "1ea406cab2e892b508d8baf3efe9b05c7f47051728f692d7083f50b2839853fb"
+    },
+    {
+      "status": "ADDED",
+      "path": "protocol/src/main/java/cn/game/protocol/generated/config/ActivityCrossGuildWarConfig.java",
+      "before": null,
+      "after": "66bee01f10153b42d7967ef89fa1cc08ef7e02b6bebbf27a86c3589fe5fdbc07"
+    },
+    {
+      "status": "ADDED",
+      "path": "protocol/src/main/java/cn/game/protocol/generated/config/ActivityCrossWorldBossConfig.java",
+      "before": null,
+      "after": "620554c7618c014fe5f50d0d637189844a1af723841e6c243024ad25849f0ce7"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "protocol/src/main/java/cn/game/protocol/generated/enume/ActivityTypeEnum.java",
+      "before": "7f103990bd9b5c2bfe167ade02455e0e2e28f49b498502405094ea158d63b5e8",
+      "after": "92de23c2bda901c470e6aa2fa4222722af5888ee39c8d61ca007a15120b97eda"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "protocol/src/main/java/cn/game/protocol/generated/helper/ManagerHelper.java",
+      "before": "6712636411ba8eda4bbd675368199761605f16b3d25b5c3072a11763dec39976",
+      "after": "72782ce849685ba022788650302f65c8ccc2772b331c52519b419271adcf1eb6"
+    },
+    {
+      "status": "ADDED",
+      "path": "protocol/src/main/java/cn/game/protocol/generated/manager/ActivityCrossGuildWarManager.java",
+      "before": null,
+      "after": "4af3e23c7de5943f364a06a964015cc2c59bc733f51a55c1211dbf5c78c5ff91"
+    },
+    {
+      "status": "ADDED",
+      "path": "protocol/src/main/java/cn/game/protocol/generated/manager/ActivityCrossWorldBossManager.java",
+      "before": null,
+      "after": "6c2b31ac76d949ac022eb4eea88c916d2df52e1c70adf5a7328f6972869eed61"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "protocol/src/main/java/cn/game/protocol/manual/ErrorMsgEnum.java",
+      "before": "4b5886ae4ed12d246aa28df574e1baa9a886eb7de31c2c5d3f07a0e677fc00ae",
+      "after": "4754ea1e20556e63449ecc5b17e9376cba7208c43a2b132aa2bd10ed23655a33"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "protocol/src/main/java/cn/game/protocol/manual/OpType.java",
+      "before": "88ff9305ca154d448ba3c50d0eeccd05cba87f8dd0effe4ff488d2b6172dbf88",
+      "after": "bb176c7054f0334282a81795aea73c2b54877152e72047cba47043d94d8e97c1"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "protocol/src/main/java/cn/game/protocol/protobuf/ActivityMsg.java",
+      "before": "1ea83a806df1462f9ba25859bf20778755cf358d0f0dcc150cfe3a83868c326a",
+      "after": "c1560bff3004aa82c9a2e4ff5b387a931ee3ee86e506a072c470bc6ca3fad8c2"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "protocol/src/main/java/cn/game/protocol/protobuf/PbProtocol.java",
+      "before": "ae6271b6c9ccd2b67d2cbbacb6ccdeae90ed7f33ea8dddf87fe808d44e45a753",
+      "after": "c2cf89c899130aae0f52984d682b47f87841ab4eaceee397aa352e91d5dbf2c6"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "protocol/src/main/proto/ActivityMsg.proto",
+      "before": "481a4ca424d425a5eda90f18e124133881f851b1ce63c77130cb40d1e93fd456",
+      "after": "77fe473f7d47a779f5706de99b0bbdb997b93fbee27e6ad606e3f6b60b858162"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "protocol/src/main/resources/xml/Activity.xml",
+      "before": "31f054e361e59d73c06558cf7be19862dbec1a0f51ee488c3db560ece84caf7c",
+      "after": "bc29d027d27098ebfdb444a9a04d42fa7b055460d9aa765a4c8934ba26bb5f70"
+    },
+    {
+      "status": "ADDED",
+      "path": "protocol/src/main/resources/xml/ActivityCrossGuildWar.xml",
+      "before": null,
+      "after": "1ef24f5f5467cb18ecf6cac53f64353a5c2bd3cfd037f6bf8717ff6990c1e9bb"
+    },
+    {
+      "status": "ADDED",
+      "path": "protocol/src/main/resources/xml/ActivityCrossWorldBoss.xml",
+      "before": null,
+      "after": "a9305a9d0335bf3c01188946d75404f8f093a691b0fa1726fd3eedf857370caf"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "protocol/src/main/resources/xml/Mail.xml",
+      "before": "c1e9f3a53c51e116698194e2604d4b048dea649aa9e7948cc39a40aeba4d1cb2",
+      "after": "b8b9258baa7881fedebf31cf70341d1261e2ddd78fbf6e9f060a839900489d0e"
+    },
+    {
+      "status": "MODIFIED",
+      "path": "simulationclient/messages.csv",
+      "before": "54ba0b477c11c8dc7e0af3b29ed58757ff8550798f22b8c445e4ec1dc3df3fa2",
+      "after": "6b03dd818b79567f8a7096289126f411b3057ca4be0997a2f43ecb57e0afe2c6"
+    }
+  ],
+  "baselineInputDigest": "d633ac820d70f896f5a7b4bc08df5bd38994dc3d681b9c804af50065df0b2fba",
+  "taskId": "cross-guild-war-activity",
+  "baselineRef": "46c4b958c3f6800ba7a665185757f564646233158355302ca61b88f45038793e",
+  "feature": "CrossGuildWar",
+  "schemaVersion": "1.0"
+}

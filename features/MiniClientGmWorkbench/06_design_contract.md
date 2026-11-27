@@ -117,7 +117,10 @@
    - `POST /gm-console/api/proto/invoke` -> EventLoop 读取 JSON 请求体后通过 **`effectiveVertx.executeBlocking(..., false)`** 在 Worker 线程执行 `ProtocolSimulationService.invoke(...)` 阻塞等待，结束后统一 `sendJson` 写回；
    - `POST /gm-console/api/workbench/test-login` -> EventLoop 读取 JSON 参数后通过 **`effectiveVertx.executeBlocking(..., false)`** 执行虚拟登录阻塞等待与回写；
    - `GET /gm-console/workbench.js` -> 静态 JS 资源服务（与 `index.html` 协同，零构建依赖）。
-2. **前端工作台路由与功能**：Hash 路由 `#/home` 与 `#/module/<id>`，包含模块导航、关联快捷 GM/自定义面板/模块自省、动态 Protobuf Schema 表单（标量/枚举/`repeated`/嵌套折叠/`map`/超深度 JSON 降级）、表单↔JSON 双向同步、`localStorage` 历史模板、`Response`/`Push`/`Trace`/`Diff` 展示与一键导出 `HTTP JSON` / `curl` / `WhiteBoxTestKit Java` 草稿。
+2. **前端工作台、业务测试台与 `window.GmConsole` SDK v2**：
+   - **视角分离与 Hash 路由**：`#/panels` 与 `#/panel/<file>` 对应面向 QA 与开发复现共用的「业务测试台」（按 `GmConsolePanelLoader` 解析的 `<!-- @gm-panel {...} -->` 元数据按 `category` 分组呈现独立玩法测试页，解耦 `.proto` 合并模块）；`#/home` 与 `#/module/<id>` 对应纯开发向「功能协议工作台」（模块导航、关联业务测试页 `matchedPanels` 跳转、动态 Protobuf Schema 表单、表单↔JSON 双向同步、`localStorage` 历史模板、`Response`/`Push`/`Trace`/`Diff` 与导出 `curl`/`Java`）；
+   - **共享上下文、全局快捷抽屉与 SDK v2**：`window.GmConsole` 统一提供玩家上下文（`getSelectedPlayerId`/`setSelectedPlayerId`/`requirePlayerId`/`onPlayerChange`/`openTestLogin`）、真实协议模拟（`invokeProto`）、GM 与高频原语（`executeAction`/`inspectPlayer`/`resetModules`/`addResource`/`delResource`/`setResource`/`setPlayerLevel`/`setVipLevel`/`openAllFunc`/`setMainStage`/`saveSnapshot`/`restoreSnapshot`/`flushAndColdReload`/`queryConfigList`/`offsetTime`/`newDay`/`seedRng`）以及全局右侧「⚡ 快捷 GM」抽屉与底部可折叠「开发者诊断抽屉」；后端同步补齐 `item.set`、`player.setLevel`（支持 `nearLevelUp=true` 将当前经验设为当前等级最大经验 - 1）、`player.setVip`（同支持 `nearLevelUp=true`）、`player.openAllFunc`（调用 `FuncModule#gmUnlockAllFuncs` 正常触发 `FuncOpen` 事件）；
+   - **主题与标杆产物**：通过 `:root[data-theme]` 语义 CSS 变量支持 `dark`/`light-day`/`light-warm` 三套主题并在 `html`/`body` 同步背景与 `color-scheme`；沉淀自建 Skill 真源 `.ai-workspace/skills/feature-test-panel-generator/SKILL.md`、首个商店业务测试页 `gm-console/panels/shop.html` 与通用工具箱 `gm-console/panels/common_toolbox.html`。
 
 ---
 
@@ -158,6 +161,7 @@
 | `POST /proto/invoke` Resp: `warnings` | 服务端非致命提示（含异步未捕获等） | 动态 | `string[]`；空列表表示无告警 | 调用方 | 复用 `GmResult.warnings` | 异步无同步回包时给出明确提醒 |
 | `POST /workbench/test-login` Req: `playerId` / `passportSessionId` / `accountId` / `serverId` / `timeoutMs` | 调用方测试登录参数 | 动态输入 | `long`（可选）/ `string`（可选）/ `string`（可选）/ `string`（可选）/ `int`（默认 `5000`，`[1000,15000]`） | 非生产工作台；过 GM 鉴权 | 新增非生产辅助接口 | `PRODUCTION` 硬拒，不强建半残 `Player` |
 | `POST /workbench/test-login` Resp: `ok` / `reused` / `playerId` / `name` / `level` / `isVirtualClient` / `errorCode` / `errorName` / `errorDesc` / `warnings` | 真实在线玩家复用或 `VirtualGameClient` 登录结果 | 动态结果 | `boolean` / `boolean` / `long` / `string` / `int` / `boolean` / `int` / `string` / `string` / `string[]` | 调用方 | 同上 | 成功时 `GameClientState.IN_GAME` 且进 `PlayerManager` |
+| `GET /workbench/goods-catalog` Req/Resp: `typeId` / `keyword` / `limit` → `categories[]` / `items[]` | `GoodsCatalogService`（`Asset` 枚举与各 `GoodsTypeEnum` 配表管理器只读聚合） | 动态查询 | `typeId` 为空返回 15 个物品大类摘要（含 `count`/`supportsSet`/`supportsDel`）；指定 `typeId` 返回排序后的条目 `{id,name,subType,quality,qualityName,canSet,canDel,note}` | 非生产快捷 GM 抽屉、常用工具箱与业务测试页（经 `window.GmConsole.getGoodsCatalog`）；过 GM 鉴权 | 新增非生产只读目录接口 | `PRODUCTION` 短路返回 `simulationEnabled=false` 与空数组；经验类资产与自动开启道具准确标记 `canSet=false` |
 
 ---
 
@@ -199,5 +203,5 @@
 
 - 修改服务端文件：`GameClient.java`、`GameClientManager.java`、`GameBaseHandler.java`、`ProtoCatalogService.java`、`RequestTraceService.java`、`PlayerInspectService.java`、`game/src/main/java/cn/game/games/net/game/gm/repair/OpsRepairService.java`、`GmWebConsoleServer.java`
 - 新增服务端类：`GmStateDiffUtil.java`（`cn.game.games.net.game.gm`）、`ProtoJsonCodec.java`、`VirtualGameClient.java`、`ProtocolCaptureSession.java`、`ProtocolSimulationService.java`（`cn.game.games.net.game.gm.proto`）、`FeatureWorkbenchService.java`（`cn.game.games.net.game.gm.web`）
-- 前端静态资源：`game/src/main/resources/gm-console/index.html`、`game/src/main/resources/gm-console/workbench.js`
+- 前端静态资源：`game/src/main/resources/gm-console/index.html`、`game/src/main/resources/gm-console/workbench.js`（全运行模式免内存缓存，`Cache-Control: no-store`，优先按 `gm.http.staticDir` -> 源码资源目录 -> 外置 `gm-console/` -> classpath 无缓存直读，保存即 F5 热生效）
 - 计划单元测试：`game/src/test/java/cn/game/games/net/game/gm/` 下对应单元测试与 HTTP 集成测试

@@ -1,10 +1,10 @@
-# 测试计划：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b` + 批次 C：`gm-test-platform-c`）
+# 测试计划：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b` + 批次 C：`gm-test-platform-c` + 批次 D：`gm-test-platform-d`）
 
 - **Feature**: `GmAndTestPlatform`
-- **TaskId**: `gm-test-platform-c`
+- **TaskId**: `gm-test-platform-d`
 - **Tier**: `T3`（`PLAN` 阶段，TDD 前置测试计划与覆盖契约）
-- **依据需求**: [01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（`BR-01`~`BR-16`、`EX-01`~`EX-12`、`AC-01`~`AC-15`）
-- **依据设计**: [06_design_contract.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/06_design_contract.md)（`DC-01`~`DC-18`、`DR-01`~`DR-10`、`TW-01`~`TW-06`）
+- **依据需求**: [01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（`BR-01`~`BR-19`、`EX-01`~`EX-15`、`AC-01`~`AC-18`）
+- **依据设计**: [06_design_contract.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/06_design_contract.md)（`DC-01`~`DC-21`、`DR-01`~`DR-12`、`TW-01`~`TW-08`）
 - **影响契约**: [04_change_impact.json](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/04_change_impact.json)
 - **实施计划**: [08_implementation_plan.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/08_implementation_plan.md)
 
@@ -81,6 +81,17 @@
     - `dryRun=true` 零副作用沙箱克隆与字段级 JSON Diff（填充 `GmResult.diff`）；
     - 持久化 JSONL 审计日志（`logs/ops-repair-audit.jsonl`）；
     - `repair.rescan`（别名 `gm.hotReloadScan`）热更新重扫。
+11. **`simulationclient` `0x6f` 结构化查询 API 与 `GmClientResult` 结果模型扩展（`BR-17` / `EX-13` / `AC-16` / `DC-19` / `TW-07`）**：
+    - `Client.java` 新增 4 对 `0x6f` 协议同步调用方法：`fetchGmSchema`、`queryConfigTables/List/Get`、`fetchProtoCatalog`、`inspectPlayer`，解析响应 JSON 为 `Map<String, Object>`。
+    - JSON 解析异常容错（`EX-13`）：响应空或格式非法抛出清晰异常。
+    - `GmClientResult.java` 扩展 `dryRun` 与 `diff` 字段及 Getter/Setter，新增 `getDataAsMap()`、`getDiffAsList()` 与 `requireOk()` 成功断言。
+12. **`WhiteBoxTestKit` 黑白盒一体化测试 SDK、`ClientBaseScenarioTest` 自动复位与规范更新（`BR-18` / `BR-19` / `EX-14` / `EX-15` / `AC-17` / `AC-18` / `DC-20` / `DC-21` / `DR-11` / `DR-12` / `TW-07` / `TW-08`）**：
+    - `WhiteBoxTestKit.java` 封装 Arrange 原语（`resetModules`、`saveSnapshot`/`restoreSnapshot`/`listSnapshots`/`deleteSnapshots`、`setVirtualTimeOffset`/`setVirtualTime`/`resetVirtualTime`、`seedRng`/`sequenceRng`/`resetRng`）。
+    - 黑盒发包 + 白盒 Trace 录制闭环（`sendAndTrace`、`traceExecution`、`TracedResponse<T>`），支持 `assertNoServerErrors`、`assertResourceDelta`（兼容 `add`/`isAdd` 键与 `opType` 校验）、`assertHasResourceEvent`。
+    - 白盒模块自省与点分路径（`inspectModule`、`inspectModuleField`、`assertModuleFieldEquals` 支持跨数值类型等价比较）。
+    - 强制落盘冷重载（`flushAndColdReload`）：断言 `reloadedFromDb==true` 且 `oldIdentityHash != newIdentityHash`，触发会话重连同步回调。
+    - `cleanupAll()` 最佳努力按脏标记复位 Trace、随机源与虚拟时钟；`ClientBaseScenarioTest` 内建持有 `whiteBox` 并在 `run()` 的 `finally` 块中自动清理。
+    - `client-test.md` 新增第 10 节《AI 黑盒 + 白盒一体化测试标准流程》，示范场景 `ClientWhiteBoxTemplateTest` 编译无误。
 
 ---
 
@@ -193,6 +204,22 @@ flowchart TD
 | `TW-04` | 模块重置与可控随机纯单元测试 | `TC-C12-MODULE-RESET`, `TC-C14-CONTROLLED-RNG` | Path A JVM 单测 |
 | `TW-05` | Trace 录制与快照冷重载集成测试 | `TC-C11-TRACE-RECORDING`, `TC-C13-SNAPSHOT-COLD-RELOAD` | Path A 集成测试 |
 | `TW-06` | OPS_REPAIR 具名修数与热更重扫集成测试 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | Path A 集成测试 |
+| `BR-17` | `simulationclient` 补齐 `0x6f` 结构化自省与查询协议客户端 API | `TC-D16-CLIENT-0X6F-AND-RESULT` | Path A 客户端单测 |
+| `BR-18` | 黑盒协议交互 + 白盒状态/流水/冷重载一体化测试 SDK | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 客户端单测 / 示范场景 |
+| `BR-19` | AI 黑白盒组合测试规范更新与标准样板交付 | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 规范与示范场景编译 |
+| `EX-13` | `0x6f` 客户端查询与 `GmClientResult` 反序列化容错 | `TC-D16-CLIENT-0X6F-AND-RESULT` | Path A 客户端单测 |
+| `EX-14` | `sendAndTrace` 异常传播与 `Trace` 停止保障 | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 客户端单测 |
+| `EX-15` | 冷重载哈希校验与测试退出环境自动复位保护 | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 客户端单测 |
+| `AC-16` | `simulationclient` `0x6f` 查询 API 与 `GmClientResult` 扩展验证 | `TC-D16-CLIENT-0X6F-AND-RESULT` | Path A 客户端单测 |
+| `AC-17` | `WhiteBoxTestKit` 与 `ClientBaseScenarioTest` 黑白盒一体化原语验证 | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 客户端单测 |
+| `AC-18` | `client-test.md` 规范同步与标准样板编译测试通过 | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 规范与单测编译 |
+| `DC-19` | `Client` `0x6f` 结构化查询 API 与 `GmClientResult` 扩展契约 | `TC-D16-CLIENT-0X6F-AND-RESULT` | Path A 客户端单测 |
+| `DC-20` | `WhiteBoxTestKit` 与 `ClientBaseScenarioTest` 黑白盒一体化原语契约 | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 客户端单测 |
+| `DC-21` | `client-test.md` 规范更新与标准示范场景/单测交付契约 | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 规范与单测编译 |
+| `DR-11` | `sendAndTrace` 异常中断导致服务端录制未关闭风险 | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 客户端单测 |
+| `DR-12` | 测试用例修改时钟或随机源后中途失败污染后续测试风险 | `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 客户端单测 |
+| `TW-07` | `simulationclient` `0x6f` 查询 API 与 `WhiteBoxTestKit` 单元测试 | `TC-D16-CLIENT-0X6F-AND-RESULT`, `TC-D17-WHITEBOX-TESTKIT-SDK` | Path A 客户端单测 |
+| `TW-08` | 标准示范场景 `ClientWhiteBoxTemplateTest` 与文档同步验证 | `TC-D17-WHITEBOX-TESTKIT-SDK` | 构建与规范检查 |
 
 ### 3.2 测试方法论维度检查（QA Skill §3）
 
@@ -214,7 +241,7 @@ flowchart TD
 ### 3.3 `04_change_impact.json` 变体、入口、切面与不变量映射
 
 - **`entryPoints` 全覆盖**：8 个入口均已映射到对应 `TC-*`（`TestGmSchemaRequest_6f000100`、`TestGmExecRequest_6f000102`、`TestConfigQueryRequest_6f000104`、`TestProtoCatalogRequest_6f000106`、`TestInspectPlayerRequest_6f000108`、`TestGmCmdRequest_6f000001`、`GmPlayerRequest_77000021`、`GmPlayerTDLevelRequest_77000054`）。
-- **`behaviorVariants` 全覆盖**：`runtimeIdentity`、`legacyTextGm`、`gm0x77`（`IDENTICAL_TO_LEGACY`）及 `structuredGmExec`、`legacyTest1280PoolAndMiscSsss`（`INTENTIONAL_DIFF`）。
+- **`behaviorVariants` 全覆盖**：`runtimeIdentity`、`legacyTextGm`、`gm0x77`（`IDENTICAL_TO_LEGACY`）及 `structuredGmExec`、`legacyTest1280PoolAndMiscSsss`、`whiteBoxTestKitSdk`（批次 D 客户端黑白盒 SDK，`INTENTIONAL_DIFF`，覆盖于 TC-D16/TC-D17）。
 - **`lifecycleFacets`**：`INIT`, `QUERY`, `VALIDATE`, `MUTATE`, `PERSIST`, `SERIALIZE`。
 - **`invariants`**：`INV-PROD-GATE`、`INV-INSPECT-READONLY`、`INV-RUNTIME-IDENTITY`。
 
@@ -246,6 +273,8 @@ flowchart TD
 | `TC-C13-SNAPSHOT-COLD-RELOAD` | `P0` | `CHARACTERIZATION`, `FUNCTIONAL`, `INTEGRATION` | `game/src/test/java/cn/game/games/net/game/gm/PlayerSnapshotServiceTest.java#testSnapshotLifecycleAndFlushColdReload` |
 | `TC-C14-CONTROLLED-RNG` | `P0` | `FUNCTIONAL`, `UNIT` | `util/src/test/java/cn/game/util/RndControlledRandomTest.java#testControlledRngConvergenceAndSequences` |
 | `TC-C15-OPS-REPAIR-AND-PROD-GATE` | `P0` | `FUNCTIONAL`, `SECURITY`, `INTEGRATION` | `game/src/test/java/cn/game/games/net/game/gm/OpsRepairServiceTest.java#testOpsRepairExecutionDryRunDiffAndRescan` |
+| `TC-D16-CLIENT-0X6F-AND-RESULT` | `P0` | `FUNCTIONAL`, `COMPATIBILITY` | `simulationclient/src/test/java/cn/game/simulation/client/WhiteBoxTestKitTest.java#testClient0x6fAndGmResultExtensions` |
+| `TC-D17-WHITEBOX-TESTKIT-SDK` | `P0` | `CHARACTERIZATION`, `FUNCTIONAL` | `simulationclient/src/test/java/cn/game/simulation/client/WhiteBoxTestKitTest.java#testWhiteBoxTestKitCoreLifecycle` |
 ---
 
 ## 五、 测试用例详细定义（`TC-*`）
@@ -549,7 +578,7 @@ flowchart TD
 
 ### TC-C12-MODULE-RESET BasePlayerModule.resetForTest() 默认反射清理、特例覆写与 gm.resetModule 验证
 <!-- meta: { "id": "TC-C12-MODULE-RESET", "title": "BasePlayerModule.resetForTest() 默认反射清理、特例覆写与 gm.resetModule 验证", "covers": ["BR-13", "EX-09", "EX-10", "AC-12", "DC-14", "DR-08", "TW-04"], "priority": "P0", "carrier": "game/src/test/java/cn/game/games/net/game/module/PlayerModuleResetTest.java#testModuleResetDefaultAndSpecialized" } -->
-- **覆盖契约标签**：`testTypes=[FUNCTIONAL, UNIT]`；`entryPointIds=[RESET:player.gm.resetModule]`；`variantKeys=[moduleResetAndSnapshotGm, DEV_TEST_ONLY]`；`facetIds=[INIT, RESET, SERIALIZE, VALIDATE]`；`bypassesPriorQuery=false`
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, COMPATIBILITY]`；`entryPointIds=[RESET:player.gm.resetModule]`；`variantKeys=[moduleResetAndSnapshotGm, DEV_TEST_ONLY]`；`facetIds=[INIT, RESET, SERIALIZE, VALIDATE]`；`bypassesPriorQuery=false`
 - **Setup**:
   - 初始化测试玩家 `Player`，向 `CurrencyModule`、`ItemModule`、`BattleModule` 填充非空测试数据（金币、背包物品、战斗关卡进度）
 - **When**:
@@ -594,7 +623,7 @@ flowchart TD
 
 ### TC-C14-CONTROLLED-RNG cn.game.util.Rnd 随机源全量收敛、固定种子可复现与 gm.rng.* 预设序列消费验证
 <!-- meta: { "id": "TC-C14-CONTROLLED-RNG", "title": "cn.game.util.Rnd 随机源全量收敛、固定种子可复现与 gm.rng.* 预设序列消费验证", "covers": ["BR-15", "EX-09", "EX-11", "AC-14", "DC-16", "DR-08", "TW-04"], "priority": "P0", "carrier": "util/src/test/java/cn/game/util/RndControlledRandomTest.java#testControlledRngConvergenceAndSequences" } -->
-- **覆盖契约标签**：`testTypes=[FUNCTIONAL, UNIT]`；`entryPointIds=[MUTATE:player.gm.rng.seed, MUTATE:player.gm.rng.sequence, QUERY:player.gm.rng.status, RESET:player.gm.rng.reset]`；`variantKeys=[controlledRngGm, DEV_TEST_ONLY]`；`facetIds=[INIT, QUERY, MUTATE, RESET, VALIDATE]`；`bypassesPriorQuery=false`
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, COMPATIBILITY]`；`entryPointIds=[MUTATE:player.gm.rng.seed, MUTATE:player.gm.rng.sequence, QUERY:player.gm.rng.status, RESET:player.gm.rng.reset]`；`variantKeys=[controlledRngGm, DEV_TEST_ONLY]`；`facetIds=[INIT, QUERY, MUTATE, RESET, VALIDATE]`；`bypassesPriorQuery=false`
 - **Setup**:
   - 调用 `Rnd.resetControlledRandom()` 确保处于默认 `ThreadLocalRandom` 模式
 - **When**:
@@ -638,7 +667,55 @@ flowchart TD
 - **Cleanup**:
   - 清理临时审计文件与测试玩家
 
-## 六、 风险点与执行边界声明
+## 六、 批次 D 测试用例规范（TC-D16 ~ TC-D17）
+
+### TC-D16-CLIENT-0X6F-AND-RESULT simulationclient Client 0x6f 结构化协议调用与 GmClientResult 结果断言模型扩展验证
+<!-- meta: { "id": "TC-D16-CLIENT-0X6F-AND-RESULT", "title": "simulationclient Client 0x6f 结构化协议调用与 GmClientResult 结果断言模型扩展验证", "covers": ["BR-17", "EX-13", "AC-16", "DC-19", "TW-07"], "priority": "P0", "carrier": "simulationclient/src/test/java/cn/game/simulation/client/WhiteBoxTestKitTest.java#testClient0x6fAndGmResultExtensions" } -->
+- **覆盖契约标签**：`testTypes=[FUNCTIONAL, COMPATIBILITY]`；`entryPointIds=[QUERY:TestGmSchemaRequest_6f000100, QUERY:TestConfigQueryRequest_6f000104, QUERY:TestProtoCatalogRequest_6f000106, QUERY:TestInspectPlayerRequest_6f000108]`；`variantKeys=[whiteBoxTestKitSdk, DEV_TEST_ONLY]`；`facetIds=[QUERY, SERIALIZE, VALIDATE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 准备 `Client` 测试桩环境（Mock 协议响应处理器与底层消息通道）与预设测试响应 JSON 载荷
+- **When**:
+  - 1. 调用 `Client.fetchGmSchema("player")`，验证发送 `TestGmSchemaRequest_6f000100`（`groupFilter="player"`）并解析 `schemaJson` 为 `Map<String, Object>`；
+  - 2. 调用 `Client.queryConfigTables()`，验证发送 `TestConfigQueryRequest_6f000104(op="tables")`；
+  - 3. 调用 `Client.queryConfigList("item", 1, 50, "{}")` 与 `Client.queryConfigGet("item", 1001, "{}")`，验证发送对应 `TestConfigQueryRequest_6f000104` 并解析 `resultJson`；
+  - 4. 调用 `Client.fetchProtoCatalog(0, true)`，验证发送 `TestProtoCatalogRequest_6f000106` 并解析 `catalogJson`；
+  - 5. 调用 `Client.inspectPlayer(12345L, List.of("CurrencyModule"))` 与 `Client.inspectPlayer("ItemModule")`，验证发送 `TestInspectPlayerRequest_6f000108` 并解析 `resultJson`；
+  - 6. 验证 JSON 解析容错（`EX-13`）：当响应对象为 null 或 JSON 字符串格式非法时，抛出包含协议名与原始 JSON 的 `IllegalStateException`；
+  - 7. 验证 `GmClientResult` 扩展：`dryRun`（`boolean`）与 `diff`（`Object`）字段反序列化；测试 `getDataAsMap()` 与 `getDiffAsList()` 类型安全转换；测试 `requireOk()` 在 `ok=true` 时返回自身，在 `ok=false` 时抛出包含 `errorCode`、`summary` 与 `traceId` 的明确异常
+- **Then**:
+  - protocol: `0x6f000100`~`0x6f000108` 协议请求正确构造，响应 JSON 正确解包为 Map；`GmClientResult.requireOk()` 成功返回自身、失败拦截抛出 `IllegalStateException`
+  - serverState: 参数格式校验、模块过滤与分页参数正确传递；非法 JSON 输入被精确定位捕获
+  - sideEffects: 纯客户端单元测试，无服务端持久化副作用
+  - persistenceColdReload: `N_A`
+- **Cleanup**:
+  - 复位 `Client` 测试桩
+
+### TC-D17-WHITEBOX-TESTKIT-SDK WhiteBoxTestKit 黑白盒一体化测试 SDK、ClientBaseScenarioTest 自动复位与标准示范用例验证
+<!-- meta: { "id": "TC-D17-WHITEBOX-TESTKIT-SDK", "title": "WhiteBoxTestKit 黑白盒一体化测试 SDK、ClientBaseScenarioTest 自动复位与标准示范用例验证", "covers": ["BR-18", "BR-19", "EX-14", "EX-15", "AC-17", "AC-18", "DC-20", "DC-21", "DR-11", "DR-12", "TW-07", "TW-08"], "priority": "P0", "carrier": "simulationclient/src/test/java/cn/game/simulation/client/WhiteBoxTestKitTest.java#testWhiteBoxTestKitCoreLifecycle" } -->
+- **覆盖契约标签**：`testTypes=[CHARACTERIZATION, FUNCTIONAL]`；`entryPointIds=[MUTATE:TestGmExecRequest_6f000102, QUERY:TestInspectPlayerRequest_6f000108]`；`variantKeys=[whiteBoxTestKitSdk, DEV_TEST_ONLY]`；`facetIds=[QUERY, MUTATE, PERSIST, RESET, SERIALIZE, VALIDATE]`；`bypassesPriorQuery=false`
+- **Setup**:
+  - 初始化 `Client` 测试桩，构造 `WhiteBoxTestKit` 实例并绑定会话重连与数据同步回调
+- **When**:
+  - 1. 测试 Arrange 原语：调用 `resetModules("ItemModule", "CurrencyModule")`，调用 `saveSnapshot`/`restoreSnapshot`/`listSnapshots`/`deleteSnapshots`，调用 `setVirtualTimeOffset`/`setVirtualTime`/`resetVirtualTime`，调用 `seedRng`/`sequenceRng`/`resetRng`，验证均正确构造 GM 动作并执行 `requireOk()`；
+  - 2. 测试黑盒发包 + 白盒 Trace 录制闭环：调用 `sendAndTrace(request)` 与 `traceExecution(action)`，验证按顺序执行 `gm.trace.start(clearExisting=true)` -> 执行动作 -> 在 `finally` 中执行 `gm.trace.query` 解析 `TraceRecord` 并调用 `gm.trace.stop`；
+  - 3. 验证 `TracedResponse<T>` 断言原语：测试 `assertNoServerErrors()` 在存在 `errorEvents` 时拦截报错；测试 `assertResourceDelta(configId, delta, opType)` 精确计算资源净额（支持 `add` 与 `isAdd` 键兼容）；测试 `assertHasResourceEvent`；当被测请求抛出业务异常且录制到 `errorEvents` 时，验证异常附加了错误事件摘要（`EX-14`）；
+  - 4. 测试白盒模块自省与点分路径：调用 `inspectModule("CurrencyModule")`（支持大小写与省略 Module 后缀匹配）、`inspectModuleField("CurrencyModule", "currencies.1001.count")` 与 `assertModuleFieldEquals`，支持跨数值类型等价比较；
+  - 5. 测试强制落盘冷重载：调用 `flushAndColdReload()`，验证调用 `gm.flushAndColdReload` 后断言 `reloadedFromDb==true` 且 `oldIdentityHash != newIdentityHash`，并触发重连同步回调（`EX-15`）；
+  - 6. 测试 `cleanupAll()` 自动复位闭环：验证按 `traceActive`/`clockModified`/`rngModified` 脏状态标志，最佳努力执行 `gm.trace.stop`、`gm.rng.reset` 与 `time.reset(allowBackward=true)`，且复位异常仅打日志不覆盖主异常（`DR-11`, `DR-12`）；
+  - 7. 验证 `ClientBaseScenarioTest` 集成 `whiteBox` 与 `run()` `finally` 自动调用 `cleanupAll()`；验证示范场景 `ClientWhiteBoxTemplateTest` 编译无误且规范包含第 10 节
+- **Then**:
+  - protocol: Trace、快照、时钟、随机控制与自省指令按契约收发；`flushAndColdReload` 校验重载标志
+  - serverState: 脏状态标记跟踪准确，点分路径提取正确，异常情况下 `finally` 必停 Trace 并安全复位
+  - sideEffects: 测试结束后所有开启的虚拟时钟、随机源与 Trace 全部自动恢复默认
+  - persistenceColdReload:
+    - required: true
+    - coldReloadEntity: "cn.game.games.net.game.module.player.Player"
+    - verificationPattern: "reloadFresh"
+    - details: "flushAndColdReload triggers real saveClientCache and reloadFresh from DB, verifying oldIdentityHash != newIdentityHash."
+- **Cleanup**:
+  - 调用 `whiteBox.cleanupAll()` 恢复初始状态
+
+## 七、 风险点与执行边界声明
 
 1. **Path A 与 Path B 证据边界**：全部 11 个 `TC-*` 均绑定可执行 Path A JVM 测试文件与 `#methodName` 载体；真实跨进程 WS 联调（Path B：`run_server.ps1` + `run_client.ps1`）仅在联调环境就绪且经授权时作为补充执行，未启动完整业务环境时不得宣称已完成全服进程联调。
 2. **既有 `*Gm` 隐式副作用迁移风险**：迁移 `BattleGm`、`HeroGm`、`ItemGm`、`MiscGm`、`PlayerGm`、`QuestGm`、`RankGm` 注解时须核对 `sideEffects` 与 `DEV_TEST_ONLY`/`OPS_SAFE`，由 `TC-A02-META-SCHEMA` 兜底检查。

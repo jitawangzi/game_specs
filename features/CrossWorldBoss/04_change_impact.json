@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "CrossWorldBoss",
+  "taskId": "cross-world-boss-activity",
+  "baseline": "7f94d5ae4a6982986b78ed7611eb079f6bd86958",
+  "baselineInputDigest": "d633ac820d70f896f5a7b4bc08df5bd38994dc3d681b9c804af50065df0b2fba",
+  "changeSetDigest": "d5f0430d60ad0053813cc65434389e9463376527654de0c36883c35a116d6bf5",
+  "changedFiles": [
+    "game/src/main/java/cn/game/games/net/common/module/activity/ActivityScopeResolver.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/CrossWorldBossConfigValidator.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/DefaultActivityScopeResolver.java",
+    "game/src/main/java/cn/game/games/net/cross/CrossServer.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/CrossActivityStore.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/DefaultCrossActivityStore.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/InMemoryCrossActivityStore.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/dto/CrossWorldBossPayloads.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossWorldBossActivity.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossWorldBossMailSender.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/service/CrossActivityService.java",
+    "game/src/main/java/cn/game/games/net/game/GameServer.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptanceEngine.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/suites/CrossWorldBossModuleAcceptanceSuite.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/ActivityHandler.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/PlayerActivityManager.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/CrossWorldBossPlayerActivity.java",
+    "game/src/main/resources/xml/Activity.xml",
+    "game/src/main/resources/xml/ActivityCrossWorldBoss.xml",
+    "game/src/main/resources/xml/Mail.xml",
+    "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java",
+    "protocol/src/main/java/cn/game/protocol/generated/config/ActivityCrossWorldBossConfig.java",
+    "protocol/src/main/java/cn/game/protocol/generated/enume/ActivityTypeEnum.java",
+    "protocol/src/main/java/cn/game/protocol/generated/helper/ManagerHelper.java",
+    "protocol/src/main/java/cn/game/protocol/generated/manager/ActivityCrossWorldBossManager.java",
+    "protocol/src/main/java/cn/game/protocol/manual/ErrorMsgEnum.java",
+    "protocol/src/main/java/cn/game/protocol/manual/OpType.java",
+    "protocol/src/main/java/cn/game/protocol/protobuf/ActivityMsg.java",
+    "protocol/src/main/java/cn/game/protocol/protobuf/PbProtocol.java",
+    "protocol/src/main/proto/ActivityMsg.proto",
+    "protocol/src/main/resources/xml/Activity.xml",
+    "protocol/src/main/resources/xml/ActivityCrossWorldBoss.xml",
+    "protocol/src/main/resources/xml/Mail.xml",
+    "simulationclient/messages.csv"
+  ],
+  "changedSymbols": [
+    "ActivityTypeEnum#CrossWorldBoss",
+    "OpType#CrossWorldBoss",
+    "ErrorMsgEnum#cross_world_boss_killed",
+    "ErrorMsgEnum#cross_world_boss_not_killer",
+    "ActivityMsg#ActivityCrossWorldBossInfoRequest_11000401",
+    "ActivityMsg#ActivityCrossWorldBossAttackRequest_11000403",
+    "ActivityMsg#ActivityCrossWorldBossRewardRequest_11000405",
+    "ActivityMsg#ActivityCrossWorldBossBuyCountRequest_11000407",
+    "ActivityMsg#ActivityCrossWorldBossRankRequest_11000409",
+    "ActivityCrossWorldBossConfig",
+    "ActivityCrossWorldBossManager#load",
+    "ManagerHelper#init",
+    "CrossWorldBossConfigValidator#validateAll",
+    "CrossWorldBossConfigValidator#resolveZoneOverrides",
+    "PlayerActivityManager#canOpen",
+    "PlayerActivityManager#afterActivityOpen",
+    "CrossActivityStore#saveOrThrow",
+    "DefaultCrossActivityStore#saveOrThrow",
+    "InMemoryCrossActivityStore#saveOrThrow",
+    "InMemoryCrossActivityStore#setFailNextSave",
+    "ActivityScopeResolver#resolveActiveScopeKeys",
+    "DefaultActivityScopeResolver#resolveScopeKey",
+    "DefaultActivityScopeResolver#resolveActiveScopeKeys",
+    "DefaultActivityScopeResolver#isZoneGroupedActivity",
+    "CrossActivityService#onLeaderScheduleCheckForConfig",
+    "CrossActivityService#onVirtualServerOpen",
+    "CrossActivityService#flushActivityInMailbox",
+    "CrossActivityService#setScopeResolver",
+    "CrossWorldBossActivity#onStart",
+    "CrossWorldBossActivity#afterLoadFromDb",
+    "CrossWorldBossActivity#executePlayerAction",
+    "CrossWorldBossActivity#join",
+    "CrossWorldBossActivity#onEnd",
+    "CrossWorldBossActivity#onDestroy",
+    "CrossWorldBossActivity#setMailSender",
+    "CrossWorldBossPlayerActivity#ensureDailyReset",
+    "CrossWorldBossPlayerActivity#newDay",
+    "CrossWorldBossPlayerActivity#hasRed",
+    "CrossWorldBossPlayerActivity#buildActivityInfo",
+    "CrossWorldBossPlayerActivity#onCrossActivityBound",
+    "CrossWorldBossPlayerActivity#onCrossPeriodChanged",
+    "CrossWorldBossPlayerActivity#onCrossActivityExpired",
+    "ActivityHandler#crossWorldBossInfo",
+    "ActivityHandler#crossWorldBossAttack",
+    "ActivityHandler#crossWorldBossReward",
+    "ActivityHandler#crossWorldBossBuyCount",
+    "ActivityHandler#crossWorldBossRank",
+    "CrossServer#start",
+    "GameServer#start",
+    "ModuleAcceptanceEngine",
+    "CrossWorldBossModuleAcceptanceSuite#runContractCases",
+    "CrossWorldBossModuleAcceptanceSuite#runMatrixScan"
+  ],
+  "entryPoints": [
+    "QUERY: ActivityHandler#list (ActivityListRequest_11000001)",
+    "QUERY: ActivityHandler#redPoint (ActivityRedPointRequest_11000003)",
+    "QUERY: ActivityHandler#crossWorldBossInfo (ActivityCrossWorldBossInfoRequest_11000401)",
+    "QUERY: ActivityHandler#crossWorldBossRank (ActivityCrossWorldBossRankRequest_11000409)",
+    "QUERY: CrossActivityServiceInterface#queryActivitySnapshot (GameServer -> CrossServer RPC)",
+    "MUTATE: ActivityHandler#crossWorldBossAttack (ActivityCrossWorldBossAttackRequest_11000403)",
+    "MUTATE: ActivityHandler#crossWorldBossReward (ActivityCrossWorldBossRewardRequest_11000405)",
+    "MUTATE: ActivityHandler#crossWorldBossBuyCount (ActivityCrossWorldBossBuyCountRequest_11000407)",
+    "MUTATE: CrossActivityServiceInterface#joinActivity (GameServer -> CrossServer RPC)",
+    "MUTATE: CrossActivityServiceInterface#executePlayerAction (GameServer -> CrossServer RPC)",
+    "LIFECYCLE: CrossActivityService#onLeaderScheduleCheck / onActivityOpenEvent -> CrossActivityService#onLeaderScheduleCheckForConfig",
+    "LIFECYCLE: CrossActivityService#onVirtualServerOpen (ServerEventTypeEnum.VirtualServerOpen)",
+    "LIFECYCLE: CrossWorldBossActivity#onEnd -> CrossActivityService#flushActivityInMailbox -> CrossWorldBossMailSender#sendMail (Mail ID=44)",
+    "RESET: ServerEventTypeEnum.NewDay -> ActivityModule#handleEvent -> CrossWorldBossPlayerActivity#newDay / ensureDailyReset",
+    "RESET: PlayerActivityBase#ensureCrossActivityBinding -> CrossWorldBossPlayerActivity#onCrossPeriodChanged / onCrossActivityExpired",
+    "RESET: CrossActivityService#destroyActivity -> CrossWorldBossActivity#onDestroy -> CrossActivityDirectory#removeIfMatch",
+    "COMPENSATE: CrossActivityDataLoader#processData -> CrossActivityService#loadActivitiesFromDb -> CrossWorldBossActivity#afterLoadFromDb",
+    "COMPENSATE: PlayerActivityBase#handleCrossRouteFailure -> ActivityHandler#crossWorldBoss* (same-uid migration 1x retry)",
+    "COMPENSATE: ActivityHandler#crossWorldBossReward (rewardType=2 kill reward disconnect reclaim)",
+    "ADMIN_GM: CrossWorldBossActivity#executePlayerAction (acceptance_reset, non-production sandbox_cwb/group_9999 only)",
+    "ADMIN_GM: CrossWorldBossModuleAcceptanceSuite via ModuleAcceptanceEngine (0x11) / GmWebConsoleServer"
+  ],
+  "upstreamCallers": [
+    "Player#onLogin -> ActivityModule#onLogin / ActivityModule#initFromDbAfter",
+    "ActivityHandler (client protobuf protocol dispatch on GameServer)",
+    "ActivityModule#handleEvent(NewDay) (midnight player daily reset)",
+    "ActivityStateManager (OPENTYPE_DATE StartTask / EndTask / DestroyTask for ID=51)",
+    "ServerContext#initLeader -> CrossServer#initLeaderTask -> CrossActivityService#onLeaderScheduleCheck",
+    "ServerEventBus (ActivityOpenTime, ActivityShutDownTime, ActivityDestoryTime, VirtualServerOpen, NewDay)",
+    "CrossServerDataLoader -> CrossActivityDataLoader#processData (Cross restart & shard recovery)",
+    "ManagerHelper#init -> CrossWorldBossConfigValidator#validateAll (GameServer & CrossServer startup)",
+    "ModuleAcceptanceEngine / GmWebConsoleServer (live cluster & sandbox acceptance runner)"
+  ],
+  "downstreamEffects": [
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "MySQL t_game_activity (CrossActivityStore / GameActivityMapper)",
+      "persistenceMethod": "CrossActivityService#createOrEnsureActivity / flushActivityInMailbox / periodicDirtySave / saveAll(true)",
+      "details": "各战区 CrossWorldBossActivity 按 server_id=\"group_<id>\" 独立落库；击杀瞬间与 onEnd 置 rankSettled=true 后均调用 flushActivityInMailbox 立即持久化"
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "Redis CrossActivityDirectory & IdCache (CROSS_ACTIVITY)",
+      "persistenceMethod": "RedisCrossActivityDirectory#putActive / removeIfMatch(delete_if_match.lua) & IdCache",
+      "details": "按 (51, \"group_<id>\") 隔离维护每个战区的 activeUid 目录与 uid->CrossNode 路由"
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "Player Snapshot (t_player_data.modules via CborSnappyUtil & PlayerSaveCoordinator)",
+      "persistenceMethod": "CrossWorldBossPlayerActivity + CurrencyModule/ItemModule atomic snapshot write",
+      "details": "个人每日次数、已领里程碑、累计伤害、击杀领奖标志与 PlayerHelper 加扣资源在同一 PlayerData 快照原子落盘，并记 GameLogger#activity"
+    },
+    {
+      "effectType": "REWARD",
+      "targetSystem": "Player Resources & Cross-Server Rank Settlement Mail",
+      "persistenceMethod": "PlayerHelper#addResources(..., OpType.CrossWorldBoss) & CrossWorldBossMailSender (MailHelper#sendMail mailId=44)",
+      "details": "里程碑奖与最后一击奖在 Game 侧由 PlayerHelper#addResources 直发并在 11000404/11000406 显式返回 RewardInfo；伤害榜在 onEnd 异步发邮件 44（严禁 await）"
+    },
+    {
+      "effectType": "DEDUCTION",
+      "targetSystem": "Player Currency / Goods & Daily Attack Quota",
+      "persistenceMethod": "PlayerHelper#delResources(..., OpType.CrossWorldBoss) & CrossWorldBossPlayerActivity#dailyUsedCount",
+      "details": "购买次数先确认 Boss 未死且资源充足再调 PlayerHelper#delResources（隐式 GoodsUpdatePush_55003501）；攻打仅当 Cross 返回有效扣血成功才递增 dailyUsedCount"
+    },
+    {
+      "effectType": "MUTATION",
+      "targetSystem": "CrossServer Activity Mailbox (CrossWorldBossActivity)",
+      "persistenceMethod": "CrossActivityService#runInActivityMailbox -> CrossWorldBossActivity#executePlayerAction",
+      "details": "所有对 Boss 血量、里程碑解锁、唯一击杀者、damageMap 与排名锁定的读写均在 activityUid 邮箱串行完成"
+    }
+  ],
+  "stateReadsWrites": [
+    {
+      "stateKey": "ActivityCrossWorldBossManager (ID=51)",
+      "operation": "READ",
+      "persisted": true,
+      "persistenceTarget": "XML static config validated at startup by CrossWorldBossConfigValidator"
+    },
+    {
+      "stateKey": "ServerHelper#getServerOpenMap (VirtualServerView.seq)",
+      "operation": "READ",
+      "persisted": false,
+      "persistenceTarget": "Existing ValidServerService / ZK virtual server view (read-only)"
+    },
+    {
+      "stateKey": "t_game_activity (server_id=group_<id>, config_id=51)",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "MySQL t_game_activity JSON params via CrossWorldBossActivity"
+    },
+    {
+      "stateKey": "CROSS_ACTIVITY_ACTIVE_UID_51_group_<id>",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Redis discovery directory via CrossActivityDirectory"
+    },
+    {
+      "stateKey": "CrossWorldBossActivity#currentHp / killed / killerPlayerId / unlockedMilestoneIds / damageMap / finalRankList / rankSettled",
+      "operation": "ACCUMULATE",
+      "persisted": true,
+      "persistenceTarget": "CrossWorldBossActivity persisted in t_game_activity.params"
+    },
+    {
+      "stateKey": "CrossWorldBossPlayerActivity#dailyUsedCount / dailyBoughtCount / lastResetDay / claimedMilestoneIds / myTotalDamage / killRewardClaimed / crossActivityUid",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Player module CBOR+Snappy snapshot in t_player_data.modules"
+    },
+    {
+      "stateKey": "CrossWorldBossPlayerActivity#dailyUsedCount / dailyBoughtCount (on NewDay or period change)",
+      "operation": "RESET",
+      "persisted": true,
+      "persistenceTarget": "CrossWorldBossPlayerActivity reset in memory and saved with PlayerData"
+    }
+  ],
+  "behaviorVariants": [
+    {
+      "typeKey": "CrossWorldBoss",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "新增基于 CrossActivityBase + PlayerActivityBase 的战区分组跨服世界 Boss 业务活动（type=17, Activity ID=51）。",
+      "reason": "新增 CrossWorldBossActivity、CrossWorldBossPlayerActivity、ActivityScopeResolver#resolveActiveScopeKeys 多战区解析、ActivityCrossWorldBossConfig 及 ActivityHandler#crossWorldBoss* 5 条协议，与单服 WorldBossBattle 完全解耦。"
+    },
+    {
+      "typeKey": "FirstCharge",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家首充活动（FirstChargeActivity），非跨服非战区分组，保持原有付费、领奖与红点逻辑不变。"
+    },
+    {
+      "typeKey": "SevenDaysCarnival",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家七日狂欢活动（SevenDayCarnivalActivity），保持原有任务进度、跨天与领奖逻辑不变。"
+    },
+    {
+      "typeKey": "SevenDaysSignin",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家七日签到活动（SevenDaysSignin），保持原有签到、补签与跨天刷新逻辑不变。"
+    },
+    {
+      "typeKey": "DoubleFirstCharge",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家双倍首充活动（DoubleFirstCharge），保持原有档位重置与双倍发放行为不变。"
+    },
+    {
+      "typeKey": "ActivityJQB",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家金钱豹活动（ActivityJQB），保持原有异步领奖、跨天与配置驱动行为不变。"
+    },
+    {
+      "typeKey": "ActivityLeiChong",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家累充豪礼活动（ActivityLeiChong），保持原有累充统计与领奖逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityMeiRiBaoLi",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家每日豹利活动（ActivityMeiRiBaoLi），保持原有每日充值与领奖逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityQingShen",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家风云聚义活动（ActivityQingShen），保持原有轮次任务与领奖逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityZhuanPan",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家西游幸运星转盘活动（ActivityWestLucky），保持原有抽奖、保底、商店与进度奖逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityDayGift",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家每日特惠礼包活动（DayGiftActivity），保持原有购买与每日重置逻辑不变。"
+    },
+    {
+      "typeKey": "ServerOpenRank",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "本服七天开服排行双端活动（ServerOpenRankActivity / ServerOpenRankPlayerActivity），非跨服非战区分组，保持原逻辑不变。"
+    },
+    {
+      "typeKey": "ServerOpenRankPlayer",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "历史遗留枚举常量（type=12），保持未绑定实现类并安全跳过与存档剔除策略不变。"
+    },
+    {
+      "typeKey": "DaShengLeiTai",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "本服多人活动（DaShengLeiTaiActivity），非跨服活动，保持原有无状态内存调度逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityFundPassSign",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家活动签到通行证（FundPassSignActivity），保持原有解锁、购买与领取逻辑不变。"
+    },
+    {
+      "typeKey": "WorldBossBattle_SingleServer",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "既有单服世界Boss玩法（WorldBossBattle 协议 13000301~13000304、OpType.WorldBoss、RankType.WorldBoss），与 CrossWorldBoss 完全解耦，零修改。"
+    }
+  ],
+  "lifecycleFacets": [
+    {
+      "facetId": "INIT",
+      "coverage": "TOUCHED",
+      "evidence": "ClassManager#init 双桶注册 CrossWorldBoss(17)；ManagerHelper#init 加载 ActivityCrossWorldBossManager 并在 GameServer/CrossServer 注册 addReloadConsumer(CrossWorldBossConfigValidator::validateAll)；PlayerActivityManager#canOpen 与 afterActivityOpen 对 isCross && isMultiplayer 豁免 disposableIds 保障跨期重开；CrossActivityService 按 DefaultActivityScopeResolver#resolveActiveScopeKeys 初始化各战区 CrossWorldBossActivity（含 CrossWorldBossActivity#onStart 初始化）。"
+    },
+    {
+      "facetId": "QUERY",
+      "coverage": "TOUCHED",
+      "evidence": "ActivityHandler#list 与 ActivityHandler#redPoint 严格零跨服 RPC（CrossWorldBossPlayerActivity#buildActivityInfo 优先同步 ActivityStateManager 实时状态，hasRed 纯本地判定）；ActivityHandler#crossWorldBossInfo(11000401) 与 crossWorldBossRank(11000409) 经 ServerHelper#getCrossActivityProxy 调 CrossWorldBossActivity#executePlayerAction 执行 query_detail 与 query_rank，join 保持只读不 markDirty。"
+    },
+    {
+      "facetId": "VALIDATE",
+      "coverage": "TOUCHED",
+      "evidence": "CrossWorldBossConfigValidator#validateAll 启动校验配表；ActivityHandler 校验 ActivityConfig(51) 状态（VIEW 拒进、CLOSE 拒打/拒买）、levelLimit、伤害 (0, maxSingleDamage]、剩余次数与买次上限；CrossWorldBossActivity#executePlayerAction 二次校验 killed、门槛与 killerPlayerId。"
+    },
+    {
+      "facetId": "MUTATE",
+      "coverage": "TOUCHED",
+      "evidence": "CrossWorldBossActivity#executePlayerAction(attack) 在 activityUid 邮箱串行扣血、累加 damageMap、解锁里程碑并唯一判定 isKillShot；ActivityHandler#crossWorldBossAttack 仅扣血成功后递增 dailyUsedCount 并当场发击杀奖；crossWorldBossBuyCount 经 PlayerHelper#delResources 扣费；crossWorldBossReward 经 PlayerHelper#addResources 发奖。"
+    },
+    {
+      "facetId": "PERSIST",
+      "coverage": "TOUCHED",
+      "evidence": "CrossActivityStore#saveOrThrow（DefaultCrossActivityStore 异常重抛、InMemoryCrossActivityStore 故障注入）支撑 CrossActivityService#flushActivityInMailbox 仅在落盘无异常后才 clearDirty；击杀与 onEnd 结算置 rankSettled=true 立即调用 saveOrThrow；CrossWorldBossPlayerActivity 随 CborSnappyUtil 原子存盘，并记 GameLogger#activity 与 Redis 目录。"
+    },
+    {
+      "facetId": "RESET",
+      "coverage": "TOUCHED",
+      "evidence": "CrossWorldBossPlayerActivity#newDay 响应 NewDay 且全入口先调 ensureDailyReset 按 DateUtil#getDay 清零次数；onCrossPeriodChanged 清空上期数据并同步重置 state（PlayerActivityManager 豁免 disposableIds 支撑销毁后跨期重启）；CrossWorldBossActivity#onEnd 锁榜并异步发 Mail(44)，flush 失败回滚 rankSettled=false 并中止发邮；onDestroy CAS 摘除目录。"
+    },
+    {
+      "facetId": "SERIALIZE",
+      "coverage": "TOUCHED",
+      "evidence": "CrossWorldBossActivity（含 CrossBossDamageRecord 与 CrossBossRankEntry）及 CrossWorldBossPlayerActivity 均为 non-final 且含无参构造、@JsonIgnoreProperties(ignoreUnknown=true)，瞬态与 CrossWorldBossMailSender 标 transient + @JsonIgnore，兼容 JsonUtil#parseObjectWithType 与 CborSnappyUtil 冷重载，afterLoadFromDb 重建排名索引。"
+    },
+    {
+      "facetId": "COMPENSATE",
+      "coverage": "TOUCHED",
+      "evidence": "ActivityHandler 遇 CrossActivityRouteMissingException 或 activity_not_found 调 PlayerActivityBase#handleCrossRouteFailure 失效本地 IdCache，同 uid 迁移重试 1 次、换期拒错打写操作；11000405(rewardType=2) 依托 Cross killerPlayerId+killRewardClaimed 双保险补领击杀奖；CrossActivityDataLoader 重载自动补结算且 rankSettled 防重发；缺 seq 兜底 group_1。"
+    }
+  ],
+  "legacyPaths": [
+    {
+      "pathName": "WorldBossBattle (Single-Server World Boss 13000301~13000304 & RankType.WorldBoss)",
+      "protectedBehavior": "单服世界Boss玩法逻辑、排行榜、OpType.WorldBoss 与 WorldBossRewardConfig 读取行为零修改、零耦合、零回归。",
+      "regressionCaseId": "TC-CWB-CONFIG-PROTO-AND-LEGACY-REGRESSION"
+    },
+    {
+      "pathName": "Existing CrossActivity OPENTYPE_DATE(\"all\") & OPENTYPE_SERVER_OPEN_DAY(serverId) Scheduling",
+      "protectedBehavior": "ActivityScopeResolver 默认全局活动仍映射 \"all\"，开服天数活动仍按 logicServerId 独立映射并复用 CrossActivityService 既有防重、恢复与 CAS 销毁路径。",
+      "regressionCaseId": "TC-CWB-TYPE-DUAL-REGISTRY-AND-ZONE-SCOPE"
+    },
+    {
+      "pathName": "ActivityHandler#list & ActivityHandler#redPoint & Pure Player Activities",
+      "protectedBehavior": "现有 11 个纯玩家活动、ServerOpenRank(41) 与 DaShengLeiTai(45) 在列表合并去重、红点查询、支付与 NewDay 下零同步跨服 RPC、行为完全不变。",
+      "regressionCaseId": "TC-CWB-CONFIG-PROTO-AND-LEGACY-REGRESSION"
+    }
+  ],
+  "invariants": [
+    {
+      "invariantId": "INV-ZONE-SCOPE-ISOLATION",
+      "statement": "每个活跃战区 group_<id> 在 CrossActivityDirectory 与 t_game_activity(51, group_<id>) 中至多拥有 1 个活跃 CrossWorldBossActivity 实例；同一战区多服共享同一 activityUid，不同战区血量、里程碑、击杀者与伤害榜完全隔离。",
+      "violationRisk": "不同战区互串伤害或同战区玩家分裂进不同 Boss 实例。"
+    },
+    {
+      "invariantId": "INV-NO-CORE-REGISTRY-OR-ZK-MOD",
+      "statement": "战区分组必须基于既有 ServerHelper#getServerOpenMap(VirtualServerView.seq) 与静态配置 ActivityCrossWorldBossConfig.zoneOverrides 计算，严禁修改 core/VirtualServerRegistry 及 ZooKeeper 数据结构。",
+      "violationRisk": "破坏基础设施或线上 ZK 元数据兼容性，导致开服/选服集群异常。"
+    },
+    {
+      "invariantId": "INV-KILLSHOT-ATOMICITY-NO-WASTED-COUNT",
+      "statement": "CrossWorldBossActivity#executePlayerAction(attack) 在 activityUid 邮箱内串行执行，严格至多 1 人触发 isKillShot=true 且 Boss currentHp 永不为负；Game 仅在 Cross 返回有效扣血成功时递增 dailyUsedCount，失败拦截绝不白扣次数或货币。",
+      "violationRisk": "多线程并发导致双杀、Boss 负血量或死 Boss / 网络异常吞噬玩家次数与货币。"
+    },
+    {
+      "invariantId": "INV-DOUBLE-SAFEGUARD-KILL-REWARD",
+      "statement": "唯一最后一击击杀奖由 Game 原子快照标记 CrossWorldBossPlayerActivity#killRewardClaimed 与 Cross 权威 killerPlayerId/killRewardClaimed 双重守卫，保证掉线未存可补领 1 次、已领绝不双发、非击杀者返回 cross_world_boss_not_killer(456)。",
+      "violationRisk": "网络崩溃吞没击杀奖或并发刷取双份击杀奖励。"
+    },
+    {
+      "invariantId": "INV-UNIDIRECTIONAL-ASYNC-MAIL-SETTLE",
+      "statement": "CrossWorldBossActivity#onEnd 必须先置 rankSettled=true 并通过 flushActivityInMailbox 持久化后才异步调用 CrossWorldBossMailSender(MailHelper#sendMail 44)，严禁 AsyncUtils.await 反向阻塞等待 Game，重启恢复绝不重复发放结算邮件。",
+      "violationRisk": "邮箱线程与玩家线程双向死锁，或节点重启重复发放伤害榜结算邮件。"
+    },
+    {
+      "invariantId": "INV-NO-SYNC-CROSS-RPC-IN-LIST-OR-RED",
+      "statement": "ActivityHandler#list、ActivityHandler#redPoint 与 CrossWorldBossPlayerActivity#hasRed 严禁发起任何同步跨服 RPC，红点仅依本地缓存、今日次数与活动状态判定；路由失效重试仅限同 uid 迁移最多 1 次，换期写动作拒跨期错打。",
+      "violationRisk": "登录或打开主界面触发集群级同步 RPC 雪崩，或跨期切换时把上期攻打/领奖意图打到新一期实例。"
+    },
+    {
+      "invariantId": "INV-CROSS-MULTIPERIOD-NO-DISPOSABLE-LOCK",
+      "statement": "PlayerActivityManager#canOpen 与 afterActivityOpen 必须对 config.isCross && config.isMultiplayer 豁免 disposableIds，且 CrossWorldBossPlayerActivity#onCrossPeriodChanged 须同步重置 state 与周期时间，确保多周期跨服活动在销毁或离线跨期后可确定性重开并绑定新 uid。",
+      "violationRisk": "resetType=0 写入 disposableIds 导致第 2 期永远被拦截返回 activity_not_found，或离线跨期保留旧期 CLOSE 状态。"
+    },
+    {
+      "invariantId": "INV-FLUSH-OR-THROW-BEFORE-MAIL",
+      "statement": "CrossActivityService#flushActivityInMailbox 必须调用 CrossActivityStore#saveOrThrow，落库异常绝不静默吞并且不得调用 clearDirty；CrossWorldBossActivity#onEnd 刷盘失败必须回滚 rankSettled=false 并中止发邮，防止未发邮态被脏写固化或未持久化先发邮。",
+      "violationRisk": "DB 短时故障吞异常导致既不发邮又被误记 rankSettled=true，或节点重启重复向全区玩家发奖。"
+    }
+  ],
+  "requiredRegressionCases": [
+    "TC-CWB-TYPE-DUAL-REGISTRY-AND-ZONE-SCOPE",
+    "TC-CWB-CONCURRENT-KILLSHOT-AND-NO-WASTE",
+    "TC-CWB-DAILY-RESET-BUY-AND-REWARD-GUARDS",
+    "TC-CWB-END-SETTLE-MAIL-IDEMPOTENCY",
+    "TC-CWB-RECOVERY-COLD-RELOAD-AND-MIGRATION",
+    "TC-CWB-CONFIG-PROTO-AND-LEGACY-REGRESSION"
+  ],
+  "excludedWithReason": [
+    {
+      "symbol": "core/src/main/java/cn/game/core/base/VirtualServerRegistry.java",
+      "reason": "需求明确约束零修改 core/VirtualServerRegistry 与 ZK 数据结构，战区分组通过只读读取 VirtualServerView.seq 与静态配置实现。"
+    },
+    {
+      "symbol": "WorldBossBattle & BattleHandler (13000301~13000304)",
+      "reason": "既有单服世界Boss玩法与 CrossWorldBoss 完全解耦，不在本次改动范围内（IDENTICAL_TO_LEGACY）。"
+    },
+    {
+      "symbol": "CrossGuildWar reserved slots (ActivityTypeEnum=18, Activity ID=52, Mail ID=45, OpType=311, 11000501~11000520)",
+      "reason": "仅为后续并行开发的 CrossGuildWar 预留独立号段与注释边界，本期不落地 CrossGuildWar 业务代码与配置。"
+    },
+    {
+      "symbol": "GuildService / GuildDataLoader / GuildModuleAcceptanceSuite",
+      "reason": "仅参考 GuildModuleAcceptanceSuite 的 Live GameServer+CrossServer 集群验收结构，不修改已有公会业务与验收逻辑。"
+    },
+    {
+      "symbol": "ActivityCrossWorldBossConfig (generated scaffold without external ../configs)",
+      "reason": "[AUDIT-EXEMPT: 仓库不含外部 ../configs 工程，本期采用与导表器输出 100% 同构的标准生成类脚手架，待接入 ../configs 后由 x.dic.App 重生成覆盖，类内严禁添加非配表字段]"
+    },
+    {
+      "symbol": "VIP",
+      "reason": "protocol/src/main/java/cn/game/protocol/manual/ErrorMsgEnum.java#vip_free_gift_has_reward(392) 描述文案中的既有 VIP 词条，未改动（IDENTICAL_TO_LEGACY）。"
+    },
+    {
+      "symbol": "GVE_START_FAIL",
+      "reason": "protocol/src/main/java/cn/game/protocol/manual/ErrorMsgEnum.java#GVE_START_FAIL(454) 既有 GVEPVE 错误码枚举常量，未改动（IDENTICAL_TO_LEGACY）。"
+    },
+    {
+      "symbol": "DA_DAO_WIN",
+      "reason": "protocol/src/main/java/cn/game/protocol/manual/OpType.java#DA_DAO_WIN(212) 既有大道争锋运营类型枚举常量，未改动（IDENTICAL_TO_LEGACY）。"
+    },
+    {
+      "symbol": "DA_DAO_JOIN",
+      "reason": "protocol/src/main/java/cn/game/protocol/manual/OpType.java#DA_DAO_JOIN(213) 既有大道争锋运营类型枚举常量，未改动（IDENTICAL_TO_LEGACY）。"
+    },
+    {
+      "symbol": "DA_DAO_FREE_ADD",
+      "reason": "protocol/src/main/java/cn/game/protocol/manual/OpType.java#DA_DAO_FREE_ADD(215) 既有大道争锋运营类型枚举常量，未改动（IDENTICAL_TO_LEGACY）。"
+    },
+    {
+      "symbol": "NONE",
+      "reason": "protocol/src/main/java/cn/game/protocol/protobuf/ActivityMsg.java#ActivityState.NONE 既有活动状态枚举常量，未改动（IDENTICAL_TO_LEGACY）。"
+    },
+    {
+      "symbol": "TYPE_FIELD_NUMBER",
+      "reason": "protocol/src/main/java/cn/game/protocol/protobuf/ActivityMsg.java 既有活动消息体生成的 Protobuf 字段号常量，未改动（IDENTICAL_TO_LEGACY）。"
+    }
+  ]
+}

@@ -1,0 +1,947 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "CrossGuildWar",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "f34f98dc25b2957bb792c61cb078395674d8804f98c27c8177a82a6960be5c1c",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "9124e3a0fa90c9a582c6ac979740ab5bd3430f097df8351be32fce96532004ee",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "fedc2188990c53c9de707c423465be75fc236577ab18d27c900c79883cbaadf3",
+  "cases": [
+    {
+      "id": "TC-CGW-TYPE-DUAL-REGISTRY-AND-ZONE-SCOPE",
+      "title": "双桶注册、多战区隔离、VirtualServerOpen 与零 RPC 红点/列表",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "COMPATIBILITY",
+        "INTEGRATION"
+      ],
+      "requirementIds": [
+        "BR-01",
+        "BR-05",
+        "EX-06",
+        "AC-02"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-02",
+        "DC-08",
+        "DC-09",
+        "DC-15",
+        "DC-18",
+        "DC-19",
+        "DR-01",
+        "DR-02",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-ZONE-SCOPE-ISOLATION",
+        "INV-NO-CORE-REGISTRY-OR-ZK-MOD",
+        "INV-NO-SYNC-CROSS-RPC-IN-LIST-OR-RED"
+      ],
+      "variantKeys": [
+        "CrossGuildWar"
+      ],
+      "entryPointIds": [
+        "QUERY: ActivityHandler#list (ActivityListRequest_11000001)",
+        "QUERY: ActivityHandler#redPoint (ActivityRedPointRequest_11000003)",
+        "QUERY: ActivityHandler#crossGuildWarInfo (ActivityCrossGuildWarInfoRequest_11000501)",
+        "QUERY: CrossActivityServiceInterface#queryActivitySnapshot (GameServer -> CrossServer RPC)",
+        "MUTATE: CrossActivityServiceInterface#joinActivity (GameServer -> CrossServer RPC)",
+        "LIFECYCLE: CrossActivityService#onLeaderScheduleCheck / onActivityOpenEvent -> CrossActivityService#onLeaderScheduleCheckForConfig",
+        "LIFECYCLE: CrossActivityService#onVirtualServerOpen (ServerEventTypeEnum.VirtualServerOpen)"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE"
+      ],
+      "setup": [
+        "初始化 ClassManager、ManagerHelper 与 InMemoryCrossActivityStore",
+        "配置逻辑服 S1(seq=1)、S2(seq=2)、S3(seq=5)、缺 seq 服 S_NO_SEQ、zoneOverrides='S3:1' 与 OPENTYPE_DATE/OPENTYPE_SERVER_OPEN_DAY 对照配置，准备 >=10 级与 <10 级测试玩家"
+      ],
+      "trigger": [
+        "在 VIEW 期与 START 期触发 onLeaderScheduleCheck / onActivityOpenEvent(52) 与 onVirtualServerOpen('S4_seq3') / onVirtualServerOpen('S5_seq9')",
+        "校验 zoneOverrides='S3:1' 下 resolveScopeKey 与 resolveActiveScopeKeys 去重合并，校验 S_NO_SEQ 兜底 group_1 及 OPENTYPE_DATE / OPENTYPE_SERVER_OPEN_DAY 映射",
+        "请求 ActivityHandler#list(11000001)、redPoint(11000003)、crossGuildWarInfo(11000501)、queryActivitySnapshot 与 CrossActivityService#joinActivity(START/CLOSE/VIEW)"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityListResponse_11000002.activityList(id=52).count",
+            "operator": "EQ",
+            "expected": 1
+          },
+          {
+            "target": "ActivityCrossGuildWarInfoResponse_11000502.scopeKey(S1)",
+            "operator": "EQ",
+            "expected": "group_1"
+          },
+          {
+            "target": "ActivityCrossGuildWarInfoResponse_11000502.scopeKey(S3)",
+            "operator": "EQ",
+            "expected": "group_2"
+          },
+          {
+            "target": "ActivityCrossGuildWarInfoResponse_11000502(level<10).errorCode",
+            "operator": "EQ",
+            "expected": 57
+          }
+        ],
+        "serverState": [
+          {
+            "target": "ClassManager.getServerActivityClass(CrossGuildWar)",
+            "operator": "EQ",
+            "expected": "CrossGuildWarActivity"
+          },
+          {
+            "target": "ClassManager.getPlayerActivityClass(CrossGuildWar)",
+            "operator": "EQ",
+            "expected": "CrossGuildWarPlayerActivity"
+          },
+          {
+            "target": "RedisCrossActivityDirectory.getActiveUid(52,group_1)_in_VIEW",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.crossActivityUid(S1)==(S2)",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "DefaultActivityScopeResolver.resolveScopeKey(52,S_NO_SEQ)",
+            "operator": "EQ",
+            "expected": "group_1"
+          },
+          {
+            "target": "CrossGuildWarActivity.isDirty_after_joinActivity",
+            "operator": "EQ",
+            "expected": false
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "ActivityHandler.list_and_redPoint_crossRpcCallCount",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "regression": [
+          {
+            "target": "ActivityScopeResolver.resolveScopeKey(OPENTYPE_DATE)",
+            "operator": "EQ",
+            "expected": "all"
+          },
+          {
+            "target": "ActivityScopeResolver.resolveScopeKey(OPENTYPE_SERVER_OPEN_DAY,S1)",
+            "operator": "EQ",
+            "expected": "S1"
+          }
+        ]
+      },
+      "cleanup": [
+        "清理测试玩家、RedisCrossActivityDirectory、CrossActivityService 与虚拟服映射"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossGuildWarActivityTest.java#testTypeDualRegistryAndZoneScope"
+    },
+    {
+      "id": "TC-CGW-CONCURRENT-STRONGHOLD-AND-TIE-HOLD",
+      "title": "多宗门并发攻打据点、同分保权、缓存降级与防作弊拦截",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "CONCURRENCY",
+        "NEGATIVE",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "BR-02",
+        "EX-01",
+        "EX-02",
+        "EX-03",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-11",
+        "DC-12",
+        "DC-13",
+        "DC-16",
+        "DC-19",
+        "DR-01",
+        "DR-03",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-NO-DUAL-MAILBOX-INTERLOCK",
+        "INV-STRONGHOLD-TIE-HOLD-AND-NO-WASTE"
+      ],
+      "variantKeys": [
+        "CrossGuildWar"
+      ],
+      "entryPointIds": [
+        "MUTATE: ActivityHandler#crossGuildWarAttack (ActivityCrossGuildWarAttackRequest_11000503)",
+        "MUTATE: CrossActivityServiceInterface#executePlayerAction (GameServer -> CrossServer RPC)",
+        "QUERY: ActivityHandler#crossGuildWarGuildRank (ActivityCrossGuildWarGuildRankRequest_11000509)",
+        "QUERY: ActivityHandler#crossGuildWarMemberRank (ActivityCrossGuildWarMemberRankRequest_11000511)"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "MUTATE",
+        "QUERY"
+      ],
+      "setup": [
+        "开启 group_1 的 CrossGuildWarActivity，准备 2 个宗门共 16 名达标玩家并发攻打据点 1",
+        "准备 SimpleGuild 缓存缺失玩家、无宗门玩家、非法据点、越界战功、低等级、VIEW/CLOSE 期及分页边界夹具"
+      ],
+      "trigger": [
+        "使用 CountDownLatch 同步释放 16 线程并发调用 ActivityHandler#crossGuildWarAttack(11000503)",
+        "触发同分追平与严格超越抢夺据点场景，经 JsonUtil.parseObjectWithType 重载 CrossGuildWarActivity 核对据点与积分，并测试无宗门/非法据点/越界战功/低等级/VIEW/CLOSE 请求",
+        "调用 11000509 宗门榜与 11000511 成员榜分页查询（含 page=0、pageSize=101、page=999 与 guildId=0）"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityCrossGuildWarAttackResponse_11000504.captured_on_first_occupy",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "ActivityCrossGuildWarAttackResponse_11000504(noGuild).errorCode",
+            "operator": "EQ",
+            "expected": 411
+          },
+          {
+            "target": "ActivityCrossGuildWarAttackResponse_11000504(invalidStronghold).errorCode",
+            "operator": "EQ",
+            "expected": 458
+          },
+          {
+            "target": "ActivityCrossGuildWarAttackResponse_11000504(invalidScore).errorCode",
+            "operator": "EQ",
+            "expected": 52
+          },
+          {
+            "target": "ActivityCrossGuildWarAttackResponse_11000504(VIEW_or_CLOSE).errorCode",
+            "operator": "EQ",
+            "expected": 58
+          },
+          {
+            "target": "ActivityCrossGuildWarGuildRankResponse_11000510.list(0).totalScore",
+            "operator": "GTE",
+            "expected": 100
+          },
+          {
+            "target": "ActivityCrossGuildWarGuildRankResponse_11000510(page=0_or_pageSize=101).errorCode",
+            "operator": "EQ",
+            "expected": 52
+          },
+          {
+            "target": "ActivityCrossGuildWarGuildRankResponse_11000510(page=999).list.size",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "ActivityCrossGuildWarMemberRankResponse_11000512(guildId=0_noGuild).errorCode",
+            "operator": "EQ",
+            "expected": 459
+          },
+          {
+            "target": "ActivityCrossGuildWarMemberRankResponse_11000512(guildId=0_locked).list(0).score",
+            "operator": "GT",
+            "expected": 0
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossGuildWarActivity.stronghold(1).score_conservation",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "CrossGuildWarActivity.stronghold(1).ownerGuildId_on_tie",
+            "operator": "EQ",
+            "expected": "firstAchieverGuildId"
+          },
+          {
+            "target": "CrossGuildWarActivity.stronghold(1).ownerGuildId_on_strict_exceed",
+            "operator": "EQ",
+            "expected": "challengerGuildId"
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.dailyUsedCount_after_rejected_attack",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "CrossGuildWarActivity.crossGuildMailboxAccessCount",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CrossGuildWarActivity.reloadedJson.stronghold(1).ownerGuildId",
+            "operator": "EQ",
+            "expected": "challengerGuildId",
+            "coldReloadEntity": "t_game_activity.params (CrossGuildWarActivity)"
+          }
+        ]
+      },
+      "cleanup": [
+        "关闭测试线程池并清理玩家与内存 Cross 实例"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossGuildWarActivityTest.java#testConcurrentStrongholdAndTieHold"
+    },
+    {
+      "id": "TC-CGW-GUILD-LOCK-QUIT-AND-QUOTA-GUARDS",
+      "title": "宗门锁定、换会/退会保权、bypassPriorQuery、阶梯买次、CLOSE 期分流与阶段奖防重",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "STATE_TRANSITION",
+        "NEGATIVE",
+        "IDEMPOTENCY"
+      ],
+      "requirementIds": [
+        "BR-03",
+        "BR-04",
+        "BR-05",
+        "EX-02",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-12",
+        "DC-15",
+        "DC-16",
+        "DC-17",
+        "DC-18",
+        "DC-19",
+        "DR-03",
+        "TW-03"
+      ],
+      "invariantIds": [
+        "INV-GUILD-LOCK-AND-QUIT-PROTECTION",
+        "INV-STRONGHOLD-TIE-HOLD-AND-NO-WASTE"
+      ],
+      "variantKeys": [
+        "CrossGuildWar"
+      ],
+      "entryPointIds": [
+        "MUTATE: ActivityHandler#crossGuildWarAttack (ActivityCrossGuildWarAttackRequest_11000503)",
+        "MUTATE: ActivityHandler#crossGuildWarReward (ActivityCrossGuildWarRewardRequest_11000505)",
+        "MUTATE: ActivityHandler#crossGuildWarBuyCount (ActivityCrossGuildWarBuyCountRequest_11000507)",
+        "RESET: ServerEventTypeEnum.NewDay -> ActivityModule#handleEvent -> CrossGuildWarPlayerActivity#newDay / ensureDailyReset"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "MUTATE",
+        "RESET"
+      ],
+      "bypassesPriorQuery": true,
+      "setup": [
+        "准备跨天满额玩家（不先调用 11000501 详情）、宗门 A 锁定后换至宗门 B 玩家、退会玩家、未锁定玩家、阶梯买次货币及 CLOSE 期 hasRed() 夹具"
+      ],
+      "trigger": [
+        "跳过 11000501 直接发起 11000503 / 11000507 / 11000505 验证 bypassesPriorQuery 防卫性重置与绑定",
+        "测试换会后出征/买次及 hasRed()、退会后出征与领原宗门阶段奖、阶梯买次与超限/余额不足、次数上限、个人/宗门里程碑领取与重复领取",
+        "切换至 CLOSE 期验证 11000507 拒 58 与 11000501/11000505/11000509/11000511 放行及 hasRed()，并经 CborSnappyUtil.decompress 冷重载玩家快照"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityCrossGuildWarAttackResponse_11000504(switchedGuild).errorCode",
+            "operator": "EQ",
+            "expected": 457
+          },
+          {
+            "target": "ActivityCrossGuildWarAttackResponse_11000504(quitGuild).errorCode",
+            "operator": "EQ",
+            "expected": 411
+          },
+          {
+            "target": "ActivityCrossGuildWarAttackResponse_11000504(timesLimit).errorCode",
+            "operator": "EQ",
+            "expected": 61
+          },
+          {
+            "target": "ActivityCrossGuildWarRewardResponse_11000506(noLockedGuild_type2).errorCode",
+            "operator": "EQ",
+            "expected": 459
+          },
+          {
+            "target": "ActivityCrossGuildWarRewardResponse_11000506(notReached).errorCode",
+            "operator": "EQ",
+            "expected": 55
+          },
+          {
+            "target": "ActivityCrossGuildWarRewardResponse_11000506(quitGuild_originalLockedGuild_type2).errorCode",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "ActivityCrossGuildWarRewardResponse_11000506(quitGuild_originalLockedGuild_type2).rewards.size",
+            "operator": "GT",
+            "expected": 0
+          },
+          {
+            "target": "ActivityCrossGuildWarRewardResponse_11000506(repeat).errorCode",
+            "operator": "EQ",
+            "expected": 51
+          },
+          {
+            "target": "ActivityCrossGuildWarBuyCountResponse_11000508(insufficientCurrency).errorCode",
+            "operator": "EQ",
+            "expected": 60
+          },
+          {
+            "target": "ActivityCrossGuildWarBuyCountResponse_11000508(overLimit).errorCode",
+            "operator": "EQ",
+            "expected": 108
+          },
+          {
+            "target": "ActivityCrossGuildWarBuyCountResponse_11000508(CLOSE).errorCode",
+            "operator": "EQ",
+            "expected": 58
+          },
+          {
+            "target": "ActivityCrossGuildWarInfoResponse_11000502(CLOSE).errorCode",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossGuildWarPlayerActivity.dailyUsedCount_after_bypassPriorQuery_newDay",
+            "operator": "EQ",
+            "expected": 1
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.lockedGuildId_retained_after_quit",
+            "operator": "GT",
+            "expected": 0
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.hasRed_switchedGuild_with_remaining_count",
+            "operator": "EQ",
+            "expected": false
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.hasRed_CLOSE_unclaimed_milestone",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.hasRed_CLOSE_all_claimed",
+            "operator": "EQ",
+            "expected": false
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "PlayerHelper.delResources_and_addResources_OpType",
+            "operator": "EQ",
+            "expected": 311
+          },
+          {
+            "target": "PlayerCurrencyDelta_after_buyCount_step",
+            "operator": "LT",
+            "expected": 0
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CrossGuildWarPlayerActivity.reloadedCbor.lockedGuildId",
+            "operator": "GT",
+            "expected": 0,
+            "coldReloadEntity": "t_player_data.modules (CrossGuildWarPlayerActivity)"
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.reloadedCbor.dailyBoughtCount",
+            "operator": "GT",
+            "expected": 0,
+            "coldReloadEntity": "t_player_data.modules (CrossGuildWarPlayerActivity)"
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.reloadedCbor.claimedGuildMilestoneIds.size",
+            "operator": "GT",
+            "expected": 0,
+            "coldReloadEntity": "t_player_data.modules (CrossGuildWarPlayerActivity)"
+          }
+        ],
+        "regression": [
+          {
+            "target": "CrossGuildWarPlayerActivity.dailyUsedCount_not_decremented_on_457_or_411",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "清理测试玩家与内存 Cross 实例"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossGuildWarActivityTest.java#testGuildLockQuitAndQuotaGuards"
+    },
+    {
+      "id": "TC-CGW-END-BONUS-FLUSH-AND-MAIL-IDEMPOTENCY",
+      "title": "onEnd() 霸主加分、锁榜、saveOrThrow 回滚、在线/重启补偿与异步 Mail(45) 幂等",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "STATE_TRANSITION",
+        "IDEMPOTENCY",
+        "RECOVERY"
+      ],
+      "requirementIds": [
+        "BR-04",
+        "BR-05",
+        "EX-05",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-10",
+        "DC-11",
+        "DC-14",
+        "DC-19",
+        "DR-04",
+        "TW-04"
+      ],
+      "invariantIds": [
+        "INV-FLUSH-OR-THROW-IDEMPOTENT-END",
+        "INV-GUILD-LOCK-AND-QUIT-PROTECTION"
+      ],
+      "variantKeys": [
+        "CrossGuildWar"
+      ],
+      "entryPointIds": [
+        "LIFECYCLE: CrossGuildWarActivity#onEnd -> CrossActivityService#flushActivityInMailbox -> CrossGuildWarMailSender#sendMail (Mail ID=45)",
+        "COMPENSATE: CrossActivityDataLoader#processData -> CrossActivityService#loadActivitiesFromDb -> CrossGuildWarActivity#afterLoadFromDb / compensateEndSettlement"
+      ],
+      "facetIds": [
+        "PERSIST",
+        "RESET",
+        "COMPENSATE"
+      ],
+      "setup": [
+        "构建占领据点的宗门 A/B（含正常成员、已退会达标成员与低贡献成员），注入捕获 CrossGuildWarMailSender 与 InMemoryCrossActivityStore"
+      ],
+      "trigger": [
+        "置 setFailNextSave(true) 后触发 onEnd()",
+        "恢复 setFailNextSave(false)，先在 30 秒冷却期内触发 periodicDirtySave()，再推进虚拟时间跨过 30 秒冷却触发 periodicDirtySave() / onNewDay() 及重启 compensateEndSettlement()",
+        "经 JsonUtil.parseObjectWithType 冷重载 CrossGuildWarActivity 并重复触发 onEnd() 与 compensateEndSettlement()"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityCrossGuildWarInfoResponse_11000502(CLOSE).myGuildTotalScore_includes_bonus",
+            "operator": "GT",
+            "expected": 0
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossGuildWarActivity.onEnd_failSave_rankSettled",
+            "operator": "EQ",
+            "expected": false
+          },
+          {
+            "target": "CrossGuildWarActivity.rankSettled_after_compensate",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "CrossGuildWarActivity.finalGuildRankList(0).strongholdBonusScore_no_double_add",
+            "operator": "EQ",
+            "expected": "singleBonusSum"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "CrossGuildWarMailSender.sentMailCount_after_failSave",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "CrossGuildWarMailSender.sentMail45_for_eligible_and_quit_members",
+            "operator": "EQ",
+            "expected": "eligibleCount"
+          },
+          {
+            "target": "CrossGuildWarMailSender.sentMail45_for_lowScore_member",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CrossGuildWarActivity.reloadedJson.rankSettled",
+            "operator": "EQ",
+            "expected": true,
+            "coldReloadEntity": "t_game_activity.params (CrossGuildWarActivity)"
+          },
+          {
+            "target": "CrossGuildWarActivity.reloadedJson.finalGuildRankList.size",
+            "operator": "GT",
+            "expected": 0,
+            "coldReloadEntity": "t_game_activity.params (CrossGuildWarActivity)"
+          }
+        ],
+        "regression": [
+          {
+            "target": "CrossGuildWarMailSender.sentMailCount_after_repeat_onEnd",
+            "operator": "UNCHANGED",
+            "expected": "eligibleCount"
+          }
+        ]
+      },
+      "cleanup": [
+        "恢复虚拟时间与内存存储"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossGuildWarActivityTest.java#testEndBonusFlushAndMailIdempotency"
+    },
+    {
+      "id": "TC-CGW-RECOVERY-COLD-RELOAD-AND-MIGRATION",
+      "title": "停服保存、JSON/CBOR 冷重载、路由迁移重试与换期解绑",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "RECOVERY",
+        "STATE_TRANSITION"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "EX-04",
+        "EX-05",
+        "AC-05"
+      ],
+      "designIds": [
+        "DC-02",
+        "DC-11",
+        "DC-15",
+        "DC-16",
+        "DC-19",
+        "TW-05"
+      ],
+      "invariantIds": [
+        "INV-CROSS-MULTIPERIOD-NO-DISPOSABLE-LOCK",
+        "INV-NO-SYNC-CROSS-RPC-IN-LIST-OR-RED"
+      ],
+      "variantKeys": [
+        "CrossGuildWar"
+      ],
+      "entryPointIds": [
+        "COMPENSATE: PlayerActivityBase#handleCrossRouteFailure -> ActivityHandler#crossGuildWar* (same-uid migration 1x retry)",
+        "RESET: PlayerActivityBase#ensureCrossActivityBinding -> CrossGuildWarPlayerActivity#onCrossPeriodChanged / onCrossActivityExpired",
+        "RESET: CrossActivityService#destroyActivity -> CrossGuildWarActivity#onDestroy -> CrossActivityDirectory#removeIfMatch"
+      ],
+      "facetIds": [
+        "PERSIST",
+        "SERIALIZE",
+        "RESET",
+        "COMPENSATE"
+      ],
+      "setup": [
+        "玩家完成出征锁定、累计战功与领奖；Cross 侧已记录据点与双榜状态"
+      ],
+      "trigger": [
+        "调用 CrossActivityService#saveAll(true) 并经 JsonUtil.parseObjectWithType 冷重载 CrossGuildWarActivity；经 CborSnappyUtil.decompress 冷重载 Player 模块快照",
+        "模拟同 uid 迁移抛 CrossActivityRouteMissingException 触发单次重试",
+        "销毁 uid1 并开启新周期 uid2，验证换期只读切新、写拒错打、onCrossPeriodChanged 解绑与 onCrossActivityExpired 清理"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityCrossGuildWarInfoResponse_11000502(sameUidMigrationRetry).errorCode",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "ActivityCrossGuildWarAttackResponse_11000504(periodChangedWrite).errorCode",
+            "operator": "NE",
+            "expected": 0
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossGuildWarPlayerActivity.lockedGuildId_after_periodChanged",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "PlayerData.disposableIds.contains(52)",
+            "operator": "EQ",
+            "expected": false
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.crossActivityUid_after_expired",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CrossGuildWarActivity.reloadedJson.strongholds.size",
+            "operator": "GT",
+            "expected": 0,
+            "coldReloadEntity": "t_game_activity.params (CrossGuildWarActivity)"
+          },
+          {
+            "target": "CrossGuildWarActivity.reloadedJson.guilds.size",
+            "operator": "GT",
+            "expected": 0,
+            "coldReloadEntity": "t_game_activity.params (CrossGuildWarActivity)"
+          },
+          {
+            "target": "CrossGuildWarActivity.reloadedJson.nextSettleRetryTime",
+            "operator": "EQ",
+            "expected": 0,
+            "coldReloadEntity": "t_game_activity.params (CrossGuildWarActivity)"
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.reloadedCbor.lockedGuildId",
+            "operator": "UNCHANGED",
+            "expected": true,
+            "coldReloadEntity": "t_player_data.modules (CrossGuildWarPlayerActivity)"
+          },
+          {
+            "target": "CrossGuildWarPlayerActivity.reloadedCbor.claimedPersonalMilestoneIds.size",
+            "operator": "GT",
+            "expected": 0,
+            "coldReloadEntity": "t_player_data.modules (CrossGuildWarPlayerActivity)"
+          }
+        ]
+      },
+      "cleanup": [
+        "清理测试玩家、Redis 目录与虚拟服映射"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossGuildWarActivityTest.java#testRecoveryColdReloadAndMigration"
+    },
+    {
+      "id": "TC-CGW-CONFIG-PROTO-AND-LEGACY-REGRESSION",
+      "title": "配置/协议强校验与既有系统表征冷重载回归（CHARACTERIZATION）",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "COMPATIBILITY",
+        "CHARACTERIZATION",
+        "NEGATIVE"
+      ],
+      "requirementIds": [
+        "BR-06",
+        "EX-06",
+        "AC-01"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-03",
+        "DC-04",
+        "DC-05",
+        "DC-06",
+        "DC-07",
+        "DC-19",
+        "DR-02",
+        "DR-05",
+        "TW-06"
+      ],
+      "invariantIds": [
+        "INV-NO-DUAL-MAILBOX-INTERLOCK",
+        "INV-NO-SYNC-CROSS-RPC-IN-LIST-OR-RED"
+      ],
+      "variantKeys": [
+        "CrossWorldBoss",
+        "FirstCharge",
+        "SevenDaysSignin",
+        "ServerOpenRank",
+        "GuildSystem_0x40"
+      ],
+      "entryPointIds": [
+        "QUERY: ActivityHandler#list (ActivityListRequest_11000001)",
+        "QUERY: ActivityHandler#redPoint (ActivityRedPointRequest_11000003)"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "SERIALIZE"
+      ],
+      "bypassesPriorQuery": true,
+      "setup": [
+        "加载 ActivityCrossGuildWarManager、ActivityManager、MailManager 与既有 FirstCharge(10)、SevenDaysSignin(12)、ServerOpenRank(41)、GuildSystem_0x40、CrossWorldBoss(17) 载体",
+        "构造无效配置夹具（buyCosts 长度不足、100701 公会资产、越界分段、非法奖励 ID）"
+      ],
+      "trigger": [
+        "校验 PbProtocol 11000501~11000512、ActivityCrossGuildWarConfig 20 字段、Activity(52)/Mail(45) 并执行 CrossGuildWarConfigValidator#validateAll 正/负向校验与热重载",
+        "不先调用 list 直接触发 FirstCharge/SevenDaysSignin 正式写/NewDay 入口，再调用 ActivityHandler#list/redPoint 并经 CborSnappyUtil.decompress 冷重载",
+        "调用 GuildHandler(0x40) 正式查询入口验证 GuildSystem_0x40 零阻塞与回包正常"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityListResponse_11000002.contains(ServerOpenRank=41)",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "ActivityRedPointResponse_11000004.notNull",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "PbProtocol.ActivityCrossGuildWarInfoRequest_11000501_to_11000512.registered",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "GuildHandler_0x40_formalQuery.errorCode",
+            "operator": "EQ",
+            "expected": 411
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossGuildWarConfigValidator.invalidConfigThrowsCount",
+            "operator": "GTE",
+            "expected": 4
+          },
+          {
+            "target": "ActivityCrossGuildWarConfig.declaredFieldCount",
+            "operator": "EQ",
+            "expected": 20
+          },
+          {
+            "target": "ActivityManager.get(52)_and_MailManager.get(45)_present",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "ActivityTypeEnum.CrossWorldBoss.ID",
+            "operator": "EQ",
+            "expected": 17
+          },
+          {
+            "target": "OpType.CrossGuildWar.ID",
+            "operator": "EQ",
+            "expected": 311
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "ActivityModule.reloaded.FirstCharge(10).hasRed",
+            "operator": "UNCHANGED",
+            "expected": true,
+            "coldReloadEntity": "t_player_data.modules (ActivityModule)"
+          },
+          {
+            "target": "ActivityModule.reloaded.SevenDaysSignin(12).getId",
+            "operator": "EQ",
+            "expected": 12,
+            "coldReloadEntity": "t_player_data.modules (ActivityModule)"
+          }
+        ],
+        "regression": [
+          {
+            "target": "ActivityModule.reloaded.ServerOpenRank(41).hasRed",
+            "operator": "UNCHANGED",
+            "expected": false
+          }
+        ]
+      },
+      "cleanup": [
+        "清理测试玩家与临时配置夹具"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossGuildWarActivityTest.java#testConfigProtoAndLegacyRegression"
+    },
+    {
+      "id": "TC-CGW-LIVE-CLUSTER-ACCEPTANCE-SUITE",
+      "title": "双轨模块验收套件（CrossGuildWarModuleAcceptanceSuite）沙盒隔离与离线契约/矩阵闭环",
+      "status": "VERIFIED",
+      "priority": "P1",
+      "testTypes": [
+        "FUNCTIONAL",
+        "INTEGRATION",
+        "SECURITY"
+      ],
+      "requirementIds": [
+        "BR-06",
+        "AC-06"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-06",
+        "DC-08",
+        "DC-12",
+        "DC-13",
+        "DC-16",
+        "DC-19"
+      ],
+      "invariantIds": [
+        "INV-ZONE-SCOPE-ISOLATION"
+      ],
+      "variantKeys": [
+        "CrossGuildWar"
+      ],
+      "entryPointIds": [
+        "ADMIN_GM: CrossGuildWarActivity#executePlayerAction (acceptance_reset, non-production sandbox_cgw/group_9998 only)",
+        "ADMIN_GM: CrossGuildWarModuleAcceptanceSuite via ModuleAcceptanceEngine (0x1152) / GmWebConsoleServer"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "RESET"
+      ],
+      "setup": [
+        "初始化 ModuleAcceptanceEngine（0x1152）并设置为 RunMode.DEV 与 InMemoryCrossActivityStore"
+      ],
+      "trigger": [
+        "执行 ModuleAcceptanceEngine.getInstance().runSuite(0x1152, AcceptanceRunMode.ALL, null, 100, false)",
+        "切换至 RunMode.PRODUCTION 调用 ACTION_ACCEPTANCE_RESET 验证硬阻断"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ModuleAcceptanceReport.failedCount",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "acceptanceResetInProductionErrorCode",
+            "operator": "EQ",
+            "expected": 24
+          }
+        ],
+        "serverState": [
+          {
+            "target": "DefaultActivityScopeResolver.resolveScopeKey(52,sandbox_cgw)",
+            "operator": "EQ",
+            "expected": "group_9998"
+          },
+          {
+            "target": "ModuleAcceptanceReport.contractPassedCount",
+            "operator": "GT",
+            "expected": 0
+          },
+          {
+            "target": "ModuleAcceptanceReport.matrixPassedCount",
+            "operator": "GT",
+            "expected": 0
+          }
+        ]
+      },
+      "cleanup": [
+        "恢复 RunMode.DEV 并清理沙盒玩家与 group_9998 实例"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossGuildWarActivityTest.java#testLiveClusterAcceptanceSuite"
+    }
+  ],
+  "riskExemptions": []
+}

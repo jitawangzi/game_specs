@@ -1,0 +1,24 @@
+{
+  "root": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\pack-bridge-alias-review-56040b67cdbf4d70a7fcc8f537f351c7",
+  "workspacePhysical": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\pack-bridge-alias-review-56040b67cdbf4d70a7fcc8f537f351c7\\workspace",
+  "outputPhysical": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\pack-bridge-alias-review-56040b67cdbf4d70a7fcc8f537f351c7\\workspace\\.ai-workspace\\specs\\features\\Example\\tasks\\change\\evidence\\alias-package",
+  "manifestExists": true,
+  "bridge": {
+    "deliveryCheck": {
+      "pathBase": "manifest-directory",
+      "arguments": null,
+      "available": false,
+      "diagnostic": "PACKAGE_OUTSIDE_WORKSPACE"
+    },
+    "output": "C:\\Users\\jitaw\\AppData\\Local\\Temp\\pack-bridge-alias-review-56040b67cdbf4d70a7fcc8f537f351c7\\alias\\.ai-workspace\\specs\\features\\Example\\tasks\\change\\evidence\\alias-package",
+    "unavailable": 0,
+    "copied": 4,
+    "blocking": false
+  },
+  "manualDeliveryManifest": {
+    "sha256": "9ec35ab67c2c210f9a3ecf50b8381bb14d13554c4957912a17f4caad0e2eb9a1",
+    "path": ".ai-workspace/specs/features/Example/tasks/change/evidence/alias-package/manifest.json"
+  },
+  "manualDeliveryStatus": "CHECKED",
+  "manualDiagnostics": []
+}

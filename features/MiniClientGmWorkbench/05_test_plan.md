@@ -298,9 +298,9 @@
 - **Setup**:
   - 启动测试 `GmWebConsoleServer`。
 - **When**:
-  - 请求 `GET /gm-console`、`GET /gm-console/workbench.js`、`GET /gm-console/panels/test.html`。
+  - 请求 `GET /gm-console`、`GET /gm-console/workbench.js`、`GET /gm-console/api/panels`、`GET /gm-console/api/workbench/goods-catalog`、`GET /gm-console/panels/shop.html`、`GET /gm-console/panels/common_toolbox.html`，并执行 `QuickGmCommandTest` 验证 `item.set`、`player.setLevel`/`player.setVip`（含 `nearLevelUp=true` 后 +1 经验升级）与 `player.openAllFunc`。
 - **Then**:
-  - protocol: `index.html` 正常返回且包含工作台容器；`workbench.js` 返回完整前端单页脚本；自定义面板安全读取且路径穿越被阻断
+  - protocol: `index.html` 正常返回且包含业务测试台门户（`panelPortalView`）、宽屏双栏全局快捷 GM 抽屉（`quickGmBackdrop`、`min(860px, 95vw)`、全物品 2 级联动下拉 `qgmGoodsCategory`/`qgmGoodsItem`）、开发者诊断抽屉（`panelDevDrawer`）、SDK v2（`invokeProto`/`setResource`/`setPlayerLevel`/`inspectPlayer`/`resetModules`/`getGoodsCatalog`）、主题切换控件（`selTheme`）与两套浅色主题；`index.html` 与 `workbench.js` 响应头携带 `Cache-Control: no-store` 且在 `DEV` 与 `PRODUCTION` 模式下均支持免重启磁盘热重载；`GET /gm-console/api/workbench/goods-catalog` 在 `PRODUCTION` 短路返回空目录，在 `DEV/TEST` 返回全物品大类及带 `canSet`/`canDel` 能力标记的条目；`workbench.js` 包含 `matchedPanels` 业务测试页关联且无硬编码暗底残留；`shop.html` 与 `common_toolbox.html`（含 2 级物品联动）可免重启热读取；`item.set`、`player.setLevel`（差 1 经验 +1 触发升级）、`player.setVip` 与 `player.openAllFunc` 行为准确
   - serverState: Web 服务正常响应
   - sideEffects: 静态文件服务无状态副作用
   - persistenceColdReload: `N_A`

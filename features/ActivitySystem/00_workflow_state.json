@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ActivitySystem",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "884f42d04fa227cac576c3c3633cb2341655f3bfc6d984659046b17056cb8310",
+    "approvedAt": "2026-11-23T15:52:00.2234297+08:00",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "ddebf22922050aecd434b5cd338cd2aca472a22b2d2180c8891ae12935514a82",
+    "approvedAt": "2026-11-23T09:07:52.6880230+00:00",
+    "approvedBy": "user"
+  },
+  "baseline": "42d61342345b074efee6f4ad1997e425452c8c9b"
+}

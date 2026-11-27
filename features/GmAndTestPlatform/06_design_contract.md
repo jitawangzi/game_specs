@@ -1,8 +1,8 @@
-# 技术设计契约：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b` + 批次 C：`gm-test-platform-c`）
+# 技术设计契约：`GmAndTestPlatform`（批次 A：`gm-test-platform-v1` + 批次 B：`gm-test-platform-b` + 批次 C：`gm-test-platform-c` + 批次 D：`gm-test-platform-d`）
 
-> **依据需求**：[01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（已通过 `requirement` 门禁，含批次 A `BR-01`~`BR-07`、`EX-01`~`EX-04`、`AC-01`~`AC-05`，批次 B `BR-08`~`BR-11`、`EX-05`~`EX-08`、`AC-06`~`AC-10`，以及批次 C `BR-12`~`BR-16`、`EX-09`~`EX-12`、`AC-11`~`AC-15`）。  
-> **调用模式**：`INCREMENTAL`（在批次 A+B 已交付的 `GmDispatcher` / `GmSecurityPolicy` / `ConfigQueryService` / `ProtoCatalogService` / `PlayerInspectService` / `VirtualClockService` / `GmWebConsoleServer` 基础上，增量扩展批次 C 的非生产请求 `Trace` 录制器、模块 `resetForTest()`、玩家快照与强制落盘冷重载、`Rnd` 可控随机源、以及生产 `OPS_REPAIR` 具名修数与文档同步）。  
-> **非目标**：独立 `Test Agent` 编排器、YAML 场景引擎与 MCP Server（不在本特性范围内）。
+> **依据需求**：[01_server_rules.md](file:///D:/work-all/game/server/.ai-workspace/specs/features/GmAndTestPlatform/01_server_rules.md)（已通过 `requirement` 门禁，含批次 A `BR-01`~`BR-07`、`EX-01`~`EX-04`、`AC-01`~`AC-05`，批次 B `BR-08`~`BR-11`、`EX-05`~`EX-08`、`AC-06`~`AC-10`，批次 C `BR-12`~`BR-16`、`EX-09`~`EX-12`、`AC-11`~`AC-15`，以及批次 D `BR-17`~`BR-19`、`EX-13`~`EX-15`、`AC-16`~`AC-18`）。  
+> **调用模式**：`INCREMENTAL`（在批次 A/B/C 已交付的服务端测试与运维底座之上，增量扩展批次 D 的 `simulationclient` `0x6f` 查询客户端 API、`GmClientResult` 扩展、黑盒+白盒一体化测试 SDK `WhiteBoxTestKit` 与 `ClientBaseScenarioTest` 扩展、标准示范测试与 `client-test.md` 规范更新）。  
+> **非目标**：独立外部 `Test Agent` 进程、YAML 场景引擎与 MCP Server（不在本特性范围内）。
 
 ---
 
@@ -41,7 +41,7 @@
 1. **可控随机底座（`util`）**：
    - [Rnd.java](file:///D:/work-all/game/server/util/src/main/java/cn/game/util/Rnd.java)：全量收敛内部绕过 `getRandom()` 的 **6 处**实现（`getOdd(int, int)`、`getRandomNumbers(int[], int)`、`random(int[], int, int)`、`random(List<Integer>, int, int)`、`randomSubList(List<E>, int)`、`generateRandomNumbers(int, int, int)`），并新增零生产开销可控随机控制器（支持 `NONE` 默认 `ThreadLocalRandom.current()`、`SEED` 固定种子、`SEQUENCE` 预设整数序列 `intValues` 与 `[0.0, 1.0)` 浮点序列 `doubleValues` 消费及耗尽回退）。
 2. **模块级测试重置契约（`game/.../module/`）**：
-   - [BasePlayerModule.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/BasePlayerModule.java)：新增 `public Map<String, Object> resetForTest()` 与子类钩子 `protected void afterResetForTest()`，跳过 `static`、`transient`、`synthetic`、`Logger`、`Player`、`PlayerEventDispatcher` 字段，对既有容器（`Collection`、`Map`、`IntMapWrapper`、`LongMapWrapper`、`FloatMapWrapper`）原地 `.clear()`，重置非 `final` 标量与原子类字段，随后调用 `afterResetForTest()` 与 `initFromDbAfter()`。
+   - [BasePlayerModule.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/core/BasePlayerModule.java)：新增 `public Map<String, Object> resetForTest()` 与子类钩子 `protected void afterResetForTest()`，跳过 `static`、`transient`、`synthetic`、`Logger`、`Player`、`PlayerEventDispatcher` 字段，对既有容器（`Collection`、`Map`、`IntMapWrapper`、`LongMapWrapper`、`FloatMapWrapper`）原地 `.clear()`，重置非 `final` 标量与原子类字段，随后调用 `afterResetForTest()` 与 `initFromDbAfter()`。
    - 特例模块覆写：[BattleModule.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/battle/BattleModule.java)、[ItemModule.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/item/ItemModule.java)、[CurrencyModule.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/module/currency/CurrencyModule.java)。
 3. **非生产请求 `Trace` 录制、玩家快照冷重载与生产 `OPS_REPAIR` 具名修数（`game/.../gm/` & `core` & `helper`）**：
    - `game/src/main/java/cn/game/games/net/game/gm/RequestTraceService.java`（新增）：维护非生产环境下的有界环形缓冲区（`maxRecords` 默认 `500` 条，上限 `2000` 条）与 `ThreadLocal` 请求追踪上下文；录制请求元数据、资源变动流水（`resourceEvents`）与请求期 `ERROR` 日志/异常（`errorEvents`），支持多维条件过滤查询与生产环境零开销短路。
@@ -55,6 +55,18 @@
    - [GmConsolePanelLoader.java](file:///D:/work-all/game/server/game/src/main/java/cn/game/games/net/game/gm/http/GmConsolePanelLoader.java)：增强 `resolvePanelsRoot()` 支持子模块工作目录向上回退查找 `../gm-console/panels`。
    - [index.html](file:///D:/work-all/game/server/game/src/main/resources/gm-console/index.html)：修复历史记录重放按钮 `onclick` 属性的内层引号 HTML 转义。
    - [ai-coding.md](file:///D:/work-all/game/server/.ai-workspace/context/ai-coding.md)：同步更新第 12 节《GM 与测试支撑扩展规范》。
+
+### 4. 批次 D 新增与修改文件清单（`gm-test-platform-d`）
+1. **模拟客户端 `0x6f` 结构化查询与结果模型扩展（`simulationclient/.../client/`）**：
+   - [Client.java](file:///D:/work-all/game/server/simulationclient/src/main/java/cn/game/simulation/client/Client.java)：补齐 `fetchGmSchema(String groupFilter)`（`0x6f000100`）、`queryConfigTables()` / `queryConfigList(String, int, int, String)` / `queryConfigGet(String, int, String)`（`0x6f000104`）、`fetchProtoCatalog(int, boolean)`（`0x6f000106`）、`inspectPlayer(long, List<String>)` 与 `inspectPlayer(String...)`（`0x6f000108`）同步调用方法。
+   - [GmClientResult.java](file:///D:/work-all/game/server/simulationclient/src/main/java/cn/game/simulation/client/GmClientResult.java)：新增 `dryRun`（`boolean`）与 `diff`（`Object`）字段及 Getter/Setter；新增 `getDataAsMap()`、`getDiffAsList()`、`requireOk()` 便捷方法。
+2. **黑盒协议 + 白盒状态/流水/冷重载一体化测试 SDK（`simulationclient/.../test/ai/`）**：
+   - `simulationclient/src/main/java/cn/game/simulation/test/ai/WhiteBoxTestKit.java`（新增）：封装环境准备（`resetModules`、`saveSnapshot`/`restoreSnapshot`/`listSnapshots`/`deleteSnapshots`、`setVirtualTimeOffset`/`setVirtualTime`/`resetVirtualTime`、`seedRng`/`sequenceRng`/`resetRng`）、黑盒发包+白盒 Trace 录制（`sendAndTrace`、`traceExecution` 及内部静态类 `TracedResponse<T>`）、白盒模块自省与点分路径断言（`inspectModule`、`inspectModuleField`、`assertModuleFieldEquals`）、强制落盘冷重载（`flushAndColdReload`）及退出自动清理（`cleanupAll`）。
+   - [ClientBaseScenarioTest.java](file:///D:/work-all/game/server/simulationclient/src/main/java/cn/game/simulation/test/ai/ClientBaseScenarioTest.java)：内建持有 `protected WhiteBoxTestKit whiteBox` 实例，暴露常用 protected 委托方法，并在 `run()` 的 `finally` 块中调用 `whiteBox.cleanupAll()` 自动复位开启过的 Trace、虚拟时钟与可控随机源。
+   - `simulationclient/src/main/java/cn/game/simulation/test/ai/ClientWhiteBoxTemplateTest.java`（新增）：演示五步黑白盒测试标准闭环的标准示范场景类。
+3. **单元测试与测试指南文档同步**：
+   - `simulationclient/src/test/java/cn/game/simulation/client/WhiteBoxTestKitTest.java`（新增）：JUnit 5 单元测试，覆盖 `Client` 新增 `0x6f` 方法、`GmClientResult` 扩展、`WhiteBoxTestKit` 与 `TracedResponse` 全部核心逻辑及异常/清理分支。
+   - [client-test.md](file:///D:/work-all/game/server/.ai-workspace/context/client-test.md)：新增第 10 节《AI 黑盒 + 白盒一体化测试标准流程（批次 A~D 平台能力）》、API 速查表与完整代码模板。
 
 ---
 
@@ -361,7 +373,66 @@
 | `repair.auditLog` | `playerId` / `limit` | 调用端传入，`OpsRepairService` 查询 | `long(0)` / `int(50)` | 全环境受控可用（`OPS_SAFE`，`GLOBAL`） | 返回持久化审计记录列表 |
 | `repair.rescan` (`gm.hotReloadScan`) | `无` | `GmDispatcher#rescan` | 返回 `actionCount` / `groupCount` / `elapsedMs` | 全环境受控可用（`OPS_REPAIR`，`GLOBAL`） | 重新扫描刷新 Schema 与动作映射表并写入 `OPS_REPAIR` 审计日志 |
 
-### 7. 风险、兼容与性能契约（`DR-*`）
+### 7. 批次 D：`simulationclient` 黑白盒一体化测试 SDK 与规范更新设计契约（`DC-19` ~ `DC-21`）
+
+- **DC-19 `Client` `0x6f` 结构化查询 API 与 `GmClientResult` 扩展契约（依据：`BR-17`, `EX-13`, `AC-16`）**：
+  1. **`Client.java` 新增 4 对 `0x6f` 协议同步调用方法**：
+     - `public Map<String, Object> fetchGmSchema(String groupFilter)`：构造 `TestGmSchemaRequest_6f000100`（`groupFilter` 为 `null` 时传 `""`），调用 `sendProtocolAndWait` 获取 `TestGmSchemaResponse_6f000101`，解析 `schemaJson` 为 `Map<String, Object>`；
+     - `public Map<String, Object> queryConfigTables()`、`public Map<String, Object> queryConfigList(String table, int page, int pageSize, String filterJson)`、`public Map<String, Object> queryConfigGet(String table, int id, String filterJson)`：构造 `TestConfigQueryRequest_6f000104`（`op` 分别为 `"tables"`、`"list"`、`"get"`），调用 `sendProtocolAndWait` 获取 `TestConfigQueryResponse_6f000105`，解析 `resultJson` 为 `Map<String, Object>`；
+     - `public Map<String, Object> fetchProtoCatalog(int moduleFilter, boolean includeSchemas)`：构造 `TestProtoCatalogRequest_6f000106`，调用 `sendProtocolAndWait` 获取 `TestProtoCatalogResponse_6f000107`，解析 `catalogJson` 为 `Map<String, Object>`；
+     - `public Map<String, Object> inspectPlayer(long targetPlayerId, List<String> modules)` 与 `public Map<String, Object> inspectPlayer(String... modules)`：构造 `TestInspectPlayerRequest_6f000108`（`targetPlayerId <= 0` 时取 `getPlayerId()`，`scope = "player"`），调用 `sendProtocolAndWait` 获取 `TestInspectPlayerResponse_6f000109`，解析 `resultJson` 为 `Map<String, Object>`；
+     - **JSON 解析容错（`EX-13`）**：统一通过私有辅助方法 `parseJsonToMap(String protocolName, String json)` 解析；若响应对象为 `null`、JSON 字符串为空或反序列化失败，抛出 `IllegalStateException("解析 " + protocolName + " 响应JSON失败: raw=" + json, cause)`。
+  2. **`GmClientResult.java` 字段与断言辅助扩展**：
+     - 新增字段 `private boolean dryRun;` 与 `private Object diff;` 及对应 Getter/Setter（对齐服务端 `GmResult`）；
+     - 新增 `public Map<String, Object> getDataAsMap()`：当 `data instanceof Map` 时安全转换返回，否则返回空 `Map`；
+     - 新增 `public List<Map<String, Object>> getDiffAsList()`：当 `diff instanceof List` 时安全转换返回，否则返回空 `List`；
+     - 新增 `public GmClientResult requireOk()`：当 `isOk() == true` 时返回 `this`；当 `isOk() == false` 时抛出 `IllegalStateException(String.format("GM执行失败: errorCode=%d, errorName=%s, summary=%s, traceId=%s", errorCode, errorName, summary, traceId))`（`EX-13`）。
+
+- **DC-20 `WhiteBoxTestKit` 与 `ClientBaseScenarioTest` 黑白盒一体化原语契约（依据：`BR-18`, `EX-14`, `EX-15`, `AC-17`）**：
+  1. **`WhiteBoxTestKit` 状态跟踪与 Arrange 原语**：
+     - 持有 `private final Client client;`、`private final Runnable syncDataCallback;`（默认调用 `client` 重连同步），以及脏状态标志 `private boolean traceActive`、`private boolean clockModified`、`private boolean rngModified`；
+     - `resetModules(String... modules)`：拼接 `modules`（空数组时传 `"all"`，多个模块用 `","` 连接），调用 `client.gm("gm.resetModule", Map.of("modules", joined)).requireOk()`；
+     - `saveSnapshot(String snapshotName)` / `restoreSnapshot(String snapshotName)` / `listSnapshots()` / `deleteSnapshots(String snapshotName, boolean all)`：分别调用 `gm.snapshot.save` / `restore` / `list` / `delete` 并执行 `.requireOk()`（`snapshotName` 空时默认 `"default"`）；
+     - `setVirtualTimeOffset(String offset, boolean allowBackward)` / `setVirtualTime(String targetTime, boolean allowBackward)` / `resetVirtualTime(boolean allowBackward)` / `queryVirtualTimeStatus()`：分别调用 `time.offset` / `time.set` / `time.reset` / `time.status` 并执行 `.requireOk()`，修改成功后置 `clockModified = true`（`reset` 成功后置 `false`）；
+     - `seedRng(long seed)` / `sequenceRng(String intValues, String doubleValues, Long fallbackSeed)` / `resetRng()` / `queryRngStatus()`：分别调用 `gm.rng.seed` / `gm.rng.sequence` / `gm.rng.reset` / `gm.rng.status` 并执行 `.requireOk()`，修改成功后置 `rngModified = true`（`reset` 成功后置 `false`）。
+  2. **`sendAndTrace` / `traceExecution` 与 `TracedResponse<T>` 一体化契约（`EX-14`）**：
+     - `public <T> TracedResponse<T> sendAndTrace(Message request)` 与 `public <T> TracedResponse<T> traceExecution(Callable<T> action)`：
+       1. 调用 `client.gm("gm.trace.start", Map.of("playerId", client.getPlayerId(), "maxRecords", 500, "clearExisting", true)).requireOk()`，置 `traceActive = true`；
+       2. 在 `try` 块中执行 `action.call()`（或 `client.sendProtocolAndWait(request)`）；
+       3. 在 `finally` 块中：始终调用 `client.gm("gm.trace.query", Map.of("playerId", client.getPlayerId(), "limit", 50))` 解析 `TraceRecord` 列表（`gm.trace.query` 服务端返回 `GmResult.data` 直接为 `List<Map<String, Object>>` 数组；同步兼容 `Map` 内嵌 `records` 键；并从每条记录优先读取 `resourceEvents` / 兼容 `resourceDeltas` 与优先读取 `errorEvents` / 兼容 `errors`），随后调用 `client.gm("gm.trace.stop", Map.of())` 置 `traceActive = false`；若步骤 2 抛出了业务异常且录到了非空 `errorEvents`，将 `errorEvents` 摘要作为 `Suppressed` 或上下文消息附加后再抛出原异常（`EX-14`）；
+     - `TracedResponse<T>` 提供：
+       - `getResponse()`、`getTraceRecords()`、`getResourceEvents()`、`getErrorEvents()`；
+       - `assertNoServerErrors()`：若 `errorEvents` 非空，抛出 `IllegalStateException("请求期间服务端产生ERROR事件: " + errorEvents)`；
+       - `assertResourceDelta(int configId, long expectedSignedDelta, String expectedOpType)`：筛选 `resourceEvents` 中 `id == configId`（且当 `expectedOpType` 非空时匹配 `opType`）的事件，由于 `RequestTraceService.ResourceEvent#isAdd()` 按 Jackson JavaBean 规则序列化为 `"add"` 键，计算净额时优先读取 `"add"` 布尔值（兼容 `"isAdd"`）按 `add ? count : -count` 求和得到 `actualDelta`；若 `actualDelta != expectedSignedDelta` 则抛出清晰断言异常；
+       - `assertHasResourceEvent(int configId, boolean isAdd)`：断言存在匹配的增/减流水事件（同样优先匹配 `"add"` 键，兼容 `"isAdd"`）。
+  3. **白盒自省点分路径与强制落盘冷重载验证（`EX-15`）**：
+     - `inspectModule(String moduleName)`：服务端 `PlayerInspectService` 仅精确匹配 `simpleName`（`*Module`）或 `fullName`，因此若 `moduleName` 末尾为 `"Module"`（忽略大小写）或包含 `"."` 则传入 `client.inspectPlayer(moduleName)`，否则传空过滤调用 `client.inspectPlayer()` 拉取模块集；获取响应后校验 `ok != Boolean.FALSE` 并从 `data.modules`（兼容直接桩返回顶层 `modules`）提取目标模块 Map，按忽略大小写匹配 `key.equalsIgnoreCase(moduleName) || key.equalsIgnoreCase(moduleName + "Module")`，未命中抛出 `IllegalArgumentException`；
+     - `inspectModuleField(String moduleName, String fieldDotPath)` 与 `assertModuleFieldEquals(String moduleName, String fieldDotPath, Object expectedValue)`：按 `.` 切分路径逐层读取 `Map` 键值（支持数值类型 `Number` 跨 `Integer`/`Long` 等价比较）；
+     - `flushAndColdReload()`：调用 `client.gm("gm.flushAndColdReload", Map.of("playerId", client.getPlayerId())).requireOk()`，校验返回 `data` 中 `reloadedFromDb == true` 且 `oldIdentityHash != newIdentityHash`（若相等或未重载则抛出 `IllegalStateException`，`EX-15`），随后触发 `syncDataCallback.run()` 刷新客户端会话数据。
+  4. **`ClientBaseScenarioTest` 集成与 `finally` 自动清理闭环（`EX-15`）**：
+     - 在 `ClientBaseScenarioTest` 中新增 `protected WhiteBoxTestKit whiteBox;`，在 `run()` 登录成功后初始化 `whiteBox = new WhiteBoxTestKit(client, this::synchronizeDataFromServer)`，并在 `run()` 的最外层 `finally` 中调用 `whiteBox.cleanupAll()`（依次最佳努力执行 `gm.trace.stop`、`gm.rng.reset`、`time.reset(allowBackward=true)`，捕获异常仅打 `warn` 日志，绝不掩盖主测试异常）。
+
+- **DC-21 `client-test.md` 规范更新与标准示范场景/单测交付（依据：`BR-19`, `AC-18`）**：
+  - 更新 [.ai-workspace/context/client-test.md](file:///D:/work-all/game/server/.ai-workspace/context/client-test.md)，新增第 10 节《AI 黑盒 + 白盒一体化测试指南（五步闭环与 SDK 速查）》；
+  - 新增示范场景类 `ClientWhiteBoxTemplateTest.java` 与 JUnit 5 单元测试 `WhiteBoxTestKitTest.java`。
+
+#### 批次 D `simulationclient` 新增 SDK 方法与协议映射核对表
+
+| 类 / 方法 | 底层协议 / GM 动作 | 入参类型与缺省含义 | 返回类型 | 异常与断言契约 |
+|---|---|---|---|---|
+| `Client#fetchGmSchema` | `0x6f000100` / `0x6f000101` | `groupFilter: String("")` | `Map<String, Object>` | 空或非法 JSON 抛 `IllegalStateException` |
+| `Client#queryConfigTables / List / Get` | `0x6f000104` / `0x6f000105` | `op`, `table`, `id`, `page`, `pageSize`, `filterJson` | `Map<String, Object>` | 空或非法 JSON 抛 `IllegalStateException` |
+| `Client#fetchProtoCatalog` | `0x6f000106` / `0x6f000107` | `moduleFilter: int(0)`, `includeSchemas: boolean` | `Map<String, Object>` | 空或非法 JSON 抛 `IllegalStateException` |
+| `Client#inspectPlayer` | `0x6f000108` / `0x6f000109` | `targetPlayerId: long`, `modules: List<String>` | `Map<String, Object>` | 空或非法 JSON 抛 `IllegalStateException` |
+| `GmClientResult#requireOk` | `0x6f000103` 结果校验 | 无 | `GmClientResult` (`this`) | `!ok` 时抛含 `errorCode/summary/traceId` 的异常 |
+| `WhiteBoxTestKit#sendAndTrace` | `gm.trace.start` + `sendAndWait` + `gm.trace.query` + `gm.trace.stop` | `request: Message` | `TracedResponse<T>` | `finally` 必停 Trace；支持 `assertNoServerErrors` 与 `assertResourceDelta` |
+| `WhiteBoxTestKit#inspectModuleField` | `0x6f000108` (`inspectPlayer`) | `moduleName: String`, `fieldDotPath: String` | `Object` | 按点分路径提取模块内存字段，支持数值等价断言 |
+| `WhiteBoxTestKit#flushAndColdReload` | `gm.flushAndColdReload` + `PlayerLoginRequest_01000001(reconnect=true)` | 无 | `Map<String, Object>` | 强制断言 `reloadedFromDb==true` 且 `oldIdentityHash != newIdentityHash` |
+| `WhiteBoxTestKit#cleanupAll` | `gm.trace.stop` + `gm.rng.reset` + `time.reset` | 无 | `void` | 按脏标志最佳努力复位，捕获异常仅记录 `WARN` |
+
+---
+
+### 8. 风险、兼容与性能契约（`DR-*`）
 
 - **DR-01 `TestMsg.proto` 重新生成与既有 Handler 保护风险（依据：`BR-06`, `AC-01`）**：保持 `TestHandler.java` 中已有 `runtimeIdentity` 与业务测试处理方法不变。
 - **DR-02 配置大表全量序列化与 WS 单帧内存冲击风险（依据：`EX-03`, `AC-03`）**：`config.list` 分页 `pageSize` 强制上限 `200`。
@@ -384,10 +455,14 @@
 - **DR-10 `OPS_REPAIR` 离线玩家修数并发冲突、临时实例残留及 `dryRun` 污染风险（依据：`BR-16`, `EX-12`, `AC-15`）**：
   - 离线修数强制先获取 `CacheType.PLAYER_SERVER_ID.key(playerId)` 分布式锁并二次检查在线状态，在 `finally` 中强制执行 `PlayerHelper.clearPlayer(tempPlayer)` 清理 `loadPlayerFromDb` 自动注册的临时实例与路由缓存键；
   - 在线 `dryRun=true` 在 `CborSnappyUtil` 克隆的独立沙箱 `Player` 副本上执行，离线 `dryRun=true` 跳过 `saveClientCache` 并在 `finally` 中 `clearPlayer`，确保 100% 零副作用。
+- **DR-11 `sendAndTrace` 异常中断导致服务端录制未关闭或错误原因丢失风险（依据：`BR-18`, `EX-14`, `AC-17`）**：
+  - `WhiteBoxTestKit#traceExecution` 必须在 `try/finally` 中执行 `gm.trace.query` 与 `gm.trace.stop`，即使被测请求抛出异常也确保关闭服务端录制并将采集到的 `errorEvents` 附加到异常信息中。
+- **DR-12 测试用例修改虚拟时钟或随机源后中途失败污染后续测试风险（依据：`BR-18`, `EX-15`, `AC-17`）**：
+  - `WhiteBoxTestKit` 维护 `traceActive`/`clockModified`/`rngModified` 状态位，由 `ClientBaseScenarioTest#run` 在最外层 `finally` 中自动调用 `cleanupAll()` 最佳努力复位，且复位异常绝不覆盖主测试异常。
 
 ---
 
-### 8. 测试性与验收入口约束（`TW-*`）
+### 9. 测试性与验收入口约束（`TW-*`）
 
 - **TW-01 元测试强制门禁（依据：`BR-02`, `AC-02`, `AC-06`, `AC-11`~`AC-15`）**：
   - `GmSchemaCompletenessTest` 自动覆盖批次 A、B、C 全部 `@GmAction`（含新增的 `gm.trace.*`、`gm.resetModule`、`gm.snapshot.*`、`gm.flushAndColdReload`、`gm.rng.*` 与 `repair.*`），断言分组、描述、安全等级与 `-parameters` 参数名完整无缺，且在 `PRODUCTION` Schema 中 `DEV_TEST_ONLY` 被彻底剔除而 `OPS_SAFE` / `OPS_REPAIR` 正常保留。
@@ -408,6 +483,13 @@
     1. 在线玩家与离线玩家执行 `repair.execute`（覆盖 `tdlv`、`questState`、`battleHighest`、`recalcPower`、`deductDuplicateItem`、`dataFix`）：当 `dryRun=true` 时返回非空结构化 `GmResult.diff` 且真实内存/DB 零修改（离线临时 `Player` 执行后被 `clearPlayer` 彻底移除，不在 `PlayerManager` 残留）；当 `dryRun=false` 时实际生效并写入 `ops-repair-audit.jsonl` 审计日志；
     2. `repair.rescan`（`gm.hotReloadScan`，`OPS_REPAIR`）动态重扫刷新动作表与 Schema 并记录审计日志；
     3. `RunMode.PRODUCTION` 下 `gm.trace.*`、`gm.resetModule`、`gm.snapshot.*`、`gm.flushAndColdReload`、`gm.rng.*` 全部被硬阻断返回 `production_gm_not_allow`，而 `repair.list`、`repair.execute`、`repair.auditLog`、`repair.rescan` 正常受控放行。
+- **TW-07 `simulationclient` `0x6f` 查询 API 与 `WhiteBoxTestKit` 单元测试（依据：`BR-17`~`BR-19`, `EX-13`~`EX-15`, `AC-16`~`AC-18`）**：
+  - 新增 `WhiteBoxTestKitTest`（位于 `simulationclient/src/test/java/cn/game/simulation/client/WhiteBoxTestKitTest.java`）：通过可注入的协议收发桩验证：
+    1. `Client` 的 `fetchGmSchema`、`queryConfigTables/List/Get`、`fetchProtoCatalog`、`inspectPlayer` 请求构造、JSON 解析与非法 JSON 异常拦截；
+    2. `GmClientResult` 的 `dryRun`/`diff` 解析、`getDataAsMap()`、`getDiffAsList()` 与 `requireOk()` 成功/失败断言；
+    3. `WhiteBoxTestKit` 的 `sendAndTrace`（正常流水、`assertNoServerErrors` 拦截服务端错误、`assertResourceDelta` 校验净额与 `OpType`、请求异常时 `finally` 必停 Trace）、`inspectModuleField` 点分路径读取、`flushAndColdReload` 身份哈希对比与重连回调、以及 `cleanupAll` 自动复位。
+- **TW-08 标准示范场景 `ClientWhiteBoxTemplateTest` 与文档同步验证（依据：`BR-19`, `AC-18`）**：
+  - 验证 `ClientWhiteBoxTemplateTest` 与全模块 `mvn -B -DskipTests test-compile` 编译零错误，且 `.ai-workspace/context/client-test.md` 完整包含五步黑白盒测试闭环指南。
 
 ---
 
@@ -416,12 +498,12 @@
 | 生命周期切面 | 状态 | 定位证据与保护结论 |
 |---|---|---|
 | `INIT` | `TOUCHED` | `GameServer#start` 初始化 `VirtualClockService#initOnStartup` 与 `GmWebConsoleServer#startIfEnabled`；`GmDispatcher#init` 与 `GmDispatcher#rescan` 扫描注册 `PlayerGm` 与 `OpsRepairService` 新增动作。 |
-| `QUERY` | `TOUCHED` | 新增 `gm.trace.status` / `gm.trace.query`、`gm.snapshot.list`、`gm.rng.status`、`repair.list`、`repair.auditLog`；保留批次 A/B 查询与 `runtimeIdentity`/`0x77` 不变（`IDENTICAL_TO_LEGACY`）。 |
+| `QUERY` | `TOUCHED` | 新增 `Client#fetchGmSchema`、`Client#queryConfig*`、`Client#fetchProtoCatalog`、`Client#inspectPlayer`（补齐 `0x6f` 全量查询客户端）与 `WhiteBoxTestKit#inspectModule` / `queryVirtualTimeStatus` / `queryRngStatus`；保留既有 `runtimeIdentity`/`0x77` 查询不变（`IDENTICAL_TO_LEGACY`）。 |
 | `VALIDATE` | `TOUCHED` | `RequestTraceService`、`BasePlayerModule#resetForTest`、`PlayerSnapshotService`、`Rnd` 均校验非生产环境门禁（`RunMode.PRODUCTION` 下硬阻断返回 `production_gm_not_allow`）与参数合法性（`request_parameter_error`）；`OpsRepairService#execute` 校验具名算子白名单、必填 `reason` 与离线玩家分布式锁。 |
 | `MUTATE` | `TOUCHED` | `Rnd` 收敛 6 处随机调用至 `getRandom()`；`PlayerSnapshotService#restoreSnapshot` 与 `flushAndColdReload` 在玩家虚拟线程更新内存态或从 DB 重建 `Player`；`OpsRepairService#execute` 在玩家虚拟线程或离线锁保护下执行具名修数。 |
 | `PERSIST` | `TOUCHED` | `PlayerSnapshotService#flushAndColdReload` 显式调用 `PlayerHelper#saveClientCache` 等待落盘完成后调用 `PlayerHelper#loadPlayerFromDb` 冷重载；`OpsRepairService#execute` 在 `dryRun=false` 时通过 `PlayerHelper#saveClientCache` 与 `PlayerHelper#saveSimplePlayerToRedis` 持久化玩家数据并追加 `logs/ops-repair-audit.jsonl` 审计日志，在 `dryRun=true` 时零落盘。 |
-| `RESET` | `TOUCHED` | `BasePlayerModule#resetForTest`（`gm.resetModule`）提供模块级反射容器原地清空与标量重置；`PlayerSnapshotService#restoreSnapshot` 提供玩家级快照回滚；`Rnd#resetControlledRandom`（`gm.rng.reset`）恢复默认随机源；`RequestTraceService#clear` 清空录制缓冲。 |
-| `SERIALIZE` | `TOUCHED` | `PlayerSnapshotService` 复用 `CborSnappyUtil` 压缩/解压玩家模块二进制快照；`OpsRepairService` 基于 `PlayerInspectService` 与 `JsonUtil` 计算 `before`/`after` 字段级 JSON Diff 填入 `GmResult.diff`。 |
+| `RESET` | `TOUCHED` | 服务端保持 `BasePlayerModule#resetForTest`/`restoreSnapshot`/`gm.rng.reset`/`gm.trace.clear`；客户端新增 `WhiteBoxTestKit#resetModules` / `restoreSnapshot` / `cleanupAll()` 在 `ClientBaseScenarioTest#run` `finally` 中自动复位 `gm.trace.stop`、`gm.rng.reset` 与 `time.reset`。 |
+| `SERIALIZE` | `TOUCHED` | `GmClientResult` 新增 `dryRun` 与 `diff` 反序列化及 `getDataAsMap()` / `getDiffAsList()`；`Client` 新增 `parseJsonToMap` 解析 `0x6f` 响应 JSON；`WhiteBoxTestKit#inspectModuleField` 支持点分路径读取嵌套结果。 |
 | `COMPENSATE` | `TOUCHED` | `OpsRepairService#execute` 提供生产受控具名修数与补偿算子（`tdlv`、`questState`、`battleHighest`、`recalcPower`、`deductDuplicateItem`、`dataFix`），支持 `dryRun=true` 预演 Diff 与 JSONL 审计追溯。 |
 
 ### 已有公共入口与兄弟键值登记（`behaviorVariants` 对齐）
@@ -434,6 +516,7 @@
 - `moduleResetAndSnapshotGm`（新增 `gm.resetModule`、`gm.snapshot.save`/`restore`/`list`/`delete`、`gm.flushAndColdReload`）：`INTENTIONAL_DIFF`（依据 `BR-13`/`BR-14` 新增模块级反射重置、玩家快照回滚与强制落盘冷重载）。
 - `controlledRngGm`（改造 `Rnd.java` 6 处直调点并新增 `gm.rng.seed`、`gm.rng.sequence`、`gm.rng.status`、`gm.rng.reset`）：`INTENTIONAL_DIFF`（依据 `BR-15` 全量收敛至 `Rnd.getRandom()` 并支持非生产可控种子与预设整数/浮点序列注入）。
 - `opsRepairGm`（新增 `repair.list`、`repair.execute`、`repair.auditLog`、`repair.rescan` / `gm.hotReloadScan`）：`INTENTIONAL_DIFF`（依据 `BR-16` 建立生产环境唯一允许写状态的具名修数体系，支持在线/离线锁保护、`dryRun` JSON Diff 与持久化审计日志）。
+- `whiteBoxTestKitSdk`（新增 `Client` 4 对 `0x6f` 查询方法、`GmClientResult` 扩展、`WhiteBoxTestKit` 与 `ClientBaseScenarioTest` 黑白盒一体化 SDK）：`INTENTIONAL_DIFF`（依据 `BR-17`~`BR-19` 在 `simulationclient` 封装标准黑白盒测试 SDK 与自动复位机制）。
 - `gm0x77`（`GmHandler` `77000001`~`77000054`）：`IDENTICAL_TO_LEGACY`。
 
 ---

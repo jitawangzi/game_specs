@@ -1,0 +1,16 @@
+{
+  "severity": "P2",
+  "impact": "实际内部包返回PACKAGE_OUTSIDE_WORKSPACE及空参数，无法直接衔接字节核对",
+  "scope": [
+    ".ai-sop/scripts/pack-review-evidence.ps1"
+  ],
+  "trigger": "工作区通过junction别名访问并在该别名下输出包",
+  "source": {
+    "taskId": "delivery-bridge-alias",
+    "repository": "https://github.com/jitawangzi/agent-sop.git",
+    "revision": "7931832068436f9b768dca158c24b4dcb7dd759e",
+    "path": "scripts/pack-review-evidence.ps1",
+    "line": 86
+  },
+  "title": "合法工作区别名导致交付参数误报外部路径"
+}

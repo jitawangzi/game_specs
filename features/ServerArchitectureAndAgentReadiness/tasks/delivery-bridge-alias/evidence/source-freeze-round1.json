@@ -1,0 +1,14 @@
+[
+  {
+    "path": "scripts/pack-review-evidence.ps1",
+    "sha256": "148d1124a601974d5362d728d1494c9f7789ea697461b4b90f91076aff12446a"
+  },
+  {
+    "path": "scripts/tests/pack-review-evidence.tests.ps1",
+    "sha256": "c7acc3216cec04aeffdb1bfafb901e544ee0f3133816ce80d53fd33893fbb5ad"
+  },
+  {
+    "path": "docs/BASELINE_AND_DELIVERY.md",
+    "sha256": "e18db330d98bbb7e1d02c24117e7a2a1fc33346742ccc1f992d0490db4f29f82"
+  }
+]

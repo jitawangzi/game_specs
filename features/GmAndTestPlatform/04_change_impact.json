@@ -1,109 +1,40 @@
 {
   "schemaVersion": "1.0",
   "feature": "GmAndTestPlatform",
-  "baseline": "cf6d57474bdb0a853e58c1f013fc3949807bc808",
-  "changeSetDigest": "867358aef649052b8ff9aed9b009182b90beb546137de6138fab22c87204f28c",
-  "taskId": "gm-test-platform-c",
+  "baseline": "260054e80824c5eefa2adf8ad9308a4d6c66fde8",
+  "changeSetDigest": "68003b288560a968374fc6300faef9940e57729e03029919041cfb74caac6c20",
+  "taskId": "gm-test-platform-d",
   "changedFiles": [
-    ".ai-workspace/context/ai-coding.md",
-    "game/logs/ops-repair-audit.jsonl",
-    "game/src/main/java/cn/game/games/core/BasePlayerModule.java",
-    "game/src/main/java/cn/game/games/net/game/gm/GmDispatcher.java",
-    "game/src/main/java/cn/game/games/net/game/gm/PlayerSnapshotService.java",
-    "game/src/main/java/cn/game/games/net/game/gm/RequestTraceService.java",
-    "game/src/main/java/cn/game/games/net/game/gm/command/PlayerGm.java",
-    "game/src/main/java/cn/game/games/net/game/gm/repair/OpsRepairService.java",
-    "game/src/main/java/cn/game/games/net/game/handler/GameBaseHandler.java",
-    "game/src/main/java/cn/game/games/net/game/helper/PlayerHelper.java",
-    "game/src/main/java/cn/game/games/net/game/module/activity/ActivityModule.java",
-    "game/src/main/java/cn/game/games/net/game/module/battle/BattleModule.java",
-    "game/src/main/java/cn/game/games/net/game/module/currency/CurrencyModule.java",
-    "game/src/main/java/cn/game/games/net/game/module/item/ItemModule.java",
-    "game/src/test/java/cn/game/games/net/game/gm/GmSchemaCompletenessTest.java",
-    "game/src/test/java/cn/game/games/net/game/gm/OpsRepairServiceTest.java",
-    "game/src/test/java/cn/game/games/net/game/gm/PlayerSnapshotServiceTest.java",
-    "game/src/test/java/cn/game/games/net/game/gm/RequestTraceServiceTest.java",
-    "game/src/test/java/cn/game/games/net/game/module/PlayerModuleResetTest.java",
-    "test.txt",
-    "util/src/main/java/cn/game/util/Rnd.java",
-    "util/src/test/java/cn/game/util/RndControlledRandomTest.java"
+    ".ai-workspace/context/client-test.md",
+    "simulationclient/src/main/java/cn/game/simulation/client/Client.java",
+    "simulationclient/src/main/java/cn/game/simulation/client/GmClientResult.java",
+    "simulationclient/src/main/java/cn/game/simulation/test/ai/ClientBaseScenarioTest.java",
+    "simulationclient/src/main/java/cn/game/simulation/test/ai/ClientWhiteBoxTemplateTest.java",
+    "simulationclient/src/main/java/cn/game/simulation/test/ai/WhiteBoxTestKit.java",
+    "simulationclient/src/test/java/cn/game/simulation/client/WhiteBoxTestKitTest.java",
+    "tools/ai-sop/ai-sop.lock.json"
   ],
   "changedSymbols": [
-    "WatchServiceManager#getResources",
-    "BaseHandler#getRegisteredCmds",
-    "DispatcherImpl#getModuleHandlers",
-    "GmSecurityTier",
-    "GmDispatcher",
-    "ConfigQueryService",
-    "ProtoCatalogService",
-    "PlayerInspectService",
-    "BasePlayerModule#inspectState",
-    "TestHandler#gmCmd",
-    "GmHandler#tdLv",
-    "Client#gm",
-    "DateUtil#currentTimeMillis",
-    "VirtualClockService",
-    "GmWebConsoleServer",
-    "GmConsolePanelLoader#resolvePanelsRoot",
-    "Rnd#getRandom",
-    "Rnd#getOdd",
-    "Rnd#getRandomNumbers",
-    "Rnd#random",
-    "Rnd#randomSubList",
-    "Rnd#generateRandomNumbers",
-    "BasePlayerModule#resetForTest",
-    "BasePlayerModule#afterResetForTest",
-    "GameBaseHandler#dispatch",
-    "PlayerHelper#addResources",
-    "PlayerHelper#delResources",
-    "GmDispatcher#rescan",
-    "RequestTraceService",
-    "PlayerSnapshotService",
-    "OpsRepairService",
-    "PlayerGm"
+    "Client#fetchGmSchema",
+    "Client#queryConfigTables",
+    "Client#queryConfigList",
+    "Client#queryConfigGet",
+    "Client#fetchProtoCatalog",
+    "Client#inspectPlayer",
+    "GmClientResult#requireOk",
+    "WhiteBoxTestKit",
+    "ClientBaseScenarioTest"
   ],
   "entryPoints": [
     "QUERY:TestGmSchemaRequest_6f000100",
     "QUERY:TestConfigQueryRequest_6f000104",
     "QUERY:TestProtoCatalogRequest_6f000106",
     "QUERY:TestInspectPlayerRequest_6f000108",
-    "MUTATE:TestGmExecRequest_6f000102",
-    "MUTATE:TestGmCmdRequest_6f000001",
-    "QUERY:GmPlayerRequest_77000021",
-    "MUTATE:GmPlayerTDLevelRequest_77000054",
-    "QUERY:GET /gm-console/api/bootstrap",
-    "QUERY:GET /gm-console/api/panels",
-    "MUTATE:POST /gm-console/api/execute",
-    "QUERY:player.time.status",
-    "MUTATE:player.time.offset",
-    "MUTATE:player.time.set",
-    "RESET:player.time.reset",
-    "MUTATE:player.time",
-    "MUTATE:player.gm.trace.start",
-    "MUTATE:player.gm.trace.stop",
-    "QUERY:player.gm.trace.status",
-    "QUERY:player.gm.trace.query",
-    "RESET:player.gm.trace.clear",
-    "RESET:player.gm.resetModule",
-    "MUTATE:player.gm.snapshot.save",
-    "RESET:player.gm.snapshot.restore",
-    "QUERY:player.gm.snapshot.list",
-    "MUTATE:player.gm.snapshot.delete",
-    "MUTATE:player.gm.flushAndColdReload",
-    "MUTATE:player.gm.rng.seed",
-    "MUTATE:player.gm.rng.sequence",
-    "QUERY:player.gm.rng.status",
-    "RESET:player.gm.rng.reset",
-    "QUERY:repair.repair.list",
-    "MUTATE:repair.repair.execute",
-    "QUERY:repair.repair.auditLog",
-    "MUTATE:repair.repair.rescan"
+    "MUTATE:TestGmExecRequest_6f000102"
   ],
   "upstreamCallers": [
-    "DispatcherImpl#dispatch",
-    "WebSocketClientHandler",
-    "ServerTestContext",
-    "ClientBaseScenarioTest"
+    "ClientBaseScenarioTest",
+    "ClientWhiteBoxTemplateTest"
   ],
   "downstreamEffects": [
     {
@@ -352,6 +283,12 @@
       "relationToLegacy": "INTENTIONAL_DIFF",
       "description": "Production-safe named repair tasks in OpsRepairService with online mailbox / offline LockUtil mutex, dryRun JSON diff, and JSONL audit log.",
       "reason": "Per 01_server_rules.md BR-16/EX-12, provides the sole controlled state-repair mechanism allowed in RunMode.PRODUCTION."
+    },
+    {
+      "typeKey": "whiteBoxTestKitSdk",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "SimulationClient 0x6f query APIs, GmClientResult dryRun/diff extensions, WhiteBoxTestKit and ClientBaseScenarioTest auto-cleanup.",
+      "reason": "Per 01_server_rules.md BR-17..BR-19, provides unified black-box protocol + white-box state/trace/cold-reload testing SDK."
     }
   ],
   "lifecycleFacets": [
@@ -398,60 +335,22 @@
   ],
   "invariants": [
     {
-      "invariantId": "INV-PROD-GATE",
-      "statement": "RunMode.PRODUCTION must block 0x6f test protocols and all DEV_TEST_ONLY GM actions with production_gm_not_allow, and enforce isGm on 0x77.",
-      "violationRisk": "Unauthenticated or destructive test operations exposed in production."
+      "invariantId": "INV-SDK-AUTO-RESET",
+      "statement": "ClientBaseScenarioTest and WhiteBoxTestKit#cleanupAll must reset virtual time, RNG seed and stop trace on test completion.",
+      "violationRisk": "State contamination across scenario tests."
     },
     {
-      "invariantId": "INV-INSPECT-READONLY",
-      "statement": "BasePlayerModule#inspectState and gm.inspect must never invoke state-mutating getters or trigger DB writes.",
-      "violationRisk": "Observer effect corrupts test state or production diagnostics."
-    },
-    {
-      "invariantId": "INV-RUNTIME-IDENTITY",
-      "statement": "TestGmCmdRequest_6f000001 runtimeIdentity probe must return unchanged debugInfo JSON format.",
-      "violationRisk": "Breaks runtime-verification.md automated node identity verification."
+      "invariantId": "INV-SDK-EX13-PARSE",
+      "statement": "Client 0x6f methods and GmClientResult#requireOk must parse responses and fail fast on error codes.",
+      "violationRisk": "Silent failures or undetected protocol errors in tests."
     }
   ],
-  "legacyPaths": [
-    {
-      "pathName": "TestHandler#gmCmd_runtimeIdentity",
-      "protectedBehavior": "Returns node runtime identity JSON for runtimeIdentity <nonce> probe without regression.",
-      "regressionCaseId": "TC-A05-RUNTIME-IDENTITY"
-    },
-    {
-      "pathName": "GmRegistry#dispatch",
-      "protectedBehavior": "Continues dispatching existing *Gm text command names such as item, tdlv and newday via GmDispatcher.",
-      "regressionCaseId": "TC-A02-LEGACY-TEXT-GM"
-    },
-    {
-      "pathName": "GmHandler#playerInfo_tdLv",
-      "protectedBehavior": "Preserves 0x77 Ops protocols and production isGm gate in GmBaseHandler.",
-      "regressionCaseId": "TC-A02-PROD-SECURITY"
-    }
-  ],
+  "legacyPaths": [],
   "requiredRegressionCases": [
-    "TC-A02-META-SCHEMA",
-    "TC-A02-PROD-SECURITY",
-    "TC-A02-LEGACY-TEXT-GM",
-    "TC-A03-CONFIG-QUERY",
-    "TC-A03-PROTO-CATALOG",
-    "TC-A04-INSPECT-READONLY",
-    "TC-A05-RUNTIME-IDENTITY",
-    "TC-A05-WS-END-TO-END",
-    "TC-B06-VIRTUAL-CLOCK-UTILS",
-    "TC-B06-TIME-SETTLEMENT",
-    "TC-B07-BACKWARD-GUARD-PERSIST",
-    "TC-B08-WEB-CONSOLE-API",
-    "TC-B09-PANEL-HOT-RELOAD-SECURITY",
-    "TC-B10-WEB-CONSOLE-PROD-AUTH",
-    "TC-C11-TRACE-RECORDING",
-    "TC-C12-MODULE-RESET",
-    "TC-C13-SNAPSHOT-COLD-RELOAD",
-    "TC-C14-CONTROLLED-RNG",
-    "TC-C15-OPS-REPAIR-AND-PROD-GATE"
+    "TC-D16-CLIENT-0X6F-AND-RESULT",
+    "TC-D17-WHITEBOX-TESTKIT-SDK"
   ],
-  "baselineInputDigest": "59227bc0a4ada8943be61202b4c0c6a055de315e4c35c39700e1beb27fef8ce4",
+  "baselineInputDigest": "b15ef75af53bbf839a2c0cc8a1971d5abc2e4d56cd015293bea43e70060ce20e",
   "excludedWithReason": [
     {
       "symbol": "NONE",

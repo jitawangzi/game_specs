@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "CrossWorldBoss",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "f2ef9813ec08af1bb9b518ecddbab19a87e18aa76f6d1649d4fd2936c4992032",
+    "approvedAt": "2026-11-26T00:50:06.642652+08:00",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "0fb4cf4c1f53b57e4d34c91a1d75b00a02838219eab1a4fb24cc3bf00552eb8a",
+    "approvedAt": "2026-11-25T16:51:16.1081183+00:00",
+    "approvedBy": "user"
+  },
+  "baseline": "7f94d5ae4a6982986b78ed7611eb079f6bd86958"
+}

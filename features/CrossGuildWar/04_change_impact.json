@@ -1,0 +1,507 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "CrossGuildWar",
+  "taskId": "cross-guild-war-activity",
+  "baseline": "7f94d5ae4a6982986b78ed7611eb079f6bd86958",
+  "changeSetDigest": "5b1b5a304705847e9cf375dcf9079ddd61e2ba901b7f33416fa239648a88b373",
+  "changedFiles": [
+    ".ai-workspace/context/dev-recipes.md",
+    ".ai-workspace/skills/feature-test-panel-generator/SKILL.md",
+    "game/src/main/java/cn/game/games/net/common/module/activity/ActivityScopeResolver.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/CrossGuildWarConfigValidator.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/CrossWorldBossConfigValidator.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/DefaultActivityScopeResolver.java",
+    "game/src/main/java/cn/game/games/net/cross/CrossServer.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/CrossActivityStore.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/DefaultCrossActivityStore.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/InMemoryCrossActivityStore.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/dto/CrossGuildWarPayloads.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/dto/CrossWorldBossPayloads.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossGuildWarActivity.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossGuildWarMailSender.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossWorldBossActivity.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossWorldBossMailSender.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/service/CrossActivityService.java",
+    "game/src/main/java/cn/game/games/net/game/GameServer.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptanceEngine.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/suites/CrossGuildWarModuleAcceptanceSuite.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/suites/CrossWorldBossModuleAcceptanceSuite.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/ItemGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/command/PlayerGm.java",
+    "game/src/main/java/cn/game/games/net/game/gm/web/FeatureWorkbenchService.java",
+    "game/src/main/java/cn/game/games/net/game/gm/web/GmConsolePanelLoader.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/ActivityHandler.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/PlayerActivityManager.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/CrossGuildWarPlayerActivity.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/CrossWorldBossPlayerActivity.java",
+    "game/src/main/java/cn/game/games/net/game/module/func/FuncModule.java",
+    "game/src/main/resources/gm-console/index.html",
+    "game/src/main/resources/gm-console/workbench.js",
+    "game/src/main/resources/xml/Activity.xml",
+    "game/src/main/resources/xml/ActivityCrossGuildWar.xml",
+    "game/src/main/resources/xml/ActivityCrossWorldBoss.xml",
+    "game/src/main/resources/xml/Mail.xml",
+    "game/src/test/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptancePlatformTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/command/QuickGmCommandTest.java",
+    "game/src/test/java/cn/game/games/net/game/gm/web/MiniClientGmWorkbenchHttpTest.java",
+    "game/src/test/java/cn/game/games/net/game/module/activity/CrossGuildWarActivityTest.java",
+    "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java",
+    "gm-console/panels/common_toolbox.html",
+    "gm-console/panels/quick-test-panel.html",
+    "gm-console/panels/shop.html",
+    "protocol/src/main/java/cn/game/protocol/generated/config/ActivityCrossGuildWarConfig.java",
+    "protocol/src/main/java/cn/game/protocol/generated/config/ActivityCrossWorldBossConfig.java",
+    "protocol/src/main/java/cn/game/protocol/generated/enume/ActivityTypeEnum.java",
+    "protocol/src/main/java/cn/game/protocol/generated/helper/ManagerHelper.java",
+    "protocol/src/main/java/cn/game/protocol/generated/manager/ActivityCrossGuildWarManager.java",
+    "protocol/src/main/java/cn/game/protocol/generated/manager/ActivityCrossWorldBossManager.java",
+    "protocol/src/main/java/cn/game/protocol/manual/ErrorMsgEnum.java",
+    "protocol/src/main/java/cn/game/protocol/manual/OpType.java",
+    "protocol/src/main/java/cn/game/protocol/protobuf/ActivityMsg.java",
+    "protocol/src/main/java/cn/game/protocol/protobuf/PbProtocol.java",
+    "protocol/src/main/proto/ActivityMsg.proto",
+    "protocol/src/main/resources/xml/Activity.xml",
+    "protocol/src/main/resources/xml/ActivityCrossGuildWar.xml",
+    "protocol/src/main/resources/xml/ActivityCrossWorldBoss.xml",
+    "protocol/src/main/resources/xml/Mail.xml",
+    "simulationclient/messages.csv"
+  ],
+  "changedSymbols": [
+    "ActivityTypeEnum#CrossGuildWar",
+    "OpType#CrossGuildWar",
+    "ErrorMsgEnum#cross_guild_war_guild_locked",
+    "ErrorMsgEnum#cross_guild_war_stronghold_invalid",
+    "ErrorMsgEnum#cross_guild_war_no_locked_guild",
+    "ActivityMsg#ActivityCrossGuildWarInfoRequest_11000501",
+    "ActivityMsg#ActivityCrossGuildWarAttackRequest_11000503",
+    "ActivityMsg#ActivityCrossGuildWarRewardRequest_11000505",
+    "ActivityMsg#ActivityCrossGuildWarBuyCountRequest_11000507",
+    "ActivityMsg#ActivityCrossGuildWarGuildRankRequest_11000509",
+    "ActivityMsg#ActivityCrossGuildWarMemberRankRequest_11000511",
+    "ActivityCrossGuildWarConfig",
+    "ActivityCrossGuildWarManager#load",
+    "ManagerHelper#init",
+    "CrossGuildWarConfigValidator#validateAll",
+    "CrossGuildWarConfigValidator#resolveZoneOverrides",
+    "CrossGuildWarConfigValidator#isCrossGuildUnsafeAsset",
+    "PlayerActivityManager#canOpen",
+    "PlayerActivityManager#afterActivityOpen",
+    "CrossActivityStore#saveOrThrow",
+    "DefaultCrossActivityStore#saveOrThrow",
+    "InMemoryCrossActivityStore#saveOrThrow",
+    "InMemoryCrossActivityStore#setFailNextSave",
+    "ActivityScopeResolver#resolveActiveScopeKeys",
+    "DefaultActivityScopeResolver#resolveScopeKey",
+    "DefaultActivityScopeResolver#resolveActiveScopeKeys",
+    "DefaultActivityScopeResolver#isZoneGroupedActivity",
+    "CrossActivityService#onLeaderScheduleCheckForConfig",
+    "CrossActivityService#onVirtualServerOpen",
+    "CrossActivityService#loadActivitiesFromDb",
+    "CrossActivityService#periodicDirtySave",
+    "CrossActivityService#onNewDay",
+    "CrossActivityService#flushActivityInMailbox",
+    "CrossActivityService#queryActivitySnapshot",
+    "CrossActivityService#setScopeResolver",
+    "CrossGuildWarActivity#onStart",
+    "CrossGuildWarActivity#afterLoadFromDb",
+    "CrossGuildWarActivity#executePlayerAction",
+    "CrossGuildWarActivity#join",
+    "CrossGuildWarActivity#onEnd",
+    "CrossGuildWarActivity#compensateEndSettlement",
+    "CrossGuildWarActivity#isRankSettled",
+    "CrossGuildWarActivity#canRetryEndSettlement",
+    "CrossGuildWarActivity#onDestroy",
+    "CrossGuildWarActivity#setMailSender",
+    "CrossGuildWarPlayerActivity#ensureDailyReset",
+    "CrossGuildWarPlayerActivity#newDay",
+    "CrossGuildWarPlayerActivity#getEventTypes",
+    "CrossGuildWarPlayerActivity#hasRed",
+    "CrossGuildWarPlayerActivity#buildActivityInfo",
+    "CrossGuildWarPlayerActivity#onCrossActivityBound",
+    "CrossGuildWarPlayerActivity#onCrossPeriodChanged",
+    "CrossGuildWarPlayerActivity#onCrossActivityExpired",
+    "ActivityHandler#crossGuildWarInfo",
+    "ActivityHandler#crossGuildWarAttack",
+    "ActivityHandler#crossGuildWarReward",
+    "ActivityHandler#crossGuildWarBuyCount",
+    "ActivityHandler#crossGuildWarGuildRank",
+    "ActivityHandler#crossGuildWarMemberRank",
+    "CrossServer#start",
+    "GameServer#start",
+    "ModuleAcceptanceEngine",
+    "CrossGuildWarModuleAcceptanceSuite#runContractCases",
+    "CrossGuildWarModuleAcceptanceSuite#runMatrixScan"
+  ],
+  "entryPoints": [
+    "QUERY: ActivityHandler#list (ActivityListRequest_11000001)",
+    "QUERY: ActivityHandler#redPoint (ActivityRedPointRequest_11000003)",
+    "QUERY: ActivityHandler#crossGuildWarInfo (ActivityCrossGuildWarInfoRequest_11000501)",
+    "QUERY: ActivityHandler#crossGuildWarGuildRank (ActivityCrossGuildWarGuildRankRequest_11000509)",
+    "QUERY: ActivityHandler#crossGuildWarMemberRank (ActivityCrossGuildWarMemberRankRequest_11000511)",
+    "QUERY: CrossActivityServiceInterface#queryActivitySnapshot (GameServer -> CrossServer RPC)",
+    "MUTATE: ActivityHandler#crossGuildWarAttack (ActivityCrossGuildWarAttackRequest_11000503)",
+    "MUTATE: ActivityHandler#crossGuildWarReward (ActivityCrossGuildWarRewardRequest_11000505)",
+    "MUTATE: ActivityHandler#crossGuildWarBuyCount (ActivityCrossGuildWarBuyCountRequest_11000507)",
+    "MUTATE: CrossActivityServiceInterface#joinActivity (GameServer -> CrossServer RPC)",
+    "MUTATE: CrossActivityServiceInterface#executePlayerAction (GameServer -> CrossServer RPC)",
+    "LIFECYCLE: CrossActivityService#onLeaderScheduleCheck / onActivityOpenEvent -> CrossActivityService#onLeaderScheduleCheckForConfig",
+    "LIFECYCLE: CrossActivityService#onVirtualServerOpen (ServerEventTypeEnum.VirtualServerOpen)",
+    "LIFECYCLE: CrossGuildWarActivity#onEnd -> CrossActivityService#flushActivityInMailbox -> CrossGuildWarMailSender#sendMail (Mail ID=45)",
+    "RESET: ServerEventTypeEnum.NewDay -> ActivityModule#handleEvent -> CrossGuildWarPlayerActivity#newDay / ensureDailyReset",
+    "RESET: PlayerActivityBase#ensureCrossActivityBinding -> CrossGuildWarPlayerActivity#onCrossPeriodChanged / onCrossActivityExpired",
+    "RESET: CrossActivityService#destroyActivity -> CrossGuildWarActivity#onDestroy -> CrossActivityDirectory#removeIfMatch",
+    "COMPENSATE: CrossActivityDataLoader#processData -> CrossActivityService#loadActivitiesFromDb -> CrossGuildWarActivity#afterLoadFromDb / compensateEndSettlement",
+    "COMPENSATE: PlayerActivityBase#handleCrossRouteFailure -> ActivityHandler#crossGuildWar* (same-uid migration 1x retry)",
+    "ADMIN_GM: CrossGuildWarActivity#executePlayerAction (acceptance_reset, non-production sandbox_cgw/group_9998 only)",
+    "ADMIN_GM: CrossGuildWarModuleAcceptanceSuite via ModuleAcceptanceEngine (0x1152) / GmWebConsoleServer"
+  ],
+  "upstreamCallers": [
+    "Player#onLogin -> ActivityModule#onLogin / ActivityModule#initFromDbAfter",
+    "ActivityHandler (client protobuf protocol dispatch on GameServer)",
+    "ActivityModule#handleEvent(NewDay) (midnight player daily reset)",
+    "ActivityStateManager (OPENTYPE_DATE StartTask / EndTask / DestroyTask for ID=52)",
+    "ServerContext#initLeader -> CrossServer#initLeaderTask -> CrossActivityService#onLeaderScheduleCheck",
+    "ServerEventBus (ActivityOpenTime, ActivityShutDownTime, ActivityDestoryTime, VirtualServerOpen, NewDay)",
+    "CrossServerDataLoader -> CrossActivityDataLoader#processData (Cross restart & shard recovery)",
+    "ManagerHelper#init -> CrossGuildWarConfigValidator#validateAll (GameServer & CrossServer startup & XML reload)",
+    "RedisLocalCache#get(CacheType.ZONG_MEN_SIMPLE_DATA) (lock-free guild display meta lookup on GameServer)",
+    "ModuleAcceptanceEngine / GmWebConsoleServer (live cluster & sandbox acceptance runner)"
+  ],
+  "downstreamEffects": [
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "MySQL t_game_activity (CrossActivityStore / GameActivityMapper)",
+      "persistenceMethod": "CrossActivityService#createOrEnsureActivity / flushActivityInMailbox / periodicDirtySave / saveAll(true)",
+      "details": "各战区 CrossGuildWarActivity 按 server_id=\"group_<id>\" 独立落库；onEnd 置 rankSettled=true 后强制调 flushActivityInMailbox(saveOrThrow) 立即持久化，失败回滚 rankSettled=false"
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "Redis CrossActivityDirectory & IdCache (CROSS_ACTIVITY)",
+      "persistenceMethod": "RedisCrossActivityDirectory#putActive / removeIfMatch(delete_if_match.lua) & IdCache",
+      "details": "按 (52, \"group_<id>\") 隔离维护每个战区的 activeUid 目录与 uid->CrossNode 路由"
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "Player Snapshot (t_player_data.modules via CborSnappyUtil & PlayerSaveCoordinator)",
+      "persistenceMethod": "CrossGuildWarPlayerActivity + CurrencyModule/ItemModule atomic snapshot write",
+      "details": "个人每日次数、lockedGuildId、累计战功、两个已领里程碑集合与 PlayerHelper 加扣资源在同一 PlayerData 快照原子落盘，并记 GameLogger#activity"
+    },
+    {
+      "effectType": "REWARD",
+      "targetSystem": "Player Resources & Cross-Server Rank Settlement Mail",
+      "persistenceMethod": "PlayerHelper#addResources(..., OpType.CrossGuildWar) & CrossGuildWarMailSender (MailHelper#sendMail mailId=45)",
+      "details": "个人目标奖与宗门阶段奖由 PlayerHelper#addResources(player, int[], OpType) 静默入账并在 11000506 显式返回 RewardInfo；终榜由 onEnd 异步发邮件 45（零访问 Cross Guild 邮箱）"
+    },
+    {
+      "effectType": "DEDUCTION",
+      "targetSystem": "Player Currency / Goods & Daily Attack Quota",
+      "persistenceMethod": "PlayerHelper#delResources(..., OpType.CrossGuildWar) & CrossGuildWarPlayerActivity#dailyUsedCount",
+      "details": "购买次数先确认 START 态、有宗门、无锁定冲突且资源充足再调 PlayerHelper#delResources（隐式 GoodsUpdatePush_55003501）；出征仅 Cross 返回有效记分成功才递增 dailyUsedCount"
+    },
+    {
+      "effectType": "MUTATION",
+      "targetSystem": "CrossServer Activity Mailbox (CrossGuildWarActivity)",
+      "persistenceMethod": "CrossActivityService#runInActivityMailbox -> CrossGuildWarActivity#executePlayerAction",
+      "details": "所有对据点归属、宗门档案、成员贡献与锁定关系、双榜缓存与终榜锁定的读写均在 activityUid 邮箱内串行完成"
+    }
+  ],
+  "stateReadsWrites": [
+    {
+      "stateKey": "ActivityCrossGuildWarManager (ID=52)",
+      "operation": "READ",
+      "persisted": true,
+      "persistenceTarget": "XML static config validated at startup & reload by CrossGuildWarConfigValidator"
+    },
+    {
+      "stateKey": "Player#getGuildId & RedisLocalCache(CacheType.ZONG_MEN_SIMPLE_DATA)",
+      "operation": "READ",
+      "persisted": false,
+      "persistenceTarget": "Local GuildModule state + lock-free Redis SimpleGuild display cache with safe fallback"
+    },
+    {
+      "stateKey": "ServerHelper#getServerOpenMap (VirtualServerView.seq)",
+      "operation": "READ",
+      "persisted": false,
+      "persistenceTarget": "Existing ValidServerService / ZK virtual server view (read-only)"
+    },
+    {
+      "stateKey": "t_game_activity (server_id=group_<id>, config_id=52)",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "MySQL t_game_activity JSON params via CrossGuildWarActivity"
+    },
+    {
+      "stateKey": "CROSS_ACTIVITY_ACTIVE_UID_52_group_<id>",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Redis discovery directory via CrossActivityDirectory"
+    },
+    {
+      "stateKey": "CrossGuildWarActivity#strongholds / guilds / members / finalGuildRankList / rankSettled",
+      "operation": "ACCUMULATE",
+      "persisted": true,
+      "persistenceTarget": "CrossGuildWarActivity persisted in t_game_activity.params"
+    },
+    {
+      "stateKey": "CrossGuildWarPlayerActivity#dailyUsedCount / dailyBoughtCount / lastResetDay / lockedGuildId / myScore / claimedPersonalMilestoneIds / claimedGuildMilestoneIds / crossActivityUid",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Player module CBOR+Snappy snapshot in t_player_data.modules"
+    },
+    {
+      "stateKey": "CrossGuildWarPlayerActivity#dailyUsedCount / dailyBoughtCount / lockedGuildId / myScore / claimed*",
+      "operation": "RESET",
+      "persisted": true,
+      "persistenceTarget": "Daily counts reset on NewDay; per-period guild lock, score and claimed sets cleared on onCrossPeriodChanged"
+    }
+  ],
+  "behaviorVariants": [
+    {
+      "typeKey": "CrossGuildWar",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "新增基于 CrossActivityBase + PlayerActivityBase 的战区分组跨服宗门争霸活动（type=18, Activity ID=52）。",
+      "reason": "新增 CrossGuildWarActivity、CrossGuildWarPlayerActivity、ActivityScopeResolver#resolveActiveScopeKeys 多战区解析、ActivityCrossGuildWarConfig 及 ActivityHandler#crossGuildWar* 6 条协议，按 activityUid 单邮箱自治记账且零互锁 Cross Guild。"
+    },
+    {
+      "typeKey": "CrossWorldBoss",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "方案一跨服世界Boss（type=17, Activity ID=51, Mail ID=44, OpType=310, ErrorMsgEnum=455~456, 11000401~1100040a 及 CrossWorldBossConfigValidator 载体已存在于工作区，业务运行类待后续合入），保留全部已有载体与预留号段原样不变。",
+      "reason": "CrossGuildWar 仅在其尾部追加 18/52/45/311/457~459/11000501~11000512，并直接复用 CrossWorldBossConfigValidator#isValidRewardId，双方物理隔离零冲突。"
+    },
+    {
+      "typeKey": "FirstCharge",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家首充活动（FirstChargeActivity），非跨服非战区分组，保持原有付费、领奖与红点逻辑不变。"
+    },
+    {
+      "typeKey": "SevenDaysCarnival",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家七日狂欢活动（SevenDayCarnivalActivity），保持原有任务进度、跨天与领奖逻辑不变。"
+    },
+    {
+      "typeKey": "SevenDaysSignin",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家七日签到活动（SevenDaysSignin），保持原有签到、补签与跨天刷新逻辑不变。"
+    },
+    {
+      "typeKey": "DoubleFirstCharge",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家双倍首充活动（DoubleFirstCharge），保持原有档位重置与双倍发放行为不变。"
+    },
+    {
+      "typeKey": "ActivityJQB",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家金钱豹活动（ActivityJQB），保持原有异步领奖、跨天与配置驱动行为不变。"
+    },
+    {
+      "typeKey": "ActivityLeiChong",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家累充豪礼活动（ActivityLeiChong），保持原有累充统计与领奖逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityMeiRiBaoLi",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家每日豹利活动（ActivityMeiRiBaoLi），保持原有每日充值与领奖逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityQingShen",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家风云聚义活动（ActivityQingShen），保持原有轮次任务与领奖逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityZhuanPan",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家西游幸运星转盘活动（ActivityWestLucky），保持原有抽奖、保底、商店与进度奖逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityDayGift",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家每日特惠礼包活动（DayGiftActivity），保持原有购买与每日重置逻辑不变。"
+    },
+    {
+      "typeKey": "ServerOpenRank",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "本服七天开服排行双端活动（ServerOpenRankActivity / ServerOpenRankPlayerActivity），非跨服非战区分组，保持原逻辑不变。"
+    },
+    {
+      "typeKey": "ServerOpenRankPlayer",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "历史遗留枚举常量（type=12），保持未绑定实现类并安全跳过与存档剔除策略不变。"
+    },
+    {
+      "typeKey": "DaShengLeiTai",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "本服多人活动（DaShengLeiTaiActivity），非跨服活动，保持原有无状态内存调度逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityFundPassSign",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家活动签到通行证（FundPassSignActivity），保持原有解锁、购买与领取逻辑不变。"
+    },
+    {
+      "typeKey": "GuildSystem_0x40",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "既有跨服宗门系统（GuildHandler 0x40、GuildManager、GuildServiceInterface、GuildModuleAcceptanceSuite），与 CrossGuildWar 完全解耦且零互锁，原业务零修改。"
+    }
+  ],
+  "lifecycleFacets": [
+    {
+      "facetId": "INIT",
+      "coverage": "TOUCHED",
+      "evidence": "ClassManager#init 双桶注册 CrossGuildWar(18)；ManagerHelper#init 加载 ActivityCrossGuildWarManager 并在 GameServer/CrossServer 注册 addReloadConsumer(CrossGuildWarConfigValidator::validateAll)；PlayerActivityManager#canOpen 与 afterActivityOpen 对 isCross && isMultiplayer 豁免 disposableIds 保障跨期重开；CrossActivityService 按 DefaultActivityScopeResolver#resolveActiveScopeKeys 初始化各战区 CrossGuildWarActivity（含 CrossGuildWarActivity#onStart 初始化据点）。"
+    },
+    {
+      "facetId": "QUERY",
+      "coverage": "TOUCHED",
+      "evidence": "ActivityHandler#list 与 ActivityHandler#redPoint 严格零跨服 RPC（CrossGuildWarPlayerActivity#buildActivityInfo 优先同步 ActivityStateManager 实时状态，hasRed 纯本地判定）；ActivityHandler#crossGuildWarInfo(11000501)、crossGuildWarGuildRank(11000509) 与 crossGuildWarMemberRank(11000511) 经 ServerHelper#getCrossActivityProxy 调 CrossGuildWarActivity#executePlayerAction 执行只读查询，join 保持只读不 markDirty。"
+    },
+    {
+      "facetId": "VALIDATE",
+      "coverage": "TOUCHED",
+      "evidence": "CrossGuildWarConfigValidator#validateAll 直接复用 CrossWorldBossConfigValidator#isValidRewardId 校验全资源表引用、强制 buyCosts.length>=dailyBuyLimit 并阻断 100701~100703 跨服公会资产（含间接宝箱红线）；ActivityHandler 与 CrossGuildWarActivity#executePlayerAction 双侧校验 ActivityConfig(52) 状态（VIEW 拒进、CLOSE 禁打/禁买）、levelLimit、有宗门(411)、lockedGuildId 一致性(457/459)、据点合法性(458)、战功范围 (0, maxSingleScore] 与防重领。"
+    },
+    {
+      "facetId": "MUTATE",
+      "coverage": "TOUCHED",
+      "evidence": "CrossGuildWarActivity#executePlayerAction(attack_stronghold) 在 activityUid 邮箱串行累加个人与宗门/据点分、执行严格大于易主与同分保权并锁定宗门；ActivityHandler#crossGuildWarAttack 仅 Cross 成功后递增 dailyUsedCount；crossGuildWarBuyCount 经 PlayerHelper#delResources 扣费；crossGuildWarReward 经 PlayerHelper#addResources 发奖。"
+    },
+    {
+      "facetId": "PERSIST",
+      "coverage": "TOUCHED",
+      "evidence": "CrossActivityStore#saveOrThrow（DefaultCrossActivityStore 异常重抛、InMemoryCrossActivityStore 故障注入）支撑 CrossActivityService#flushActivityInMailbox 仅无异常后才 clearDirty；onEnd 置 rankSettled=true 立即 saveOrThrow 落盘并归零 nextSettleRetryTime，失败回滚置 30 秒冷却，通过兜底 MailHelper#sendMail 异步发邮；CrossGuildWarPlayerActivity 随 CborSnappyUtil 原子存盘并记 GameLogger#activity 与 Redis 目录。"
+    },
+    {
+      "facetId": "RESET",
+      "coverage": "TOUCHED",
+      "evidence": "CrossGuildWarPlayerActivity#newDay 与全入口前置 ensureDailyReset 按 DateUtil#getDay 清零次数；onCrossPeriodChanged 清空 lockedGuildId/myScore/两个已领里程碑集合并重置 state；CrossGuildWarActivity#onEnd 归零重算据点 bonusScore、锁榜并发 Mail(45)，flush 失败回滚 rankSettled=false 并中止发邮；onDestroy CAS 摘除目录。"
+    },
+    {
+      "facetId": "SERIALIZE",
+      "coverage": "TOUCHED",
+      "evidence": "CrossGuildWarActivity#afterLoadFromDb（含 GuildWarStrongholdState、GuildWarGuildRecord、GuildWarMemberRecord 与 GuildWarRankSnapshotEntry）及 CrossGuildWarPlayerActivity#ensureCollectionsInitialized 均为 non-final 且含无参构造、@JsonIgnoreProperties(ignoreUnknown=true)，瞬态缓存与 CrossGuildWarMailSender 标 transient + @JsonIgnore，兼容 JsonUtil 与 CborSnappyUtil 冷重载，CrossGuildWarActivity#afterLoadFromDb 重建双榜索引。"
+    },
+    {
+      "facetId": "COMPENSATE",
+      "coverage": "TOUCHED",
+      "evidence": "ActivityHandler 遇 CrossActivityRouteMissingException 或 activity_not_found 调 PlayerActivityBase#handleCrossRouteFailure 失效局部 IdCache，同 uid 迁移重试 1 次、换期写操作拒错打；CrossActivityDataLoader 重载及在线 CrossActivityService#periodicDirtySave / onNewDay 检测 CLOSE && !rankSettled && canRetryEndSettlement(now) 在邮箱内调 compensateEndSettlement 幂等补结算；SimpleGuild 缓存缺失降级兜底；缺 seq 兜底 group_1。"
+    }
+  ],
+  "legacyPaths": [
+    {
+      "pathName": "GuildSystem (0x40 Cross Guild Mailbox, GuildManager, GuildServiceInterface)",
+      "protectedBehavior": "既有跨服宗门创建、加入、退会、踢人、捐献、砍价与排行榜行为零修改、零阻塞、零回归。",
+      "regressionCaseId": "TC-CGW-CONFIG-PROTO-AND-LEGACY-REGRESSION"
+    },
+    {
+      "pathName": "Existing CrossActivity OPENTYPE_DATE(\"all\") & OPENTYPE_SERVER_OPEN_DAY(serverId) Scheduling",
+      "protectedBehavior": "ActivityScopeResolver 默认全局活动仍映射 \"all\"，开服天数活动仍按 logicServerId 独立映射并复用 CrossActivityService 既有防重、恢复与 CAS 销毁路径。",
+      "regressionCaseId": "TC-CGW-TYPE-DUAL-REGISTRY-AND-ZONE-SCOPE"
+    },
+    {
+      "pathName": "ActivityHandler#list & ActivityHandler#redPoint & Pure Player Activities",
+      "protectedBehavior": "现有纯玩家活动、ServerOpenRank(41) 与 DaShengLeiTai(45) 在列表合并去重、红点查询、支付与 NewDay 下零同步跨服 RPC、行为完全不变。",
+      "regressionCaseId": "TC-CGW-CONFIG-PROTO-AND-LEGACY-REGRESSION"
+    }
+  ],
+  "invariants": [
+    {
+      "invariantId": "INV-NO-DUAL-MAILBOX-INTERLOCK",
+      "statement": "Cross CrossGuildWarActivity(activityUid 邮箱)严禁访问 Cross Guild(guildId 邮箱)/GuildManager/GuildServiceInterface，且严禁 CrossServer -> GameServer 反向同步 RPC；Game 仅直读 player.getGuildId() 与 RedisLocalCache(ZONG_MEN_SIMPLE_DATA) 透传元信息，终榜发邮直接读取活动邮箱成员表异步单向投递。",
+      "violationRisk": "双邮箱交叉阻塞引发线程池/虚拟线程死锁，或发奖期查询已解散/踢人公会数据异常。"
+    },
+    {
+      "invariantId": "INV-ZONE-SCOPE-ISOLATION",
+      "statement": "每个活跃战区 group_<id> 在 CrossActivityDirectory 与 t_game_activity(52, group_<id>) 中至多拥有 1 个活跃 CrossGuildWarActivity 实例；沙盒隔离区服 sandbox_cgw 固定映射 group_9998，与线上及 CrossWorldBoss(group_9999) 100% 隔离。",
+      "violationRisk": "不同战区宗门或据点归属互串，或自动化验收污染真实线上榜单。"
+    },
+    {
+      "invariantId": "INV-NO-CORE-REGISTRY-OR-ZK-MOD",
+      "statement": "战区分组必须基于既有 ServerHelper#getServerOpenMap(VirtualServerView.seq) 与静态配置 ActivityCrossGuildWarConfig.zoneOverrides 计算，严禁修改 core/VirtualServerRegistry 及 ZooKeeper 数据结构。",
+      "violationRisk": "破坏集群选服/开服元数据结构，引发跨节点兼容故障。"
+    },
+    {
+      "invariantId": "INV-STRONGHOLD-TIE-HOLD-AND-NO-WASTE",
+      "statement": "CrossGuildWarActivity#executePlayerAction(attack_stronghold) 在 activityUid 邮箱串行执行，个人/宗门/据点积分严格守恒，据点抢夺须严格大于原霸主积分（同分先达成者保权）；Game 仅 Cross 记分成功才递增 dailyUsedCount，失败拦截不白扣次数与货币。",
+      "violationRisk": "并发丢分、同分异常易主，或校验失败/网络抖动白扣出征次数。"
+    },
+    {
+      "invariantId": "INV-GUILD-LOCK-AND-QUIT-PROTECTION",
+      "statement": "玩家首次有效出征在 Game 与 Cross 双侧锁定 lockedGuildId 直至换期；中途换会禁止在新宗门出征/买次(457)且禁止领新宗门阶段奖；中途退会/被踢禁出征(411)但保留原锁定宗门阶段奖与终榜 Mail(45) 结算资格。",
+      "violationRisk": "跳槽多刷多份宗门阶段奖，或宗主赛末恶意踢人克扣成员终榜奖励。"
+    },
+    {
+      "invariantId": "INV-FLUSH-OR-THROW-IDEMPOTENT-END",
+      "statement": "CrossGuildWarActivity#onEnd 必须先归零重算据点 bonusScore 并锁榜，再置 rankSettled=true 并调 flushActivityInMailbox(saveOrThrow) 持久化；落盘失败回滚 rankSettled=false 并设 nextSettleRetryTime 30 秒冷却中止发邮；在线 periodicDirtySave / onNewDay 冷却到期或重启恢复检测到 CLOSE && !rankSettled 自动调用 compensateEndSettlement() 补结算，成功后永不重发 Mail(45)。",
+      "violationRisk": "DB 异常导致未发邮态被固化、重试重复叠加据点加分、故障持续期间日志刷屏或在线永不补偿，或重启向全战区重复发邮。"
+    },
+    {
+      "invariantId": "INV-NO-SYNC-CROSS-RPC-IN-LIST-OR-RED",
+      "statement": "ActivityHandler#list、ActivityHandler#redPoint 与 CrossGuildWarPlayerActivity#hasRed 严禁发起任何同步跨服 RPC；路由失效重试仅限同 uid 迁移最多 1 次，换期写操作拒跨期错打。",
+      "violationRisk": "登录或打开活动列表触发集群 RPC 雪崩，或换期瞬间把上期出征/领奖打到新一期。"
+    },
+    {
+      "invariantId": "INV-CROSS-MULTIPERIOD-NO-DISPOSABLE-LOCK",
+      "statement": "PlayerActivityManager#canOpen 与 afterActivityOpen 对 config.isCross && config.isMultiplayer 豁免 disposableIds，且 CrossGuildWarPlayerActivity#onCrossPeriodChanged 同步重置 state、lockedGuildId、myScore 与两个已领里程碑集合。",
+      "violationRisk": "resetType=0 写入 disposableIds 导致第 2 期永久打不开，或旧期锁定宗门污染新一期。"
+    }
+  ],
+  "requiredRegressionCases": [
+    "TC-CGW-TYPE-DUAL-REGISTRY-AND-ZONE-SCOPE",
+    "TC-CGW-CONCURRENT-STRONGHOLD-AND-TIE-HOLD",
+    "TC-CGW-GUILD-LOCK-QUIT-AND-QUOTA-GUARDS",
+    "TC-CGW-END-BONUS-FLUSH-AND-MAIL-IDEMPOTENCY",
+    "TC-CGW-RECOVERY-COLD-RELOAD-AND-MIGRATION",
+    "TC-CGW-CONFIG-PROTO-AND-LEGACY-REGRESSION"
+  ],
+  "excludedWithReason": [
+    {
+      "symbol": "core/src/main/java/cn/game/core/base/VirtualServerRegistry.java",
+      "reason": "明确约束零修改 core/VirtualServerRegistry 与 ZK 数据结构，战区分组只读读取 VirtualServerView.seq 与静态配置。"
+    },
+    {
+      "symbol": "game/src/main/java/cn/game/games/net/game/module/activity/impl/global/GuildWarActivity.java",
+      "reason": "全注释历史遗留雏形（基于旧 MultiPlayerActivityBase），按新跨服底座“一表双类”落地且不复用/不改造该注释残骸。"
+    },
+    {
+      "symbol": "GuildService / GuildDataLoader / GuildModuleAcceptanceSuite",
+      "reason": "CrossGuildWar 严禁访问 Cross Guild 邮箱，仅复用既有沙盒夹具与 Live 集群验收模式，不改动既有公会业务。"
+    },
+    {
+      "symbol": "CrossWorldBoss existing carriers & reserved sub-slots (ActivityTypeEnum=17, Activity ID=51, Mail ID=44, OpType=310, ErrorMsgEnum=455~456, 11000401~1100040a & 1100040b~11000420, CrossWorldBossConfigValidator#validateAll, CrossWorldBossActivity/PlayerActivity, sandbox_cwb/group_9999, Suite=0x11)",
+      "reason": "方案一 CrossWorldBoss 载体（枚举、XML、协议、Validator）已在当前工作区落盘且仅只读复用其 isValidRewardId 工具方法，其余业务运行类与预留扩展槽位本次不改造、不覆盖、不提前实现。"
+    },
+    {
+      "symbol": "ActivityCrossGuildWarConfig (generated scaffold without external ../configs)",
+      "reason": "[AUDIT-EXEMPT: 仓库不含外部 ../configs 工程，本期采用与导表器输出 100% 同构的标准生成类脚手架，待接入 ../configs 后由 x.dic.App 重生成覆盖，类内严禁添加非配表字段]"
+    },
+    {
+      "symbol": "VIP",
+      "reason": "ErrorMsgEnum 中既有 VIP 相关枚举常量，与 CrossGuildWar 无关，本期零修改。"
+    },
+    {
+      "symbol": "GVE_START_FAIL",
+      "reason": "OpType 中既有 GVE 相关枚举常量，与 CrossGuildWar 无关，本期零修改。"
+    },
+    {
+      "symbol": "DA_DAO_WIN",
+      "reason": "OpType/Activity 中既有大道相关枚举常量，与 CrossGuildWar 无关，本期零修改。"
+    },
+    {
+      "symbol": "DA_DAO_JOIN",
+      "reason": "OpType/Activity 中既有大道相关枚举常量，与 CrossGuildWar 无关，本期零修改。"
+    },
+    {
+      "symbol": "DA_DAO_FREE_ADD",
+      "reason": "OpType/Activity 中既有大道相关枚举常量，与 CrossGuildWar 无关，本期零修改。"
+    },
+    {
+      "symbol": "NONE",
+      "reason": "ActivityTypeEnum 中既有空占位枚举常量，与 CrossGuildWar 无关，本期零修改。"
+    },
+    {
+      "symbol": "TYPE_FIELD_NUMBER",
+      "reason": "protocol.bat 根据 ActivityMsg.proto 自动生成的 Protobuf 字段编号静态常量，非业务策略类型分支。"
+    }
+  ],
+  "baselineInputDigest": "d633ac820d70f896f5a7b4bc08df5bd38994dc3d681b9c804af50065df0b2fba"
+}

@@ -2,11 +2,11 @@
   "schemaVersion": "1.0",
   "feature": "GmAndTestPlatform",
   "requirementArtifact": "01_server_rules.md",
-  "requirementSha256": "e3ecd34632687cc839177037000d8202f2a190f485898465cc9f1123e3d9c08f",
+  "requirementSha256": "801807e742a5d6beea13889d84c569a10e63da749be54c6247986ce9a228bf0f",
   "designArtifact": "06_design_contract.md",
-  "designSha256": "ea22a90bde70a80cbcd9d3dbb4b2b5c2dd8f9329852a5cd0df95acc45a536cfb",
+  "designSha256": "bcb9bb50419903fad2b02629ca774336664bf02dff3f172c17e33d262693b9cb",
   "testPlanArtifact": "05_test_plan.md",
-  "testPlanSha256": "4ef2f004e1857059816fe0f1f89aad26034fedd684fa2fe71519222e50f663cc",
+  "testPlanSha256": "69d3012e63c35183572b180d33060c4dfa0a90879a97fd89aea688136063b239",
   "cases": [
     {
       "setup": [
@@ -1283,6 +1283,167 @@
         "SERIALIZE"
       ],
       "bypassesPriorQuery": false
+    },
+    {
+      "id": "TC-D16-CLIENT-0X6F-AND-RESULT",
+      "title": "simulationclient Client 0x6f 结构化协议调用与 GmClientResult 结果断言模型扩展验证",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-17",
+        "EX-13",
+        "AC-16"
+      ],
+      "designIds": [
+        "DC-19",
+        "TW-07"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "COMPATIBILITY"
+      ],
+      "entryPointIds": [
+        "QUERY:TestGmSchemaRequest_6f000100",
+        "QUERY:TestConfigQueryRequest_6f000104",
+        "QUERY:TestProtoCatalogRequest_6f000106",
+        "QUERY:TestInspectPlayerRequest_6f000108"
+      ],
+      "variantKeys": [
+        "whiteBoxTestKitSdk",
+        "DEV_TEST_ONLY"
+      ],
+      "facetIds": [
+        "QUERY",
+        "SERIALIZE",
+        "VALIDATE"
+      ],
+      "setup": [
+        "准备 Client 测试桩环境（Mock 协议响应处理器与底层消息通道）与预设测试响应 JSON 载荷"
+      ],
+      "trigger": [
+        "调用 Client.fetchGmSchema, queryConfigTables/List/Get, fetchProtoCatalog, inspectPlayer 发送协议并解析响应",
+        "验证非法响应抛出异常及 GmClientResult.requireOk 校验"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "client.fetchGmSchema.ok",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "gmClientResult.requireOk",
+            "operator": "NE",
+            "expected": "exceptionOnFailure"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "client.queryConfigList.page",
+            "operator": "EQ",
+            "expected": 1
+          }
+        ]
+      },
+      "cleanup": [
+        "复位 Client 测试桩"
+      ],
+      "automationCarrier": "simulationclient/src/test/java/cn/game/simulation/client/WhiteBoxTestKitTest.java#testClient0x6fAndGmResultExtensions",
+      "invariantIds": [
+        "INV-SDK-EX13-PARSE"
+      ]
+    },
+    {
+      "id": "TC-D17-WHITEBOX-TESTKIT-SDK",
+      "title": "WhiteBoxTestKit 黑白盒一体化测试 SDK、ClientBaseScenarioTest 自动复位与标准示范用例验证",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-18",
+        "BR-19",
+        "EX-14",
+        "EX-15",
+        "AC-17",
+        "AC-18"
+      ],
+      "designIds": [
+        "DC-20",
+        "DC-21",
+        "DR-11",
+        "DR-12",
+        "TW-07",
+        "TW-08"
+      ],
+      "testTypes": [
+        "CHARACTERIZATION",
+        "FUNCTIONAL"
+      ],
+      "entryPointIds": [
+        "MUTATE:TestGmExecRequest_6f000102",
+        "QUERY:TestInspectPlayerRequest_6f000108"
+      ],
+      "variantKeys": [
+        "whiteBoxTestKitSdk",
+        "DEV_TEST_ONLY"
+      ],
+      "facetIds": [
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "RESET",
+        "SERIALIZE",
+        "VALIDATE"
+      ],
+      "setup": [
+        "初始化 Client 测试桩，构造 WhiteBoxTestKit 实例并绑定会话重连与数据同步回调"
+      ],
+      "trigger": [
+        "测试 Arrange 原语与 sendAndTrace 录制",
+        "测试 TracedResponse 错误/资源流水断言、自省点分路径、flushAndColdReload 与 cleanupAll 自动复位"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "whiteBox.sendAndTrace.ok",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "tracedResponse.assertNoServerErrors",
+            "operator": "EMPTY",
+            "expected": null
+          }
+        ],
+        "serverState": [
+          {
+            "target": "whiteBox.inspectModuleField.currencies",
+            "operator": "NOT_EMPTY",
+            "expected": null
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "whiteBox.cleanupAll.activeStates",
+            "operator": "EQ",
+            "expected": "allReset"
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "reloadedFromDb",
+            "operator": "EQ",
+            "expected": true,
+            "coldReloadEntity": "cn.game.games.net.game.module.player.Player"
+          }
+        ]
+      },
+      "cleanup": [
+        "调用 whiteBox.cleanupAll() 恢复初始状态"
+      ],
+      "automationCarrier": "simulationclient/src/test/java/cn/game/simulation/client/WhiteBoxTestKitTest.java#testWhiteBoxTestKitCoreLifecycle",
+      "invariantIds": [
+        "INV-SDK-AUTO-RESET"
+      ]
     }
   ],
   "riskExemptions": []

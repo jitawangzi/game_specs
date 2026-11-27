@@ -1,0 +1,641 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ActivitySystem",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "884f42d04fa227cac576c3c3633cb2341655f3bfc6d984659046b17056cb8310",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "ddebf22922050aecd434b5cd338cd2aca472a22b2d2180c8891ae12935514a82",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "08b772930f9d17047b52940b32f94f15fedda02e8e0835bd5df886e43a85e694",
+  "cases": [
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "CHARACTERIZATION",
+        "COMPATIBILITY"
+      ],
+      "requirementIds": [
+        "BR-01",
+        "BR-02",
+        "AC-01"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testLegacyPlayerCharacterizationWithColdReload",
+      "trigger": [
+        "Trigger test case TC-LEGACY-PLAYER-COMPAT"
+      ],
+      "id": "TC-LEGACY-PLAYER-COMPAT",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityFirstChargeRewardResponse_11000013.result",
+            "operator": "EQ",
+            "expected": "SUCCESS"
+          },
+          {
+            "target": "ActivitySevenDaysSigninResponse_11000027.result",
+            "operator": "EQ",
+            "expected": "SUCCESS"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "PlayerActivityBase.receivedRewardList",
+            "operator": "NOT_EMPTY",
+            "expected": "true"
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "PlayerActivityModule.activityMap",
+            "operator": "NOT_EMPTY",
+            "expected": "true",
+            "coldReloadEntity": "t_player.data.ActivityModule"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-03",
+        "DC-04",
+        "DC-05",
+        "TW-06"
+      ],
+      "priority": "P0",
+      "title": "代表性纯玩家活动旧行为金样表征测试（冷重载与绕过查询直接写）",
+      "bypassesPriorQuery": true,
+      "variantKeys": [
+        "FirstCharge",
+        "SevenDaysSignin",
+        "DoubleFirstCharge",
+        "SevenDaysCarnival",
+        "ActivityJQB",
+        "ActivityLeiChong",
+        "ActivityMeiRiBaoLi",
+        "ActivityQingShen",
+        "ActivityZhuanPan",
+        "ActivityDayGift",
+        "ActivityFundPassSign"
+      ],
+      "entryPointIds": [
+        "QUERY: ActivityHandler#redPoint (ActivityRedPointRequest_11000003)",
+        "QUERY: ActivityHandler#westLuckyInfo (ActivityWestLuckyInfoRequest_11000091)",
+        "MUTATE: ActivityHandler#singleChargeBuy (ActivityFirstChargeBuyRequest_11000010)",
+        "MUTATE: ActivityHandler#singleChargeReward (ActivityFirstChargeRewardRequest_11000012)",
+        "MUTATE: ActivityHandler#sevenDaysSignin (ActivitySevenDaysSigninRequest_11000026)",
+        "MUTATE: ActivityHandler#westLuckyDraw (ActivityWestLuckyDrawRequest_11000093)",
+        "MUTATE: ActivityHandler#westLuckyBuy (ActivityWestLuckyBuyRequest_11000095)",
+        "MUTATE: ActivityHandler#westLuckyCountReward (ActivityWestLuckyCountRewardRequest_11000097)",
+        "MUTATE: ActivityHandler#dayGiftBuy (ActivityDayGiftBuyRequest_11000102)",
+        "MUTATE: ActivityHandler#fundPassSignBuy (FundPassSignBuyRequest_11000301)",
+        "MUTATE: ActivityHandler#fundPassSignAll (FundPassSignAllRequest_11000303)",
+        "MUTATE: ActivityHandler#fundPassSignReceive (FundPassSignReceiveRequest_11000305)",
+        "MUTATE: ActivityHandler#rewardActivityTask (ActivityTaskReceiveRequest)",
+        "MUTATE: PayType charge triggers (FirstChargeActivity / DoubleFirstCharge / ActivityLeiChong / ActivityMeiRiBaoLi)",
+        "ADMIN_GM: VirtualClockService time advance + DateUtil#currentTimeMillis / ServerHelper#getServerOpenDay"
+      ],
+      "facetIds": [
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "RESET",
+        "SERIALIZE"
+      ],
+      "invariantIds": [
+        "INV-VIRTUAL-CLOCK-UNIFIED"
+      ]
+    },
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "COMPATIBILITY"
+      ],
+      "requirementIds": [
+        "BR-02",
+        "AC-02"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testDualBindingDedup",
+      "trigger": [
+        "Trigger test case TC-DUAL-BINDING-DEDUP"
+      ],
+      "id": "TC-DUAL-BINDING-DEDUP",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityListResponse_11000002.activityList",
+            "operator": "CONTAINS",
+            "expected": "41"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "ClassManager.playerActivityClass.get(ServerOpenRank)",
+            "operator": "NE",
+            "expected": "null"
+          },
+          {
+            "target": "ClassManager.serverActivityClass.get(ServerOpenRank)",
+            "operator": "NE",
+            "expected": "null"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-02",
+        "DC-06",
+        "DC-07",
+        "DC-08",
+        "DR-02",
+        "TW-01"
+      ],
+      "priority": "P0",
+      "title": "一表双类注册隔离与 ServerOpenRank 客户端列表三源去重",
+      "bypassesPriorQuery": true,
+      "variantKeys": [
+        "ServerOpenRank"
+      ],
+      "entryPointIds": [
+        "QUERY: ActivityHandler#list (ActivityListRequest_11000001)",
+        "QUERY: ActivityHandler#serverOpenRank (ActivityServerOpenRankRequest_11000200)",
+        "QUERY: ActivityHandler#serverOpenRankList (ActivityServerOpenRankListRequest_11000203)",
+        "MUTATE: ActivityHandler#serverOpenRankReward (ActivityServerOpenRankRewardRequest_11000205)"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "MUTATE"
+      ],
+      "invariantIds": [
+        "INV-DUAL-REGISTRY-SEPARATION"
+      ]
+    },
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE"
+      ],
+      "requirementIds": [
+        "BR-02",
+        "EX-05",
+        "AC-02"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testLegacyType12SafeSkip",
+      "trigger": [
+        "Trigger test case TC-LEGACY-TYPE12-SAFE-SKIP"
+      ],
+      "id": "TC-LEGACY-TYPE12-SAFE-SKIP",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityModule.initFromDbAfter",
+            "operator": "EQ",
+            "expected": "true"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "ActivityModule.get(42)",
+            "operator": "EQ",
+            "expected": "null"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-09",
+        "TW-01"
+      ],
+      "priority": "P1",
+      "title": "废弃 type=12 配置安全跳过与存量 ID=42 存档隔离",
+      "variantKeys": [
+        "ServerOpenRankPlayer"
+      ],
+      "entryPointIds": [],
+      "facetIds": [
+        "INIT",
+        "VALIDATE",
+        "SERIALIZE"
+      ],
+      "invariantIds": [
+        "INV-DUAL-REGISTRY-SEPARATION"
+      ]
+    },
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "STATE_TRANSITION"
+      ],
+      "requirementIds": [
+        "BR-03",
+        "AC-03",
+        "AC-05"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testGameStatelessLifecycle",
+      "trigger": [
+        "Trigger test case TC-GAME-STATELESS-LIFECYCLE"
+      ],
+      "id": "TC-GAME-STATELESS-LIFECYCLE",
+      "assertions": {
+        "serverState": [
+          {
+            "target": "GameGlobalActivityManager.t_game_activity.dmlCount",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-10",
+        "DC-11",
+        "DC-19",
+        "TW-02"
+      ],
+      "priority": "P0",
+      "title": "GameGlobalActivityManager 无状态生命周期与开服天数调度",
+      "variantKeys": [
+        "ServerOpenRank",
+        "DaShengLeiTai"
+      ],
+      "entryPointIds": [
+        "LIFECYCLE: GameActivityService#init / VirtualServerOpen / ActivityOpenTime / ActivityShutDownTime / ActivityDestoryTime",
+        "RESET: ServerEventTypeEnum.NewDay -> GameActivityService / CrossActivityService / ActivityModule#handleEvent"
+      ],
+      "facetIds": [
+        "INIT",
+        "MUTATE",
+        "RESET"
+      ],
+      "invariantIds": [
+        "INV-GAME-ZERO-DB-WRITE",
+        "INV-VIRTUAL-CLOCK-UNIFIED"
+      ]
+    },
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "COMPATIBILITY"
+      ],
+      "requirementIds": [
+        "BR-03",
+        "EX-03",
+        "AC-03"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testGameDeleteByUidFix",
+      "trigger": [
+        "Trigger test case TC-GAME-DELETE-BY-UID-FIX"
+      ],
+      "id": "TC-GAME-DELETE-BY-UID-FIX",
+      "assertions": {
+        "serverState": [
+          {
+            "target": "GlobalActivityManager.delete.capturedId",
+            "operator": "EQ",
+            "expected": "activity.getUid()"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-10",
+        "DC-18",
+        "TW-03"
+      ],
+      "priority": "P0",
+      "title": "GlobalActivityManager#delete 按 uid 删库修复验证",
+      "variantKeys": [
+        "ServerOpenRank"
+      ],
+      "entryPointIds": [],
+      "facetIds": [
+        "RESET",
+        "PERSIST"
+      ],
+      "invariantIds": [
+        "INV-GAME-ZERO-DB-WRITE"
+      ]
+    },
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "CONCURRENCY"
+      ],
+      "requirementIds": [
+        "BR-04",
+        "EX-01",
+        "AC-04"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testCrossConcurrentDedupCreate",
+      "trigger": [
+        "Trigger test case TC-CROSS-CONCURRENT-DEDUP-CREATE"
+      ],
+      "id": "TC-CROSS-CONCURRENT-DEDUP-CREATE",
+      "assertions": {
+        "serverState": [
+          {
+            "target": "CrossActivityDirectory.activeUidCount",
+            "operator": "EQ",
+            "expected": 1
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-12",
+        "DC-14",
+        "DC-18",
+        "DR-01",
+        "DR-03",
+        "TW-03"
+      ],
+      "priority": "P0",
+      "title": "Cross Leader 唯一创建、分布式锁与唯一索引死行清理",
+      "variantKeys": [
+        "CrossActivity_DateScope",
+        "CrossActivity_ServerOpenDayScope"
+      ],
+      "entryPointIds": [
+        "LIFECYCLE: CrossServer#start / CrossServer#initLeaderTask (LeaderStateListener#onLeaderChanged) / CrossActivityService#init",
+        "LIFECYCLE: CrossActivityServiceInterface#createOrEnsureActivity (CrossLeader -> CrossWorker RPC)"
+      ],
+      "facetIds": [
+        "INIT",
+        "VALIDATE",
+        "PERSIST",
+        "COMPENSATE"
+      ],
+      "invariantIds": [
+        "INV-CROSS-SINGLE-ACTIVE-PER-SCOPE"
+      ]
+    },
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "CONCURRENCY"
+      ],
+      "requirementIds": [
+        "BR-04",
+        "EX-04",
+        "AC-04"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testCrossMailboxSerialization",
+      "trigger": [
+        "Trigger test case TC-CROSS-MAILBOX-SERIALIZATION"
+      ],
+      "id": "TC-CROSS-MAILBOX-SERIALIZATION",
+      "assertions": {
+        "serverState": [
+          {
+            "target": "CrossActivityMailbox.executionThreadIsolation",
+            "operator": "EQ",
+            "expected": "SERIALIZED"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-12",
+        "DC-15",
+        "DR-04",
+        "TW-04"
+      ],
+      "priority": "P0",
+      "title": "同 activityUid 虚拟线程邮箱串行与防重入死锁",
+      "variantKeys": [
+        "CrossActivity_DateScope"
+      ],
+      "entryPointIds": [
+        "MUTATE: CrossActivityServiceInterface#joinActivity (GameServer -> CrossServer RPC)",
+        "MUTATE: CrossActivityServiceInterface#executePlayerAction (GameServer -> CrossServer RPC)"
+      ],
+      "facetIds": [
+        "MUTATE",
+        "PERSIST"
+      ],
+      "invariantIds": [
+        "INV-CROSS-MAILBOX-UNIDIRECTIONAL"
+      ]
+    },
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "IDEMPOTENCY"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "EX-02",
+        "EX-03",
+        "AC-04"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testCrossDirectoryCasAndNoDrift",
+      "trigger": [
+        "Trigger test case TC-CROSS-DIRECTORY-CAS-AND-NO-DRIFT"
+      ],
+      "id": "TC-CROSS-DIRECTORY-CAS-AND-NO-DRIFT",
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ServerHelper.getCrossActivityProxy.routeMissing",
+            "operator": "EQ",
+            "expected": "CrossActivityRouteMissingException"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossActivityDirectory.removeIfMatch.casResult",
+            "operator": "EQ",
+            "expected": "true"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-13",
+        "DC-15",
+        "DC-17",
+        "DC-18",
+        "DR-01",
+        "DR-04",
+        "TW-05"
+      ],
+      "priority": "P0",
+      "title": "Redis 目录 Lua CAS 删除与点对点路由防漂移",
+      "variantKeys": [
+        "CrossActivity_DateScope"
+      ],
+      "entryPointIds": [
+        "QUERY: CrossActivityServiceInterface#queryActivitySnapshot (GameServer -> CrossServer RPC)",
+        "RESET: CrossActivityBase#onDestroy -> CrossActivityDirectory#removeIfMatch (delete_if_match.lua)"
+      ],
+      "facetIds": [
+        "QUERY",
+        "VALIDATE",
+        "RESET",
+        "COMPENSATE"
+      ],
+      "invariantIds": [
+        "INV-CROSS-DIRECTORY-CAS-SAFETY",
+        "INV-CROSS-NO-SILENT-LB-DRIFT"
+      ]
+    },
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "RECOVERY"
+      ],
+      "requirementIds": [
+        "BR-04",
+        "BR-05",
+        "AC-04"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testCrossShutdownSaveAndReload",
+      "trigger": [
+        "Trigger test case TC-CROSS-SHUTDOWN-SAVE-AND-RELOAD"
+      ],
+      "id": "TC-CROSS-SHUTDOWN-SAVE-AND-RELOAD",
+      "assertions": {
+        "serverState": [
+          {
+            "target": "CrossActivityDataLoader.reloadedState",
+            "operator": "EQ",
+            "expected": "RESTORED"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-12",
+        "DC-16",
+        "DC-18",
+        "DR-05",
+        "TW-05"
+      ],
+      "priority": "P0",
+      "title": "停服强保存顺序与 CrossActivityDataLoader 分布式恢复",
+      "variantKeys": [
+        "CrossActivity_ServerOpenDayScope"
+      ],
+      "entryPointIds": [
+        "COMPENSATE: CrossServer#shutdown -> CrossActivityService#saveAll(true) -> IdCache#clearAllCurrentServerId",
+        "COMPENSATE: CrossServerDataLoader#reload -> CrossActivityDataLoader#getBatchIdCursor / processData"
+      ],
+      "facetIds": [
+        "PERSIST",
+        "SERIALIZE",
+        "COMPENSATE"
+      ],
+      "invariantIds": [
+        "INV-CROSS-SINGLE-ACTIVE-PER-SCOPE"
+      ]
+    },
+    {
+      "cleanup": [
+        "Clean up test fixture"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "INTEGRATION"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "AC-01"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java#testCrossRoutingIsolation",
+      "trigger": [
+        "Trigger test case TC-CROSS-ROUTING-ISOLATION"
+      ],
+      "id": "TC-CROSS-ROUTING-ISOLATION",
+      "assertions": {
+        "serverState": [
+          {
+            "target": "DistributedIDManager.CROSS_ACTIVITY.inGameServer",
+            "operator": "EMPTY",
+            "expected": "true"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "setup": [
+        "Execute test according to 05_test_plan.md"
+      ],
+      "designIds": [
+        "DC-13",
+        "DC-15",
+        "DR-04",
+        "DR-05",
+        "TW-05"
+      ],
+      "priority": "P1",
+      "title": "公会分布式路由隔离与 Game 侧只读零副作用",
+      "variantKeys": [
+        "CrossActivity_DateScope"
+      ],
+      "entryPointIds": [],
+      "facetIds": [
+        "INIT",
+        "QUERY"
+      ],
+      "invariantIds": [
+        "INV-CROSS-NO-SILENT-LB-DRIFT"
+      ]
+    }
+  ],
+  "riskExemptions": []
+}

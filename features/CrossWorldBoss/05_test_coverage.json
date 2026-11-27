@@ -1,0 +1,826 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "CrossWorldBoss",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "f2ef9813ec08af1bb9b518ecddbab19a87e18aa76f6d1649d4fd2936c4992032",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "0fb4cf4c1f53b57e4d34c91a1d75b00a02838219eab1a4fb24cc3bf00552eb8a",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "3a72bcbb1d3386996aada9bf165144c2bd7d9e72fdcaa8db9c0826dccdcb36a6",
+  "cases": [
+    {
+      "id": "TC-CWB-TYPE-DUAL-REGISTRY-AND-ZONE-SCOPE",
+      "title": "双桶注册、多战区隔离、VirtualServerOpen 与零 RPC 红点/列表",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "COMPATIBILITY",
+        "INTEGRATION"
+      ],
+      "requirementIds": [
+        "BR-01",
+        "BR-05",
+        "EX-05",
+        "AC-02"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-02",
+        "DC-08",
+        "DC-09",
+        "DC-13",
+        "DC-18",
+        "DC-19",
+        "DR-01",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-ZONE-SCOPE-ISOLATION",
+        "INV-NO-CORE-REGISTRY-OR-ZK-MOD",
+        "INV-NO-SYNC-CROSS-RPC-IN-LIST-OR-RED"
+      ],
+      "variantKeys": [
+        "CrossWorldBoss"
+      ],
+      "entryPointIds": [
+        "QUERY: ActivityHandler#crossWorldBossInfo (ActivityCrossWorldBossInfoRequest_11000401)",
+        "QUERY: CrossActivityServiceInterface#queryActivitySnapshot (GameServer -> CrossServer RPC)",
+        "MUTATE: CrossActivityServiceInterface#joinActivity (GameServer -> CrossServer RPC)",
+        "LIFECYCLE: CrossActivityService#onLeaderScheduleCheck / onActivityOpenEvent -> CrossActivityService#onLeaderScheduleCheckForConfig",
+        "LIFECYCLE: CrossActivityService#onVirtualServerOpen (ServerEventTypeEnum.VirtualServerOpen)"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE"
+      ],
+      "setup": [
+        "初始化 ClassManager、ManagerHelper 与 InMemoryCrossActivityStore",
+        "配置逻辑服 S1(seq=1)、S2(seq=2)、S3(seq=5)、缺 seq 服 S_NO_SEQ，并准备 zoneOverrides='S3:1' 正向覆盖测试夹具与 >=10 级 / <10 级测试玩家"
+      ],
+      "trigger": [
+        "在 VIEW 期与 START 期分别触发 onLeaderScheduleCheck / onActivityOpenEvent(51) 与 onVirtualServerOpen('S4_seq3') / onVirtualServerOpen('S5_seq9')",
+        "校验 zoneOverrides='S3:1' 下 resolveScopeKey 与 resolveActiveScopeKeys 去重合并，以及 S_NO_SEQ 兜底 group_1",
+        "请求 ActivityHandler#list(11000001)、redPoint(11000003)、crossWorldBossInfo(11000401)、queryActivitySnapshot 与 CrossActivityService#joinActivity(START/CLOSE/VIEW)"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityListResponse_11000002.activityList(id=51).count",
+            "operator": "EQ",
+            "expected": 1
+          },
+          {
+            "target": "ActivityCrossWorldBossInfoResponse_11000402.scopeKey(S1)",
+            "operator": "EQ",
+            "expected": "group_1"
+          },
+          {
+            "target": "ActivityCrossWorldBossInfoResponse_11000402.scopeKey(S3)",
+            "operator": "EQ",
+            "expected": "group_2"
+          },
+          {
+            "target": "ActivityCrossWorldBossInfoResponse_11000402(level<10).errorCode",
+            "operator": "EQ",
+            "expected": 57
+          }
+        ],
+        "serverState": [
+          {
+            "target": "ClassManager.getServerActivityClass(CrossWorldBoss)",
+            "operator": "EQ",
+            "expected": "CrossWorldBossActivity"
+          },
+          {
+            "target": "ClassManager.getPlayerActivityClass(CrossWorldBoss)",
+            "operator": "EQ",
+            "expected": "CrossWorldBossPlayerActivity"
+          },
+          {
+            "target": "RedisCrossActivityDirectory.getActiveUid(51,group_1)_in_VIEW",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "CrossWorldBossPlayerActivity.crossActivityUid(S1)==(S2)",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "DefaultActivityScopeResolver.resolveScopeKey(S_NO_SEQ)",
+            "operator": "EQ",
+            "expected": "group_1"
+          },
+          {
+            "target": "DefaultActivityScopeResolver.resolveActiveScopeKeys(zoneOverrides='S3:1')",
+            "operator": "EQ",
+            "expected": "[\"group_1\"]"
+          },
+          {
+            "target": "RedisCrossActivityDirectory.getActiveUid(51,group_3)_after_VirtualServerOpen",
+            "operator": "GT",
+            "expected": 0
+          },
+          {
+            "target": "CrossActivitySnapshot.extra(maxHp,currentHp,killed,killerPlayerId,rankSettled,participantCount).size",
+            "operator": "EQ",
+            "expected": 6
+          },
+          {
+            "target": "joinActivity(START/CLOSE)_nonNull_and_VIEW_null",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "CrossWorldBossActivity.isDirty_after_joinActivity",
+            "operator": "EQ",
+            "expected": false
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "CrossActivityService.rpcCountDuringListAndRedPoint",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "regression": [
+          {
+            "target": "DefaultActivityScopeResolver.resolveScopeKey(globalActivity)",
+            "operator": "EQ",
+            "expected": "all"
+          }
+        ]
+      },
+      "cleanup": [
+        "清理测试玩家、RedisCrossActivityDirectory 与虚拟服映射"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java#testTypeDualRegistryAndZoneScope"
+    },
+    {
+      "id": "TC-CWB-CONCURRENT-KILLSHOT-AND-NO-WASTE",
+      "title": "多线程并发攻打、唯一最后一击、不白扣次数与反作弊拦截",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "CONCURRENCY",
+        "NEGATIVE",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "BR-02",
+        "EX-01",
+        "EX-02",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-10",
+        "DC-11",
+        "DC-12",
+        "DC-16",
+        "DC-19",
+        "DR-03",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-KILLSHOT-ATOMICITY-NO-WASTED-COUNT"
+      ],
+      "variantKeys": [
+        "CrossWorldBoss"
+      ],
+      "entryPointIds": [
+        "MUTATE: ActivityHandler#crossWorldBossAttack (ActivityCrossWorldBossAttackRequest_11000403)",
+        "MUTATE: CrossActivityServiceInterface#executePlayerAction (GameServer -> CrossServer RPC)"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST"
+      ],
+      "setup": [
+        "启动 group_1 战区 CrossWorldBossActivity 并预置剩余血量为 1000",
+        "准备 16 名 >=10 级测试玩家及 VIEW/CLOSE/低等级/非法伤害用例玩家"
+      ],
+      "trigger": [
+        "使用 CountDownLatch 同步释放 16 个线程并发调用 ActivityHandler#crossWorldBossAttack(damage=500)",
+        "触发 damage<=0、damage>maxSingleDamage、VIEW/CLOSE 期与低等级玩家攻打请求，并从存储重载校验击杀态"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "killShotResponseCount",
+            "operator": "EQ",
+            "expected": 1
+          },
+          {
+            "target": "killedRejectionErrorCode",
+            "operator": "EQ",
+            "expected": 455
+          },
+          {
+            "target": "invalidDamageErrorCode",
+            "operator": "EQ",
+            "expected": 52
+          },
+          {
+            "target": "viewOrCloseAttackErrorCode",
+            "operator": "EQ",
+            "expected": 58
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossWorldBossActivity.currentHp",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "CrossWorldBossActivity.killed",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "rejectedAttackPlayers.dailyUsedCount",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "killerPlayer.killRewardsDelivered",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CrossActivityStore.reloaded.killerPlayerId",
+            "operator": "GT",
+            "expected": 0,
+            "coldReloadEntity": "t_game_activity (CrossWorldBossActivity)"
+          }
+        ]
+      },
+      "cleanup": [
+        "关闭并发测试线程池并清理 Cross 实例与玩家"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java#testConcurrentKillshotAndNoWaste"
+    },
+    {
+      "id": "TC-CWB-DAILY-RESET-BUY-AND-REWARD-GUARDS",
+      "title": "bypassPriorQuery、防卫跨天重置、买次与三类领奖防重闭环",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "STATE_TRANSITION",
+        "NEGATIVE",
+        "IDEMPOTENCY"
+      ],
+      "requirementIds": [
+        "BR-03",
+        "BR-04",
+        "EX-01",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-06",
+        "DC-12",
+        "DC-15",
+        "DC-16",
+        "DC-17",
+        "DR-03",
+        "TW-03"
+      ],
+      "invariantIds": [
+        "INV-DOUBLE-SAFEGUARD-KILL-REWARD",
+        "INV-KILLSHOT-ATOMICITY-NO-WASTED-COUNT"
+      ],
+      "variantKeys": [
+        "CrossWorldBoss"
+      ],
+      "entryPointIds": [
+        "MUTATE: ActivityHandler#crossWorldBossReward (ActivityCrossWorldBossRewardRequest_11000405)",
+        "MUTATE: ActivityHandler#crossWorldBossBuyCount (ActivityCrossWorldBossBuyCountRequest_11000407)",
+        "RESET: ServerEventTypeEnum.NewDay -> ActivityModule#handleEvent -> CrossWorldBossPlayerActivity#newDay / ensureDailyReset",
+        "COMPENSATE: ActivityHandler#crossWorldBossReward (rewardType=2 kill reward disconnect reclaim)"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "MUTATE",
+        "RESET",
+        "COMPENSATE"
+      ],
+      "bypassesPriorQuery": true,
+      "setup": [
+        "构造昨日已满额次数玩家（lastResetDay=yesterday, dailyUsedCount=6, dailyBoughtCount=3）且不调用 11000401/list",
+        "构造资源不足/充足买次场景、里程碑解锁/未解锁场景与 Cross killerPlayerId=A 且 killRewardClaimed=false 掉线兜底场景"
+      ],
+      "trigger": [
+        "绕过查询直接发起 11000403（攻打）、11000407（买次）、11000405（领里程碑与补领击杀奖）",
+        "触发 NewDay 事件并测试非击杀者领奖、重复领奖、超限买次与死 Boss 买次"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "buyInsufficientErrorCode",
+            "operator": "EQ",
+            "expected": 60
+          },
+          {
+            "target": "buyOverLimitErrorCode",
+            "operator": "EQ",
+            "expected": 108
+          },
+          {
+            "target": "buyDeadBossErrorCode",
+            "operator": "EQ",
+            "expected": 455
+          },
+          {
+            "target": "notKillerClaimErrorCode",
+            "operator": "EQ",
+            "expected": 456
+          },
+          {
+            "target": "duplicateRewardErrorCode",
+            "operator": "EQ",
+            "expected": 51
+          },
+          {
+            "target": "ActivityCrossWorldBossRewardResponse_11000406.rewardsCount",
+            "operator": "GT",
+            "expected": 0
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossWorldBossPlayerActivity.lastResetDay",
+            "operator": "GT",
+            "expected": 0
+          },
+          {
+            "target": "CrossWorldBossPlayerActivity.killRewardClaimed",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "CrossWorldBossActivity.killRewardClaimed",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "playerDiamondDeltaAfterBuy",
+            "operator": "LT",
+            "expected": 0
+          },
+          {
+            "target": "playerRewardBalanceDeltaAfterClaim",
+            "operator": "GT",
+            "expected": 0
+          }
+        ]
+      },
+      "cleanup": [
+        "清理玩家、Cross 实例与虚拟时钟"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java#testDailyResetBuyAndRewardGuards"
+    },
+    {
+      "id": "TC-CWB-END-SETTLE-MAIL-IDEMPOTENCY",
+      "title": "onEnd 排名锁定、saveOrThrow 回滚守卫与异步邮件结算幂等",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "STATE_TRANSITION",
+        "IDEMPOTENCY",
+        "RECOVERY"
+      ],
+      "requirementIds": [
+        "BR-04",
+        "BR-05",
+        "EX-04",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-10",
+        "DC-14",
+        "DC-16",
+        "DR-04",
+        "TW-04"
+      ],
+      "invariantIds": [
+        "INV-UNIDIRECTIONAL-ASYNC-MAIL-SETTLE",
+        "INV-FLUSH-OR-THROW-BEFORE-MAIL"
+      ],
+      "variantKeys": [
+        "CrossWorldBoss"
+      ],
+      "entryPointIds": [
+        "QUERY: ActivityHandler#crossWorldBossRank (ActivityCrossWorldBossRankRequest_11000409)",
+        "LIFECYCLE: CrossWorldBossActivity#onEnd -> CrossActivityService#flushActivityInMailbox -> CrossWorldBossMailSender#sendMail (Mail ID=44)"
+      ],
+      "facetIds": [
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "RESET"
+      ],
+      "setup": [
+        "固定录入 3 名玩家样本：P1 与 P2 造成相同达标伤害（P1 updateTime 早于 P2），P3 伤害低于 minParticipateDamage（共 2 名达标）",
+        "注入 CrossWorldBossMailSender 测试桩记录发邮数量与收件人，并开启 memStore.setFailNextSave(true) 模拟 DB 故障"
+      ],
+      "trigger": [
+        "在 DB 故障下于邮箱内触发 act.end()",
+        "恢复 DB 后再次触发 act.end()，随后重复调用 act.end() 并在 CLOSE 期调用 11000409 与 11000403"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ActivityCrossWorldBossRankResponse_1100040a.entries[0].playerId",
+            "operator": "GT",
+            "expected": 0
+          },
+          {
+            "target": "closePhaseAttackErrorCode",
+            "operator": "EQ",
+            "expected": 58
+          }
+        ],
+        "serverState": [
+          {
+            "target": "rankSettledAfterDbFailure",
+            "operator": "EQ",
+            "expected": false
+          },
+          {
+            "target": "rankSettledAfterRecovery",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "finalRankList.get(0).playerId",
+            "operator": "EQ",
+            "expected": "P1_PLAYER_ID"
+          },
+          {
+            "target": "finalRankList.get(1).playerId",
+            "operator": "EQ",
+            "expected": "P2_PLAYER_ID"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "mailSentCountDuringDbFailure",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "mailSentCountAfterRepeatedEnd",
+            "operator": "EQ",
+            "expected": 2
+          },
+          {
+            "target": "ineligiblePlayerMailCount(P3)",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ]
+      },
+      "cleanup": [
+        "调用 CrossWorldBossActivity.resetMailSender() 并复位 memStore"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java#testEndSettleMailIdempotency"
+    },
+    {
+      "id": "TC-CWB-RECOVERY-COLD-RELOAD-AND-MIGRATION",
+      "title": "停服保存、JSON/CBOR 冷重载、路由迁移重试与换期重置",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "RECOVERY",
+        "STATE_TRANSITION"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "EX-03",
+        "EX-04",
+        "AC-05"
+      ],
+      "designIds": [
+        "DC-02",
+        "DC-10",
+        "DC-11",
+        "DC-15",
+        "DC-16",
+        "DR-05",
+        "TW-05"
+      ],
+      "invariantIds": [
+        "INV-CROSS-MULTIPERIOD-NO-DISPOSABLE-LOCK"
+      ],
+      "variantKeys": [
+        "CrossWorldBoss"
+      ],
+      "entryPointIds": [
+        "RESET: PlayerActivityBase#ensureCrossActivityBinding -> CrossWorldBossPlayerActivity#onCrossPeriodChanged / onCrossActivityExpired",
+        "RESET: CrossActivityService#destroyActivity -> CrossWorldBossActivity#onDestroy -> CrossActivityDirectory#removeIfMatch",
+        "COMPENSATE: CrossActivityDataLoader#processData -> CrossActivityService#loadActivitiesFromDb -> CrossWorldBossActivity#afterLoadFromDb",
+        "COMPENSATE: PlayerActivityBase#handleCrossRouteFailure -> ActivityHandler#crossWorldBoss* (same-uid migration 1x retry)"
+      ],
+      "facetIds": [
+        "PERSIST",
+        "RESET",
+        "SERIALIZE",
+        "COMPENSATE"
+      ],
+      "setup": [
+        "构造已累计伤害与领奖的 CrossWorldBossActivity(uid1) 及玩家 CrossWorldBossPlayerActivity",
+        "准备 CborSnappyUtil 快照、InMemoryCrossActivityStore 与同 uid 迁移路由场景"
+      ],
+      "trigger": [
+        "执行 saveAll(true) 后重建 Cross 实例（含跨 endTime 恢复）与 CborSnappyUtil.decompress 玩家冷重载",
+        "模拟 IdCache 过期同 uid1 迁移重试 1 次；执行 onDestroy(uid1) 并开启第 2 期 uid2 触发离线跨期恢复、写动作 11000403 拒跨期错打及只读动作 11000401 切新期刷新",
+        "模拟 uid2 彻底销毁且无新一期（afterUid <= 0L），触发 handleCrossRouteFailure 调用 onCrossActivityExpired"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "sameUidMigrationRetryResult",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "crossPeriodWriteInterceptErrorCode",
+            "operator": "EQ",
+            "expected": 397
+          },
+          {
+            "target": "crossPeriodReadRefreshUid",
+            "operator": "NE",
+            "expected": "uid1"
+          },
+          {
+            "target": "expiredNoNewPeriodErrorCode",
+            "operator": "EQ",
+            "expected": 397
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossWorldBossPlayerActivity.period2.crossActivityUid",
+            "operator": "NE",
+            "expected": "uid1"
+          },
+          {
+            "target": "CrossWorldBossPlayerActivity.period2.claimedMilestoneIds",
+            "operator": "EMPTY",
+            "expected": true
+          },
+          {
+            "target": "CrossWorldBossPlayerActivity.afterExpired.crossActivityUid",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CrossWorldBossActivity.reloaded.currentHp",
+            "operator": "UNCHANGED",
+            "expected": "preShutdownCurrentHp",
+            "coldReloadEntity": "t_game_activity (CrossWorldBossActivity)"
+          },
+          {
+            "target": "CrossWorldBossPlayerActivity.reloaded.dailyUsedCount",
+            "operator": "UNCHANGED",
+            "expected": "preShutdownDailyUsedCount",
+            "coldReloadEntity": "t_player_data.modules (CrossWorldBossPlayerActivity)"
+          }
+        ]
+      },
+      "cleanup": [
+        "清理 Cross 内存、Redis 目录与测试玩家"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java#testRecoveryColdReloadAndMigration"
+    },
+    {
+      "id": "TC-CWB-CONFIG-PROTO-AND-LEGACY-REGRESSION",
+      "title": "配置校验、Proto 生成校验与既有活动/单服 WorldBoss 旧行为表征回归",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "COMPATIBILITY",
+        "CHARACTERIZATION",
+        "NEGATIVE"
+      ],
+      "requirementIds": [
+        "BR-06",
+        "EX-06",
+        "AC-01"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-03",
+        "DC-04",
+        "DC-05",
+        "DC-06",
+        "DC-07",
+        "DR-02",
+        "TW-06"
+      ],
+      "invariantIds": [
+        "INV-NO-SYNC-CROSS-RPC-IN-LIST-OR-RED"
+      ],
+      "variantKeys": [
+        "FirstCharge",
+        "SevenDaysSignin",
+        "ServerOpenRank",
+        "WorldBossBattle_SingleServer"
+      ],
+      "entryPointIds": [
+        "QUERY: ActivityHandler#list (ActivityListRequest_11000001)",
+        "QUERY: ActivityHandler#redPoint (ActivityRedPointRequest_11000003)"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST",
+        "RESET",
+        "SERIALIZE"
+      ],
+      "bypassesPriorQuery": true,
+      "setup": [
+        "加载 ActivityCrossWorldBossManager、ActivityManager、MailManager、WorldBossRewardManager、FirstChargeManager、SevenDaysSigninManager、ActivityServerOpenRankManager",
+        "构造测试玩家，在未先发送 ActivityListRequest_11000001 的前提下开启 FirstCharge(10)、SevenDaysSignin(12) 与 ServerOpenRank(41)"
+      ],
+      "trigger": [
+        "先跳过 list 直接调用 FirstChargeActivity#buy(1)、SevenDaysSignin#receive(0)、ServerOpenRankPlayerActivity#receive(41) 并触发 NewDay，随后用 CborSnappyUtil.decompress 冷重载 ActivityModule",
+        "显式调用 ActivityHandler 的 ActivityListRequest_11000001 与 ActivityRedPointRequest_11000003，并核对单服 WorldBossRewardManager 与 PbProtocol.BattleWorldBossInfoRequest_13000301",
+        "执行 CrossWorldBossConfigValidator#validateAll、ResourceListener 热重载回调校验及 6 类坏配表负向校验"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "PbProtocol.ActivityCrossWorldBossInfoRequest_11000401",
+            "operator": "NE",
+            "expected": 0
+          },
+          {
+            "target": "ActivityListResponse_11000002.activityIds",
+            "operator": "CONTAINS",
+            "expected": 41
+          },
+          {
+            "target": "ActivityRedPointResponse_11000004.redPointResponseNotNull",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "PbProtocol.BattleWorldBossInfoRequest_13000301",
+            "operator": "NE",
+            "expected": 0
+          }
+        ],
+        "serverState": [
+          {
+            "target": "CrossWorldBossConfigValidator.invalidThresholdThrowsIllegalStateCount",
+            "operator": "EQ",
+            "expected": 6
+          },
+          {
+            "target": "ActivityCrossWorldBossManager.reloadConsumerCallbackCount",
+            "operator": "GTE",
+            "expected": 1
+          },
+          {
+            "target": "WorldBossRewardManager.instance.list.size",
+            "operator": "GT",
+            "expected": 0
+          },
+          {
+            "target": "OpType.WorldBoss.ID",
+            "operator": "EQ",
+            "expected": 171
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "ActivityModule.reloaded.FirstCharge(10).hasRed",
+            "operator": "UNCHANGED",
+            "expected": true,
+            "coldReloadEntity": "t_player_data.modules (ActivityModule)"
+          },
+          {
+            "target": "ActivityModule.reloaded.SevenDaysSignin(12).getId",
+            "operator": "EQ",
+            "expected": 12,
+            "coldReloadEntity": "t_player_data.modules (ActivityModule)"
+          }
+        ],
+        "regression": [
+          {
+            "target": "ActivityModule.reloaded.ServerOpenRank(41).hasRed",
+            "operator": "UNCHANGED",
+            "expected": false
+          }
+        ]
+      },
+      "cleanup": [
+        "清理测试玩家与临时配置夹具"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java#testConfigProtoAndLegacyRegression"
+    },
+    {
+      "id": "TC-CWB-LIVE-CLUSTER-ACCEPTANCE-SUITE",
+      "title": "双轨模块验收套件（CrossWorldBossModuleAcceptanceSuite）沙盒隔离与离线契约/矩阵闭环",
+      "status": "VERIFIED",
+      "priority": "P1",
+      "testTypes": [
+        "FUNCTIONAL",
+        "INTEGRATION",
+        "SECURITY"
+      ],
+      "requirementIds": [
+        "BR-06",
+        "AC-06"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-06",
+        "DC-08",
+        "DC-12",
+        "DC-13",
+        "DC-16"
+      ],
+      "invariantIds": [
+        "INV-ZONE-SCOPE-ISOLATION"
+      ],
+      "variantKeys": [
+        "CrossWorldBoss"
+      ],
+      "entryPointIds": [
+        "ADMIN_GM: CrossWorldBossActivity#executePlayerAction (acceptance_reset, non-production sandbox_cwb/group_9999 only)",
+        "ADMIN_GM: CrossWorldBossModuleAcceptanceSuite via ModuleAcceptanceEngine (0x11) / GmWebConsoleServer"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "RESET"
+      ],
+      "setup": [
+        "初始化 ModuleAcceptanceEngine（0x11）并设置为 RunMode.DEV 与 InMemoryCrossActivityStore"
+      ],
+      "trigger": [
+        "执行 ModuleAcceptanceEngine.getInstance().runSuite(0x11, AcceptanceRunMode.ALL, null, 100, false)",
+        "切换至 RunMode.PRODUCTION 调用 ACTION_ACCEPTANCE_RESET 验证硬阻断"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "ModuleAcceptanceReport.failedCount",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "acceptanceResetInProductionErrorCode",
+            "operator": "EQ",
+            "expected": 50
+          }
+        ],
+        "serverState": [
+          {
+            "target": "DefaultActivityScopeResolver.resolveScopeKey(51,sandbox_cwb)",
+            "operator": "EQ",
+            "expected": "group_9999"
+          },
+          {
+            "target": "ModuleAcceptanceReport.contractPassedCount",
+            "operator": "GT",
+            "expected": 0
+          },
+          {
+            "target": "ModuleAcceptanceReport.matrixPassedCount",
+            "operator": "GT",
+            "expected": 0
+          }
+        ]
+      },
+      "cleanup": [
+        "恢复 RunMode.DEV 并清理沙盒玩家与 group_9999 实例"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossWorldBossActivityTest.java#testLiveClusterAcceptanceSuite"
+    }
+  ],
+  "riskExemptions": []
+}

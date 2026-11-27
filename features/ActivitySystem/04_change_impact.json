@@ -1,0 +1,687 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ActivitySystem",
+  "taskId": "cross-activity-and-dual-binding",
+  "baseline": "42d61342345b074efee6f4ad1997e425452c8c9b",
+  "baselineInputDigest": "6c584ad94ccd5e393282301b3dc6dc728fd56fed7ead856cb0de9f8e7a740c31",
+  "changeSetDigest": "a35ab5d828ba0f6948d89480851ee72ed32987da6ce10a06904e27a2981495b0",
+  "changedFiles": [
+    ".ai-workspace/context/verification-commands.json",
+    "core/src/main/java/cn/game/core/base/LeaderStateListener.java",
+    "core/src/main/java/cn/game/core/base/ServerContext.java",
+    "core/src/main/java/cn/game/core/cache/CacheType.java",
+    "core/src/main/java/cn/game/core/cache/id/DistributedObjectType.java",
+    "game/src/main/java/cn/game/games/cache/id/DistributedIDManager.java",
+    "game/src/main/java/cn/game/games/core/clazz/ClassManager.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/AbstractActivityManager.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/ActivityScopeResolver.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/DefaultActivityScopeResolver.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/GameActivityService.java",
+    "game/src/main/java/cn/game/games/net/cross/CrossServer.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/CrossActivityBase.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/CrossActivityDirectory.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/CrossActivityRouteMissingException.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/CrossGlobalActivityManager.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/RedisCrossActivityDirectory.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/dto/CrossActivityActionResult.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/dto/CrossActivityCreateResult.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/dto/CrossActivitySnapshot.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/service/CrossActivityService.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/service/CrossActivityServiceImpl.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/service/CrossActivityServiceInterface.java",
+    "game/src/main/java/cn/game/games/net/cross/data/CrossActivityDataLoader.java",
+    "game/src/main/java/cn/game/games/net/data/mapper/GameActivityMapper.java",
+    "game/src/main/java/cn/game/games/net/game/constant/MapperConstant.java",
+    "game/src/main/java/cn/game/games/net/game/helper/ServerHelper.java",
+    "game/src/main/java/cn/game/games/net/game/init/GameIdManagerInitializer.java",
+    "game/src/main/java/cn/game/games/net/game/manager/ActivityStateManager.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/ActivityBase.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/ActivityFactory.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/ActivityHandler.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/ActivityModule.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/GameGlobalActivityManager.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/GlobalActivityManager.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/PlayerActivityBase.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/PlayerActivityManager.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/global/DaShengLeiTaiActivity.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/global/ServerOpenRankActivity.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/ActivityJQB.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/ActivityLeiChong.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/ActivityMeiRiBaoLi.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/ActivityQingShen.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/ServerOpenRankPlayerActivity.java",
+    "game/src/main/java/cn/game/games/net/game/module/quest/require/AccumulatedRechargeTotalDay.java",
+    "game/src/main/resources/lua/delete_if_match.lua",
+    "game/src/main/resources/mapping/GameActivityMapper.xml",
+    "game/src/test/java/cn/game/games/net/game/module/activity/CrossActivityAndDualBindingTest.java",
+    "tools/ai-sop/ai-sop.lock.json",
+    "util/src/main/java/cn/game/util/LuaScriptUtil.java",
+    "util/src/main/resources/lua/delete_if_match.lua"
+  ],
+  "changedSymbols": [
+    "ServerContext#addLeaderStateListener",
+    "ServerContext#removeLeaderStateListener",
+    "ServerContext#initLeader",
+    "ClassManager#playerActivityClass",
+    "ClassManager#serverActivityClass",
+    "ClassManager#getPlayerActivityClass",
+    "ClassManager#getServerActivityClass",
+    "ClassManager#hasPlayerActivityClass",
+    "ClassManager#hasServerActivityClass",
+    "ActivityFactory#createPlayerActivityBase",
+    "ActivityFactory#createServerActivityBase",
+    "ActivityBase#getUid",
+    "ActivityBase#setUid",
+    "ActivityBase#calcServerOpenDayDestroyTime",
+    "PlayerActivityBase#hasRed",
+    "PlayerActivityBase#buildActivityShowInfo",
+    "PlayerActivityBase#syncActivityInfo",
+    "PlayerActivityBase#receive",
+    "PlayerActivityBase#canReceive",
+    "PlayerActivityBase#crossActivityUid",
+    "PlayerActivityBase#ensureCrossActivityBinding",
+    "PlayerActivityManager#canOpen",
+    "PlayerActivityManager#createActivity",
+    "GlobalActivityManager#canOpen",
+    "GlobalActivityManager#createActivity",
+    "GlobalActivityManager#delete",
+    "GameGlobalActivityManager#afterActivityOpen",
+    "GameGlobalActivityManager#delete",
+    "GameGlobalActivityManager#canOpen",
+    "AbstractActivityManager#createActivity",
+    "AbstractActivityManager#syncActivityInfo",
+    "AbstractActivityManager#runDelayEndTask",
+    "AbstractActivityManager#runDelayDestroyTask",
+    "ActivityModule#initFromDbAfter",
+    "ActivityHandler#list",
+    "ActivityHandler#redPoint",
+    "ActivityHandler#westLuckyInfo",
+    "ActivityHandler#rewardActivityTask",
+    "AccumulatedRechargeTotalDay#checkEventParam",
+    "AccumulatedRechargeTotalDay#updateRequireCount",
+    "ServerOpenRankPlayerActivity",
+    "ServerOpenRankActivity",
+    "DaShengLeiTaiActivity",
+    "GameActivityService#loadAll",
+    "GameActivityService#handleEvent",
+    "ActivityStateManager#computeStateByCron",
+    "ServerHelper#getServerOpenDay",
+    "ServerHelper#getCrossActivityProxy",
+    "ServerHelper#getCrossActivityBalanceProxy",
+    "ActivityScopeResolver#resolveScopeKey",
+    "CrossActivityBase",
+    "CrossActivityBase#markDirty",
+    "CrossActivityBase#onStart",
+    "CrossActivityBase#onEnd",
+    "CrossActivityBase#onDestroy",
+    "CrossActivityBase#onNewDay",
+    "CrossGlobalActivityManager#scheduleEndTask",
+    "CrossGlobalActivityManager#scheduleDestroyTask",
+    "CrossGlobalActivityManager#runDelayEndTask",
+    "CrossGlobalActivityManager#runDelayDestroyTask",
+    "CrossActivityService#init",
+    "CrossActivityService#saveAll",
+    "CrossActivityService#onLeaderScheduleCheck",
+    "CrossActivityService#createOrEnsureActivity",
+    "CrossActivityService#loadActivitiesFromDb",
+    "CrossActivityService#containsActivity",
+    "CrossActivityService#getAllActivityIds",
+    "CrossActivityDirectory#removeIfMatch",
+    "CrossActivityRouter#invalidateLocalCache",
+    "CrossActivityServiceInterface",
+    "CrossActivityServiceImpl#getInstance",
+    "CrossActivityServiceImpl#crossActivityService",
+    "CrossActivityDataLoader#getBatchIdCursor",
+    "CrossServer#start",
+    "CrossServer#shutdown",
+    "CrossServer#initLeaderTask",
+    "CrossServerImpl#loadDataDistributed",
+    "GameActivityMapper#getBatchIdCursor",
+    "GameActivityMapper#selectListByScopeAndConfig",
+    "DistributedObjectType#CROSS_ACTIVITY",
+    "CacheType#CROSS_ACTIVITY_SERVER_ID",
+    "CacheType#CROSS_ACTIVITY_ACTIVE_UID",
+    "CacheType#CROSS_ACTIVITY_CREATE_LOCK",
+    "DistributedIDManager#isObjectInCurrentServer",
+    "DistributedIDManager#getAllIds",
+    "GameIdManagerInitializer#initialize",
+    "LuaScriptUtil#loadScript",
+    "LuaScriptUtil#executeLuaScript",
+    "LuaScriptUtil#deleteIfMatch"
+  ],
+  "entryPoints": [
+    "QUERY: ActivityHandler#list (ActivityListRequest_11000001)",
+    "QUERY: ActivityHandler#redPoint (ActivityRedPointRequest_11000003)",
+    "QUERY: ActivityHandler#westLuckyInfo (ActivityWestLuckyInfoRequest_11000091)",
+    "QUERY: ActivityHandler#serverOpenRank (ActivityServerOpenRankRequest_11000200)",
+    "QUERY: ActivityHandler#serverOpenRankList (ActivityServerOpenRankListRequest_11000203)",
+    "QUERY: CrossActivityServiceInterface#queryActivitySnapshot (GameServer -> CrossServer RPC)",
+    "MUTATE: ActivityHandler#singleChargeBuy (ActivityFirstChargeBuyRequest_11000010)",
+    "MUTATE: ActivityHandler#singleChargeReward (ActivityFirstChargeRewardRequest_11000012)",
+    "MUTATE: ActivityHandler#sevenDaysSignin (ActivitySevenDaysSigninRequest_11000026)",
+    "MUTATE: ActivityHandler#westLuckyDraw (ActivityWestLuckyDrawRequest_11000093)",
+    "MUTATE: ActivityHandler#westLuckyBuy (ActivityWestLuckyBuyRequest_11000095)",
+    "MUTATE: ActivityHandler#westLuckyCountReward (ActivityWestLuckyCountRewardRequest_11000097)",
+    "MUTATE: ActivityHandler#dayGiftBuy (ActivityDayGiftBuyRequest_11000102)",
+    "MUTATE: ActivityHandler#fundPassSignBuy (FundPassSignBuyRequest_11000301)",
+    "MUTATE: ActivityHandler#fundPassSignAll (FundPassSignAllRequest_11000303)",
+    "MUTATE: ActivityHandler#fundPassSignReceive (FundPassSignReceiveRequest_11000305)",
+    "MUTATE: ActivityHandler#rewardActivityTask (ActivityTaskReceiveRequest)",
+    "MUTATE: ActivityHandler#serverOpenRankReward (ActivityServerOpenRankRewardRequest_11000205)",
+    "MUTATE: PayType charge triggers (FirstChargeActivity / DoubleFirstCharge / ActivityLeiChong / ActivityMeiRiBaoLi)",
+    "MUTATE: CrossActivityServiceInterface#joinActivity (GameServer -> CrossServer RPC)",
+    "MUTATE: CrossActivityServiceInterface#executePlayerAction (GameServer -> CrossServer RPC)",
+    "LIFECYCLE: GameActivityService#init / VirtualServerOpen / ActivityOpenTime / ActivityShutDownTime / ActivityDestoryTime",
+    "LIFECYCLE: CrossServer#start / CrossServer#initLeaderTask (LeaderStateListener#onLeaderChanged) / CrossActivityService#init",
+    "LIFECYCLE: CrossActivityServiceInterface#createOrEnsureActivity (CrossLeader -> CrossWorker RPC)",
+    "RESET: ServerEventTypeEnum.NewDay -> GameActivityService / CrossActivityService / ActivityModule#handleEvent",
+    "RESET: CrossActivityBase#onDestroy -> CrossActivityDirectory#removeIfMatch (delete_if_match.lua)",
+    "COMPENSATE: CrossServer#shutdown -> CrossActivityService#saveAll(true) -> IdCache#clearAllCurrentServerId",
+    "COMPENSATE: CrossServerDataLoader#reload -> CrossActivityDataLoader#getBatchIdCursor / processData",
+    "ADMIN_GM: VirtualClockService time advance + DateUtil#currentTimeMillis / ServerHelper#getServerOpenDay"
+  ],
+  "upstreamCallers": [
+    "Player#onLogin / ActivityModule#initFromDbAfter",
+    "ActivityHandler (client protocol dispatch)",
+    "PayType (charge triggers FirstChargeActivity / DoubleFirstCharge / ActivityLeiChong / ActivityMeiRiBaoLi)",
+    "AccumulatedRechargeTotalDay (PlayerEvent recharge condition using DateUtil#currentTimeMillis)",
+    "ActivityModule (player activity lifecycle & event bus)",
+    "ActivityStateManager (OPENTYPE_DATE open/end/destroy timer checks)",
+    "ServerContext / ServerEventBus (VirtualServerOpen, NewDay, ActivityOpenTime, ActivityShutDownTime, ActivityDestoryTime)",
+    "ServerContext#initLeader -> LeaderStateListener#onLeaderChanged (ZK LeaderLatch election callbacks)",
+    "CrossServerDataLoader (startup & scale rebalance shard loader)",
+    "VirtualClockService / NewDayJob (clock & day-rollover triggers)"
+  ],
+  "downstreamEffects": [
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "MySQL t_game_activity (CrossActivityStore / GameActivityMapper)",
+      "persistenceMethod": "CrossActivityService#createOrEnsureActivity / saveAll(true) -> GameActivityMapper#insertOrUpdate / deleteByPrimaryKey(uid)",
+      "details": "仅 CrossActivityBase 读写 t_game_activity（server_id 承载 scopeKey）；新建遇同索引残余死行先按 oldEntity.getId() 删库；GameGlobalActivityManager 彻底零读写"
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "Redis Discovery Directory (CrossActivityDirectory)",
+      "persistenceMethod": "RedisCrossActivityDirectory#putActive / LuaScriptUtil#deleteIfMatch(delete_if_match.lua, StringCodec.INSTANCE)",
+      "details": "以 CacheType.CROSS_ACTIVITY_ACTIVE_UID（StringCodec.INSTANCE）维护 (configId, scopeKey) -> activeUid，销毁时 CAS 原子摘除防误删新期"
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "Redis Distributed Routing (IdCache)",
+      "persistenceMethod": "IdCacheCrossActivityRouter#setServerId / invalidateLocalCache / DistributedIDManager#getAllIds / CrossServer#shutdown",
+      "details": "维护 DistributedObjectType.CROSS_ACTIVITY 的 uid -> crossServerId 映射，节点下线先强保存再清路由；Game 侧同 uid 失效支持本地缓存刷新"
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "Player Activity Data (ActivityModule JSON)",
+      "persistenceMethod": "PlayerActivityBase#crossActivityUid (PlayerData serialization)",
+      "details": "玩家侧绑定跨服实例 uid 随 Player 存档持久化，支持登录/查询/直接写(bypassPriorQuery)前防卫绑定与换期回调"
+    },
+    {
+      "effectType": "MUTATION",
+      "targetSystem": "CrossServer Activity Mailbox (TaskExecutorService)",
+      "persistenceMethod": "CrossActivityService#runInActivityMailbox -> CrossActivityBase#markDirty",
+      "details": "同 activityUid 下 RPC、scheduleEndTask/scheduleDestroyTask、NewDay、loadActivitiesFromDb 与 saveAll 统一投递目标虚拟线程邮箱串行"
+    },
+    {
+      "effectType": "EVENT_PUBLISH",
+      "targetSystem": "ServerEventBus & LeaderStateListener (GameServer & CrossServer)",
+      "persistenceMethod": "ServerContext#setEventBus(ServerEventBus.getInstance()) / ServerContext#addLeaderStateListener",
+      "details": "补齐 CrossServer 事件总线与 ZK Leader 状态通知，安全驱动 VirtualServerOpen、ActivityOpenTime 与 NewDay 跨服派发"
+    }
+  ],
+  "stateReadsWrites": [
+    {
+      "stateKey": "ClassManager#playerActivityClass / serverActivityClass",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "In-memory startup dual registry"
+    },
+    {
+      "stateKey": "CrossGlobalActivityManager#activitiesByUid / scopeIndex",
+      "operation": "WRITE",
+      "persisted": false,
+      "persistenceTarget": "In-memory activityUid-keyed runtime map & timers"
+    },
+    {
+      "stateKey": "t_game_activity (server_id=scopeKey, id=uid, config_id, state, params)",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "MySQL t_game_activity via GameActivityMapper (ResultMapWithBLOBs)"
+    },
+    {
+      "stateKey": "t_game_activity (GameGlobalActivityManager)",
+      "operation": "RESET",
+      "persisted": false,
+      "persistenceTarget": "In-memory stateless runtime (zero DB access)"
+    },
+    {
+      "stateKey": "CROSS_ACTIVITY_ACTIVE_UID_<configId>_<scopeKey>",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Redis via CrossActivityDirectory & delete_if_match.lua (StringCodec.INSTANCE)"
+    },
+    {
+      "stateKey": "CROSS_ACTIVITY_SERVER_ID_<uid>",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Redis via IdCache & DistributedIDManager(CROSS_ACTIVITY)"
+    },
+    {
+      "stateKey": "CROSS_ACTIVITY_CREATE_LOCK_<configId>_<scopeKey>",
+      "operation": "READ",
+      "persisted": true,
+      "persistenceTarget": "Redis LockUtil (3s wait / 15s lease) via CrossActivityLock"
+    },
+    {
+      "stateKey": "PlayerActivityBase#crossActivityUid",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Player module JSON persistence"
+    },
+    {
+      "stateKey": "DateUtil#currentTimeMillis / DateUtil#nowDate",
+      "operation": "READ",
+      "persisted": false,
+      "persistenceTarget": "VirtualClockService clock offset in memory"
+    }
+  ],
+  "behaviorVariants": [
+    {
+      "typeKey": "FirstCharge",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家首充活动（FirstChargeActivity），通过 PlayerActivityBase 继承下沉方法与既有付费回调及跨天刷新保持行为一致。"
+    },
+    {
+      "typeKey": "SevenDaysCarnival",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家七日狂欢活动（SevenDayCarnivalActivity），经 PlayerActivityBase 延续原开启、红点、跨天与领奖逻辑。"
+    },
+    {
+      "typeKey": "SevenDaysSignin",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家七日签到活动（SevenDaysSignin），通过 PlayerActivityBase 继承下沉接口无逻辑改动。"
+    },
+    {
+      "typeKey": "DoubleFirstCharge",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "纯玩家双倍首充活动（DoubleFirstCharge），通过 PlayerActivityBase 延续全部既有付费与重置行为。"
+    },
+    {
+      "typeKey": "ActivityJQB",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "聚宝盆玩家活动同步消除 ActivityBase 对 Player 参数的依赖。",
+      "reason": "ActivityBase#canReceive 移除 Player 参数并下沉为 PlayerActivityBase#canReceive(List, List)，ActivityJQB#receive 同步修改方法调用签名，奖励与跨天逻辑不变。"
+    },
+    {
+      "typeKey": "ActivityLeiChong",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "累充玩家活动同步消除 ActivityBase 对 Player 参数的依赖。",
+      "reason": "ActivityBase#canReceive 移除 Player 参数并下沉至 PlayerActivityBase#canReceive(List, List)，ActivityLeiChong#receive 同步更新调用签名。"
+    },
+    {
+      "typeKey": "ActivityMeiRiBaoLi",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "每日宝礼活动同步消除 Player 参数依赖并收口虚拟时钟（含关联 AccumulatedRechargeTotalDay）。",
+      "reason": "ActivityMeiRiBaoLi#receive 改调 PlayerActivityBase#canReceive(List, List)，且 ActivityMeiRiBaoLi 与 AccumulatedRechargeTotalDay 内部时间读取统一收口至 DateUtil#currentTimeMillis。"
+    },
+    {
+      "typeKey": "ActivityQingShen",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "青神玩家活动同步消除 ActivityBase 对 Player 参数的依赖。",
+      "reason": "ActivityBase#canReceive 下沉至 PlayerActivityBase#canReceive(List, List) 并去除 Player 形参，ActivityQingShen#receive 同步更新调用签名。"
+    },
+    {
+      "typeKey": "ActivityZhuanPan",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "西游转盘玩家活动（ActivityWestLucky），抽奖、保底、兑换及 ActivityModule#handleEvent(NewDay) 均保持原行为，仅 ActivityHandler#westLuckyInfo 显式使用已强转实例。"
+    },
+    {
+      "typeKey": "ActivityDayGift",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "每日礼包玩家活动（DayGiftActivity），经 PlayerActivityBase 完整继承下沉方法与支付发货逻辑。"
+    },
+    {
+      "typeKey": "ServerOpenRank",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "一表双类彻底并轨：同枚举同时驱动服务端 ServerOpenRankActivity 与玩家侧 ServerOpenRankPlayerActivity。",
+      "reason": "ClassManager 改为双注册表并使 ServerOpenRankPlayerActivity 改绑 ActivityTypeEnum.ServerOpenRank；ServerOpenRankActivity 删除废除覆写且 GameGlobalActivityManager 不再写 t_game_activity；ActivityHandler#list 三源合并去重并经空安全 isServerOnly 过滤保留唯一条目。"
+    },
+    {
+      "typeKey": "ServerOpenRankPlayer",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "保留枚举常量但不再绑定实现类，旧配表与历史存档均安全跳过隔离。",
+      "reason": "ServerOpenRankPlayerActivity 已改绑 ActivityTypeEnum.ServerOpenRank(11)，ClassManager 不再注册 ServerOpenRankPlayer(12)；ActivityTypeEnum#getNullable 配合 PlayerActivityManager#canOpen 警告跳过新开，且 ActivityModule#initFromDbAfter 剔除老存档旧 ID=42 实例。"
+    },
+    {
+      "typeKey": "DaShengLeiTai",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "本服全服活动去除客户端表现空桩并无状态管理。",
+      "reason": "DaShengLeiTaiActivity 删除因 ActivityBase 瘦身废除的 buildActivityShowInfo/syncActivityInfo/receive 空实现，由 GameGlobalActivityManager 在内存无状态管理而不再写入 t_game_activity。"
+    },
+    {
+      "typeKey": "ActivityFundPassSign",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "战令签到玩家活动（FundPassSignActivity），经 PlayerActivityBase 延续原购买、领奖、红点与重置逻辑。"
+    },
+    {
+      "typeKey": "CrossActivity_DateScope",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "新增固定日期全服共享跨服有状态活动策略（isCross=true, openType=OPENTYPE_DATE）。",
+      "reason": "新增 CrossActivityBase 与 DefaultActivityScopeResolver 解析 scopeKey=\"all\" 存入 t_game_activity.server_id，由 CrossActivityService 按 activityUid 桶、Leader 防重、CrossActivityDirectory 与单邮箱持久化管理。"
+    },
+    {
+      "typeKey": "CrossActivity_ServerOpenDayScope",
+      "relationToLegacy": "INTENTIONAL_DIFF",
+      "description": "新增按虚拟服开服天数隔离的跨服有状态活动策略（isCross=true, openType=OPENTYPE_SERVER_OPEN_DAY）。",
+      "reason": "DefaultActivityScopeResolver 解析 scopeKey=serverId 并以 DateUtil#nowDate 统一开服天数判定；CrossGlobalActivityManager 按 activityUid 主键隔离托管多区服实例，并由 PlayerActivityBase#crossActivityUid 绑定协同。"
+    }
+  ],
+  "lifecycleFacets": [
+    {
+      "facetId": "INIT",
+      "coverage": "TOUCHED",
+      "evidence": "ClassManager#init 双桶注册 playerActivityClass 与 serverActivityClass；ActivityFactory#createPlayerActivityBase / createServerActivityBase；GameActivityService#init 无状态加载（ServerHelper#getServerOpenMap）；CrossServer#start 修正事件总线/类扫描/ManagerHelper 顺序并注册 ServerContext#addLeaderStateListener；CrossActivityService#loadActivitiesFromDb 全进 uid 邮箱；PlayerActivityBase#ensureCrossActivityBinding 首次绑定。"
+    },
+    {
+      "facetId": "QUERY",
+      "coverage": "TOUCHED",
+      "evidence": "ActivityHandler#list 严格合并 ActivityStateManager、ActivityModule、GameActivityService 三源并按 id 去重（不做跨服同步 RPC），配合空安全 isServerOnly 过滤保留双端 ServerOpenRank(41)；ActivityHandler#redPoint / westLuckyInfo 转调 PlayerActivityBase；CrossActivityServiceInterface#queryActivitySnapshot 经 ServerHelper#getCrossActivityProxy 点对点投递邮箱查询。"
+    },
+    {
+      "facetId": "VALIDATE",
+      "coverage": "TOUCHED",
+      "evidence": "PlayerActivityManager#canOpen 与 GlobalActivityManager#canOpen 按双注册表与 config.isCross 分流，配合 ActivityTypeEnum#getNullable 安全跳过废弃 type=12；ActivityHandler#rewardActivityTask 校验 instanceof PlayerActivityBase；ServerHelper#getCrossActivityProxy 缺失 IdCache 路由即抛 CrossActivityRouteMissingException 拒绝漂移；写入口先 ensureCrossActivityBinding 防卫校验。"
+    },
+    {
+      "facetId": "MUTATE",
+      "coverage": "TOUCHED",
+      "evidence": "PlayerActivityBase#canReceive(List, List) 下沉并更新 ActivityJQB#receive、ActivityLeiChong#receive、ActivityMeiRiBaoLi#receive、ActivityQingShen#receive；CrossActivityBase#markDirty 与 CrossActivityServiceImpl#joinActivity / executePlayerAction 经 runInActivityMailbox 在 activityUid 邮箱串行变更并遵守 EX-04 单向无反向 RPC。"
+    },
+    {
+      "facetId": "PERSIST",
+      "coverage": "TOUCHED",
+      "evidence": "GameGlobalActivityManager#afterActivityOpen / delete 移除 t_game_activity 写入与删除；CrossActivityService#createOrEnsureActivity 与 saveAll(true) 读写 t_game_activity（server_id=scopeKey）并新增 GameActivityMapper#getBatchIdCursor 与 selectListByScopeAndConfig（ResultMapWithBLOBs 含 Blob_Column_List）；CrossActivityDirectory 与 delete_if_match.lua 统一使用 StringCodec.INSTANCE；PlayerActivityBase#crossActivityUid 持久化。"
+    },
+    {
+      "facetId": "RESET",
+      "coverage": "TOUCHED",
+      "evidence": "ActivityBase、AbstractActivityManager、ActivityStateManager、ServerHelper#getServerOpenDay、AccumulatedRechargeTotalDay 统一收口至 DateUtil#currentTimeMillis / DateUtil#nowDate；GameActivityService 与 CrossActivityService 接入 NewDay（独立零点定时按日去重）、uid 级 scheduleEndTask / scheduleDestroyTask；GlobalActivityManager#delete 修复按 activity.getUid() 删库（EX-03）并原子清理目录。"
+    },
+    {
+      "facetId": "SERIALIZE",
+      "coverage": "TOUCHED",
+      "evidence": "CrossActivityBase 兼容 JsonUtil#toJsonStringWithType / parseObjectWithType（non-final、无参构造、dirty/lastSaveTime 标注 transient 与 @JsonIgnore）；ActivityModule#initFromDbAfter 剔除隔离老玩家存档旧 ID=42；CrossActivityServiceInterface 全部使用 Serializable DTO；CrossActivityServiceImpl 对齐 GuildService 单例及 Spring @Bean 注册。"
+    },
+    {
+      "facetId": "COMPENSATE",
+      "coverage": "TOUCHED",
+      "evidence": "CrossActivityService 在 Leader 锁内遇 t_game_activity 唯一索引残余死行先按 oldEntity.getId() 清目录、清路由与 deleteByPrimaryKey 再新建；CrossServerImpl#loadDataDistributed 判空防 NPE；CrossServer#shutdown 先单实例隔离执行 CrossActivityService#saveAll(true) 再清 IdCache；玩家遇同 uid 迁移先调 invalidateLocalCache 重查路由，Game 侧 DistributedIDManager(CROSS_ACTIVITY) 只读安全返回空。"
+    }
+  ],
+  "legacyPaths": [
+    {
+      "pathName": "PlayerActivityModule#get & PurePlayerActivityLifecycle & NewDay",
+      "protectedBehavior": "ActivityModule#get 保持 <T extends ActivityBase> 签名，既有纯玩家活动（FirstCharge、SevenDaysSignin、DayGift、ActivityWestLucky、FundPassSign 等）登录初始化、付费触发、领奖、ActivityModule#handleEvent(NewDay) 跨天刷新与冷重载完全兼容。",
+      "regressionCaseId": "TC-LEGACY-PLAYER-COMPAT"
+    },
+    {
+      "pathName": "ActivityHandler#list & ServerOpenRankClientProtocol",
+      "protectedBehavior": "维持 ActivityMsg.proto 协议与 ActivityConfig 配表结构零修改；ID=41 双端共存时三源合并去重仅返回 1 条 ActivityInfo，老存档 ID=42 在 initFromDbAfter 剔除且不再触发领奖崩溃。",
+      "regressionCaseId": "TC-DUAL-BINDING-DEDUP"
+    },
+    {
+      "pathName": "GameServer#ServerOpenRankAndDaShengLeiTai",
+      "protectedBehavior": "GameGlobalActivityManager 完全无状态运行且零写 t_game_activity，同时通过 VirtualServerOpen、NewDay 与 end/destroy 定时器保持按开服天数日清与销毁。",
+      "regressionCaseId": "TC-GAME-STATELESS-LIFECYCLE"
+    },
+    {
+      "pathName": "GuildDistributedRoutingInServerHelper",
+      "protectedBehavior": "ServerHelper#getGuildProxy 保持现有公会 DistributedObjectType.GUILD 路由与 GuildDataLoader 行为零回退，Game 侧注册 CROSS_ACTIVITY 不触发跨服副作用。",
+      "regressionCaseId": "TC-CROSS-ROUTING-ISOLATION"
+    }
+  ],
+  "invariants": [
+    {
+      "invariantId": "INV-DUAL-REGISTRY-SEPARATION",
+      "statement": "ClassManager 中同一 ActivityTypeEnum 在 playerActivityClass 与 serverActivityClass 各至多注册 1 个实现类；ActivityBase 绝对不依赖 Player、QuestModule 或客户端 ShowInfo/Receive 协议。",
+      "violationRisk": "单表覆盖导致 ServerOpenRank 玩家侧或服务端侧类丢失，或后端服务引入玩家层依赖破坏进程隔离。"
+    },
+    {
+      "invariantId": "INV-GAME-ZERO-DB-WRITE",
+      "statement": "任何时候 !config.isCross 的全服活动由 GameGlobalActivityManager 无状态管理，严禁向 t_game_activity 插入、查询或删除行；GlobalActivityManager#delete 删除键必须为 activity.getUid() 而非 configId。",
+      "violationRisk": "多 Game 节点并发写/误删 t_game_activity 导致主键冲突或按 configId 误删跨服活动数据。"
+    },
+    {
+      "invariantId": "INV-CROSS-SINGLE-ACTIVE-PER-SCOPE",
+      "statement": "CrossGlobalActivityManager 主容器与定时器以 activityUid 为键隔离多服同 configId 实例；Leader 在分布式锁(3s/15s)内须先清理唯一索引 (server_id, config_id) 残余死行并同步等待写库+写路由+写目录完毕后放锁，保证同 (configId, scopeKey) 活跃期全局唯一实例与主键一致。",
+      "violationRisk": "多 Cross 节点并发双创、同 configId 多区服实例相互覆盖、或唯一索引冲突导致 DB id 与内存 uid 裂脑。"
+    },
+    {
+      "invariantId": "INV-CROSS-DIRECTORY-CAS-SAFETY",
+      "statement": "CrossActivityDirectory 与 delete_if_match.lua 统一使用 StringCodec.INSTANCE；CrossActivityBase#onDestroy 仅通过 lua CAS 比对 expectedUid 后删除目录，禁止无条件 DEL。",
+      "violationRisk": "编解码差异导致 CAS 永远失效，或旧期延迟销毁误删新一期活动已写入的 activeUid。"
+    },
+    {
+      "invariantId": "INV-CROSS-NO-SILENT-LB-DRIFT",
+      "statement": "按已知 crossActivityUid 路由 Cross 节点必须使用 ServerHelper#getCrossActivityProxy 严格点对点路由（本地/沙盒走 CrossActivityServiceImpl.getInstance()）；遇旧路由失效且目录仍指旧 uid 时先 invalidateLocalCache 重查，缺失路由直接抛 CrossActivityRouteMissingException 绝不降级 LoadBalancer。",
+      "violationRisk": "节点迁移刷新不及时误报失败，或失效 uid 被负载均衡漂移到随机 Cross 节点产生幽灵调用。"
+    },
+    {
+      "invariantId": "INV-CROSS-MAILBOX-UNIDIRECTIONAL",
+      "statement": "同一 activityUid 下所有 RPC、按 uid 调度的 end/destroy 定时回调、loadActivitiesFromDb 恢复、按日去重的 NewDay 以及 saveAll 均须进 activityUid 邮箱串行（同邮箱重入直调防自锁），且严禁 CrossServer -> GameServer 反向同步 RPC。",
+      "violationRisk": "多线程竞态丢失跨服活动状态，或 Cross 与 Player 邮箱相互等待导致分布式死锁。"
+    },
+    {
+      "invariantId": "INV-VIRTUAL-CLOCK-UNIFIED",
+      "statement": "所有活动逻辑、ServerHelper#getServerOpenDay、ActivityStateManager、AbstractActivityManager 与 AccumulatedRechargeTotalDay 必须统一通过 DateUtil#currentTimeMillis / DateUtil#nowDate 获取当前时间。",
+      "violationRisk": "VirtualClockService 推进时间后开服天数、每日累充、活动状态机与跨服过期清理不同步。"
+    }
+  ],
+  "requiredRegressionCases": [
+    "TC-DUAL-BINDING-DEDUP",
+    "TC-LEGACY-TYPE12-SAFE-SKIP",
+    "TC-GAME-STATELESS-LIFECYCLE",
+    "TC-GAME-DELETE-BY-UID-FIX",
+    "TC-CROSS-CONCURRENT-DEDUP-CREATE",
+    "TC-CROSS-MAILBOX-SERIALIZATION",
+    "TC-CROSS-DIRECTORY-CAS-AND-NO-DRIFT",
+    "TC-CROSS-SHUTDOWN-SAVE-AND-RELOAD",
+    "TC-CROSS-ROUTING-ISOLATION",
+    "TC-LEGACY-PLAYER-COMPAT"
+  ],
+  "excludedWithReason": [
+    {
+      "symbol": "protocol/ (ActivityMsg.proto, ActivityConfig, ActivityTypeEnum)",
+      "reason": "需求 BR-02 与外部配表/协议规范明确要求不修改协议定义、生成类、ActivityTypeEnum 枚举及外部配表结构，直接复用既有 ActivityTypeEnum#getNullable。"
+    },
+    {
+      "symbol": "MySQL DDL (t_game_activity ALTER TABLE)",
+      "reason": "决策 1A 直接复用 t_game_activity.server_id 承载 scopeKey，且复用既有唯一索引 t_global_activity_server_id_idx，无需变更表结构。"
+    },
+    {
+      "symbol": "core/ValidServerService",
+      "reason": "ServerHelper#getServerOpenMap 已对 ValidServerService 为空安全返回 Collections.emptyMap()，单测通过 VirtualServerView 与 DateUtil 控制开服时间，不改动 core/ValidServerService。"
+    },
+    {
+      "symbol": "GuildService / GuildDataLoader / GuildManager",
+      "reason": "仅对齐其 Spring 单例与 CrossServerDataLoader / DistributedIDManager 工程模式，不修改现有公会业务逻辑与 Guild 路由语义。"
+    },
+    {
+      "symbol": "GuildWarActivity / ChapterDungeonActivity / DeprecatedFirstChargeActivity",
+      "reason": "GuildWarActivity 为整类注释草稿、ChapterDungeonActivity 未继承 ActivityBase、DeprecatedFirstChargeActivity 未标注 @ActivityType 注册，三者均未启用且编译不受 ActivityBase 瘦身影响。"
+    },
+    {
+      "symbol": "FirstChargeCalibrationTest / PaymentFailureResponseTest / PaymentDeliveryLifecycleTest (源码主体)",
+      "reason": "ActivityModule#get 保持 <T extends ActivityBase> 签名不变，已有支付/活动校准单测直接回归验证通过，无需改动测试源码。"
+    },
+    {
+      "symbol": "PASSPORT_SESSION",
+      "reason": "属于所在枚举或常量的既有/通用条目 PASSPORT_SESSION，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "PLAYER_SERVER_ID",
+      "reason": "属于所在枚举或常量的既有/通用条目 PLAYER_SERVER_ID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "F_USER_NAME_ID",
+      "reason": "属于所在枚举或常量的既有/通用条目 F_USER_NAME_ID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "SERVER_LIST",
+      "reason": "属于所在枚举或常量的既有/通用条目 SERVER_LIST，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "RECENT_SERVER_LIST",
+      "reason": "属于所在枚举或常量的既有/通用条目 RECENT_SERVER_LIST，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "SERVER_SEQUENCE",
+      "reason": "属于所在枚举或常量的既有/通用条目 SERVER_SEQUENCE，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "DISTRIBUTED_WORKER_COUNTER",
+      "reason": "属于所在枚举或常量的既有/通用条目 DISTRIBUTED_WORKER_COUNTER，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "PLAYER_SIMPLE",
+      "reason": "属于所在枚举或常量的既有/通用条目 PLAYER_SIMPLE，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "SET_ALL_NAME",
+      "reason": "属于所在枚举或常量的既有/通用条目 SET_ALL_NAME，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "MAP_PLAYER_NAME_ID",
+      "reason": "属于所在枚举或常量的既有/通用条目 MAP_PLAYER_NAME_ID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "SET_RANK",
+      "reason": "属于所在枚举或常量的既有/通用条目 SET_RANK，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "SERVER_ID_LOCK",
+      "reason": "属于所在枚举或常量的既有/通用条目 SERVER_ID_LOCK，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "GAME_SERVER_LOCK",
+      "reason": "属于所在枚举或常量的既有/通用条目 GAME_SERVER_LOCK，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "IOS_WE_CHAT_ACCESS_TOKEN_REFRESH_LOCK",
+      "reason": "属于所在枚举或常量的既有/通用条目 IOS_WE_CHAT_ACCESS_TOKEN_REFRESH_LOCK，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "SERVER_SIMPLE_PLAYER_INIT",
+      "reason": "属于所在枚举或常量的既有/通用条目 SERVER_SIMPLE_PLAYER_INIT，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "IOS_OPENID_ORDER_DATA",
+      "reason": "属于所在枚举或常量的既有/通用条目 IOS_OPENID_ORDER_DATA，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "IOS_OPENID_ORDER_DATA_LOCK",
+      "reason": "属于所在枚举或常量的既有/通用条目 IOS_OPENID_ORDER_DATA_LOCK，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "RANK_REWARD_ACQUIRE",
+      "reason": "属于所在枚举或常量的既有/通用条目 RANK_REWARD_ACQUIRE，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "ZONG_MEN_SIMPLE_DATA",
+      "reason": "属于所在枚举或常量的既有/通用条目 ZONG_MEN_SIMPLE_DATA，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "ZONG_MEN_JOIN_PLAYER_LOCK",
+      "reason": "属于所在枚举或常量的既有/通用条目 ZONG_MEN_JOIN_PLAYER_LOCK，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "ZONG_MEN_NAME_ID",
+      "reason": "属于所在枚举或常量的既有/通用条目 ZONG_MEN_NAME_ID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "ZONG_MEN_SERVER_ID",
+      "reason": "属于所在枚举或常量的既有/通用条目 ZONG_MEN_SERVER_ID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "PLAYER_ID_ZONG_MEN_ID",
+      "reason": "属于所在枚举或常量的既有/通用条目 PLAYER_ID_ZONG_MEN_ID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "EQUIP_TOWER_FLOOR_ID",
+      "reason": "属于所在枚举或常量的既有/通用条目 EQUIP_TOWER_FLOOR_ID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "PVEVP_RECORD_ID",
+      "reason": "属于所在枚举或常量的既有/通用条目 PVEVP_RECORD_ID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "CROSS_ACTIVITY_SERVER_ID",
+      "reason": "属于所在枚举或常量的既有/通用条目 CROSS_ACTIVITY_SERVER_ID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "CROSS_ACTIVITY_ACTIVE_UID",
+      "reason": "属于所在枚举或常量的既有/通用条目 CROSS_ACTIVITY_ACTIVE_UID，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "CROSS_ACTIVITY_CREATE_LOCK",
+      "reason": "属于所在枚举或常量的既有/通用条目 CROSS_ACTIVITY_CREATE_LOCK，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "PLAYER",
+      "reason": "属于所在枚举或常量的既有/通用条目 PLAYER，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "GUILD",
+      "reason": "属于所在枚举或常量的既有/通用条目 GUILD，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "CROSS_ACTIVITY",
+      "reason": "属于所在枚举或常量的既有/通用条目 CROSS_ACTIVITY，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "UPDATE_SET_SCORE_IF_GREATER",
+      "reason": "属于所在枚举或常量的既有/通用条目 UPDATE_SET_SCORE_IF_GREATER，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "SUBTRACT_HASH_IF_NON_NEGATIVE",
+      "reason": "属于所在枚举或常量的既有/通用条目 SUBTRACT_HASH_IF_NON_NEGATIVE，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "UPDATE_HASH_CONDITIONAL",
+      "reason": "属于所在枚举或常量的既有/通用条目 UPDATE_HASH_CONDITIONAL，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "INCREMENT_WITH_MAX",
+      "reason": "属于所在枚举或常量的既有/通用条目 INCREMENT_WITH_MAX，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "ADD_SET_WITH_LIMIT",
+      "reason": "属于所在枚举或常量的既有/通用条目 ADD_SET_WITH_LIMIT，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "ADD_SET_BATCH_WITH_LIMIT",
+      "reason": "属于所在枚举或常量的既有/通用条目 ADD_SET_BATCH_WITH_LIMIT，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "ADD_LIST_WITH_FIFO_LIMIT",
+      "reason": "属于所在枚举或常量的既有/通用条目 ADD_LIST_WITH_FIFO_LIMIT，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "ADD_LIST_BATCH_WITH_FIFO_LIMIT",
+      "reason": "属于所在枚举或常量的既有/通用条目 ADD_LIST_BATCH_WITH_FIFO_LIMIT，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "TRY_SET_WITH_EXPECT",
+      "reason": "属于所在枚举或常量的既有/通用条目 TRY_SET_WITH_EXPECT，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "ZSET_COPY_TOPN",
+      "reason": "属于所在枚举或常量的既有/通用条目 ZSET_COPY_TOPN，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    },
+    {
+      "symbol": "DELETE_IF_MATCH",
+      "reason": "属于所在枚举或常量的既有/通用条目 DELETE_IF_MATCH，不在本次跨服活动改造范围内，行为保持 IDENTICAL_TO_LEGACY 既有逻辑不变。"
+    }
+  ]
+}

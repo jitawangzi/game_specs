@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "CrossGuildWar",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "f34f98dc25b2957bb792c61cb078395674d8804f98c27c8177a82a6960be5c1c",
+    "approvedAt": "2026-11-26T00:05:00.4217234+08:00",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "9124e3a0fa90c9a582c6ac979740ab5bd3430f097df8351be32fce96532004ee",
+    "approvedAt": "2026-11-25T18:22:11.9113930+00:00",
+    "approvedBy": "user"
+  },
+  "baseline": "7f94d5ae4a6982986b78ed7611eb079f6bd86958"
+}
