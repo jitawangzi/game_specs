@@ -351,7 +351,7 @@
   - 并发连发正确聚合错误码与 `aggregateDiff` 并识别多成功防刷风险；
   - `gm.snapshot.diff` 准确输出字段级变化；
   - `sendOpsMail` 校验附件物品有效性并经玩家队列修改；离线检索 `PRODUCTION` 仅精确查、`DEV` 全库轻量模糊查；
-  - 畸形 JSON 返回 HTTP 400；三套新面板（`player_inspector.html`/`activity_scheduler.html`/`config_center.html`）可热读取、JS 语法零错误且全模式诊断接口行为受控。
+  - 畸形 JSON 返回 HTTP 400；`GmDispatcher` 对 `dryRunSupported=false` 动作强拦 `dryRun=true`；`FeatureWorkbenchService.commonActions` 含 `gm.inspect`；`OpsRepairService` 参数校验安全且优先记录 HTTP 认证操作人；三套新面板（`player_inspector.html`/`activity_scheduler.html`/`config_center.html`）可热读取、JS 语法零错误且全模式诊断接口行为受控。
 - **Cleanup**: 清理临时系统属性、测试玩家及内存审计缓冲。
 
 ### TC-LEGACY-REPAIR-DIFF 既有修数服务 OpsRepairService 状态 Diff 表征一致性测试
