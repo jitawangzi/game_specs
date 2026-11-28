@@ -20,7 +20,6 @@
 | [GmAndTestPlatform](features/GmAndTestPlatform/) | 注解自描述 GM 内核、`RunMode` 安全矩阵、`0x6f` 结构化测试协议、虚拟时钟、`gm.inspect`/`gm.trace`/快照与 `simulationclient` 白盒 SDK |
 | [MiniClientGmWorkbench](features/MiniClientGmWorkbench/) | GM 主页模块自动发现、单功能专属工作台、Protobuf 动态表单发包、回包/Push/Trace/Diff 观测 |
 | [ModuleAcceptancePlatform](features/ModuleAcceptancePlatform/) | 进程内模块级双轨自动化验收（`CONTRACT` + `MATRIX_SCAN` 全量配表矩阵扫描）与沙盒虚拟存盘 |
-| [Dragon](features/Dragon/README.md) | 神龙功能历史需求草案（`SERVER_RULES.md`，尚未开发与批准，开展前须按源码重审） |
 
 ### 2. 长期大类专项（小改造 / 排查优先复用）
 | 目录 | 定位与核心内容 |
