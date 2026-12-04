@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "CrossMine",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "9d81070be602944632dfda3ab4aeb65e92b3306dea867f495b881114935095f9",
+    "approvedAt": "2026-12-03T03:36:11.4331453+08:00",
+    "approvedBy": "user(/goal)"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "cd9295627f12f08b4c892ff9c257197c99ba0d38335439a6116bfca24a487084",
+    "approvedAt": "2026-12-02T19:54:58.4813213+00:00",
+    "approvedBy": "user(/goal)"
+  },
+  "baseline": "31f32f52979d57024158d14ae4a27a01de5951e4"
+}

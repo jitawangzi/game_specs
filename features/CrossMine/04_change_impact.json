@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "CrossMine",
+  "taskId": "cross-mine-v1",
+  "baseline": "31f32f52979d57024158d14ae4a27a01de5951e4",
+  "baselineInputDigest": "ac3c38244ac57d61db81023cc9cb2b964534d07b9f20ba8303796ac58cdf4e02",
+  "changeSetDigest": "ddd1369345f01dacf05804fdeffab6658200ec79af3589e3b01ce18853df093a",
+  "changedFiles": [
+    "game/logs/gm-console-audit.jsonl",
+    "game/src/main/java/cn/game/games/net/common/module/activity/CrossMineConfigValidator.java",
+    "game/src/main/java/cn/game/games/net/common/module/activity/DefaultActivityScopeResolver.java",
+    "game/src/main/java/cn/game/games/net/cross/CrossServer.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/dto/CrossMinePayloads.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossMineActivity.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/impl/CrossMineMailSender.java",
+    "game/src/main/java/cn/game/games/net/cross/activity/service/CrossActivityService.java",
+    "game/src/main/java/cn/game/games/net/game/GameServer.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptanceEngine.java",
+    "game/src/main/java/cn/game/games/net/game/gm/acceptance/suites/CrossMineModuleAcceptanceSuite.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/ActivityHandler.java",
+    "game/src/main/java/cn/game/games/net/game/module/activity/impl/player/CrossMinePlayerActivity.java",
+    "game/src/main/resources/xml/Activity.xml",
+    "game/src/main/resources/xml/ActivityCrossMine.xml",
+    "game/src/main/resources/xml/Mail.xml",
+    "game/src/test/java/cn/game/games/net/game/module/activity/CrossMineActivityTest.java",
+    "gm-console/panels/cross_mine.html",
+    "protocol/src/main/java/cn/game/protocol/generated/config/ActivityCrossMineConfig.java",
+    "protocol/src/main/java/cn/game/protocol/generated/enume/ActivityTypeEnum.java",
+    "protocol/src/main/java/cn/game/protocol/generated/helper/ManagerHelper.java",
+    "protocol/src/main/java/cn/game/protocol/generated/manager/ActivityCrossMineManager.java",
+    "protocol/src/main/java/cn/game/protocol/manual/ErrorMsgEnum.java",
+    "protocol/src/main/java/cn/game/protocol/manual/OpType.java",
+    "protocol/src/main/java/cn/game/protocol/protobuf/ActivityMsg.java",
+    "protocol/src/main/java/cn/game/protocol/protobuf/PbProtocol.java",
+    "protocol/src/main/proto/ActivityMsg.proto",
+    "protocol/src/main/resources/xml/Activity.xml",
+    "protocol/src/main/resources/xml/ActivityCrossMine.xml",
+    "protocol/src/main/resources/xml/Mail.xml",
+    "simulationclient/messages.csv"
+  ],
+  "changedSymbols": [
+    "ActivityTypeEnum#CrossMine",
+    "OpType#CrossMine",
+    "ErrorMsgEnum#cross_mine_node_invalid",
+    "ErrorMsgEnum#cross_mine_already_owner",
+    "ErrorMsgEnum#cross_mine_protected",
+    "ErrorMsgEnum#cross_mine_not_owner",
+    "ErrorMsgEnum#cross_mine_no_pending_reward",
+    "ActivityMsg#ActivityCrossMineInfoRequest_11000601",
+    "ActivityMsg#ActivityCrossMineChallengeRequest_11000603",
+    "ActivityMsg#ActivityCrossMineClaimRequest_11000605",
+    "ActivityMsg#ActivityCrossMineBuyCountRequest_11000607",
+    "ActivityMsg#ActivityCrossMineBattleLogRequest_11000609",
+    "ActivityMsg#ActivityCrossMineRankRequest_1100060b",
+    "ActivityCrossMineConfig",
+    "ActivityCrossMineManager#load",
+    "ManagerHelper#init",
+    "CrossMineConfigValidator#validateAll",
+    "CrossMineConfigValidator#resolveZoneOverrides",
+    "DefaultActivityScopeResolver#resolveScopeKey",
+    "DefaultActivityScopeResolver#isZoneGroupedActivity",
+    "DefaultActivityScopeResolver#resolveZoneGroupId",
+    "CrossActivityService#periodicDirtySave",
+    "CrossActivityService#loadActivitiesFromDb",
+    "CrossActivityService#onNewDay",
+    "CrossActivityService#queryActivitySnapshot",
+    "CrossMineActivity#onStart",
+    "CrossMineActivity#afterLoadFromDb",
+    "CrossMineActivity#executePlayerAction",
+    "CrossMineActivity#onEnd",
+    "CrossMinePlayerActivity#ensureDailyReset",
+    "CrossMinePlayerActivity#buildActivityInfo",
+    "CrossMinePlayerActivity#buildActivityShowInfo",
+    "CrossMinePlayerActivity#receive",
+    "CrossMinePlayerActivity#hasRed",
+    "CrossMinePlayerActivity#onCrossActivityBound",
+    "CrossMinePlayerActivity#onCrossPeriodChanged",
+    "CrossMinePlayerActivity#onCrossActivityExpired",
+    "ActivityHandler#crossMineInfo",
+    "ActivityHandler#crossMineChallenge",
+    "ActivityHandler#crossMineClaim",
+    "ActivityHandler#crossMineBuyCount",
+    "ActivityHandler#crossMineBattleLog",
+    "ActivityHandler#crossMineRank",
+    "CrossServer#start",
+    "GameServer#start",
+    "ModuleAcceptanceEngine",
+    "CrossMineModuleAcceptanceSuite#runContractCases",
+    "CrossMineModuleAcceptanceSuite#runMatrixScan"
+  ],
+  "entryPoints": [
+    "ActivityHandler#list",
+    "ActivityHandler#redPoint",
+    "ActivityHandler#crossMineInfo",
+    "ActivityHandler#crossMineChallenge",
+    "ActivityHandler#crossMineClaim",
+    "ActivityHandler#crossMineBuyCount",
+    "ActivityHandler#crossMineBattleLog",
+    "ActivityHandler#crossMineRank",
+    "CrossActivityService#queryActivitySnapshot",
+    "CrossMineConfigValidator#validateAll",
+    "CrossMineActivity#onEnd",
+    "CrossMineActivity#afterLoadFromDb",
+    "CrossMinePlayerActivity#ensureDailyReset",
+    "CrossMinePlayerActivity#onCrossActivityBound",
+    "CrossMinePlayerActivity#onCrossPeriodChanged",
+    "CrossMinePlayerActivity#onCrossActivityExpired",
+    "CrossMinePlayerActivity#receive",
+    "PlayerActivityBase#handleCrossRouteFailure",
+    "CrossMineModuleAcceptanceSuite#runContractCases"
+  ],
+  "upstreamCallers": [
+    "Player#onLogin -> ActivityModule#onLogin / ActivityModule#initFromDbAfter",
+    "ActivityHandler (client protobuf protocol dispatch on GameServer)",
+    "ActivityModule#handleEvent(NewDay) (midnight player daily reset)",
+    "ActivityStateManager (OPENTYPE_DATE StartTask / EndTask / DestroyTask for ID=53)",
+    "CrossServer#initLeaderTask -> CrossActivityService#onLeaderScheduleCheck",
+    "GameServer#start / CrossServer#start -> CrossMineConfigValidator#validateAll",
+    "ModuleAcceptanceEngine / GmWebConsoleServer (0x1153 crossMine suite)"
+  ],
+  "downstreamEffects": [
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "MySQL t_game_activity (CrossActivityStore / GameActivityMapper)",
+      "persistenceMethod": "CrossActivityService#createOrEnsureActivity / flushActivityInMailbox / periodicDirtySave",
+      "details": "CrossMineActivity 按 server_id=group_<id> 独立落库；onEnd 置 finalSettled=true 并留存 pendingEndNodeRewards 后强刷落库"
+    },
+    {
+      "effectType": "PERSISTENCE",
+      "targetSystem": "Player Snapshot (t_player_data.modules via CborSnappyUtil & PlayerSaveCoordinator)",
+      "persistenceMethod": "CrossMinePlayerActivity + CurrencyModule/ItemModule snapshot write",
+      "details": "个人每日次数、累计积分镜像与 PlayerHelper 加扣资源在同一 PlayerData 快照落盘"
+    },
+    {
+      "effectType": "REWARD",
+      "targetSystem": "Player Resources & Cross-Server Settlement Mail",
+      "persistenceMethod": "PlayerHelper#addResources(..., OpType.CrossMine, false) & CrossMineMailSender (Mail ID=46)",
+      "details": "掠夺与收获/撤离在 Game 侧显式返回 RewardInfo (notify=false)；被抢保底/期满/终场在 Cross 异步发邮件 46"
+    },
+    {
+      "effectType": "DEDUCTION",
+      "targetSystem": "Player Currency & Daily Challenge Quota",
+      "persistenceMethod": "PlayerHelper#delResources(..., OpType.CrossMine) & CrossMinePlayerActivity#dailyUsedCount",
+      "details": "买次向 Cross 二次确认 START 态后扣 100001 元宝；挑战进入判定无论胜负扣 1 次，保护期/自占拦截不扣次"
+    }
+  ],
+  "stateReadsWrites": [
+    {
+      "stateKey": "ActivityCrossMineManager (ID=53)",
+      "operation": "READ",
+      "persisted": true,
+      "persistenceTarget": "XML static config validated by CrossMineConfigValidator"
+    },
+    {
+      "stateKey": "t_game_activity (server_id=group_<id>, config_id=53)",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "MySQL t_game_activity JSON params via CrossMineActivity"
+    },
+    {
+      "stateKey": "CrossMinePlayerActivity#dailyUsedCount / dailyBoughtCount / lastResetDay / myTotalScore / crossActivityUid",
+      "operation": "WRITE",
+      "persisted": true,
+      "persistenceTarget": "Player module CBOR+Snappy snapshot in t_player_data.modules"
+    }
+  ],
+  "behaviorVariants": [
+    { "typeKey": "CrossMine", "relationToLegacy": "INTENTIONAL_DIFF", "description": "新增跨服矿脉争夺活动（type=19, Activity ID=53）。", "reason": "新增 CrossMineActivity、CrossMinePlayerActivity、DefaultActivityScopeResolver 战区分组、ActivityCrossMineConfig 及 ActivityHandler#crossMine* 6 条协议。" },
+    { "typeKey": "FirstCharge", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家首充活动，保持原有购买与领奖逻辑不变。" },
+    { "typeKey": "SevenDaysCarnival", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家七日狂欢活动，保持原有任务与领奖逻辑不变。" },
+    { "typeKey": "SevenDaysSignin", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家七日签到活动，保持原有签到与跨天逻辑不变。" },
+    { "typeKey": "DoubleFirstCharge", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家双倍首充活动，保持原有档位逻辑不变。" },
+    { "typeKey": "ActivityJQB", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家金钱豹活动，保持原有逻辑不变。" },
+    { "typeKey": "ActivityLeiChong", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家累充豪礼活动，保持原有逻辑不变。" },
+    { "typeKey": "ActivityMeiRiBaoLi", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家每日豹利活动，保持原有逻辑不变。" },
+    { "typeKey": "ActivityQingShen", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家风云聚义活动，保持原有逻辑不变。" },
+    { "typeKey": "ActivityZhuanPan", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家西游幸运星活动，保持原有抽奖逻辑不变。" },
+    { "typeKey": "ActivityDayGift", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "纯玩家每日特惠礼包活动，保持原有逻辑不变。" },
+    { "typeKey": "ServerOpenRank", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "开服排行活动（非跨服），保持原有排行结算不变。" },
+    { "typeKey": "ServerOpenRankPlayer", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "开服排行玩家侧活动，保持原有逻辑不变。" },
+    { "typeKey": "DaShengLeiTai", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "大圣擂台活动，保持原有逻辑不变。" },
+    { "typeKey": "ActivityFundPassSign", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "活动签到，保持原有逻辑不变。" },
+    { "typeKey": "CrossWorldBoss", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "跨服世界Boss（type=17, ID=51, group_9999, 0x11），保持原有攻打、里程碑、击杀与榜单结算逻辑不变。" },
+    { "typeKey": "CrossGuildWar", "relationToLegacy": "IDENTICAL_TO_LEGACY", "description": "跨服宗门争霸（type=18, ID=52, group_9998, 0x1152），保持原有据点争夺与宗门锁定逻辑不变。" }
+  ],
+  "excludedWithReason": [
+    { "symbol": "VIP", "reason": "非本次 CrossMine 改动引入的上下文邻近枚举常量（OpType/ErrorMsgEnum/Protobuf 生成代码邻近行），与跨服矿脉争夺无关。" },
+    { "symbol": "GVE_START_FAIL", "reason": "非本次 CrossMine 改动引入的既有错误码枚举常量（ErrorMsgEnum 邻近行），与跨服矿脉争夺无关。" },
+    { "symbol": "DA_DAO_WIN", "reason": "非本次 CrossMine 改动引入的既有 OpType 枚举常量（OpType 邻近行），与跨服矿脉争夺无关。" },
+    { "symbol": "DA_DAO_JOIN", "reason": "非本次 CrossMine 改动引入的既有 OpType 枚举常量（OpType 邻近行），与跨服矿脉争夺无关。" },
+    { "symbol": "DA_DAO_FREE_ADD", "reason": "非本次 CrossMine 改动引入的既有 OpType 枚举常量（OpType 邻近行），与跨服矿脉争夺无关。" },
+    { "symbol": "NONE", "reason": "既有占位枚举常量，与跨服矿脉争夺无关。" },
+    { "symbol": "TYPE_FIELD_NUMBER", "reason": "Protobuf 自动生成的字段编号常量，非活动类型变体。" }
+  ],
+  "lifecycleFacets": [
+    { "facetId": "INIT", "coverage": "TOUCHED", "evidence": "ClassManager#initActivityClass 注册 CrossMine(19)；GameServer#start 与 CrossServer#start 注册 CrossMineConfigValidator#validateAll；DefaultActivityScopeResolver#resolveScopeKey 支持 CrossMine 战区映射" },
+    { "facetId": "QUERY", "coverage": "TOUCHED", "evidence": "ActivityHandler#crossMineInfo / crossMineBattleLog / crossMineRank 处理 11000601/11000609/1100060b；ActivityHandler#list 与 redPoint 保持零同步跨服 RPC；CrossActivityService#queryActivitySnapshot 新增 CrossMineActivity 分支" },
+    { "facetId": "VALIDATE", "coverage": "TOUCHED", "evidence": "CrossMineConfigValidator#validateAll 校验表结构并阻断 100701~100703 公会资产与 ItemType=7/8；ActivityHandler#crossMine* 校验等级/状态/次数；CrossMineActivity#executePlayerAction 校验矿脉 ID 与保护期" },
+    { "facetId": "MUTATE", "coverage": "TOUCHED", "evidence": "CrossMineActivity#challengeOccupy 与 claimOrAbandon 在 activityUid 邮箱串行更新矿位/积分/战报；CrossMinePlayerActivity 扣次、买次扣费与 PlayerHelper.addResources(..., false) 发奖" },
+    { "facetId": "PERSIST", "coverage": "TOUCHED", "evidence": "CrossMineActivity 经 CrossActivityStore 落库 t_game_activity（onEnd 调 CrossActivityService#flushActivityInMailbox）；CrossMinePlayerActivity 随 PlayerData.modules CBOR+Snappy 落盘" },
+    { "facetId": "RESET", "coverage": "TOUCHED", "evidence": "CrossMinePlayerActivity#ensureDailyReset 与 NewDay 重置每日次数；CrossMinePlayerActivity#onCrossActivityBound / onCrossPeriodChanged / onCrossActivityExpired 统一调用 clearPerPeriodState" },
+    { "facetId": "SERIALIZE", "coverage": "TOUCHED", "evidence": "protocol/src/main/proto/ActivityMsg.proto 新增 11000601~1100060c 消息；CrossMineActivity#toSnapshotPayload 与 CrossMinePlayerActivity#afterLoadFromDb 及 MineNodeState/MineScoreRecord/MineBattleLog/MineRankSnapshotEntry 均为 non-final + 无参构造 + @JsonIgnoreProperties(ignoreUnknown = true)" },
+    { "facetId": "COMPENSATE", "coverage": "TOUCHED", "evidence": "CrossMineActivity#settleExpiredNodesLocked 惰性期满发邮；onEnd() 留存 pendingEndNodeRewards 落库失败回滚 + CrossActivityService#loadActivitiesFromDb/periodicDirtySave/onNewDay 补偿；PlayerActivityBase#handleCrossRouteFailure 同 uid 迁移 1 次重试" }
+  ],
+  "legacyPaths": [
+    {
+      "pathName": "Pure Player Activity FirstCharge & ActivityHandler#list / redPoint",
+      "protectedBehavior": "既有单服玩家活动 FirstCharge 在 ActivityHandler#list / redPoint、不先查直写与 PlayerData.modules 冷重载下行为完全不变",
+      "regressionCaseId": "TC-CM-CONFIG-PROTO-AND-LEGACY-REGRESSION"
+    },
+    {
+      "pathName": "Existing CrossWorldBoss (ID=51, group_9999, 0x11) & CrossGuildWar (ID=52, group_9998, 0x1152)",
+      "protectedBehavior": "既有跨服活动 CrossWorldBoss 与 CrossGuildWar 的作用域解析、协议分发与双轨套件注册不受 CrossMine (ID=53, group_9997, 0x1153) 影响",
+      "regressionCaseId": "TC-CM-CONFIG-PROTO-AND-LEGACY-REGRESSION"
+    }
+  ],
+  "invariants": [
+    {
+      "invariantId": "INV-CM-01",
+      "statement": "单个玩家在同一个战区矿脉实例内同时最多占领 1 座矿脉，抢占新矿必先结算并释放旧矿",
+      "violationRisk": "同一玩家霸占多座高阶矿脉破坏战区资源平衡"
+    },
+    {
+      "invariantId": "INV-CM-02",
+      "statement": "矿脉处于保护期（now < protectEndTime）或已是本人占领时拒绝抢占且不消耗挑战次数",
+      "violationRisk": "玩家在保护期内被抢或被无效拦截白扣挑战次数"
+    },
+    {
+      "invariantId": "INV-CM-03",
+      "statement": "CrossMineActivity#onEnd() 必须先留存 pendingEndNodeRewards 并 flushActivityInMailbox(saveOrThrow) 持久化 finalSettled=true 后才异步发邮，失败回滚",
+      "violationRisk": "DB 异常导致永久漏发矿脉结算邮件或重启重复发奖"
+    },
+    {
+      "invariantId": "INV-CM-04",
+      "statement": "CrossMinePlayerActivity 所有显式返回 repeated RewardInfo 的入口均调用 PlayerHelper.addResources(..., false)",
+      "violationRisk": "客户端同时收到 RewardPush_55000501 与响应 RewardInfo 造成重复弹奖"
+    },
+    {
+      "invariantId": "INV-CM-05",
+      "statement": "CrossMineActivity 邮箱内严禁对 GameServer 发起同步阻塞 await RPC，发邮一律走异步 CrossMineMailSender",
+      "violationRisk": "Cross 邮箱与 Game 玩家虚拟线程互相等待导致集群死锁"
+    }
+  ],
+  "requiredRegressionCases": [
+    "TC-CM-TYPE-REGISTRY-AND-ZONE-SCOPE",
+    "TC-CM-OCCUPY-PROTECT-SINGLE-MINE",
+    "TC-CM-CLAIM-PLUNDER-AND-DAILY-BUY",
+    "TC-CM-END-SETTLE-MAIL-IDEMPOTENCY",
+    "TC-CM-RECOVERY-COLD-RELOAD-AND-PERIOD",
+    "TC-CM-CONFIG-PROTO-AND-LEGACY-REGRESSION"
+  ]
+}

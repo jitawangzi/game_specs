@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "CrossMine",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "9d81070be602944632dfda3ab4aeb65e92b3306dea867f495b881114935095f9",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "cd9295627f12f08b4c892ff9c257197c99ba0d38335439a6116bfca24a487084",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "73d791e3b80fd193240140d9d8f87e6c128f3935e41214252435d52d960c42c5",
+  "riskExemptions": [],
+  "cases": [
+    {
+      "id": "TC-CM-TYPE-REGISTRY-AND-ZONE-SCOPE",
+      "title": "双桶注册、战区隔离、等级门禁与零 RPC 红点/列表",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "testTypes": ["FUNCTIONAL", "COMPATIBILITY", "INTEGRATION"],
+      "requirementIds": ["BR-01", "BR-05", "AC-01"],
+      "designIds": ["DC-01", "DC-02", "DC-05", "DR-02", "TW-01"],
+      "variantKeys": ["CrossMine"],
+      "entryPointIds": [
+        "ActivityHandler#list",
+        "ActivityHandler#redPoint",
+        "ActivityHandler#crossMineInfo",
+        "CrossMineConfigValidator#validateAll"
+      ],
+      "facetIds": ["INIT", "QUERY"],
+      "invariantIds": ["INV-CM-05"],
+      "setup": ["初始化 ClassManager、ManagerHelper、InMemoryCrossActivityStore、多战区视图及 <10 级与 >=10 级玩家"],
+      "trigger": ["触发 onLeaderScheduleCheckForConfig、resolveScopeKey、list、redPoint、跨天 hasRed() 及低等级 11000601"],
+      "cleanup": ["清理活动与沙盒战区"],
+      "assertions": {
+        "protocol": [
+          { "target": "list.id53Count", "operator": "EQ", "expected": 1 },
+          { "target": "lowLevel.errorCode", "operator": "EQ", "expected": 57 }
+        ],
+        "serverState": [
+          { "target": "scopeKey.sandbox_cm", "operator": "EQ", "expected": "group_9997" },
+          { "target": "hasRed.crossDayLocal", "operator": "EQ", "expected": true }
+        ],
+        "sideEffects": [
+          { "target": "listAndRedPoint.syncCrossRpcCalls", "operator": "EQ", "expected": 0 }
+        ]
+      },
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossMineActivityTest.java#testTypeRegistryAndZoneScope"
+    },
+    {
+      "id": "TC-CM-OCCUPY-PROTECT-SINGLE-MINE",
+      "title": "并发抢占、保护期拦截、单人单矿切换、战力相等与战败扣次",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "testTypes": ["FUNCTIONAL", "CONCURRENCY", "NEGATIVE", "BOUNDARY"],
+      "requirementIds": ["BR-02", "BR-03", "EX-01", "EX-02", "AC-02"],
+      "designIds": ["DC-03", "DC-06", "DC-07"],
+      "variantKeys": ["CrossMine"],
+      "entryPointIds": [
+        "ActivityHandler#crossMineInfo",
+        "ActivityHandler#crossMineChallenge",
+        "ActivityHandler#crossMineBattleLog"
+      ],
+      "facetIds": ["VALIDATE", "MUTATE"],
+      "invariantIds": ["INV-CM-01", "INV-CM-02"],
+      "setup": ["战区处于 START 期，准备高/中/低/同战力玩家 A/B/C/D"],
+      "trigger": ["依次执行 461/462/463 拦截、战败扣次、战力相等胜出、多线程并发抢占、掠夺与单人单矿切换、战报查询与冷重载"],
+      "cleanup": ["清理测试玩家与活动"],
+      "assertions": {
+        "protocol": [
+          { "target": "invalidMine.errorCode", "operator": "EQ", "expected": 461 },
+          { "target": "selfOccupy.errorCode", "operator": "EQ", "expected": 462 },
+          { "target": "protectedMine.errorCode", "operator": "EQ", "expected": 463 },
+          { "target": "plunderChallenge.rewardsCount", "operator": "GTE", "expected": 1 }
+        ],
+        "serverState": [
+          { "target": "playerA.occupiedMineCount", "operator": "EQ", "expected": 1 },
+          { "target": "battleLogs.size", "operator": "LTE", "expected": 50 }
+        ],
+        "sideEffects": [
+          { "target": "zeroOutputPlunderMailCount", "operator": "EQ", "expected": 0 },
+          { "target": "plunderedOwnerMailId46Count", "operator": "EQ", "expected": 1 }
+        ],
+        "persistenceColdReload": [
+          { "target": "coldReload.restored", "operator": "EQ", "expected": true, "coldReloadEntity": "PlayerData.modules" }
+        ]
+      },
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossMineActivityTest.java#testOccupyProtectAndSingleMine"
+    },
+    {
+      "id": "TC-CM-CLAIM-PLUNDER-AND-DAILY-BUY",
+      "title": "绕过查询直接写、线性收获/撤离、464/465/52边界、跨天刷新与阶梯买次",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "testTypes": ["FUNCTIONAL", "STATE_TRANSITION", "NEGATIVE", "IDEMPOTENCY"],
+      "requirementIds": ["BR-04", "BR-05", "EX-01", "EX-03", "AC-02"],
+      "designIds": ["DC-03", "DC-06", "DC-07"],
+      "variantKeys": ["CrossMine"],
+      "entryPointIds": [
+        "ActivityHandler#crossMineChallenge",
+        "ActivityHandler#crossMineClaim",
+        "ActivityHandler#crossMineBuyCount",
+        "CrossMinePlayerActivity#ensureDailyReset",
+        "CrossMinePlayerActivity#receive"
+      ],
+      "facetIds": ["VALIDATE", "MUTATE", "RESET"],
+      "invariantIds": ["INV-CM-04"],
+      "bypassesPriorQuery": true,
+      "setup": ["玩家带昨日满额次数跨天且不先调 11000601 直接发起写入口"],
+      "trigger": ["验证绕过查询跨天重算、464/465/52/二次撤离、10分钟收获、满 maxHoldMinutes 自动释放、阶梯买次与余额不足、receive(1) 与冷重载"],
+      "cleanup": ["恢复虚拟时钟与清理"],
+      "assertions": {
+        "protocol": [
+          { "target": "notOwner.errorCode", "operator": "EQ", "expected": 464 },
+          { "target": "zeroClaim.errorCode", "operator": "EQ", "expected": 465 },
+          { "target": "invalidAction.errorCode", "operator": "EQ", "expected": 52 },
+          { "target": "buyOverLimit.errorCode", "operator": "EQ", "expected": 108 }
+        ],
+        "serverState": [
+          { "target": "fullHoldClaim.currentMineId", "operator": "EQ", "expected": 0 },
+          { "target": "dailyUsedCount.afterReset", "operator": "EQ", "expected": 1 }
+        ],
+        "sideEffects": [
+          { "target": "diamond100001.stepDeducted", "operator": "EQ", "expected": 300 },
+          { "target": "gold100002.addedNotify", "operator": "EQ", "expected": false }
+        ],
+        "persistenceColdReload": [
+          { "target": "coldReload.restored", "operator": "EQ", "expected": true, "coldReloadEntity": "PlayerData.modules" }
+        ]
+      },
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossMineActivityTest.java#testClaimPlunderAndDailyBuy"
+    },
+    {
+      "id": "TC-CM-END-SETTLE-MAIL-IDEMPOTENCY",
+      "title": "CLOSE只读/拒写、惰性期满释放、onEnd强刷回滚、幂等发邮与排行Tie-breaker",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "testTypes": ["FUNCTIONAL", "STATE_TRANSITION", "IDEMPOTENCY", "RECOVERY"],
+      "requirementIds": ["BR-04", "EX-01", "EX-04", "AC-03"],
+      "designIds": ["DC-03", "DC-06", "DR-01"],
+      "variantKeys": ["CrossMine"],
+      "entryPointIds": [
+        "CrossMineActivity#onEnd",
+        "ActivityHandler#crossMineRank",
+        "CrossActivityService#queryActivitySnapshot"
+      ],
+      "facetIds": ["PERSIST", "COMPENSATE"],
+      "invariantIds": ["INV-CM-03", "INV-CM-05"],
+      "setup": ["战区存在占领玩家及同分/不同分积分记录；注入 CrossMineMailSender 与 InMemoryCrossActivityStore"],
+      "trigger": ["验证惰性期满、onEnd 落库失败回滚与 periodicDirtySave 拦截、补偿重试、重复 onEnd、CLOSE 拒写与只读查榜分页钳位及 Tie-breaker"],
+      "cleanup": ["重置测试存储与发邮器"],
+      "assertions": {
+        "protocol": [
+          { "target": "closeChallenge.errorCode", "operator": "GT", "expected": 0 },
+          { "target": "rank.tieBreaker", "operator": "EQ", "expected": "EARLY_UPDATE_FIRST" },
+          { "target": "rank.unrankedMyRank", "operator": "EQ", "expected": 0 }
+        ],
+        "serverState": [
+          { "target": "afterFail.finalSettled", "operator": "EQ", "expected": false },
+          { "target": "afterCompensate.finalSettled", "operator": "EQ", "expected": true }
+        ],
+        "sideEffects": [
+          { "target": "afterFail.mailCount", "operator": "EQ", "expected": 0 },
+          { "target": "afterDuplicateOnEnd.mailSendTimes", "operator": "EQ", "expected": 1 }
+        ],
+        "persistenceColdReload": [
+          { "target": "coldReload.finalSettled", "operator": "EQ", "expected": true, "coldReloadEntity": "CrossMineActivity" }
+        ]
+      },
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossMineActivityTest.java#testEndSettleMailIdempotency"
+    },
+    {
+      "id": "TC-CM-RECOVERY-COLD-RELOAD-AND-PERIOD",
+      "title": "快照冷重载、跨期/空窗重绑、旧uid防错打397与路由缺失不降级",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "testTypes": ["FUNCTIONAL", "RECOVERY", "STATE_TRANSITION"],
+      "requirementIds": ["BR-05", "EX-05", "AC-03"],
+      "designIds": ["DC-06", "DC-07", "DR-02"],
+      "variantKeys": ["CrossMine"],
+      "entryPointIds": [
+        "CrossMineActivity#afterLoadFromDb",
+        "CrossMinePlayerActivity#onCrossActivityBound",
+        "CrossMinePlayerActivity#onCrossPeriodChanged",
+        "CrossMinePlayerActivity#onCrossActivityExpired",
+        "PlayerActivityBase#handleCrossRouteFailure"
+      ],
+      "facetIds": ["PERSIST", "RESET", "SERIALIZE", "COMPENSATE"],
+      "invariantIds": ["INV-CM-05"],
+      "setup": ["保存玩家快照并构造 CrossMineActivity JSON 与跨期实例 uid2"],
+      "trigger": ["执行 CborSnappyUtil.decompress 冷重载、afterLoadFromDb 兼容增删与仅 warn、同 uid 迁移 1 次重试、路由缺失抛异常、旧 uid1 错打报 397 与空窗重绑"],
+      "cleanup": ["清理测试快照与目录路由"],
+      "assertions": {
+        "protocol": [
+          { "target": "staleUidWrite.errorCode", "operator": "EQ", "expected": 397 }
+        ],
+        "serverState": [
+          { "target": "afterPeriodBound.myTotalScore", "operator": "EQ", "expected": 0 },
+          { "target": "afterExpired.crossActivityUid", "operator": "EQ", "expected": 0 }
+        ],
+        "sideEffects": [
+          { "target": "routeMissing.fallbackLoadBalancer", "operator": "EQ", "expected": false }
+        ],
+        "persistenceColdReload": [
+          { "target": "coldReload.restoredAndCleaned", "operator": "EQ", "expected": true, "coldReloadEntity": "PlayerData.modules / CrossMineActivity" }
+        ]
+      },
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossMineActivityTest.java#testRecoveryColdReloadAndPeriod"
+    },
+    {
+      "id": "TC-CM-CONFIG-PROTO-AND-LEGACY-REGRESSION",
+      "title": "配置校验、热重载注册与旧活动表征冷重载回归",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "testTypes": ["COMPATIBILITY", "CHARACTERIZATION", "NEGATIVE"],
+      "requirementIds": ["BR-01", "AC-01"],
+      "designIds": ["DC-01", "DC-04"],
+      "variantKeys": ["CrossMine", "FirstCharge", "CrossWorldBoss", "CrossGuildWar"],
+      "entryPointIds": [
+        "CrossMineConfigValidator",
+        "validateAll",
+        "ActivityHandler"
+      ],
+      "facetIds": ["INIT", "QUERY", "VALIDATE", "PERSIST"],
+      "invariantIds": ["INV-CM-04"],
+      "bypassesPriorQuery": true,
+      "setup": ["加载 ActivityCrossMineManager 与既有代表旧活动 FirstCharge、CrossWorldBoss、CrossGuildWar"],
+      "trigger": ["执行 CrossMineConfigValidator.validateAll、拦截 200001/100701/溢出配置、FirstCharge 不先查直写冷重载表征、及 CrossWorldBoss/CrossGuildWar 兼容校验"],
+      "cleanup": ["恢复配置管理器状态"],
+      "assertions": {
+        "protocol": [
+          { "target": "firstCharge.legacyBehavior", "operator": "EQ", "expected": "IDENTICAL_TO_LEGACY" },
+          { "target": "crossWorldBoss.suiteId", "operator": "EQ", "expected": 17 }
+        ],
+        "serverState": [
+          { "target": "validator.autoBoxAndGuildAssetBlocked", "operator": "EQ", "expected": true }
+        ],
+        "persistenceColdReload": [
+          { "target": "coldReload.firstChargeLegacy", "operator": "EQ", "expected": true, "coldReloadEntity": "FirstChargeActivity" }
+        ]
+      },
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossMineActivityTest.java#testConfigProtoAndLegacyRegression"
+    },
+    {
+      "id": "TC-CM-LIVE-CLUSTER-ACCEPTANCE-SUITE",
+      "title": "双轨验收套件（CONTRACT + MATRIX_SCAN）与面板检查",
+      "priority": "P1",
+      "status": "VERIFIED",
+      "testTypes": ["FUNCTIONAL", "INTEGRATION", "SECURITY"],
+      "requirementIds": ["BR-06", "AC-04"],
+      "designIds": ["DC-08", "TW-02"],
+      "variantKeys": ["CrossMine"],
+      "entryPointIds": [
+        "CrossMineModuleAcceptanceSuite#runContractCases"
+      ],
+      "facetIds": ["INIT", "MUTATE", "COMPENSATE"],
+      "invariantIds": ["INV-CM-01", "INV-CM-02"],
+      "setup": ["注册 CrossMineModuleAcceptanceSuite(0x1153) 至 ModuleAcceptanceEngine"],
+      "trigger": ["运行 AcceptanceRunMode.ALL 覆盖 6 矿脉/3 买次档/4 排行档与全量 MATRIX_SCAN"],
+      "cleanup": ["清理沙盒战区 group_9997"],
+      "assertions": {
+        "protocol": [
+          { "target": "suiteReport.passed", "operator": "EQ", "expected": true }
+        ],
+        "serverState": [
+          { "target": "matrixScan.rowsCount", "operator": "GTE", "expected": 1 }
+        ]
+      },
+      "automationCarrier": "game/src/test/java/cn/game/games/net/game/module/activity/CrossMineActivityTest.java#testLiveClusterAcceptanceSuite"
+    }
+  ]
+}
