@@ -1,13 +1,13 @@
-# 本服功能规格与任务仓库 (`specs`)
+# 本服功能规格与任务仓库 (`.ai-specs`)
 
-本目录为独立 Git 仓库（`game_specs.git`，分支 `main`），已由外层 `.ai-workspace/.gitignore` 隔离。
+本目录为独立 Git 仓库（`game_specs.git`，分支 `main`），平铺于宿主根目录，已由宿主根 `.gitignore` 隔离。
 
 - **定位**：**仅保存本游戏服务端已有/开发中业务功能、研发测试平台与长期大类专项**的设计文档（`01_server_rules.md`、`06_design_contract.md`、`05_test_plan.md` 等）、任务记录（`tasks/`）、跨任务发现（`findings/`）及输入/变更证据（`.artifacts/`）。
 - **目录治理原则**：
   - **独立业务功能 / 核心平台**：使用 `PascalCase` 新建功能目录（如 `Dragon`、`GmAndTestPlatform`）；
   - **零星 Bug 修复、环境/构建排查、小专项优化**：**复用既有大类 Feature**（如 `ServerArchitectureAndAgentReadiness`、`ProjectDocumentation`、`GmAndTestPlatform`）并分配独立 `-TaskId`，不再为单次小任务新建零散顶层目录。
 - **边界**：目录存在不代表功能已完成上线或已批准，实际进度以对应 `tasks/` 与当前源码为准。
-- **全景入口**：[项目根 README](../../README.md) · [工作区说明](../README.md) · [知识索引](../context/README.md)
+- **全景入口**：[项目根 README](../README.md) · [工作区说明](../.ai-workspace/README.md) · [知识索引](../.ai-workspace/context/README.md)
 
 ---
 
@@ -36,8 +36,8 @@
 - `.artifacts/` 随本仓库保存；本机 Session/Grant/owner、`.lock` 与宿主 `.runtime/` 不作为可迁移权限。
 - 同步前先审阅暂存 diff，不要默认 `git add .`：
   ```powershell
-  git -C .ai-workspace/specs status
-  git -C .ai-workspace/specs add -- <本任务文件>
-  git -C .ai-workspace/specs diff --cached
-  # 随后在 specs 目录内执行 ./commit.cmd -Message "说明" 或普通 git commit / push；拉取执行 ./pull.cmd
+  git -C .ai-specs status
+  git -C .ai-specs add -- <本任务文件>
+  git -C .ai-specs diff --cached
+  # 随后在 .ai-specs 目录内执行 ./commit.cmd -Message "说明" 或普通 git commit / push；拉取执行 ./pull.cmd
   ```
