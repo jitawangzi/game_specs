@@ -1,0 +1,860 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ArchitectureGuardPlatform",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "8c5fd9cf72e3652f282ce440a916d62e884d9c150595231fd2cd6dd61dccfb13",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "c03d8d5e0acf62970f46d86a7cf216b2f846c5f70499ff9d64cbada7adfb27fe",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "6069cb80f365de7853e934ef85a9d0c4981bdd2cbf551554e5cc14cfa8dd9d53",
+  "cases": [
+    {
+      "id": "TC-AGP-01",
+      "title": "静态字节码架构门禁五大确定性规则、缺失目录 Fail-Closed 与冻结基线棘轮正反例验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "BR-01",
+        "BR-02",
+        "EX-04",
+        "AC-01"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-02",
+        "DC-03",
+        "DR-06",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-ARCH-STATIC-RATCHET"
+      ],
+      "entryPointIds": [
+        "GameBaseHandler"
+      ],
+      "variantKeys": [
+        "ARCH_FORBIDDEN_API",
+        "ARCH_STATELESS_SINGLETON",
+        "ARCH_CROSS_BOUNDARY",
+        "ARCH_PERSISTENCE_WIRING",
+        "ARCH_PROD_TEST_ISOLATION"
+      ],
+      "facetIds": [
+        "VALIDATE"
+      ],
+      "setup": [
+        "完成 util/core/game/login/hotupdate-agent 五个模块生产类编译并确保 target/classes 非空",
+        "加载受控冻结基线 game/src/test/resources/arch-guard-baseline.json",
+        "使用 java.lang.classfile.ClassFile.of().build(...) 在临时目录合成五大规则及子规则样本：ARCH_FORBIDDEN_API、ARCH_STATELESS_SINGLETON（含非单例 PlayerActivityManager 合规样本）、ARCH_CROSS_BOUNDARY（含 gm.acceptance.. 排除与接口/枚举/Record/纯 DTO 合规样本）、ARCH_PERSISTENCE_WIRING（缺无参构造、未覆写或恒返 null 的 DbEntity#getMapperClass、独立表 DbEntity 字段未标 transient/@JsonIgnore）、ARCH_PROD_TEST_ISOLATION、空白/未备案 @ArchitectureGuardExempt、含 * 通配符损坏基线、以及棘轮超限/可收紧样本"
+      ],
+      "trigger": [
+        "运行 ArchitectureBytecodeScanner 扫描 5 模块真实 target/classes 并经 FrozenBaselineStore 比对",
+        "对缺失/空目录、各合成违规/合规样本、棘轮超限与可收紧场景、空白豁免与损坏基线执行扫描与加载校验"
+      ],
+      "assertions": {
+        "serverState": [
+          {
+            "target": "newViolationsAcrossFiveModules",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "syntheticViolationsDetectedRuleCount",
+            "operator": "EQ",
+            "expected": 5
+          },
+          {
+            "target": "persistenceWiringSubrulesDetectedCount",
+            "operator": "EQ",
+            "expected": 3
+          },
+          {
+            "target": "playerActivityManagerAndCrossDtoFalsePositives",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "missingOrEmptyClassesDirThrowsIllegalStateException",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "ratchetOverflowFailsAndShrinkableLogsHint",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "blankExemptOrWildcardBaselineRejectedFailClosed",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "baselineFileMutatedDuringScan",
+            "operator": "EQ",
+            "expected": false
+          }
+        ]
+      },
+      "cleanup": [
+        "删除临时目录中合成的 .class 文件与临时基线 JSON 文件"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/arch/ArchitectureGuardSuiteTest.java#testFiveStaticRulesBaselineRatchetAndFailClosed"
+    },
+    {
+      "id": "TC-AGP-02",
+      "title": "MailboxExecutionScope 动态自挂载强自检、lambda$* 闭包、无代理降级与三类豁免域验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "BOUNDARY",
+        "CONCURRENCY"
+      ],
+      "requirementIds": [
+        "BR-03",
+        "BR-04",
+        "EX-05",
+        "AC-02"
+      ],
+      "designIds": [
+        "DC-04",
+        "DC-05",
+        "DC-06",
+        "DR-01",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-MAILBOX-SERIAL-OWNERSHIP"
+      ],
+      "entryPointIds": [
+        "MailboxProcessor",
+        "PlayerInspectService"
+      ],
+      "variantKeys": [
+        "DEV",
+        "TEST",
+        "CHECK",
+        "INIT_AND_LOAD",
+        "SAVE_SNAPSHOT",
+        "GM_AND_INSPECT",
+        "WARN_ONLY",
+        "FAIL_FAST"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "MUTATE",
+        "VALIDATE"
+      ],
+      "setup": [
+        "在 RuntimeArchitectureGuardTest 首行调用 ModuleMailboxGuardInstaller.installIfEligible() 并确保 isBytecodeGuardInstrumented() 为 true",
+        "创建包含 int/long/double/String 字段及 lambda$* 内部修改方法的测试 BasePlayerModule 子类并初始化绑定 owner playerId",
+        "准备所属邮箱线程、另一玩家邮箱线程、未绑定线程以及三类框架豁免域入口（PlayerDataSnapshot/SimplePlayer/PlayerInspectService/Player#toGmProto）"
+      ],
+      "trigger": [
+        "并发多线程调用 ModuleMailboxGuardInstaller.installIfEligible() 验证幂等门闩",
+        "在所属邮箱、MailboxProcessor 与 InlineSandboxProcessor 下读写四类型字段与 lambda$*",
+        "在跨玩家邮箱与未绑定线程下分别测试 PUTFIELD/GETFIELD 在 TEST/CHECK/DEV 下的裁决行为",
+        "触发无代理降级显式写入口 verifyExplicitMutationOwnership（PlayerWriteGuard#begin、PlayerHelper#addResources/delResources）跨玩家/未绑定拦截",
+        "在 INIT_AND_LOAD、SAVE_SNAPSHOT、GM_AND_INSPECT 豁免域内执行跨线程访问并访问基类 7 个框架字段"
+      ],
+      "assertions": {
+        "serverState": [
+          {
+            "target": "isBytecodeGuardInstrumented",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "fourTypeFieldStackBalanceAndValuesMatch",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "baseModuleSevenFrameworkFieldsSkipped",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "crossMailboxPutfieldIncludingLambdaThrowsWriteViolation",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "crossMailboxGetfieldThrowsInTestCheckAndWarnsInDev",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "explicitMutationOwnershipFallbackBlocksCrossMailbox",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "exemptScopeFalsePositives",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "regression": [
+          {
+            "target": "scopedValueUnboundAfterExit",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "在 finally 中恢复 ServerContext RunMode 与 game.guard.enforcement 系统属性"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/RuntimeArchitectureGuardTest.java#testMailboxScopeDynamicAttachLambdaWeavingAndExemptions"
+    },
+    {
+      "id": "TC-AGP-03",
+      "title": "双域持久化往返闭环、14 项冻结白名单、嵌套遍历边界、写保护门禁与独立表 Mapper 核验",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "BOUNDARY",
+        "COMPATIBILITY"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "EX-03",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-07",
+        "DC-08",
+        "DR-02",
+        "DR-03",
+        "TW-03"
+      ],
+      "invariantIds": [
+        "INV-REQUEST-PERSISTENCE-AND-REWARD-CLOSURE"
+      ],
+      "entryPointIds": [
+        "GameBaseHandler",
+        "MailListRequest_12000001",
+        "MailReceiveRequest_12000005",
+        "GuildInfoRequest_40000021",
+        "GuildDonateRequest_40000067"
+      ],
+      "variantKeys": [
+        "TEST",
+        "FAIL_FAST",
+        "GM_AND_INSPECT",
+        "SAVE_SNAPSHOT",
+        "INIT_AND_LOAD"
+      ],
+      "facetIds": [
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "SERIALIZE"
+      ],
+      "setup": [
+        "构造修改未备案 transient/@JsonIgnore 字段的常规/混合测试模块",
+        "准备含 LEGACY_TRANSIENT_RUNTIME_FIELDS 字段（如 AbstractItemNoStackModule#id_items、BattleModule 单局字段、FriendModule#myApplications）与嵌套 POJO transient 字段（PlayerActivityManager#player、Mail#attachmentList）的测试模块",
+        "准备含深度 >8 链条、自引用环、超过 200 元素无序 Map/Set 与 Date/UUID/TemporalAccessor/AtomicBoolean/Optional 值对象的嵌套测试模块",
+        "准备无 PlayerWriteGuard（isWriteGuardEntered=false）主表修改反例、混合模块（仅改主表字段）、独立表 DbEntity 修改模块（含沙盒号段 playerId >= 900_000_000_000L）以及不开启 PlayerWriteGuard 的只读查询夹具"
+      ],
+      "trigger": [
+        "经 GameBaseHandler/RequestInvariantAuditor 触发 invokerEntered=true 且 errorCode=0 的双域审计",
+        "对主表变更模块执行 CborSnappyUtil.compress 与 CborSnappyUtil.decompress 冷读快照对比",
+        "分别测试无 PlayerWriteGuard 主表变更、嵌套遍历边界、独立表漏调 DAO 写方法与调用 DAO 写方法（含沙盒短路前登记）"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "compliantQueryAndHybridErrorCode",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "serverState": [
+          {
+            "target": "unregisteredTransientMutationTriggersRoundtripMismatch",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "mainMutationWithoutWriteGuardBlocked",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "standaloneMutationWithoutDaoTriggersViolation",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "nestedBoundsAndValueTypesPreservedWithoutOpaqueFallback",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "frozenWhitelistAndNestedTransientFalsePositives",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "cborDecompressRoundtripMatchesAfterMainDomainSnapshot",
+            "operator": "EQ",
+            "expected": true,
+            "coldReloadEntity": "cn.game.games.cache.entity.PlayerData"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "hybridMainTableOnlyAndReadOnlyMailListFalsePositives",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "activeSessionRemovedInFinally",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "basePlayerModuleInspectStateUnchanged",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "清理测试沙盒玩家与 ThreadLocal 审计会话"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/RuntimeArchitectureGuardTest.java#testDualDomainPersistenceClosureFrozenWhitelistAndStandaloneMapper"
+    },
+    {
+      "id": "TC-AGP-04",
+      "title": "回包 RewardInfo 守恒、两类推送抵扣、早退错误码、系统/内部协议豁免、嵌套重入与重复 seq 防误报",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "BOUNDARY",
+        "IDEMPOTENCY"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "EX-03",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-07",
+        "DC-09",
+        "DR-04",
+        "TW-04"
+      ],
+      "invariantIds": [
+        "INV-REQUEST-PERSISTENCE-AND-REWARD-CLOSURE"
+      ],
+      "entryPointIds": [
+        "GameBaseHandler",
+        "ServerHandler",
+        "PlayerLoginRequest_01000001",
+        "PlayerReconnecRequest_01000065",
+        "PlayerHeartbeatRequest_01000005",
+        "PlayerLogoutRequest_01000003",
+        "ItemUseRequest_0b000003",
+        "ItemSellRequest_0b000007",
+        "ShopHeishiRefreshRequest_15000005"
+      ],
+      "variantKeys": [
+        "TEST",
+        "FAIL_FAST",
+        "DEV",
+        "WARN_ONLY"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "MUTATE",
+        "SERIALIZE",
+        "RESET"
+      ],
+      "setup": [
+        "准备覆盖 ItemUseRequest_0b000003、ItemSellRequest_0b000007、ShopHeishiRefreshRequest_15000005 与含 !isMirrorToRealClient() 早退分支的 GameClient 模拟夹具",
+        "准备 4 个生命周期豁免协议（PlayerLoginRequest_01000001/PlayerReconnecRequest_01000065/PlayerHeartbeatRequest_01000005/PlayerLogoutRequest_01000003）与 3 类内部/管理处理器（0x7d ServerHandler、0x77 GmBaseHandler、0x6f TestHandler）"
+      ],
+      "trigger": [
+        "触发未调 addResources 伪造/超额 RewardInfo 回包",
+        "触发 addResources(notify=false) 未推送且漏填定义了 RewardInfo 字段的 Response",
+        "触发批量 addResources(notify=true) 下发 eventDispatchDepth==0 的 RewardPush_55000501 与 RewardShowPush_55002501",
+        "触发 eventDispatchDepth>0 期间推送同物品 ID RewardPush_55000501 但主响应漏填",
+        "触发 PlayerErrorPush_01000099 非零错误码早退与重复 seq 缓存重放（invokerEntered=false）",
+        "对 4 个生命周期协议及 0x7d/0x77/0x6f 处理器调用 RequestInvariantAuditor.beginRequest 并在外层会话内执行嵌套 beginRequest"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "forgedOrExceededRewardThrowsExceedsLedger",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "omittedDirectRewardThrowsOmitted",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "eventDepthPushDoesNotMaskMainResponseOmission",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "rewardPushAndShowPushErrorPushAndDupSeqZeroFalsePositives",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "nonMirrorCaptureStillRecordsErrorCodeAndRewards",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "lifecycleInternalHandlersAndNestedBeginRequestReturnNull",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "rewardInfoNormalizedFieldCount",
+            "operator": "EQ",
+            "expected": 20
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "eventDispatchDepthResetToZero",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "playerHelperAddResourcesBehaviorUnchanged",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "复位 ACTIVE_CAPTURE、ACTIVE_SESSION、eventDispatchDepth 与 RunMode"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/RuntimeArchitectureGuardTest.java#testRewardLedgerConservationPushDeductionErrorPushAndReplay"
+    },
+    {
+      "id": "TC-AGP-05",
+      "title": "ArchitectureInvariantError 五大执行边界零盲区防吞验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "NEGATIVE",
+        "CONCURRENCY",
+        "RECOVERY"
+      ],
+      "requirementIds": [
+        "EX-02",
+        "AC-02",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-10",
+        "TW-04"
+      ],
+      "invariantIds": [
+        "INV-MAILBOX-SERIAL-OWNERSHIP",
+        "INV-REQUEST-PERSISTENCE-AND-REWARD-CLOSURE"
+      ],
+      "entryPointIds": [
+        "GameBaseHandler",
+        "MailboxProcessor",
+        "ProtocolSimulationService",
+        "ModuleAcceptanceEngine"
+      ],
+      "variantKeys": [
+        "FAIL_FAST",
+        "TEST"
+      ],
+      "facetIds": [
+        "COMPENSATE"
+      ],
+      "setup": [
+        "准备主动抛出 ArchitectureInvariantError（含原因链包装）的受控测试桩",
+        "搭建覆盖 BaseHandler/GameBaseHandler、MailboxProcessor（带重试 ErrorHandler）、ProtocolSimulationService#invoke（含前后快照双错保留首个根因）/#invokeConcurrent/#captureSnapshotSafe、AcceptanceContext/ModuleAcceptanceEngine、Player#handleFail 与 FuncModule#gmUnlockAllFuncs 的测试夹具"
+      ],
+      "trigger": [
+        "依次经五大执行边界触发 ArchitectureInvariantError 并捕获抛出异常、日志及任务/报告状态"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "baseHandlerDoesNotConvertInvariantErrorToErrorCode",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "protocolSimulationInvokeUnwrapsFirstRootCauseWithoutTimeout",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "mailboxProcessorRetryCountOnInvariantError",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "invokeConcurrentRethrowsAndNeverReturnsOkTrue",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "acceptanceContextMarksAssertionFailedAndEngineRethrows",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "playerHandleFailAndGmUnlockAllFuncsRethrow",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "logicExceptionStillConvertedToBusinessErrorCode",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "关闭临时邮箱处理器与并发虚拟线程夹具"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/RuntimeArchitectureGuardTest.java#testArchitectureInvariantErrorNeverSwallowedAcrossAllFiveBoundaries"
+    },
+    {
+      "id": "TC-AGP-06",
+      "title": "RunMode.PRODUCTION 与 RunMode.PRESSURE 物理短路、空白模式串防护与 PUTFIELD 不可降级回归验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "COMPATIBILITY",
+        "NEGATIVE",
+        "PERFORMANCE"
+      ],
+      "requirementIds": [
+        "BR-04",
+        "BR-05",
+        "EX-01",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-05",
+        "DC-06",
+        "DC-07",
+        "DR-05",
+        "TW-05"
+      ],
+      "invariantIds": [
+        "INV-PROD-PRESSURE-ZERO-OVERHEAD",
+        "INV-MAILBOX-SERIAL-OWNERSHIP"
+      ],
+      "entryPointIds": [
+        "GameBaseHandler",
+        "MailboxProcessor"
+      ],
+      "variantKeys": [
+        "PRODUCTION",
+        "PRESSURE",
+        "DISABLED",
+        "WARN_ONLY",
+        "DEV",
+        "TEST"
+      ],
+      "facetIds": [
+        "INIT",
+        "VALIDATE",
+        "MUTATE",
+        "SERIALIZE"
+      ],
+      "setup": [
+        "记录当前 ServerContext RunMode、server.run.mode 与 game.guard.enforcement 初始值"
+      ],
+      "trigger": [
+        "在 RunMode.PRODUCTION 与 RunMode.PRESSURE 下同时设置 game.guard.enforcement=FAIL_FAST 并调用模式解析、beforeWrite/beforeRead 与 RequestInvariantAuditor.beginRequest",
+        "将 server.run.mode 设为纯空白字符串调用 ServerContext#setRunMode()",
+        "在 RunMode.DEV 与 RunMode.TEST 下设置 game.guard.enforcement=WARN_ONLY 并触发跨线程 PUTFIELD"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "beginRequestReturnsNullInProdAndPressure",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "enforcementModeInProdAndPressure",
+            "operator": "EQ",
+            "expected": "DISABLED"
+          },
+          {
+            "target": "blankServerRunModeDoesNotThrowIllegalArgument",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "warnOnlyNeverDowngradesPutfieldInNonProd",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "prodAndPressureSkipWeavingAndGuardChecks",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "originalRunModeAndSystemPropertyRestored",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "finally 无条件恢复原 RunMode 与全部系统属性"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/RuntimeArchitectureGuardTest.java#testProductionAndPressureShortCircuitAndPutfieldHardBlock"
+    },
+    {
+      "id": "TC-AGP-07",
+      "title": "旧分发代表协议表征回归验证（跨自然日 NewDay 后不先查直写与冷重载）",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "CHARACTERIZATION",
+        "FUNCTIONAL",
+        "COMPATIBILITY",
+        "STATE_TRANSITION"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "EX-03",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-08",
+        "DR-03",
+        "DR-05",
+        "TW-05"
+      ],
+      "invariantIds": [
+        "INV-REQUEST-PERSISTENCE-AND-REWARD-CLOSURE"
+      ],
+      "entryPointIds": [
+        "ShopItemListRequest_15000001",
+        "ShopItemBuyRequest_15000003",
+        "GuildDonateRequest_40000067",
+        "MailListRequest_12000001",
+        "GameBaseHandler",
+        "ModuleAcceptanceEngine"
+      ],
+      "variantKeys": [
+        "ShopItemBuyRequest_15000003",
+        "GuildDonateRequest_40000067",
+        "MailListRequest_12000001"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "RESET",
+        "SERIALIZE",
+        "COMPENSATE"
+      ],
+      "bypassesPriorQuery": true,
+      "setup": [
+        "在未修改生产代码的基线上创建隔离沙盒玩家，准备有限购商店商品、公会与邮件前置夹具（经 GameBaseHandler 与 ModuleAcceptanceEngine 正式分发链路）"
+      ],
+      "trigger": [
+        "发送 ShopItemListRequest_15000001 查询并购买 ShopItemBuyRequest_15000003 至限购满额（确认未触发 NewDay 时再购返回 shop_item_buy_count_max）",
+        "通过 DateUtil 虚拟时钟推进至次日自然日 00:00 后按 ShopModule 机制触发 EventTypeEnum.NewDay / PlayerHelper.refreshDay，不先发 ShopItemListRequest_15000001 查询直接发起 ShopItemBuyRequest_15000003 写操作",
+        "执行 GuildDonateRequest_40000067 与 MailListRequest_12000001",
+        "经 CborSnappyUtil.compress 与 CborSnappyUtil.decompress 冷读重建 PlayerData 模块实例并核对状态"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "legacyRepresentativeProtocolsErrorCode",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "repeatBuyBeforeNewDayReturnsQuotaMax",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "postNewDayDirectBuyWithoutQuerySucceeded",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "guildDonateUpdatedAndMailListReadOnly",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "cborSnappyDecompressedShopAndGuildStateMatchesMemory",
+            "operator": "EQ",
+            "expected": true,
+            "coldReloadEntity": "cn.game.games.cache.entity.PlayerData"
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "realDatabaseWritesForSandbox",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "regression": [
+          {
+            "target": "legacyDistributionBehaviorIdenticalBeforeAndAfterGuards",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "复位 DateUtil 虚拟时钟偏移并释放隔离沙盒玩家"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/RuntimeArchitectureGuardTest.java#testLegacyProtocolCharacterizationBypassQueryAndColdReload"
+    },
+    {
+      "id": "TC-AGP-08",
+      "title": "FAIL_FAST 激活态下已注册存量双轨验收套件进程内回归验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "INTEGRATION",
+        "COMPATIBILITY"
+      ],
+      "requirementIds": [
+        "BR-01",
+        "BR-05",
+        "AC-01",
+        "AC-03",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-03",
+        "DR-05",
+        "TW-05"
+      ],
+      "invariantIds": [
+        "INV-REQUEST-PERSISTENCE-AND-REWARD-CLOSURE",
+        "INV-MAILBOX-SERIAL-OWNERSHIP"
+      ],
+      "entryPointIds": [
+        "ModuleAcceptanceEngine",
+        "ProtocolSimulationService",
+        "ShopItemListRequest_15000001",
+        "ShopItemBuyRequest_15000003",
+        "ItemUseRequest_0b000003",
+        "GuildDonateRequest_40000067",
+        "MailListRequest_12000001"
+      ],
+      "variantKeys": [
+        "FAIL_FAST",
+        "TEST"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "VALIDATE",
+        "MUTATE",
+        "PERSIST",
+        "SERIALIZE",
+        "COMPENSATE"
+      ],
+      "setup": [
+        "确保 ModuleMailboxGuardInstaller.isBytecodeGuardInstrumented() 为 true 且 game.guard.enforcement=FAIL_FAST"
+      ],
+      "trigger": [
+        "在 RuntimeArchitectureGuardTest 中直接驱动 ModuleAcceptanceEngine 已注册的存量双轨验收套件（Item/Shop/Guild）"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "registeredSuitesUnderFailFastSuccess",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "serverState": [
+          {
+            "target": "registeredSuitesFailedCases",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "sandboxDatabaseWritesAndLeakedSessionCount",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "regression": [
+          {
+            "target": "existingAcceptanceReportsConsistent",
+            "operator": "UNCHANGED",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "释放测试期间创建的沙盒玩家并恢复系统属性"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/RuntimeArchitectureGuardTest.java#testRegisteredAcceptanceSuitesUnderFailFast"
+    }
+  ],
+  "riskExemptions": []
+}
