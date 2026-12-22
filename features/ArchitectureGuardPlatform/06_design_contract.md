@@ -208,7 +208,7 @@
     - `playerId <= 0`、目标 `Player` 不存在、或协议属于以下系统生命周期与内部管理集合时返回 `null`：
       - 登录、重连、心跳、登出：`PlayerLoginRequest_01000001`、`PlayerReconnecRequest_01000065`、`PlayerHeartbeatRequest_01000005`、`PlayerLogoutRequest_01000003`；
       - 内部服务器间 RPC/发货转发与 GM/测试通道：高 8 位模块号为 **`0x7d`（`ServerHandler`）**、**`0x77`（`GmBaseHandler`）**、**`0x6f`（`TestHandler`，全名 `cn.game.games.net.game.handler.TestHandler`，继承自 `GameBaseHandler`）**，或当前 Handler 实例 `instanceof GmBaseHandler` / `instanceof ServerHandler`；
-      - Handler 类或目标方法标注了合法备案的 `@ArchitectureGuardExempt`。
+      - Handler 类标注了声明对应运行时规则名（`RUNTIME_REQUEST_AUDIT` 总豁免，或 `RUNTIME_REWARD_AUDIT` 仅豁免奖励守恒）的 `@ArchitectureGuardExempt`（注：因 `Invoker` 为单方法函数式接口且 `BaseHandler#CMD_INVOKERS` 未保存目标 `Method`，阶段一运行时豁免仅支持 Handler 类级，不支持方法级）。
   - **最外层重入保护与 `invokerEntered` 真执行门禁**：
     - 若 `ACTIVE_SESSION.get() != null`（嵌套子分发），`beginRequest` 返回 `null`，仅最外层会话在 `finally` 无条件执行 `ACTIVE_SESSION.remove()`；
     - `BaseHandler#dispatch` 在通过 `if (client.needProcess(protocol) && this.checkExt(client, protocol))` 后、执行 `invoker.invoke(client, message)` 前回调 `beforeInvokerInvoke(client, protocol)`，`GameBaseHandler` 在该钩子内调用 `RequestInvariantAuditor.markInvokerEntered(scopes.get().size() > depth)`；
