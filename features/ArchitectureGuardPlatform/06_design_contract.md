@@ -141,7 +141,7 @@
 - **DC-02 存量违规精确冻结基线与棘轮收敛契约（依据：`BR-02`, `EX-04`, `AC-01`）**：
   - 冻结基线存储于 `game/src/test/resources/arch-guard-baseline.json`，顶层结构固定为：
     `{ "schemaVersion": "1.0", "entries": [ { "ruleId": "...", "ownerClass": "cn.game...", "memberSignature": "methodName(Desc) or fieldName:Desc", "targetSymbol": "...", "maxAllowedCount": 1, "reason": "历史存量冻结，禁止扩容" } ], "approvedExempts": [ { "ownerClass": "...", "memberSignature": "<class> or member", "rules": ["RULE_ID"], "reason": "不少于10字的具体技术理由" } ] }`；
-  - `FrozenBaselineStore` 加载基线时开启重复 JSON Key 严格检测（`STRICT_DUPLICATE_DETECTION` + `FAIL_ON_READING_DUP_TREE_KEY`）并拒绝任何未知字段，强制校验：`schemaVersion == "1.0"`、`ownerClass` 不含 `*` 通配符、`maxAllowedCount >= 1`、`reason` 非空、`approvedExempts[].rules` 均为已知规则且 `reason` 不少于 10 字且非占位套话；任一校验失败直接抛出 `IllegalStateException`（Fail-Closed）；
+  - `FrozenBaselineStore` 加载基线时开启重复 JSON Key 严格检测（`STRICT_DUPLICATE_DETECTION` + `FAIL_ON_READING_DUP_TREE_KEY`）并拒绝任何未知字段，强制校验：`schemaVersion == "1.0"`、`ownerClass` 不含 `*` 通配符、`targetSymbol` 严禁以 `INVALID_EXEMPT:` 开头、`maxAllowedCount >= 1`、`reason` 非空、`approvedExempts[].rules` 均为已知规则且 `reason` 不少于 10 字且非占位套话；任一校验失败直接抛出 `IllegalStateException`（Fail-Closed）；
   - 扫描比对算法：将当次实测检出的违规按 `(ruleId, ownerClass, memberSignature, targetSymbol)` 聚合计数 `actualCount`：
     - 若某键未出现在基线中，或 `actualCount > entry.maxAllowedCount` -> 判定为**新增架构违规**，测试断言失败并输出全部新增项明细与本服标准替代方案提示；
     - 若 `actualCount < entry.maxAllowedCount` -> 测试放行，并在日志输出 `[ARCH_BASELINE_SHRINKABLE]` 提示可收紧条目；
