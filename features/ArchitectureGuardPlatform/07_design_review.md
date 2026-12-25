@@ -46,7 +46,7 @@ INFO:
   - A7 无损扩展（OCP）与基础设施保护：PASS（基础设施最小挂钩且 `PRODUCTION`/`PRESSURE` 首行物理短路，`hotupdate-agent` 零修改）。
 - **B 设计完整性（B1–B6）**：
   - B1 契约条款完整性：PASS（`DC-01`~`DC-10`、`DR-01`~`DR-06`、`TW-01`~`TW-05` 均在顶层列表项声明并追溯 `BR-*`/`EX-*`/`AC-*`，无模糊占位）。
-  - B2 状态清理覆盖：PASS（`ScopedValue` 词法退栈，`ACTIVE_SESSION.remove()` 与 `eventDispatchDepth` 在 `finally` 复位，临时 Agent JAR 标 `deleteOnExit`）。
+  - B2 状态清理覆盖：PASS（`ScopedValue` 词法退栈，`ACTIVE_SESSION.remove()` 与 `eventDispatchDepth` 在 `finally` 复位，临时 Agent JAR 置于按用户哈希隔离的私有目录，不使用 `deleteOnExit` 以避免多进程并发误删）。
   - B3 边界与异常处理：PASS（`MAJOR-1`~`MAJOR-4` 及 `MINOR-2`/`MINOR-3` 全数闭环，仅留 `MINOR-1` 实现挂钩位置提醒）。
   - B4 受影响范围明确性：PASS（`TestHandler` 类名已修正，63 个 `changedSymbols` 与 `06` Section I.3 完全匹配）。
   - B5 测试性：PASS（`TW-01`~`TW-05` 覆盖合成字节码、动态挂载强自检、双域冷读往返、`eventDispatchDepth == 0` 抵扣、`PlayerErrorPush` 早退、`handleFail`/异步/并发防吞与 6 Profile 回归）。

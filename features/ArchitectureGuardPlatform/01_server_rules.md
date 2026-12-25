@@ -21,7 +21,7 @@
    - **规则二：单例协议处理器与业务管理器无请求级可变状态（`ARCH_STATELESS_SINGLETON`）**：
      - 扫描所有 `BaseHandler` 子类（含 `GameBaseHandler`、`GmBaseHandler` 子类）及非配置生成的业务单例 `*Manager` 类，禁止声明非 `final` 的可变业务实例字段（允许 `static final` 常量、Spring 依赖注入字段、`Logger`、`ThreadLocal` 及显式并发安全容器白名单），防止多玩家并发请求跨线程状态串扰。
    - **规则三：GameServer 与 CrossServer 本地内存单例物理隔离（`ARCH_CROSS_BOUNDARY`）**：
-     - 拦截 `cn.game.games.net.game..`（GameServer 业务域）直接访问、实例化或调用 `cn.game.games.net.cross..` 下的具体业务实现类与本地管理器单例；GameServer 仅允许通过跨服共享 RPC 接口（`*Interface`）、协议消息与数据传输对象经由 `ServerHelper.get*Proxy(...)` 交互。
+     - 拦截 `cn.game.games.net.game..`（GameServer 业务域，显式排除 `cn.game.games.net.game.gm.acceptance..` 跨服双轨验收沙盒套件包）直接访问、实例化或调用 `cn.game.games.net.cross..` 下的具体业务实现类与本地管理器单例；GameServer 仅允许通过跨服共享 RPC 接口（`*Interface`）、协议消息与数据传输对象经由 `ServerHelper.get*Proxy(...)` 交互。
    - **规则四：玩家持久化模块与独立表实体装配完整性（`ARCH_PERSISTENCE_WIRING`）**：
      - 校验所有非抽象 `BasePlayerModule` 子类必须具备可访问无参构造器；
      - 校验所有覆写 `defaultDbMapperClass()` 或 `alwaysStoreDataInStandaloneTable()` 返回独立表模式的 `BasePlayerModule` 子类，其持有的 `DbEntity`（或含 `DbEntity` 元素的集合/映射）实例字段必须标记为 `transient` 或 `@JsonIgnore`，防止主表 CBOR 全量快照与独立分表产生双写数据撕裂；
