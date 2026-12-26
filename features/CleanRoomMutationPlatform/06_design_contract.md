@@ -108,7 +108,7 @@
 
 - **DC-05 基线前置门禁、脱敏存活报告与 `finally` 字节码强制复原契约（依据：`BR-04`, `BR-05`, `EX-02`, `AC-03`）**：
   - `InJvmMutationEngine` 使用全局互斥锁串行化同进程变异会话：① 校验非生产 `RunMode`；② 执行基线探针确认执行测试数 `>= 1` 且全绿；③ 遍历变异点执行单点热替换与探针快败验证；④ 在最外层 `finally` 中清除激活变异、移除 `MutationClassFileTransformer`、清空看门狗截止时间并对所有已触碰目标类调用 `inst.retransformClasses(clazz)` 恢复字节码；
-  - `MutationGateReport` 对存活变异仅输出 `(mutantId, targetClass, methodName, lineNumber, operator, severity, blindSpotHint)` 脱敏契约诊断，不输出原始业务代码片段，支撑双盲反馈补强闭环。
+  - `MutationGateReport` 对存活变异仅输出 `(mutantId, targetClass, methodName, lineNumber, operator, severity, blindSpotHint)` 脱敏契约诊断，不输出原始业务代码片段，支撑双盲反馈补强闭环；当变异总数 `>= 3` 且 `TIMED_OUT` 占比超过 `maxTimedOutRatio`（默认 `50%`）时主动阻断门禁，防止超时预算过短或探针阻塞制造 `100%` 假绿。
 
 - **DR-01 与第一阶段运行时守卫及 Windows 文件锁兼容风险控制（依据：`EX-01`, `EX-04`）**：
   - `InJvmMutationEngine` 优先调用 `ModuleMailboxGuardInstaller.installIfEligible()` 复用其已建立的用户级共享 Agent JAR，避免重复 `VirtualMachine.attach` 与临时 JAR 锁冲突；
