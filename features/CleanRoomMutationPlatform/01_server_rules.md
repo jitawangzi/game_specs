@@ -60,7 +60,7 @@
 ### BR-05 SOP `mutation-gate` 验证入口与 L3 双盲验收工作流闭环集成
 1. **结构化变异反证报告与门禁裁决**：
    - 产出包含总变异点数、已杀死（`KILLED`）、超时检出（`TIMED_OUT`）、存活（`SURVIVED`）、总变异杀死率（`mutationScore`）、高危领域变异存活列表（`criticalSurvivors`）以及每个存活变异点的**脱敏行为盲区诊断提示**（仅暴露类名、方法签名、源码行号、算子类别与建议补充的契约断言方向，不向净室测试 Agent 倾倒完整实现源码）的结构化报告；
-   - 当 `mutationScore < minMutationScore` 或（`enforceZeroCriticalSurvivors == true` 且 `criticalSurvivors > 0`）时，门禁硬失败并阻断放行。
+   - 当 `mutationScore < minMutationScore`、（`enforceZeroCriticalSurvivors == true` 且 `criticalSurvivors > 0`）、或（`totalMutants >= 3` 且 `timedOutRatio > maxTimedOutRatio`）时，门禁硬失败并阻断放行。
 2. **SOP 命名 Profile 与 L3 自建技能协同**：
    - 在 `.ai-workspace/context/verification-commands.json` 注册 `mutation-gate` Profile（绑定 `.ai-workspace/scripts/run-mutation-gate.ps1` 与精确期望测试方法清单 `.ai-workspace/context/test-suites/mutation-gate.json`），既支持平台自身正反例回归自检，也支持传入 `-Feature <Feature>` 或 `-TargetClasses ... -TestClasses ...` 对任意新增业务模块执行靶向变异门禁；
    - 新增 L3 自建技能 `.ai-workspace/skills/clean-room-test-generator/SKILL.md`（经 `ai-sop.ps1 Update` 投影至客户端技能目录），并在 `feature-acceptance-gate`、`module-acceptance-tester` 与 `project-tooling.md` 中无缝衔接双盲生成与变异反证门禁。
@@ -93,7 +93,7 @@
     - 面对**弱测试套件**：引擎必须精准放活扣费剥离、边界翻转、错误码剥离与状态漏写等变异体（`SURVIVED > 0` 且 `criticalSurvivors > 0`），门禁准确判定 **FAIL** 并输出脱敏盲区提示；
     - 面对**净室强契约套件**：全部 `CRITICAL` 游戏领域变异与标准变异 100% 被杀死（`mutationScore == 1.00`，`criticalSurvivors == 0`），门禁判定 **PASS**；
     - 构造死循环变异样本，验证 `MutationExecutionWatchdog` 在超时阈值内干净自毁归类为 `TIMED_OUT`，无残留跑飞线程，且测试结束后目标类行为 100% 恢复原状。
-- **AC-04 真实宿主业务模块（`ShopHandler` / `ItemHandler`）同进程热变异实测验证**：
-  - 在真实 `game` 模块上，针对正式生产业务类连接既有 JUnit / 双轨契约测试运行同进程内存热变异并完成字节码无损还原，验证在 JDK 25 复杂生产类（含 Lambda、`switch`、Protobuf Builder 与第一阶段 `ModuleFieldAccessTransformer` 激活态）下零 `VerifyError`、零字节码污染。
+- **AC-04 真实宿主业务模块（`ItemHandler`）同进程热变异实测验证**：
+  - 在真实 `game` 模块上，针对正式生产业务类（`ItemHandler#sell` 链路）连接净室契约测试运行同进程内存热变异并完成字节码无损还原，验证在 JDK 25 复杂生产类（含 Lambda、`switch`、Protobuf Builder 与第一阶段 `ModuleFieldAccessTransformer` 激活态）下零 `VerifyError`、零字节码污染且高危变异 100% 杀死。
 - **AC-05 SOP 全链路验证 Profile 与多仓规范一致性**：
   - 运行 `compile`、`compile-tests`、`mutation-gate`、`arch-guard`、`module-acceptance-platform`、`workspace-syntax`、`workspace-contract` 与 `workspace-script-tests` 全部绿灯通过。

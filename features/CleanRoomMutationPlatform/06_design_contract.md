@@ -85,7 +85,7 @@
 ## 三、 核心技术契约条款（`DC-*` / `DR-*` / `TW-*`）
 
 - **DC-01 结构化三表契约与 `mutation-target` 单行 JSON 解析契约（依据：`BR-01`, `AC-01`）**：
-  - `check-design-contract.ps1` 剥离 Markdown 围栏代码块与行内反引号代码段后解析 `<!-- mutation-target: {...} -->`（每个 `06_design_contract.md` 最多允许 1 处且须为单行 JSON 对象），强制校验：`targetClasses` 为非空合法 Java 类名字符串数组，`testClasses` 为字符串数组，`minMutationScore` 位于 `(0, 1]`，`enforceZeroCriticalSurvivors` 为布尔值；
+  - `check-design-contract.ps1` 剥离 Markdown 围栏代码块与行内反引号代码段后解析 `<!-- mutation-target: {...} -->`（每个 `06_design_contract.md` 最多允许 1 处且须为单行 JSON 对象），强制校验：`targetClasses` 为非空合法 Java 类名字符串数组，`testClasses` 为字符串数组，`minMutationScore` 位于 `(0, 1]`，`enforceZeroCriticalSurvivors` 为布尔值；支持可选字段 `maxTimedOutRatio`（默认 `0.50`，若声明须位于 `(0, 1]`）；
   - 当开启 `-StrictStructuredTables` 或文档声明了 `mutation-target` 时，强制校验文档同时包含非空的 `STM-*` 状态机转换矩阵行、`INV-*` 全局守恒不变量行与 `PFS-*` 持久化与故障恢复语义行，且全文无未替换的契约模板待填占位符。
 
 - **DC-02 物理净室双盲沙盒投影与零实现源码证明契约（依据：`BR-02`, `AC-02`）**：
@@ -104,7 +104,7 @@
     - 分支与算术替换仅在相同栈消费签名的 Opcode 间映射；
     - 方法调用剥离算子（`GAME_COST_DEDUCTION_REMOVAL` / `GAME_REWARD_GRANT_REMOVAL` / `GAME_GUARD_FAIL_REMOVAL` / `GAME_PERSISTENCE_AND_RESET_REMOVAL`）严格按 `MethodTypeDesc` 逆序对 2-slot 参数（`long`/`double`）发 `POP2`、1-slot 参数发 `POP`，非 `INVOKESTATIC` 再发 `POP` 弹出 `receiver`，最后按返回类型精确压栈（`V` 不压栈；`Z` 压 `ICONST_1`；`Ljava/util/List;` 调 `Collections.emptyList()`；`Lio/vertx/core/Future;` 调 `Future.succeededFuture(null)`；数值型压对应 `0`；其余引用压 `ACONST_NULL`）；
     - `PUTFIELD` 业务状态写入剥离严格按字段描述符槽位先 `POP`/`POP2` 弹出值，再 `POP` 弹出 `this`/`owner` 引用；
-  - **死循环毫秒级看门狗**：仅在当前正在变异的单个方法入口及所有跳转目标 `Label` 后插入 `INVOKESTATIC MutationExecutionWatchdog.checkDeadline ()V`，超时即抛 `MutationTimeoutError`（继承 `Error`，穿透业务 `catch (Exception)`）并记为 `TIMED_OUT`。
+  - **死循环毫秒级看门狗**：仅在当前正在变异的单个方法入口及所有真实后向循环/开关回跳头 `Label` 后插入 `INVOKESTATIC MutationExecutionWatchdog.checkDeadline ()V`（避开未初始化对象的构造与前向分支，符合 JVMS §4.10.2.4），超时即抛 `MutationTimeoutError`（继承 `Error`，穿透业务 `catch (Exception)`）并记为 `TIMED_OUT`。
 
 - **DC-05 基线前置门禁、脱敏存活报告与 `finally` 字节码强制复原契约（依据：`BR-04`, `BR-05`, `EX-02`, `AC-03`）**：
   - `InJvmMutationEngine` 使用全局互斥锁串行化同进程变异会话：① 校验非生产 `RunMode`；② 执行基线探针确认执行测试数 `>= 1` 且全绿；③ 遍历变异点执行单点热替换与探针快败验证；④ 在最外层 `finally` 中清除激活变异、移除 `MutationClassFileTransformer`、清空看门狗截止时间并对所有已触碰目标类调用 `inst.retransformClasses(clazz)` 恢复字节码；
@@ -115,4 +115,5 @@
   - 净室临时目录创建于 `[IO.Path]::GetTempPath()` 并在脚本测试中确保句柄释放后再清理。
 
 - **TW-01 可测性挂钩与 SOP `mutation-gate` 多模式入口（依据：`BR-05`, `AC-05`）**：
-  - `.ai-workspace/scripts/run-mutation-gate.ps1` 默认（无参）先执行 `mvn -B -DskipTests compile` 再通过 `./.ai-stack/scripts/run-jvm-tests.ps1` 运行 `MutationGatePlatformTest` 并核对 `.ai-workspace/context/test-suites/mutation-gate.json`；当传入 `-Feature <Feature>` 或 `-TargetClasses` 时，额外通过环境变量 `AI_MUTATION_GATE_*` 驱动 `DynamicMutationTargetRunner#runConfiguredMutationGate` 对指定业务模块执行实时变异门禁核验。
+  - `.ai-workspace/scripts/run-mutation-gate.ps1` 默认（无参）先执行 `mvn -B -DskipTests compile` 再通过 `./.ai-stack/scripts/run-jvm-tests.ps1` 运行 `MutationGatePlatformTest` 并核对 `.ai-workspace/context/test-suites/mutation-gate.json`；当传入 `-Feature <Feature>` 或 `-TargetClasses` 时，额外通过环境变量 `AI_MUTATION_GATE_*`（含可选 `AI_MUTATION_GATE_MAX_TIMED_OUT_RATIO`、`AI_MUTATION_GATE_FORBIDDEN_PACKAGES` 与 `AI_MUTATION_GATE_REQUIRE_CLEAN_ROOM`）驱动 `DynamicMutationTargetRunner#runConfiguredMutationGate` 对指定业务模块执行实时变异门禁核验；
+  - `DynamicMutationTargetRunner#initRuntimeEnvironment` 仅初始化轻量静态环境（`RunMode.TEST`、`ClassManager`、`ManagerHelper`、`ServerEventBus`），不启动完整 Spring/Vert.x 集群或远程库，业务测试夹具若依赖外部容器需自行在 `@BeforeAll`/`@BeforeEach` 中引导或替身隔离。
