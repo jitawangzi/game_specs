@@ -93,18 +93,18 @@
   - 生成 `clean-room-manifest.json` 固化全部导出文件相对路径与 SHA-256，在 `Verify` 与 `Harvest` 阶段扫描全目录拦截任何 `ReparsePoint` 符号链接或事后偷放的禁读业务源码。
 
 - **DC-03 JavaParser AST 净室白盒耦合与空壳断言拦截契约（依据：`BR-03`, `AC-02`）**：
-  - `CleanRoomIsolationVerifier` 解析测试 Java 源码编译单元：
-    1. 拦截任何反射穿透 API（`getDeclaredField`、`getDeclaredFields`、`getDeclaredMethod`、`getDeclaredMethods`、`getDeclaredConstructor`、`setAccessible`、`privateLookupIn`）；
-    2. 在 `STRICT_PROTOCOL_BLACKBOX` 模式下，扫描 `ImportDeclaration`、`ObjectCreationExpr`、`MethodCallExpr`、`FieldAccessExpr`、`ClassExpr` 与 `MethodReferenceExpr`：对 `forbiddenClasses` 及 `forbiddenPackagePrefixes` 下的业务类，仅白名单豁免作为 `ensureHandlerRegistered` 参数传入的 `*Handler::new` 方法引用，其余直接方法调用、直接 `new` 实例化或静态成员访问一律产出 `FORBIDDEN_IMPL_COUPLING` 违规；
-    3. 对每个带 `@Test` 注解的方法及每个 `executeContractCase` / `executeMatrixRow` Lambda 体，校验至少存在一处断言语句且不存在吞没 `AssertionError`/`ArchitectureInvariantError` 的空 `catch` 分支。
+  - `CleanRoomIsolationVerifier`（配合 `DynamicMutationTargetRunner` 跨文件 AST 追踪与多模块 `SIBLING_MODULES` 源码根扫描、精确平台类白名单 `PLATFORM_INFRA_FQCNS`、以及防符号链接/真实路径逃逸校验）解析测试 Java 源码编译单元：
+    1. 拦截任何反射穿透 API（`getDeclaredField`/`getDeclaredMethod`/`getMethod`/`setAccessible`/`privateLookupIn`/方法引用/反射句柄变量追踪上的 `getField`/`invoke`/`newInstance`、`DynamicGuardAgentBridge`/`HotUpdateInstrumentationBridge`、`ReflectionSupport`、`DirectFieldAccessor` 等），精准豁免 Protobuf `msg.getField(FieldDescriptor)` 与标准 JDK XML/加密工厂；
+    2. 在 `STRICT_PROTOCOL_BLACKBOX` 模式下，扫描 `ImportDeclaration`、`ObjectCreationExpr`（含实参常量字符串折叠 `String.join`/`.concat`/`+`）、`MethodCallExpr`（含 `Player` 批量/替换/强类型 `get*Module()` 与 `initPlayerModule`）、`FieldAccessExpr`、`ClassExpr` 与 `MethodReferenceExpr`：对 `forbiddenClasses` 及 `forbiddenPackagePrefixes` 下的业务类，仅白名单豁免规范 `InProcessAcceptanceKit.ensureHandlerRegistered(moduleId, XxxHandler::new)`，其余直接调用、实例化或静态成员访问一律产出 `FORBIDDEN_IMPL_COUPLING` 违规；
+    3. 拦截类/方法级 `@Disabled`、空壳无断言 `@Test`、恒真/同表达式/裸 `AssertJ assertThat(...)` 断言、恒假 `Assumptions` 截断、本地遮蔽执行器 Lambda 以及通过 `catch`/`try-finally`（含带标签 `break`/`continue`）吞没 `AssertionError`/`ArchitectureInvariantError` 的违规写法。
 
 - **DC-04 两阶段同源字节码枚举、栈平衡变异算子与死循环看门狗契约（依据：`BR-04`, `EX-03`, `EX-04`, `AC-03`, `AC-04`）**：
-  - **同源字节码对齐**：`MutationClassFileTransformer` 通过首次 `DISCOVER` 模式触发 `inst.retransformClasses(targetClass)`，直接在实际转换链位置读取输入 `classfileBuffer` 枚举有序 `List<MutationPoint>`（天然跳过 `<clinit>`、桥接/合成方法、`BasePlayerModule` 基类框架字段以及 `cn/game/core/guard/*` 与 `cn/game/games/core/guard/*` 守卫钩子调用），随后在 `MUTATE` 模式下按同一方法描述符与指令序号一对一精确替换单点指令；
+  - **同源字节码对齐**：`MutationClassFileTransformer` 通过首次 `DISCOVER` 模式触发 `inst.retransformClasses(targetClass)`，直接在实际转换链位置读取输入 `classfileBuffer` 枚举有序 `List<MutationPoint>`（天然跳过 `<clinit>`、桥接/合成方法、`BasePlayerModule` 基类框架字段以及 `cn/game/core/guard/*` 与 `cn/game/games/core/guard/*` 守卫钩子调用；启用 `allowedTargetMethods` 时自动涵盖合成 `lambda$<method>$*` 异步回调），随后在 `MUTATE` 模式下按同一方法描述符与指令序号一对一精确替换单点指令；
   - **操作数栈类型与高度 100% 不变保证**：
-    - 分支与算术替换仅在相同栈消费签名的 Opcode 间映射；
-    - 方法调用剥离算子（`GAME_COST_DEDUCTION_REMOVAL` / `GAME_REWARD_GRANT_REMOVAL` / `GAME_GUARD_FAIL_REMOVAL` / `GAME_PERSISTENCE_AND_RESET_REMOVAL`）严格按 `MethodTypeDesc` 逆序对 2-slot 参数（`long`/`double`）发 `POP2`、1-slot 参数发 `POP`，非 `INVOKESTATIC` 再发 `POP` 弹出 `receiver`，最后按返回类型精确压栈（`V` 不压栈；`Z` 压 `ICONST_1`；`Ljava/util/List;` 调 `Collections.emptyList()`；`Lio/vertx/core/Future;` 调 `Future.succeededFuture(null)`；数值型压对应 `0`；其余引用压 `ACONST_NULL`）；
-    - `PUTFIELD` 业务状态写入剥离严格按字段描述符槽位先 `POP`/`POP2` 弹出值，再 `POP` 弹出 `this`/`owner` 引用；
-  - **死循环毫秒级看门狗**：仅在当前正在变异的单个方法入口及所有真实后向循环/开关回跳头 `Label` 后插入 `INVOKESTATIC MutationExecutionWatchdog.checkDeadline ()V`（避开未初始化对象的构造与前向分支，符合 JVMS §4.10.2.4，且仅对 `ownerThread` 生效），配合守护定时器 `WATCHDOG_TIMER` 超时后每 `100ms` 有界重发中断（最多 20 次直至 `disarm()`），同时压制纯 CPU 死循环与阻塞/吞中断自旋，归类为 `TIMED_OUT`。
+    - 分支与算术替换仅在相同栈消费签名的 Opcode 间映射；浮点返回算子采用 `x == 0 ? 1 : -x` 避免大数与 `±Infinity` 等价变异；
+    - 方法调用剥离算子（`GAME_COST_DEDUCTION_REMOVAL` / `GAME_REWARD_GRANT_REMOVAL` / `GAME_GUARD_FAIL_REMOVAL` / `GAME_PERSISTENCE_AND_RESET_REMOVAL`，覆盖 `PlayerHelper`、`GoodsModule`/`CurrencyModule`/`ItemModule` `.add`/`.del`、`Player`/`Handler`/`Module`/`Service` `fail(ErrorMsgEnum)`、三目非恒零错误码回包及 `DAO` 写库）严格按 `MethodTypeDesc` 逆序弹出参数与 `receiver` 并按返回类型精确压栈；
+    - `PUTFIELD` 业务状态写入剥离通过 `ClassHierarchyResolver` 覆盖模块自身及外部类对 `BasePlayerModule` 子类业务字段的写入，严格按字段描述符槽位先 `POP`/`POP2` 弹出值，再 `POP` 弹出 `this`/`owner` 引用；
+  - **死循环毫秒级看门狗**：在目标方法及同目标类内其他合规兄弟方法的入口与真实后向循环/开关回跳头 `Label` 后插入 `INVOKESTATIC MutationExecutionWatchdog.checkDeadline ()V`（仅对 `ownerThread` 生效），配合守护定时器 `WATCHDOG_TIMER` 超时后每 `100ms` 有界重发中断（最多 20 次并在耗尽时输出线程栈快照），并由 `JUnit5ProbeRunner` 在 `@Test` 主体先因断言失败退出后通过锁内原子 `disarmBeforeTeardownIfNotTimedOut()` 隔离清理阶段慢操作与真实主体超时。
 
 - **DC-05 基线前置门禁、脱敏存活报告与 `finally` 字节码强制复原契约（依据：`BR-04`, `BR-05`, `EX-02`, `AC-03`）**：
   - `InJvmMutationEngine` 使用全局互斥锁串行化同进程变异会话：① 校验非生产 `RunMode`；② 执行基线探针确认执行测试数 `>= 1` 且全绿；③ 遍历变异点执行单点热替换与探针快败验证；④ 在最外层 `finally` 中清除激活变异、移除 `MutationClassFileTransformer`、清空看门狗截止时间并对所有已触碰目标类调用 `inst.retransformClasses(clazz)` 恢复字节码；
