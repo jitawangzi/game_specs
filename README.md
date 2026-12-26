@@ -19,6 +19,7 @@
 | [ActivitySystem](features/ActivitySystem/) | 跨服活动体系（`CrossActivity` 生命周期、Redis 目录路由、存储 SPI、双轨绑定与跨服 RPC） |
 | [ArchitectureGuardPlatform](features/ArchitectureGuardPlatform/) | 零缺陷第一阶段：基于 JDK 25 `java.lang.classfile` 的五大静态字节码架构门禁、`ScopedValue` 串行域越界织入与七段请求持久化/奖励账本守恒对账 |
 | [CleanRoomMutationPlatform](features/CleanRoomMutationPlatform/) | 零缺陷第二阶段：可执行三表设计契约模板与静态门禁、外部物理净室双盲测试隔离沙盒、JavaParser AST 越界门禁及 JDK 25 同进程内存热变异反证引擎 |
+| [StatefulPropertyPlatform](features/StatefulPropertyPlatform/) | 零缺陷第三阶段：基于 JDK 25 的有状态属性测试基座（`PlayerStatefulTestBase`）、极简影子参考模型、内置跨天/冷重载/重登/重发恶魔动作与 Delta-Debugging 自动路径坍缩引擎 |
 | [CrossGuildWar](features/CrossGuildWar/) | 跨服公会战活动设计契约、测试覆盖与验收记录 |
 | [CrossMine](features/CrossMine/) | 跨服矿区活动设计契约、测试覆盖与验收记录 |
 | [CrossWorldBoss](features/CrossWorldBoss/) | 跨服世界 Boss 活动设计契约、测试覆盖与真服验收记录 |
