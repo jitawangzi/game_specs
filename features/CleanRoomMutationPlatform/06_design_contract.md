@@ -38,7 +38,7 @@
 |---|---|---|---|---|---|---|
 | `PFS-01` | 生产玩家与业务数据库状态 | **零落库变更**（平台全部 Java 组件位于 `game/src/test/java`，不修改任何 `PlayerData`、`BasePlayerModule` 或 MySQL/Redis Schema） | `N/A` | 只读静态扫描或测试沙盒内存执行，线上 CBOR+Snappy 存档二进制 `0` 变化 | `RunMode.PRODUCTION` / `PRESSURE` 首行短路拒绝执行 | `arch-guard` + `state-integrity` 回归 |
 | `PFS-02` | 外部物理净室临时沙盒目录 | OS 临时目录隔离工作树（`<TEMP>/clean-room-<Feature>-<guid>`）+ 只读快照清单 `clean-room-manifest.json` | 单次测试生成任务生命周期 | 严禁直接污染宿主 Git 工作树；仅 `Harvest` 校验通过后原子复制测试文件至 `game/src/test/java` | 校验失败时保留审计现场供排障，绝不半途覆盖宿主已有测试；`Clean` 阶段安全回收临时目录 | `tooling.tests.ps1` 与净室沙盒正反例单测 |
-| `PFS-03` | JVM 内存已加载目标类字节码 | `Instrumentation#retransformClasses` 进程内瞬态字节码替换（单线程互斥锁 `ENGINE_LOCK` 串行持有） | 单次 `InJvmMutationEngine#execute` 会话 | 每次仅激活唯一一个 `MutationPoint`；死循环由织入方法内的 `MutationExecutionWatchdog.checkDeadline()` 毫秒级自毁打断 | 任意编译/验证/死循环/中断异常下，外层 `finally` 无条件卸载转换器并触发 `retransformClasses` 原地回滚字节码 | 死循环变异自毁与还原一致性单测 |
+| `PFS-03` | JVM 内存已加载目标类字节码 | `Instrumentation#retransformClasses` 进程内瞬态字节码替换（单线程互斥锁 `ENGINE_LOCK` 串行持有）；注意 `retransformClasses` 不会重新执行 `<clinit>`，测试探针须自行在每次执行前复位可能被前序变异污染的静态/单例状态 | 单次 `InJvmMutationEngine#execute` 会话 | 每次仅激活唯一一个 `MutationPoint`；死循环由织入方法入口与回跳头的 `MutationExecutionWatchdog.checkDeadline()`（`ownerThread` 线程隔离）与 `WATCHDOG_TIMER` 有界周期中断协同打断 | 任意编译/验证/死循环/中断异常下，外层 `finally` 无条件卸载转换器并触发 `retransformClasses` 原地回滚字节码 | 死循环与吞中断看门狗自毁及还原一致性单测 |
 
 ---
 
@@ -104,11 +104,11 @@
     - 分支与算术替换仅在相同栈消费签名的 Opcode 间映射；
     - 方法调用剥离算子（`GAME_COST_DEDUCTION_REMOVAL` / `GAME_REWARD_GRANT_REMOVAL` / `GAME_GUARD_FAIL_REMOVAL` / `GAME_PERSISTENCE_AND_RESET_REMOVAL`）严格按 `MethodTypeDesc` 逆序对 2-slot 参数（`long`/`double`）发 `POP2`、1-slot 参数发 `POP`，非 `INVOKESTATIC` 再发 `POP` 弹出 `receiver`，最后按返回类型精确压栈（`V` 不压栈；`Z` 压 `ICONST_1`；`Ljava/util/List;` 调 `Collections.emptyList()`；`Lio/vertx/core/Future;` 调 `Future.succeededFuture(null)`；数值型压对应 `0`；其余引用压 `ACONST_NULL`）；
     - `PUTFIELD` 业务状态写入剥离严格按字段描述符槽位先 `POP`/`POP2` 弹出值，再 `POP` 弹出 `this`/`owner` 引用；
-  - **死循环毫秒级看门狗**：仅在当前正在变异的单个方法入口及所有真实后向循环/开关回跳头 `Label` 后插入 `INVOKESTATIC MutationExecutionWatchdog.checkDeadline ()V`（避开未初始化对象的构造与前向分支，符合 JVMS §4.10.2.4），超时即抛 `MutationTimeoutError`（继承 `Error`，穿透业务 `catch (Exception)`）并记为 `TIMED_OUT`。
+  - **死循环毫秒级看门狗**：仅在当前正在变异的单个方法入口及所有真实后向循环/开关回跳头 `Label` 后插入 `INVOKESTATIC MutationExecutionWatchdog.checkDeadline ()V`（避开未初始化对象的构造与前向分支，符合 JVMS §4.10.2.4，且仅对 `ownerThread` 生效），配合守护定时器 `WATCHDOG_TIMER` 超时后每 `100ms` 有界重发中断（最多 20 次直至 `disarm()`），同时压制纯 CPU 死循环与阻塞/吞中断自旋，归类为 `TIMED_OUT`。
 
 - **DC-05 基线前置门禁、脱敏存活报告与 `finally` 字节码强制复原契约（依据：`BR-04`, `BR-05`, `EX-02`, `AC-03`）**：
   - `InJvmMutationEngine` 使用全局互斥锁串行化同进程变异会话：① 校验非生产 `RunMode`；② 执行基线探针确认执行测试数 `>= 1` 且全绿；③ 遍历变异点执行单点热替换与探针快败验证；④ 在最外层 `finally` 中清除激活变异、移除 `MutationClassFileTransformer`、清空看门狗截止时间并对所有已触碰目标类调用 `inst.retransformClasses(clazz)` 恢复字节码；
-  - `MutationGateReport` 对存活变异仅输出 `(mutantId, targetClass, methodName, lineNumber, operator, severity, blindSpotHint)` 脱敏契约诊断，不输出原始业务代码片段，支撑双盲反馈补强闭环；当变异总数 `>= 3` 且 `TIMED_OUT` 占比超过 `maxTimedOutRatio`（默认 `50%`）时主动阻断门禁，防止超时预算过短或探针阻塞制造 `100%` 假绿。
+  - `MutationGateReport` 对存活变异仅输出 `(mutantId, targetClass, methodName, lineNumber, operator, severity, blindSpotHint)` 脱敏契约诊断，不输出原始业务代码片段，支撑双盲反馈补强闭环；当变异总数达到基数阈值（`MIN_MUTANTS_FOR_TIMED_OUT_RATIO_GUARD = 3`）且 `TIMED_OUT` 占比超过 `maxTimedOutRatio`（默认 `50%`）时主动阻断门禁，防止超时预算过短或探针阻塞制造 `100%` 假绿。
 
 - **DR-01 与第一阶段运行时守卫及 Windows 文件锁兼容风险控制（依据：`EX-01`, `EX-04`）**：
   - `InJvmMutationEngine` 优先调用 `ModuleMailboxGuardInstaller.installIfEligible()` 复用其已建立的用户级共享 Agent JAR，避免重复 `VirtualMachine.attach` 与临时 JAR 锁冲突；

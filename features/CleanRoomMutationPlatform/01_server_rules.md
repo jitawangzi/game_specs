@@ -54,7 +54,7 @@
      - `GAME_GUARD_FAIL_REMOVAL`：安全剥离 `Player.fail(ErrorMsgEnum...)` 业务错误拦截调用，使非法请求穿透前置校验继续执行，直接检验测试是否覆盖了每一条反向错误码守卫；
      - `GAME_PERSISTENCE_AND_RESET_REMOVAL`：安全剥离 `DAO` 异步/同步写库调用（返回 `Future.succeededFuture(null)`）、周期重置方法调用（`reset*`/`refreshDay*`/`checkReset*`）或 `BasePlayerModule` 子类关键持久化业务字段写入（`PUTFIELD` 剥离），直接检验测试是否真正执行了状态与冷重载持久化断言。
 3. **死循环自毁看门狗（`MutationExecutionWatchdog`）与字节码 100% 无损恢复**：
-   - 在当前激活变异的目标方法入口与回跳分支织入轻量级单调时钟超时探针 `MutationExecutionWatchdog.checkDeadline()`：一旦变异引发 `while(true)` 死循环，在单变异超时窗口（如 `2000ms`）到达时立即在被测线程内自抛 `MutationTimeoutError`（归类为 `TIMED_OUT` 已检出，绝不残留僵尸死循环线程）；
+   - 在当前激活变异的目标方法入口与真实后向循环/开关回跳头织入轻量级单调时钟超时探针 `MutationExecutionWatchdog.checkDeadline()`（仅对发起会话的 `ownerThread` 生效，避免污染后台线程），并配套后台守护定时器 `WATCHDOG_TIMER` 超时后按 100ms 间隔有界重发中断（最多 20 次直至 `disarm()`），同时压制纯 CPU 死循环与阻塞/吞中断自旋（归类为 `TIMED_OUT`）；
    - 无论变异测试通过、失败或异常，引擎最外层 `finally` 块必须卸载变异 `ClassFileTransformer` 并对全部目标类重新执行 `retransformClasses`，100% 恢复原始生产字节码（及第一阶段已挂载的 `ModuleFieldAccessTransformer` 串行域守卫织入态）。
 
 ### BR-05 SOP `mutation-gate` 验证入口与 L3 双盲验收工作流闭环集成
