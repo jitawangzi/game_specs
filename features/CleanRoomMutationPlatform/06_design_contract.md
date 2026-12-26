@@ -29,7 +29,7 @@
 | `INV-01` | 净室双盲物理隔离域 | $\forall f \in \text{CleanRoomFiles}: f \notin \text{ForbiddenMainImplSources} \land \neg\text{IsReparsePoint}(f)$ | `invoke-clean-room-sandbox.ps1` 清单审计与 `exportedForbiddenMainFilesCount == 0` 断言 | `FATAL`（阻断回填） |
 | `INV-02` | 净室测试语义有效域 | $\forall m \in \text{CleanRoomTestMethods}: \text{AssertionCallCount}(m) \ge 1 \land \text{ReflectionBackdoorCount}(m) == 0 \land \text{DirectForbiddenImplCallCount}(m) == 0$ | `CleanRoomIsolationVerifier#verifySource` JavaParser AST 静态门禁 | `FATAL`（测试打回） |
 | `INV-03` | 变异计数与状态完备守恒 | $\text{totalMutants} == |\text{KILLED}| + |\text{TIMED\_OUT}| + |\text{SURVIVED}| \land \text{totalMutants} \ge 1$（针对非空目标类） | `MutationGateReport#verifyAccountingInvariant` | `FATAL`（引擎自检） |
-| `INV-04` | 游戏服高危副作用零漏测守恒 | 当 `enforceZeroCriticalSurvivors == true` 时：$|\{m \in \text{SURVIVED} \mid m.\text{severity} == \text{CRITICAL}\}| == 0$（删扣费、删发奖、删错误码守卫、删落库/重置任一存活即硬阻断） | `MutationGateEvaluator#assertGatePassed` | `FATAL`（门禁红灯） |
+| `INV-04` | 游戏服高危副作用零漏测守恒 | 当 `enforceZeroCriticalSurvivors == true` 时：$|\{m \in \text{SURVIVED} \mid m.\text{severity} == \text{CRITICAL}\}| == 0$（删扣费、删发奖、删错误码守卫、删落库/重置任一存活即硬阻断） | `MutationGateReport#assertGatePassed` | `FATAL`（门禁红灯） |
 | `INV-05` | 内存字节码无损还原守恒 | 变异会话 `finally` 退出后，被测类的方法行为输出以及第一阶段 `ModuleFieldAccessGuard` 越界写拦截行为与变异前 `100%` 等价，且活跃 `MutationClassFileTransformer` 残留数为 `0` | `InJvmMutationEngine` 收尾自检 + `MutationGatePlatformTest` 还原后回归断言 | `FATAL`（防 JVM 污染） |
 
 ### 表 3：持久化与故障恢复语义声明表（Persistence & Failure Semantics, `PFS-*`）
@@ -50,7 +50,7 @@
 |---|---|---|
 | JVM `Instrumentation` 动态获取 | [`HotUpdateInstrumentationBridge`](../../../core/src/main/java/cn/game/core/hotupdate/HotUpdateInstrumentationBridge.java)、[`DynamicGuardAgentBridge`](../../../core/src/main/java/cn/game/core/guard/DynamicGuardAgentBridge.java)、[`ModuleMailboxGuardInstaller`](../../../game/src/main/java/cn/game/games/core/guard/ModuleMailboxGuardInstaller.java) | 先调用 `ModuleMailboxGuardInstaller.installIfEligible()` 确保第一阶段动态 Agent 已挂载并同时激活串行域守卫，随后直接通过 `HotUpdateInstrumentationBridge.probeAgent()` 或 `DynamicGuardAgentBridge.getInstrumentation()` 无缝复用同一 `Instrumentation` 实例。 |
 | JDK 25 字节码解析与栈帧重算 | `java.lang.classfile.ClassFile` & `ClassHierarchyResolver` | 使用 JDK 25 标准库 `ClassFile.of(ClassFile.ClassHierarchyResolverOption.of(...))` 执行方法级指令变换并自动重算 `StackMapTable`，无需引入外部 ASM 或 Pitest 依赖。 |
-| Java 源码 AST 语法树分析 | `com.github.javaparser:javaparser-core:3.25.10`（根 `pom.xml` 既有依赖） | `CleanRoomIsolationVerifier` 直接复用现有 `StaticJavaParser` 解析测试源码 AST，零新增 Maven 依赖。 |
+| Java 源码 AST 语法树分析 | `com.github.javaparser:javaparser-core:3.25.10`（根 `pom.xml` 既有依赖，供热修安全扫描与协议生成共同复用） | `CleanRoomIsolationVerifier` 直接复用现有 `JavaParser`（开启 `preprocessUnicodeEscapes=true`）解析测试源码 AST，零新增 Maven 依赖。 |
 | 进程内双轨验收执行器 | [`ModuleAcceptanceEngine`](../../../game/src/main/java/cn/game/games/net/game/gm/acceptance/ModuleAcceptanceEngine.java) & [`InProcessAcceptanceKit`](../../../game/src/main/java/cn/game/games/net/game/gm/acceptance/InProcessAcceptanceKit.java) | 变异测试探针 `VerificationProbe` 原生支持驱动 JUnit 5 `@Test` 类/方法与 `ModuleAcceptanceEngine#runSuite(moduleId, CONTRACT, ...)`，使双轨契约套件直接成为变异杀死武器。 |
 
 ### 2. 新增与更新文件清单（按 Git 仓库归属）
@@ -58,15 +58,15 @@
 #### A. 宿主主仓（`server.git`，全部位于 `game/src/test/java`，零生产类侵入）
 1. `game/src/test/java/cn/game/games/core/guard/mutation/MutationSeverity.java`：`STANDARD`、`CRITICAL` 二级严重度枚举。
 2. `game/src/test/java/cn/game/games/core/guard/mutation/MutationOperator.java`：8 类变异算子枚举（4 类 Pitest 对齐标准算子 + 4 类游戏服高危领域算子），绑定 `MutationSeverity` 与脱敏盲区修复指引模板。
-3. `game/src/test/java/cn/game/games/core/guard/mutation/MutationPoint.java`：不可变变异点描述符（`mutantId`、`targetClassName`、`methodName`、`methodDescriptor`、`lineNumber`、`operator`、`ordinalInMethod`、`originalSummary`、`mutatedSummary`、`blindSpotHint`）。
+3. `game/src/test/java/cn/game/games/core/guard/mutation/MutationPoint.java`：不可变变异点描述符（`mutantId`、`targetClassName`、`methodName`、`methodDescriptor`、`lineNumber`、`operator`、`candidateOrdinalInMethod`、`originalSummary`、`mutatedSummary`、`blindSpotHint`）。
 4. `game/src/test/java/cn/game/games/core/guard/mutation/MutationStatus.java`：`KILLED`、`TIMED_OUT`、`SURVIVED` 状态枚举。
 5. `game/src/test/java/cn/game/games/core/guard/mutation/MutantOutcome.java`：单变异点实测结果记录（含杀死测试名、诊断摘要、是否由第一阶段 `ArchitectureInvariantError` 杀死、执行耗时）。
-6. `game/src/test/java/cn/game/games/core/guard/mutation/MutationExecutionWatchdog.java` + `MutationTimeoutError.java`：织入变异方法入口与回跳标签的纳秒级超时自毁看门狗，彻底消灭死循环僵尸线程。
-7. `game/src/test/java/cn/game/games/core/guard/mutation/MutationClassFileTransformer.java`：基于 JDK 25 `java.lang.classfile` 的两阶段（`DISCOVER` 精确枚举 + `MUTATE` 单点替换与看门狗织入）`ClassFileTransformer`，内置操作数栈严格平衡与第一阶段 `ModuleFieldAccessGuard` 指令过滤。
-8. `game/src/test/java/cn/game/games/core/guard/mutation/VerificationProbe.java` + `JUnit5ProbeRunner.java`：零外部 Launcher 依赖的轻量级 JUnit 5 生命周期执行器（支持 `@BeforeAll`/`@BeforeEach`/`@Test`/`@AfterEach`/`@AfterAll`、继承链与首败快速短路）及 `ModuleAcceptanceEngine` 契约探针适配器。
-9. `game/src/test/java/cn/game/games/core/guard/mutation/MutationGateConfig.java` + `MutationGateReport.java` + `InJvmMutationEngine.java`：内存热变异核心编排引擎、基线前置核验、阈值与高危零存活门禁评估器、以及支持 `-Dmutation.targetClasses=...` 系统属性驱动的 CLI/JUnit 双模入口。
-10. `game/src/test/java/cn/game/games/core/guard/cleanroom/CleanRoomViolation.java` + `CleanRoomIsolationVerifier.java`：基于 JavaParser AST 的双盲净室测试源码白盒越界引用、反射后门、静默吞异常与空壳无断言静态门禁。
-11. `game/src/test/java/cn/game/games/core/guard/mutation/CleanRoomAndMutationGateSuiteTest.java`（及配套测试夹具类）：覆盖净室 AST 门禁正反例、8 类变异算子在“弱假绿测试 vs 强契约测试”上的鉴别力校准、死循环看门狗自毁、第一阶段 `ArchitectureInvariantError` 协同杀死、以及真实业务类 `ItemHandler` 同进程热变异与无损恢复的完整 JUnit 5 门禁套件。
+6. `game/src/test/java/cn/game/games/core/guard/mutation/MutationExecutionWatchdog.java` + `MutationTimeoutError.java`：单不可变纪元快照 + 守护定时中断看门狗，织入变异方法入口与循环/开关回跳头，彻底消灭死循环与阻塞挂死。
+7. `game/src/test/java/cn/game/games/core/guard/mutation/MutationClassFileTransformer.java`：基于 JDK 25 `java.lang.classfile` 的两阶段（`DISCOVER` 精确枚举 + `MUTATE` 单点替换与看门狗织入）`ClassFileTransformer`，内置操作数栈严格平衡、等价 `0` 错误码/`DAO` 读查询/不可达死返回过滤与生产守卫调用过滤。
+8. `game/src/test/java/cn/game/games/core/guard/mutation/VerificationProbe.java` + `JUnit5ProbeRunner.java`：零外部 Launcher 依赖的轻量级 JUnit 5 生命周期执行器（支持无参 `@Test`、`@BeforeAll`/`@BeforeEach`/`@AfterEach`/`@AfterAll`、重写方法去重、`TestAbortedException` 跳过与首败快速短路）及 `ModuleAcceptanceEngine` 契约探针适配器。
+9. `game/src/test/java/cn/game/games/core/guard/mutation/MutationGateConfig.java` + `MutationGateReport.java` + `InJvmMutationEngine.java` + `DynamicMutationTargetRunner.java`：内存热变异核心编排引擎、基线前置核验、非法字节码防假杀死拦截、阈值与高危零存活门禁报告、以及支持 `AI_MUTATION_GATE_TARGET_CLASSES` / `-Dmutation.gate.targetClasses` 驱动的靶向入口（非 `*Test` 后缀，免受默认 `mvn test` 无参误触）。
+10. `game/src/test/java/cn/game/games/core/guard/cleanroom/CleanRoomViolationKind.java` + `CleanRoomViolation.java` + `CleanRoomIsolationPolicy.java` + `CleanRoomIsolationVerifier.java`：基于 JavaParser AST（含 Unicode 预解码）的双盲净室测试源码全位置白盒越界引用、反射/`MethodHandles`/`Unsafe` 后门、静默吞异常与空壳无断言静态门禁。
+11. `game/src/test/java/cn/game/games/core/guard/mutation/MutationGatePlatformTest.java`（及配套样本夹具 `SampleQuotaGiftService.java`、`SampleQuotaGiftModule.java`、`SampleLoopCalculator.java`）：覆盖净室 AST 门禁正反例、8 类变异算子在“弱假绿测试 vs 强契约测试”上的鉴别力校准、死循环与阻塞看门狗自毁、第一阶段 `ArchitectureInvariantError` 协同杀死、以及真实业务类 `ItemHandler` 同进程热变异与无损恢复的完整 JUnit 5 门禁套件。
 
 #### B. 第 3 层工作区知识与工具仓（`ai-workspace.git`）
 1. `.ai-workspace/templates/design-contract-starter.md`：包含三张可执行契约表与 `acceptance-target` / `mutation-target` 的标准设计契约骨架模板。
@@ -115,4 +115,4 @@
   - 净室临时目录创建于 `[IO.Path]::GetTempPath()` 并在脚本测试中确保句柄释放后再清理。
 
 - **TW-01 可测性挂钩与 SOP `mutation-gate` 多模式入口（依据：`BR-05`, `AC-05`）**：
-  - `.ai-workspace/scripts/run-mutation-gate.ps1` 默认（无参）先执行 `mvn -B -DskipTests compile` 再通过 `./.ai-stack/scripts/run-jvm-tests.ps1` 运行 `CleanRoomAndMutationGateSuiteTest` 并核对 `.ai-workspace/context/test-suites/mutation-gate.json`；当传入 `-Feature <Feature>` 或 `-TargetClasses` 时，额外通过系统属性驱动 `TargetedMutationGateRunnerTest` 对指定业务模块执行实时变异门禁核验。
+  - `.ai-workspace/scripts/run-mutation-gate.ps1` 默认（无参）先执行 `mvn -B -DskipTests compile` 再通过 `./.ai-stack/scripts/run-jvm-tests.ps1` 运行 `MutationGatePlatformTest` 并核对 `.ai-workspace/context/test-suites/mutation-gate.json`；当传入 `-Feature <Feature>` 或 `-TargetClasses` 时，额外通过环境变量 `AI_MUTATION_GATE_*` 驱动 `DynamicMutationTargetRunner#runConfiguredMutationGate` 对指定业务模块执行实时变异门禁核验。
