@@ -66,12 +66,12 @@
 11. `StatefulPropertyEngine.java`：通用有状态属性测试驱动引擎（含 `RunMode` 阻断、零步防假绿、逐步三层校验、异常透传与坍缩编排）。
 12. `PlayerStatefulContext.java`：游戏服沙盒玩家运行上下文（封装邮箱作用域执行、协议调用与重放缓冲、虚拟时钟单调推进、真 CBOR 冷重载替换 `PlayerManager` 实例与断线重登生命周期模拟）。
 13. `PlayerStatefulTestBase.java`：面向业务模块的极简抽象测试基座（内置全部 6 类环境恶魔动作注册开关、一次初始化引导、低代码模板方法）。
-14. `SampleStatefulGiftModule.java`：平台校准与变异协同使用的受控状态机模块夹具（含可注入的 5 类经典游戏服状态 Bug 开关，同时支持无缺陷正例模式）。
-15. `StatefulPropertyPlatformTest.java`：第三阶段平台核心 JUnit 5 回归套件（含 `TC-SPT-01`~`TC-SPT-06`：路径坍缩与种子确定性复现、5 类经典状态 Bug 注入自动捕获校准、真实 `Player` 冷重载与重登自检、真实宿主 `ShopHandler`/`ShopModule` 长序列属性测试实战、第二阶段 `InJvmMutationEngine` 变异协同以及 `PRODUCTION`/零步 Fail-Closed 防护）。
+14. `SampleStatefulGiftModule.java` & `BuggyStatefulGiftModule.java`：纯净无缺陷限购礼包模块夹具（用于第二阶段内存热变异协同，门禁阈值 `minMutationScore >= 0.85` 且 `0` 关键幸存者）与解耦的 6 模式缺陷注入校准子类。
+15. `StatefulPropertyPlatformTest.java`：第三阶段平台核心 JUnit 5 回归套件（含 `TC-SPT-01`~`TC-SPT-07`：路径坍缩与种子确定性复现、5 类经典状态 Bug 注入自动捕获校准、真实 `Player` 冷重载与重登自检、真实宿主 `ShopHandler`/`ShopModule` 长序列属性测试实战（含余额不足拦截与奖励物品增量守恒）、第二阶段 `InJvmMutationEngine` 变异协同、`PRODUCTION`/零步 Fail-Closed 防护以及首轮对抗审计全量加固回归）。
 
 #### B. 第 3 层工作区知识与工具仓（`ai-workspace.git`）
-1. `.ai-workspace/scripts/run-stateful-pbt.ps1`：SOP `stateful-pbt` 验证脚本（支持无参平台自检与 `-TestClass/-Tries/-MaxSteps/-Seed` 靶向重放模式）。
-2. `.ai-workspace/context/test-suites/stateful-pbt.json`：`StatefulPropertyPlatformTest` 精确 6 方法零跳过核对清单。
+1. `.ai-workspace/scripts/run-stateful-pbt.ps1` & `.ai-workspace/scripts/stateful-pbt.tests.ps1`：SOP `stateful-pbt` 验证脚本（支持无参平台自检与 `-TestClass/-Tries/-MaxSteps/-Seed/-MaxShrinkAttempts/-ExpectedTestsFile` 靶向重放模式）及脚本单测回归（已接入 `tooling.tests.ps1`）。
+2. `.ai-workspace/context/test-suites/stateful-pbt.json`：`StatefulPropertyPlatformTest` 精确 7 方法零跳过核对清单。
 3. `.ai-workspace/skills/stateful-pbt-tester/SKILL.md`：本服自建「有状态属性测试与影子参考模型专家」Skill 真源。
 4. 更新 `.ai-workspace/context/verification-commands.json`、`.ai-workspace/context/project-tooling.md`、`.ai-workspace/context/state-integrity-testing.md`、`.ai-workspace/context/README.md`、`.ai-workspace/skills/feature-acceptance-gate/SKILL.md`、`.ai-workspace/skills/clean-room-test-generator/SKILL.md`。
 
