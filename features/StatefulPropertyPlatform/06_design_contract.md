@@ -13,7 +13,7 @@
 
 | 编号 (`STM-*`) | 当前状态 | 触发动作 / 引擎阶段 | 前置条件与参数约束 | 目标状态 | 预期输出 / 错误阻断码 | 关联条款 |
 |---|---|---|---|---|---|---|
-| `STM-01` | `IDLE` | `StatefulPropertyEngine#run` 启动 | `RunMode` 为 `TEST`/`DEV`/`CHECK`；`tries >= 1`、`minSteps >= 1`、`maxSteps >= minSteps`；至少注册 1 个业务动作工厂 | `RUNNING_TRIALS` | 初始化 64-bit `masterSeed` 与第一阶段运行态守卫，进入多组试验循环 | `BR-01`, `EX-01` |
+| `STM-01` | `IDLE` | `StatefulPropertyEngine#run` 启动 | `RunMode` 非 `PRODUCTION`/`PRESSURE`；`tries >= 1`、`minSteps >= 1`、`maxSteps >= minSteps`；至少注册 1 个业务动作工厂 | `RUNNING_TRIALS` | 初始化 64-bit `masterSeed` 与第一阶段运行态守卫，进入多组试验循环 | `BR-01`, `EX-01` |
 | `STM-02` | `IDLE` | `StatefulPropertyEngine#run` 启动 | `RunMode` 为 `PRODUCTION`/`PRESSURE`，或动作工厂列表为空 | `ABORTED` | 立即抛出 `IllegalStateException`（`PRODUCTION_MODE_FORBIDDEN` / `EMPTY_ACTION_REGISTRY`） | `EX-01`, `EX-02` |
 | `STM-03` | `TRIAL_ACTIVE` | 执行单步业务动作或内置环境恶魔动作 | `action.canApply(model) == true`；`sutOutcome` 匹配模型预期、`extractSutState` 与 `model.snapshotState` 一致、所有 `ShadowInvariant` 通过 | `TRIAL_ACTIVE`（步数 `+1`） | 记入 `RecordedStep` 与动作分类覆盖计数，继续推进 | `BR-01`, `BR-03` |
 | `STM-04` | `TRIAL_ACTIVE` | 任意步骤触发断言失败 / 状态偏差 / `ArchitectureInvariantError` | 捕获 `AssertionError`、`ArchitectureInvariantError` 或非预期运行时异常 | `SHRINKING` | 将当前 concrete action list 交由 `SequenceShrinker` 执行前缀截断 + `ddmin` 分块删除 + 逆向单步精简 + 参数坍缩 | `BR-02`, `EX-04` |
@@ -55,7 +55,7 @@
 #### A. 宿主主仓（`server.git`，全部位于 `game/src/test/java/cn/game/games/core/guard/stateful/`，零生产改动）
 1. `ActionKind.java`：动作分类枚举（`BUSINESS` 与 6 类内置环境恶魔动作）。
 2. `DeterministicRng.java`：64-bit SplitMix64 确定性伪随机数生成器（含权重抽取、区间取值、子流派生）。
-3. `StatefulRunConfig.java`：不可变执行配置与 Builder（支持 `-Dstateful.pbt.tries/maxSteps/seed` 覆盖）。
+3. `StatefulRunConfig.java`：不可变执行配置与 Builder（支持在 `honorSystemPropertyOverrides(true)` 时通过 `-Dstateful.pbt.tries/maxSteps/seed/maxShrinkAttempts` 覆盖）。
 4. `ActionOutcome.java`：单步动作执行结果（`errorCode`、`responseMap`、`skipped`、`summary`、`payload`）。
 5. `StatefulAction.java`：不可变具体动作契约（支持 `canApply`、`applyToSut`、`applyToModel`、`shrinkCandidates`）。
 6. `StatefulActionFactory.java`：动作生成器与权重注册项（`ActionRegistry`）。

@@ -12,7 +12,7 @@
 ### BR-01 零依赖确定性有状态属性测试引擎（Stateful PBT Engine）
 1. **可重放确定性伪随机驱动（`DeterministicRng` & `StatefulRunConfig`）**：
    - 使用独立 64 位确定性 PRNG（SplitMix64），由单一 `masterSeed` 派生每组试验的 `trialSeed`，严禁依赖墙钟随机或 `ThreadLocalRandom`；
-   - 支持通过系统属性 `-Dstateful.pbt.seed=<long>`、`-Dstateful.pbt.tries=<int>`、`-Dstateful.pbt.maxSteps=<int>` 覆盖执行规模，传入精确 `seed` 时自动切入单次确定性重放模式，100% 复现历史失败链路。
+   - 支持通过系统属性 `-Dstateful.pbt.seed=<long>`、`-Dstateful.pbt.tries=<int>`、`-Dstateful.pbt.maxSteps=<int>`、`-Dstateful.pbt.maxShrinkAttempts=<int>` 在开启 `honorSystemPropertyOverrides(true)` 时覆盖执行规模，传入精确 `seed` 时自动切入单次确定性重放模式，100% 复现历史失败链路。
 2. **动作生成器与具体可重放动作分离（`StatefulActionFactory` / `StatefulAction`）**：
    - 每个动作实例携带当步生成的具体不可变参数、动作类型（`ActionKind`）、前置条件（`canApply(model)`）、对真实被测系统的执行逻辑（`applyToSut`）以及对影子模型的同步状态迁移与预期裁决（`applyToModel`）；
    - 每执行一步（不论业务动作还是环境恶魔动作），引擎均强制执行三层校验：① 当步执行结果/错误码对账；② 真实系统状态快照与影子模型快照等价校验（Differential Oracle）；③ 全部已注册全局业务守恒不变量（`ShadowInvariant`）核验；
@@ -44,15 +44,15 @@
    - 业务测试子类仅需实现 4 个核心覆写方法（创建极简影子模型、提取被测状态快照、注册业务动作、注册守恒不变量），即可自动获得全部环境恶魔动作、逐步差分对账、路径坍缩与种子复现能力。
 
 ### BR-04 真实业务模块示范与一、二阶段铁笼协同
-1. **真实生产业务模块长序列实战验证**：
-   - 在 `StatefulPropertyPlatformTest` 中基于 `PlayerStatefulTestBase` 接入真实宿主商店模块（`ShopHandler` `0x15` 购买与列表查询 + `ShopModule`），使用约 60 行极简影子模型执行多组长序列随机轰炸（覆盖限购拦截、货币不足拦截、跨 `00:00`/`05:00` 刷新、CBOR 冷重载、重登与协议重发），在第一阶段 `FAIL_FAST` 守卫激活下 100% 绿灯通过。
+1. **真实生产业务模块长序列实战验证（单品类示范）**：
+   - 在 `StatefulPropertyPlatformTest` 中基于 `PlayerStatefulTestBase` 接入真实宿主商店模块（`ShopHandler` `0x15` 购买与列表查询 + `ShopModule`），使用约 70 行极简影子模型针对单一固定可计数发奖的常规限购商品执行多组长序列随机轰炸（覆盖限购拦截、货币不足拦截、发奖物品增量守恒、跨 `00:00`/`05:00` 刷新、CBOR 冷重载、重登与协议重发），在第一阶段 `FAIL_FAST` 守卫激活下 100% 绿灯通过（作为低代码接入范式示范，全商店多态配表覆盖仍由 `ShopAcceptanceSuite` `MATRIX_SCAN` 负责）。
 2. **与第二阶段内存热变异门禁（`mutation-gate`）无缝协同**：
    - 因为基座原生运行于标准 JUnit 5 `@Test` 生命周期且无额外 TestEngine 依赖，第二阶段 `InJvmMutationEngine` + `JUnit5ProbeRunner` 可直接将基于 `PlayerStatefulTestBase` 编写的状态机属性测试作为变异反证探针，精准杀死边界翻转、扣费剥离与持久化/重置剥离等变异体。
 
 ### BR-05 SOP `stateful-pbt` 验证入口与 L3 知识/技能闭环
 1. **SOP 命名 Profile 与靶向/种子重放脚本**：
    - 新增 `.ai-workspace/scripts/run-stateful-pbt.ps1`、`.ai-workspace/context/test-suites/stateful-pbt.json` 并在 `.ai-workspace/context/verification-commands.json` 注册 `stateful-pbt` Profile；
-   - 无参模式执行 `StatefulPropertyPlatformTest` 全量平台与真实模块回归；支持传 `-TestClass <类名> [-Tries N] [-MaxSteps M] [-Seed S]` 供开发或 AI 一键重放任意模块的失败种子或加压长序列轰炸。
+   - 无参模式执行 `StatefulPropertyPlatformTest` 全量平台与真实模块回归；支持传 `-TestClass <类名> [-Tries N] [-MaxSteps M] [-Seed S] [-MaxShrinkAttempts K] [-ExpectedTestsFile <JSON>]` 供开发或 AI 一键重放任意模块的失败种子或加压长序列轰炸。
 2. **L3 自建技能与知识文档同步**：
    - 新增 `.ai-workspace/skills/stateful-pbt-tester/SKILL.md`（经 `ai-sop.ps1 Update` 投影），并同步更新 `project-tooling.md`、`state-integrity-testing.md`、`context/README.md`、`feature-acceptance-gate/SKILL.md` 与 `clean-room-test-generator/SKILL.md`。
 
