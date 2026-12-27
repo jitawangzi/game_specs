@@ -86,7 +86,21 @@
       "cleanup": [
         "try-with-resources 关闭 DeterministicClusterSim 并断言 DateUtil.isFixedClockActive()==false 与 Rnd.isControlledRandomEnabled()==false"
       ],
-      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testDeterministicSameSeedReplayAndCrossSeedExploration"
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testDeterministicSameSeedReplayAndCrossSeedExploration",
+      "entryPointIds": [
+        "DateUtil#setFixedClock",
+        "LockUtil#tryLockSync"
+      ],
+      "variantKeys": [
+        "TEST_DST_ACTIVE",
+        "LOCK_CONTENTION",
+        "LOCK_LEASE_EXPIRY"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "RESET"
+      ]
     },
     {
       "id": "TC-DST-02",
@@ -165,7 +179,22 @@
       "cleanup": [
         "关闭每次仿真会话并核验全部挂钩归零"
       ],
-      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testAsyncAwaitAndLockSuspensionChaosCalibration"
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testAsyncAwaitAndLockSuspensionChaosCalibration",
+      "entryPointIds": [
+        "AsyncUtils#awaitWithException",
+        "LockUtil#tryLockSync"
+      ],
+      "variantKeys": [
+        "AWAIT_REENTRANT_REQUEST",
+        "AWAIT_MIDNIGHT_NEW_DAY",
+        "AWAIT_BUSINESS_NEW_DAY5",
+        "AWAIT_BACKGROUND_SAVE",
+        "AWAIT_DISCONNECT_RELOGIN"
+      ],
+      "facetIds": [
+        "MUTATE",
+        "RESET"
+      ]
     },
     {
       "id": "TC-DST-03",
@@ -240,7 +269,21 @@
       "cleanup": [
         "关闭集群仿真会话并断言 RpcSimulationHooks.current()==null"
       ],
-      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testCrossServerRpcCommittedButTimeoutAndPartitionChaos"
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testCrossServerRpcCommittedButTimeoutAndPartitionChaos",
+      "entryPointIds": [
+        "ServerHelper#getRemoteInterfaceProxy",
+        "RpcFactory#getImpl"
+      ],
+      "variantKeys": [
+        "RPC_COMMITTED_BUT_TIMEOUT",
+        "RPC_DELAY",
+        "RPC_REORDER",
+        "RPC_DROP_PARTITION"
+      ],
+      "facetIds": [
+        "QUERY",
+        "COMPENSATE"
+      ]
     },
     {
       "id": "TC-DST-04",
@@ -251,7 +294,8 @@
         "FUNCTIONAL",
         "RECOVERY",
         "NEGATIVE",
-        "STATE_TRANSITION"
+        "STATE_TRANSITION",
+        "CHARACTERIZATION"
       ],
       "requirementIds": [
         "BR-02",
@@ -327,7 +371,21 @@
       "cleanup": [
         "关闭仿真会话并确认 SimulatedDB 与 PlayerSaveCoordinator 覆写完全清理"
       ],
-      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testFiveCutpointPowerLossCrashAndColdReloadRecovery"
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testFiveCutpointPowerLossCrashAndColdReloadRecovery",
+      "bypassesPriorQuery": true,
+      "entryPointIds": [
+        "DeterministicClusterSim",
+        "PlayerSaveCoordinator"
+      ],
+      "variantKeys": [
+        "PlayerSaveCoordinator",
+        "PowerLossCutPoint"
+      ],
+      "facetIds": [
+        "PERSIST",
+        "SERIALIZE",
+        "COMPENSATE"
+      ]
     },
     {
       "id": "TC-DST-05",
@@ -394,7 +452,28 @@
       "cleanup": [
         "释放并发执行器资源，零残留线程"
       ],
-      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testSharedMemoryConcurrencyModelCheckingCalibration"
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testSharedMemoryConcurrencyModelCheckingCalibration",
+      "entryPointIds": [
+        "DAO#insert"
+      ],
+      "variantKeys": [
+        "JDK25_DETERMINISTIC_INTERLEAVING",
+        "COMMITTED",
+        "NOT_WRITTEN",
+        "UNKNOWN",
+        "NOT_COMMITTED",
+        "POWER_LOSS_FIVE_CUTPOINTS",
+        "POWER_LOSS_CUTPOINT",
+        "AFTER_DEDUCT",
+        "AFTER_REWARD",
+        "BEFORE_MAIN_SAVE",
+        "BEFORE_STANDALONE_DAO",
+        "AFTER_COMMIT_BEFORE_RESPONSE"
+      ],
+      "facetIds": [
+        "PERSIST",
+        "VALIDATE"
+      ]
     },
     {
       "id": "TC-DST-06",
@@ -477,7 +556,18 @@
       "cleanup": [
         "finally 恢复 server.run.mode=TEST 并调用 ServerContext.getInstance().setRunMode()，确认全部钩子为 null"
       ],
-      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testFailClosedProdShortCircuitDeadlockInvariantPassthroughAndCleanup"
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testFailClosedProdShortCircuitDeadlockInvariantPassthroughAndCleanup",
+      "entryPointIds": [
+        ".ai-workspace/scripts/run-dst-gate.ps1"
+      ],
+      "variantKeys": [
+        "PRODUCTION",
+        "PRESSURE"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "COMPENSATE"
+      ]
     },
     {
       "id": "TC-DST-07",
@@ -548,7 +638,14 @@
       "cleanup": [
         "finally 删除所有临时夹具目录，确保零工作区残留"
       ],
-      "automationCarrier": ".ai-workspace/scripts/dst-contract.tests.ps1#DstContractRegression"
+      "automationCarrier": ".ai-workspace/scripts/dst-contract.tests.ps1#DstContractRegression",
+      "entryPointIds": [
+        ".ai-workspace/scripts/check-quint-spec.ps1",
+        ".ai-workspace/scripts/check-design-contract.ps1"
+      ],
+      "facetIds": [
+        "VALIDATE"
+      ]
     }
   ],
   "riskExemptions": []

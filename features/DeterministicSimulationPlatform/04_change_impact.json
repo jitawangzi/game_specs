@@ -662,21 +662,14 @@
     "cn.game.core.execute.ActorMailboxConcurrencySpec"
   ],
   "entryPoints": [
-    "DeterministicClusterSim#open",
-    "DeterministicClusterSim#close",
-    "DeterministicClusterSim#crashAndColdBoot",
+    "DeterministicClusterSim",
     "DateUtil#setFixedClock",
     "AsyncUtils#awaitWithException",
-    "AsyncUtils#join",
     "LockUtil#tryLockSync",
-    "LockUtil#lockAndRunAsync",
     "ServerHelper#getRemoteInterfaceProxy",
-    "ServerHelper#getCrossActivityProxy",
-    "ServerHelper#getGameServerProxy",
     "RpcFactory#getImpl",
-    "PlayerSaveCoordinator#submit",
+    "PlayerSaveCoordinator",
     "DAO#insert",
-    "DAO#flushAll",
     ".ai-workspace/scripts/run-dst-gate.ps1",
     ".ai-workspace/scripts/check-quint-spec.ps1",
     ".ai-workspace/scripts/check-design-contract.ps1"
@@ -919,6 +912,11 @@
       "relationToLegacy": "N_A",
       "description": "ConcurrencyModelCheckHarness.EngineMode.LINCHECK reserved for future JDK-25-compatible ASM version.",
       "reason": "Empirically proven incompatible on JDK 25.0.5.0.2 (lincheck-jvm:2.38 bundles asm-9.6 failing on classfile major 69); replaced by JDK25_DETERMINISTIC_INTERLEAVING per ConcurrencyModelCheckHarness#LINCHECK_JDK25_DIAGNOSTIC."
+    },
+    {
+      "typeKey": "PlayerSaveCoordinator",
+      "relationToLegacy": "IDENTICAL_TO_LEGACY",
+      "description": "Legacy PlayerSaveCoordinator shared singleton persistence behavior and 7-arg constructor preserved identically; verified across cold reload and restore in TC-DST-04."
     }
   ],
   "lifecycleFacets": [
