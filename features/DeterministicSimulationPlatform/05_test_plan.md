@@ -19,7 +19,7 @@
 | `TC-DST-04` | `BR-02`, `BR-03`, `AC-03`, `DC-05`, `TW-01` | P0 | `FUNCTIONAL`, `RECOVERY`, `NEGATIVE`, `STATE_TRANSITION` | `game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testFiveCutpointPowerLossCrashAndColdReloadRecovery` |
 | `TC-DST-05` | `BR-04`, `EX-05`, `AC-04`, `DC-06`, `TW-01` | P0 | `CONCURRENCY`, `NEGATIVE`, `BOUNDARY` | `game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testSharedMemoryConcurrencyModelCheckingCalibration` |
 | `TC-DST-06` | `BR-06`, `EX-01`, `EX-02`, `EX-03`, `EX-04`, `AC-06`, `DC-02`, `DC-08`, `DR-01`, `DR-02`, `TW-01` | P0 | `NEGATIVE`, `COMPATIBILITY`, `RECOVERY` | `game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testFailClosedProdShortCircuitDeadlockInvariantPassthroughAndCleanup` |
-| `TC-DST-07` | `BR-05`, `BR-06`, `EX-05`, `AC-05`, `AC-06`, `DC-07`, `DC-08`, `TW-02` | P0 | `FUNCTIONAL`, `NEGATIVE`, `COMPATIBILITY` | `.ai-workspace/scripts/dst-contract.tests.ps1#Invoke-DstContractRegressionTests` |
+| `TC-DST-07` | `BR-05`, `BR-06`, `EX-05`, `AC-05`, `AC-06`, `DC-07`, `DC-08`, `TW-02` | P0 | `FUNCTIONAL`, `NEGATIVE`, `COMPATIBILITY` | `.ai-workspace/scripts/dst-contract.tests.ps1#DstContractRegression` |
 
 ---
 
@@ -120,7 +120,7 @@
   - regression: 第一阶段 `arch-guard` 扫描 5 模块生产类零新增基线违例
 
 ### TC-DST-07 Quint 形式化规约双模式门禁与 `check-design-contract.ps1`（`dst-target`/`quint-spec`）正反例回归
-<!-- meta: { "id": "TC-DST-07", "title": "Quint 形式化规约双模式门禁与 check-design-contract.ps1（dst-target/quint-spec）正反例回归", "covers": ["BR-05", "BR-06", "EX-05", "AC-05", "AC-06", "DC-07", "DC-08", "TW-02"], "priority": "P0", "carrier": ".ai-workspace/scripts/dst-contract.tests.ps1#Invoke-DstContractRegressionTests" } -->
+<!-- meta: { "id": "TC-DST-07", "title": "Quint 形式化规约双模式门禁与 check-design-contract.ps1（dst-target/quint-spec）正反例回归", "covers": ["BR-05", "BR-06", "EX-05", "AC-05", "AC-06", "DC-07", "DC-08", "TW-02"], "priority": "P0", "carrier": ".ai-workspace/scripts/dst-contract.tests.ps1#DstContractRegression" } -->
 - **Setup**:
   - 准备真实规约文件 `.ai-workspace/templates/quint-protocol-starter.qnt` 与 `.ai-specs/features/DeterministicSimulationPlatform/models/cross_server_idempotent_transfer.qnt`；
   - 在临时目录构造 Quint 反例夹具（缺 `module` 声明、括号不匹配、缺声明不变量、`val InvX = true` 空壳占位）与 `06_design_contract.md` 元数据正反例夹具（合法 `dst-target`/`quint-spec`、重复块、非法 FQCN、`defaultSeeds <= 0`、`specFiles` 含 `..` 路径逃逸、残留 `TODO_CONTRACT_` 占位符）。

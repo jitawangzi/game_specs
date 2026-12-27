@@ -6,7 +6,7 @@
   "designArtifact": "06_design_contract.md",
   "designSha256": "849d2b4a93c55e6fc6a3eec2a9c1ae104b257fef9dabb79dbb1f15f74a9efc01",
   "testPlanArtifact": "05_test_plan.md",
-  "testPlanSha256": "f597b8bb5d8ddeb657f4a150bf7f8c4a3b230b219d2060918fd84c9da9dab40b",
+  "testPlanSha256": "6ed87f1aa7428b85682df95787708a3c0dd613c61558996d6ff030d88bdea9fc",
   "cases": [
     {
       "id": "TC-DST-01",
