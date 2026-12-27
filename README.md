@@ -23,6 +23,7 @@
 | [CrossGuildWar](features/CrossGuildWar/) | 跨服公会战活动设计契约、测试覆盖与验收记录 |
 | [CrossMine](features/CrossMine/) | 跨服矿区活动设计契约、测试覆盖与验收记录 |
 | [CrossWorldBoss](features/CrossWorldBoss/) | 跨服世界 Boss 活动设计契约、测试覆盖与真服验收记录 |
+| [DeterministicSimulationPlatform](features/DeterministicSimulationPlatform/) | 零缺陷第四阶段：单 JVM 确定性仿真底座（DST）、异步/锁/跨服 RPC/5 切点断电冷重载混沌、共享内存并发模型检查（`JDK25_DETERMINISTIC_INTERLEAVING`）与 Quint 跨服形式化协议门禁 |
 | [GmAndTestPlatform](features/GmAndTestPlatform/) | 注解自描述 GM 内核、`RunMode` 安全矩阵、`0x6f` 结构化测试协议、虚拟时钟、`gm.inspect`/`gm.trace`/快照与 `simulationclient` 白盒 SDK |
 | [GmCodeHotUpdate](features/GmCodeHotUpdate/) | JVM 零依赖热更新 Agent（`hotupdate-agent`）与在线代码热更闭环 |
 | [MiniClientGmWorkbench](features/MiniClientGmWorkbench/) | GM 主页模块自动发现、单功能专属工作台、Protobuf 动态表单发包、回包/Push/Trace/Diff 观测 |

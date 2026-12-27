@@ -1,0 +1,555 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "DeterministicSimulationPlatform",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "1e2c0fac5113744e611129e410b9d448707b05b14062e516b8c06fdec5ad115b",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "849d2b4a93c55e6fc6a3eec2a9c1ae104b257fef9dabb79dbb1f15f74a9efc01",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "f597b8bb5d8ddeb657f4a150bf7f8c4a3b230b219d2060918fd84c9da9dab40b",
+  "cases": [
+    {
+      "id": "TC-DST-01",
+      "title": "同 seed 连续三次比特级确定性重放与跨 seed 分支差异性证明",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "BOUNDARY",
+        "STATE_TRANSITION"
+      ],
+      "requirementIds": [
+        "BR-01",
+        "BR-02",
+        "AC-01"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-03",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-01"
+      ],
+      "setup": [
+        "构建单 JVM 多节点 DeterministicClusterSim（Login、GameServer-1、GameServer-2、CrossServer-1、SimulatedDB、SimulatedLockManager）",
+        "绑定零漂移固定虚拟时钟基准、Rnd 受控种子流与锁/RPC 延迟乱序混沌策略",
+        "准备固定种子 seedA=20261227L 与差异种子 seedB=948271L"
+      ],
+      "trigger": [
+        "使用 seedA 连续执行 3 次完整多节点混沌仿真并采集 SimTraceRecorder#traceDigest()、虚拟时间序列与终态快照",
+        "使用 seedB 执行 1 次同工作负载仿真并比对轨迹摘要，同时覆盖 LockUtil#initLock/tryLockSync/tryLockNoWait/acquire/lockAsync/lockAndRunAsync(含模拟KV)/unlock(null)"
+      ],
+      "assertions": {
+        "serverState": [
+          {
+            "target": "threeConsecutiveSameSeedTraceDigestsIdentical",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "threeConsecutiveSameSeedFinalSnapshotsIdentical",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "virtualClockDriftMillisWithoutAdvance",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "differentSeedProducesDistinctTraceDigest",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "lockLeaseExpiresOnVirtualClockWithoutRealSleep",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "lockAndRunAsyncBatchUsesSimulatedKvWithoutRedis",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "fixedClockAndControlledRandomResetAfterClose",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "try-with-resources 关闭 DeterministicClusterSim 并断言 DateUtil.isFixedClockActive()==false 与 Rnd.isControlledRandomEnabled()==false"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testDeterministicSameSeedReplayAndCrossSeedExploration"
+    },
+    {
+      "id": "TC-DST-02",
+      "title": "异步 AsyncUtils.await 与 LockUtil 挂起窗口重入/跨日/保存混沌双边校准",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "CONCURRENCY",
+        "STATE_TRANSITION"
+      ],
+      "requirementIds": [
+        "BR-02",
+        "BR-03",
+        "AC-02"
+      ],
+      "designIds": [
+        "DC-03",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-02"
+      ],
+      "setup": [
+        "准备非沙盒玩家 ID=10001L 的缺陷样本（挂起前读状态、恢复后未重检）与修复样本（恢复后串行域重检余额、周期锚点与幂等位）",
+        "配置 AsyncUtils.await 与 LockUtil 挂起窗口注入重入请求、00:00 NewDay 与 05:00 NewDay5 跨天时钟跃迁、后台保存与断线重登"
+      ],
+      "trigger": [
+        "对缺陷样本执行混沌种子搜索，捕获首个违背 INV-02 的失败 seed 并单独重放该 seed",
+        "对修复样本连续执行 >= 500 个不同 seed（如设 -Ddst.replay.seed 则优先重放该单种子）"
+      ],
+      "assertions": {
+        "serverState": [
+          {
+            "target": "buggySampleInvariantViolationDetected",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "buggySampleSingleSeedReplayReproduced",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "fixedSamplePassedSeedCount",
+            "operator": "GTE",
+            "expected": 500
+          },
+          {
+            "target": "fixedSampleInvariantViolations",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "virtualTimeoutThrowsTimeoutExceptionWithoutRealSleep",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "failureReportContainsSeedTraceAndReplayCommand",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "naturalDayAndBusinessDay5DistinguishedUnderVirtualClock",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "关闭每次仿真会话并核验全部挂钩归零"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testAsyncAwaitAndLockSuspensionChaosCalibration"
+    },
+    {
+      "id": "TC-DST-03",
+      "title": "单 JVM 多节点跨服 RPC COMMITTED_BUT_TIMEOUT、乱序与分区混沌校验",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "IDEMPOTENCY",
+        "CONCURRENCY"
+      ],
+      "requirementIds": [
+        "BR-02",
+        "BR-03",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-04",
+        "DR-03",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-03"
+      ],
+      "setup": [
+        "在单 JVM 注册 Login-1、GameServer-1、GameServer-2、CrossServer-1 四节点与对象路由表，绑定 ScopedValue<SimNodeIdentity>",
+        "准备缺幂等键反例与带 txId 幂等对账正例，配置延迟、乱序、分区与 COMMITTED_BUT_TIMEOUT 混沌矩阵"
+      ],
+      "trigger": [
+        "通过 ServerHelper 全量代理入口与 RpcFactory.getImpl 对非幂等反例与幂等正例（>= 300 种子）发起跨服资产转移与超时重试",
+        "额外触发 getGameServerProxy(self)、getCrossActivityProxy(<=0) 与路由缺失边界校验"
+      ],
+      "assertions": {
+        "serverState": [
+          {
+            "target": "nonIdempotentDoubleSpendDetected",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "idempotentGlobalAssetConservationPassedSeeds",
+            "operator": "GTE",
+            "expected": 300
+          },
+          {
+            "target": "committedButTimeoutRemoteCommittedAndCallerTimedOut",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "multiNodeCallerIdentityIsolatedViaScopedValue",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "selfGameServerProxyRejectedAndMissingCrossActivityRouteThrows",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "serverHelperRestoresLegacyBehaviorAfterRpcHookUninstall",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "关闭集群仿真会话并断言 RpcSimulationHooks.current()==null"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testCrossServerRpcCommittedButTimeoutAndPartitionChaos"
+    },
+    {
+      "id": "TC-DST-04",
+      "title": "五切点拔电源崩溃与 CborSnappyUtil 主表 / DAO 独立表冷重载恢复验证",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "RECOVERY",
+        "NEGATIVE",
+        "STATE_TRANSITION"
+      ],
+      "requirementIds": [
+        "BR-02",
+        "BR-03",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-05",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-04"
+      ],
+      "setup": [
+        "创建真实号段玩家 playerId=20001L（同步测试注册沙盒号段 900_000_000_001L 与 MEMORY_ONLY_SANDBOX_IDS 被拒绝）",
+        "通过同包 PlayerSaveSimulationBridge 接管 PlayerSaveCoordinator 覆写与 SimulatedDB（主表真实 CborSnappyUtil.compress/decompress + 独立表 DAO 模拟写通道）"
+      ],
+      "trigger": [
+        "依次在 AFTER_DEDUCT、AFTER_REWARD、BEFORE_MAIN_SAVE、BEFORE_STANDALONE_DAO、AFTER_COMMIT_BEFORE_RESPONSE 五切点触发 crashAndColdBoot",
+        "每次断电后销毁旧节点内存与暂存写，新节点冷读 SimulatedDB 已提交字节并重放同幂等请求，再调用 DAO.flushAll 排空"
+      ],
+      "assertions": {
+        "serverState": [
+          {
+            "target": "uncommittedMemoryLostAtPreCommitCutpoints",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "standaloneCompensationIdempotentAfterBeforeStandaloneDaoCrash",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "committedStatePreservedAndReplayIdempotentAfterCommitCrash",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "sandboxPlayerIdRejectedFailClosed",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "daoFlushAsyncAndFlushAllDrainSimulatedLanesDeterministically",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "requestInvariantAuditorRecordsDaoBeforeSimulationHook",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "playerSaveCoordinatorSharedRestoredAfterClose",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "CborSnappyUtil.decompress(committedPlayerBytes) 与独立表冷读等于已提交快照",
+            "operator": "EQ",
+            "expected": true,
+            "coldReloadEntity": "PlayerData+SimulatedStandaloneDbEntity"
+          }
+        ]
+      },
+      "cleanup": [
+        "关闭仿真会话并确认 SimulatedDB 与 PlayerSaveCoordinator 覆写完全清理"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testFiveCutpointPowerLossCrashAndColdReloadRecovery"
+    },
+    {
+      "id": "TC-DST-05",
+      "title": "底层共享内存并发组件模型检查双边校准（PlayerSaveCoordinator 与 ActorMailbox）",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "CONCURRENCY",
+        "NEGATIVE",
+        "BOUNDARY"
+      ],
+      "requirementIds": [
+        "BR-04",
+        "EX-05",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-06",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-05"
+      ],
+      "setup": [
+        "加载同包并发规约 PlayerSaveCoordinatorConcurrencySpec 与 ActorMailboxConcurrencySpec（零反射）",
+        "同时准备生产实现正例与故意注入竞态缺陷的对照反例"
+      ],
+      "trigger": [
+        "运行经 JDK 25 兼容性实测确定的并发模型检查引擎（Lincheck 或实证等价 JDK25_DETERMINISTIC_INTERLEAVING）对两组正反例执行交错与线性一致性验证"
+      ],
+      "assertions": {
+        "serverState": [
+          {
+            "target": "playerSaveCoordinatorProductionLinearizable",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "actorMailboxProductionLinearizable",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "intentionalRaceVariantsDetectedCount",
+            "operator": "EQ",
+            "expected": 2
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "modelCheckerEngineModeHonestyReported",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "noPublicApiWideningOnActorMailboxOrSaveCoordinator",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "释放并发执行器资源，零残留线程"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testSharedMemoryConcurrencyModelCheckingCalibration"
+    },
+    {
+      "id": "TC-DST-06",
+      "title": "Fail-Closed 安全门禁（PRODUCTION/PRESSURE 硬拒、防嵌套、虚拟死锁、ArchitectureInvariantError 透传与零残留）",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "NEGATIVE",
+        "COMPATIBILITY",
+        "RECOVERY"
+      ],
+      "requirementIds": [
+        "BR-06",
+        "EX-01",
+        "EX-02",
+        "EX-03",
+        "EX-04",
+        "AC-06"
+      ],
+      "designIds": [
+        "DC-02",
+        "DC-08",
+        "DR-01",
+        "DR-02",
+        "TW-01"
+      ],
+      "invariantIds": [
+        "INV-06"
+      ],
+      "setup": [
+        "保存当前 server.run.mode=TEST 以便 finally 恢复并调用无参 ServerContext.getInstance().setRunMode()",
+        "准备生产/压测/非法模式、嵌套打开冲突、虚拟死锁与步数上限、以及五处 ArchitectureInvariantError 触发探针"
+      ],
+      "trigger": [
+        "逐一运行 PRODUCTION/PRESSURE/非法模式安装拒止、嵌套会话与外层时钟/随机冲突拒止、虚拟死锁与步数上限检测、五路径 ArchitectureInvariantError 透传与 close() 逆序清理校验"
+      ],
+      "assertions": {
+        "serverState": [
+          {
+            "target": "prodPressureInvalidModeRejectedWithDstForbiddenInProd",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "isFixedClockActiveReturnsFalseWithoutThrowingInProd",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "nestedSessionAndExternalClockOrRandomRejected",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "virtualDeadlockAndMaxStepsThrowDeterministicDeadlockException",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "architectureInvariantErrorPassthroughPathsCount",
+            "operator": "EQ",
+            "expected": 5
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "allHooksClockAndRandomCleanedInReverseOrderAfterClose",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "serverRunModeRestoredToTestAfterProbe",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "finally 恢复 server.run.mode=TEST 并调用 ServerContext.getInstance().setRunMode()，确认全部钩子为 null"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testFailClosedProdShortCircuitDeadlockInvariantPassthroughAndCleanup"
+    },
+    {
+      "id": "TC-DST-07",
+      "title": "Quint 形式化规约双模式门禁与 check-design-contract.ps1（dst-target/quint-spec）正反例回归",
+      "status": "VERIFIED",
+      "priority": "P0",
+      "testTypes": [
+        "FUNCTIONAL",
+        "NEGATIVE",
+        "COMPATIBILITY"
+      ],
+      "requirementIds": [
+        "BR-05",
+        "BR-06",
+        "EX-05",
+        "AC-05",
+        "AC-06"
+      ],
+      "designIds": [
+        "DC-07",
+        "DC-08",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-03"
+      ],
+      "setup": [
+        "准备 .ai-workspace/templates/quint-protocol-starter.qnt 与 .ai-specs/features/DeterministicSimulationPlatform/models/cross_server_idempotent_transfer.qnt",
+        "在系统临时目录构造 4 类 Quint 反例夹具与 6 类 dst-target/quint-spec 非法元数据夹具"
+      ],
+      "trigger": [
+        "执行 check-quint-spec.ps1 校验正反例与 -RequireCli 行为",
+        "执行 check-design-contract.ps1 校验正反例与仓库全部真实 06_design_contract.md"
+      ],
+      "assertions": {
+        "serverState": [
+          {
+            "target": "starterAndReferenceQuintSpecPassCheck",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "malformedQuintSpecsBlockedCount",
+            "operator": "EQ",
+            "expected": 4
+          },
+          {
+            "target": "invalidDstAndQuintContractMetadataBlockedCount",
+            "operator": "EQ",
+            "expected": 6
+          }
+        ],
+        "sideEffects": [
+          {
+            "target": "offlineModeDisclosesCliNotInstalledAndRequireCliFailsClosed",
+            "operator": "EQ",
+            "expected": true
+          }
+        ],
+        "regression": [
+          {
+            "target": "existingDesignContractsRemainBackwardCompatible",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "finally 删除所有临时夹具目录，确保零工作区残留"
+      ],
+      "automationCarrier": ".ai-workspace/scripts/dst-contract.tests.ps1#DstContractRegression"
+    }
+  ],
+  "riskExemptions": []
+}

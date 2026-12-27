@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "DeterministicSimulationPlatform",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "1e2c0fac5113744e611129e410b9d448707b05b14062e516b8c06fdec5ad115b",
+    "approvedAt": "2026-12-27T03:21:12.1603985+08:00",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "849d2b4a93c55e6fc6a3eec2a9c1ae104b257fef9dabb79dbb1f15f74a9efc01",
+    "approvedAt": "2026-12-26T19:43:02.2583819+00:00",
+    "approvedBy": "user"
+  },
+  "baseline": "5e643e83fb07902251b403c1868286120259fdc2"
+}
