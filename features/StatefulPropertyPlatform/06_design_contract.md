@@ -3,7 +3,8 @@
 <!-- mutation-target: {"targetClasses":["cn.game.games.core.guard.stateful.SampleStatefulGiftModule"],"testClasses":["cn.game.games.core.guard.stateful.StatefulPropertyPlatformTest$MutationSynergyGiftStatefulFixture"],"acceptanceModuleIds":[],"minMutationScore":1.0,"enforceZeroCriticalSurvivors":true} -->
 
 > **依据需求**：[01_server_rules.md](01_server_rules.md)（含 `BR-01`~`BR-05`、`EX-01`~`EX-04`、`AC-01`~`AC-05`）。  
-> **架构边界**：严守只读治理层红线（不触碰 `.ai-sop/`、`.ai-stack/` 及客户端投影目录），**零生产代码修改、零新增外部 Maven 依赖**，在 `game/src/test/java/cn/game/games/core/guard/stateful/` 与 `.ai-workspace/` 无损叠加第三阶段有状态属性测试基础设施。
+> **架构边界**：严守只读治理层红线（不触碰 `.ai-sop/`、`.ai-stack/` 及客户端投影目录），**零生产代码修改、零新增外部 Maven 依赖**，在 `game/src/test/java/cn/game/games/core/guard/stateful/` 与 `.ai-workspace/` 无损叠加第三阶段有状态属性测试基础设施。  
+> **自举变异契约说明**：本特性与第二阶段 `CleanRoomMutationPlatform` 同属平台自举测试（`targetClasses` 为 `src/test` 合成夹具 `SampleStatefulGiftModule`，非 `src/main` 生产业务类），`run-mutation-gate.ps1 -Feature StatefulPropertyPlatform` 按默认标准变异门禁模式运行（不传 `-RequireCleanRoom`），业务模块接入时再按需开启 `-RequireCleanRoom`。
 
 ---
 
@@ -67,7 +68,7 @@
 12. `PlayerStatefulContext.java`：游戏服沙盒玩家运行上下文（封装邮箱作用域执行、协议调用与重放缓冲、虚拟时钟单调推进、真 CBOR 冷重载替换 `PlayerManager` 实例与断线重登生命周期模拟）。
 13. `PlayerStatefulTestBase.java`：面向业务模块的极简抽象测试基座（标注 `@Isolated`，内置全部 6 类环境恶魔动作注册开关、一次初始化引导、低代码模板方法）。
 14. `SampleStatefulGiftModule.java` & `BuggyStatefulGiftModule.java`：纯净无缺陷限购礼包模块夹具（与顶部机读 `<!-- mutation-target -->` 统一收紧至 `minMutationScore = 1.0`、`0` 关键幸存者，Java 侧 `TC-SPT-05` 同步断言 `totalMutants >= 37` 且 `timedOutCount == 0`；`MutationClassFileTransformer.isCycleResetName` 补齐 `resetif` 及生产周期重置规则并精准放行双夹具类，`resetIfBusinessDayChanged` 调用点稳定生成 `CRITICAL` 级周期重置移除变异体，实测 `37/37` 全杀）与解耦的 6 模式缺陷注入校准子类。
-15. `StatefulPropertyPlatformTest.java`：第三阶段平台核心 JUnit 5 回归套件（含 `TC-SPT-01`~`TC-SPT-08`：路径坍缩与种子确定性复现、5 类经典状态 Bug 注入自动捕获校准、真实 `Player` 冷重载与重登自检、真实宿主 `ShopHandler`/`ShopModule` 长序列属性测试实战（含余额不足拦截与奖励物品增量守恒）、第二阶段 `InJvmMutationEngine` 全类 `100%`（`37/37`）变异协同、`PRODUCTION`/零步 Fail-Closed 防护、首轮/二轮对抗审计全量加固回归，以及 `EX-04` 无条件确定性 `ArchitectureInvariantError` 穿透/坍缩保真与第三/四/五轮对抗审计全量加固回归）。
+15. `StatefulPropertyPlatformTest.java`：第三阶段平台核心 JUnit 5 回归套件（含 `TC-SPT-01`~`TC-SPT-08`：路径坍缩与种子确定性复现、5 类经典状态 Bug 注入自动捕获校准、真实 `Player` 冷重载与重登自检、真实宿主 `ShopHandler`/`ShopModule` 长序列属性测试实战（含余额不足拦截与奖励物品增量守恒）、第二阶段 `InJvmMutationEngine` 全类 `100%`（`37/37`）变异协同、`PRODUCTION`/零步 Fail-Closed 防护、首轮/二轮对抗审计全量加固回归，以及 `EX-04` 无条件确定性 `ArchitectureInvariantError` 穿透/坍缩保真与第三/四/五/六轮对抗审计全量加固回归）。
 
 #### B. 第 3 层工作区知识与工具仓（`ai-workspace.git`）
 1. `.ai-workspace/scripts/run-stateful-pbt.ps1` & `.ai-workspace/scripts/stateful-pbt.tests.ps1`：SOP `stateful-pbt` 验证脚本（支持无参平台自检与 `-TestClass/-Tries/-MaxSteps/-Seed/-MaxShrinkAttempts/-ExpectedTestsFile` 靶向重放模式）及脚本单测回归（已接入 `tooling.tests.ps1`）。
