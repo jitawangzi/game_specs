@@ -36,7 +36,7 @@
 2. **六类开箱即用的游戏服内置“环境恶魔动作（Built-in Evil Actions）”**：
    - **跨 `00:00` 自然日（双变体）**：① **懒重置变体（Lazy）**：仅推进 `DateUtil` 越过下一个 `00:00`，**故意不触发** `PlayerHelper.refreshDay`，逼迫后续直接写协议验证无查询自愈重置；② **事件变体（WithEvent）**：推进越过 `00:00` 后触发 `PlayerHelper.refreshDay(player)`（派发 `EventTypeEnum.NewDay`）；
    - **跨 `05:00` 业务日（双变体）**：① **懒重置变体（Lazy）**：推进 `DateUtil` 越过下一个 `05:00` 且不调刷新；② **事件变体（WithEvent）**：推进越过 `05:00` 并触发 `PlayerHelper.refreshFiveDay(player)`（派发 `EventTypeEnum.NewDay5`）；
-   - **精准边界毫秒推进（Boundary Millis）**：针对模块声明的关键时间戳（如活动结束时间、礼包过期时间 `T`），精准跳转至 `T - 500ms`（为偏移型 `DateUtil` 留墙钟量化余量防假红）、`T`、`T + 1ms`，专门打击 `<` 与 `<=` 差一错误；
+   - **精准边界毫秒推进（Boundary Millis）**：针对模块声明的关键时间戳（如活动结束时间、礼包过期时间 `T`），跳转至 `T - 500ms`（为偏移型非冻结 `DateUtil` 留墙钟量化余量防假红）、`T`（偏移型时钟下为尽力精确对齐）、`T + 1ms`，专门打击 `<` 与 `<=` 差一错误；
    - **刷盘冷重载替换内存（Flush & Cold Reload）**：严格复刻 `PlayerDataSnapshot` 捕获逻辑与 `CborSnappyUtil.compress` → `decompress` 往返，销毁原 `Player` 内存对象并从冷读字节流构造全新 `Player` 实例重新注册至 `PlayerManager` 与 `GameClientManager`（支持业务模块与测试夹具扩展冷重载钩子）；
    - **模拟断线重登（Disconnect & Relogin）**：模拟离线标记 + 重连，在玩家邮箱与 `PlayerWriteGuard` 内依次执行 `PlayerHelper.refresh(player)`、派发 `EventTypeEnum.LoginStart` / `LoginFinish` / `LoginSuccess` 并回调各模块 `onLogin()`；
    - **连续重发上一条业务协议（Replay Last Protocol）**：原样重放最近一次捕获的业务请求（`msgId + payload`），集中打击重复领奖、超限购买与非幂等状态推进。
