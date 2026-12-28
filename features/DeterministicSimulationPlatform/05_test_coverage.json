@@ -4,7 +4,7 @@
   "requirementArtifact": "01_server_rules.md",
   "requirementSha256": "1e2c0fac5113744e611129e410b9d448707b05b14062e516b8c06fdec5ad115b",
   "designArtifact": "06_design_contract.md",
-  "designSha256": "4ba0374b0bea9456d362fbd6c8a6224a0d234b93417d4c807253d49d60869972",
+  "designSha256": "e3583cf225d814a5ca5bf38e499e8d1968f0c2d0068650483cb197afb558e042",
   "testPlanArtifact": "05_test_plan.md",
   "testPlanSha256": "6ed87f1aa7428b85682df95787708a3c0dd613c61558996d6ff030d88bdea9fc",
   "cases": [
