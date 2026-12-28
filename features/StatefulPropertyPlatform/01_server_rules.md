@@ -14,7 +14,7 @@
    - 使用独立 64 位确定性 PRNG（SplitMix64），由单一 `masterSeed` 派生每组试验的 `trialSeed`，严禁依赖墙钟随机或 `ThreadLocalRandom`；
    - 支持通过系统属性 `-Dstateful.pbt.seed=<long>`、`-Dstateful.pbt.tries=<int>`、`-Dstateful.pbt.maxSteps=<int>`、`-Dstateful.pbt.maxShrinkAttempts=<int>` 在开启 `honorSystemPropertyOverrides(true)` 时覆盖执行规模，传入精确 `seed` 时自动切入单次确定性重放模式，100% 复现历史失败链路。
 2. **动作生成器与具体可重放动作分离（`StatefulActionFactory` / `StatefulAction`）**：
-   - 每个动作实例携带当步生成的具体不可变参数、动作类型（`ActionKind`）、前置条件（`canApply(model)`）、对真实被测系统的执行逻辑（`applyToSut`）以及对影子模型的同步状态迁移与预期裁决（`applyToModel`）；
+   - 每个动作实例携带当步生成的具体不可变参数、动作类型（`ActionKind`）、前置条件（`canApply(model)`）、对真实被测系统的执行逻辑（`applyToSut`）以及对影子模型的同步状态迁移与预期裁决（`applyToModelAndVerifyOutcome`）；
    - 每执行一步（不论业务动作还是环境恶魔动作），引擎均强制执行三层校验：① 当步执行结果/错误码对账；② 真实系统状态快照与影子模型快照等价校验（Differential Oracle）；③ 全部已注册全局业务守恒不变量（`ShadowInvariant`）核验；
    - 每组试验收尾支持默认开启最终一次冷重载等价校验（`verifyFinalColdReload`），确保即使随机链未抽中冷重载动作也能验证最终持久化闭环。
 
@@ -32,11 +32,11 @@
 ### BR-03 本服游戏状态机测试基座（`PlayerStatefulTestBase` & `PlayerStatefulContext`）与内置环境恶魔动作
 1. **统一沙盒生命周期与第一阶段运行时守卫全链路联动**：
    - 封装 `PlayerStatefulTestBase<M extends ShadowModel>` 与 `PlayerStatefulContext`，自动完成轻量静态初始化（`RunMode.TEST`、`ClassManager`、`ManagerHelper`、`ServerEventBus`、`InProcessAcceptanceKit.ensureIdUtilInitialized`）并激活第一阶段 `ModuleMailboxGuardInstaller.installIfEligible()`；
-   - 每组试验在隔离沙盒玩家号段（`>= 900_000_000_000L`）独立创建并绑定 `VirtualGameClient`，固定虚拟时钟起点（默认本地时区 `2026-06-15 10:00:00` 避免受宿主运行时刻影响），在 `finally` 中无条件执行 `DateUtil.resetTimeOffset()`、`Rnd.resetControlledRandom()` 与 `SandboxExecutionGuard.releaseSandboxPlayer(...)`。
+   - 每组试验在隔离沙盒玩家号段（`>= 900_000_000_000L`）独立创建并绑定 `VirtualGameClient`，固定虚拟时钟起点（默认本地时区 `2026-06-15 10:00:00` 避免受宿主运行时刻影响），在 `finally` 中无条件恢复调用前的 `DateUtil` 偏移、`Rnd` 受控随机快照与沙盒静音标记（调用前默认未设偏移与非受控随机时归零/复位非受控），并调用 `SandboxExecutionGuard.releaseSandboxPlayer(...)` 释放沙盒玩家。
 2. **六类开箱即用的游戏服内置“环境恶魔动作（Built-in Evil Actions）”**：
    - **跨 `00:00` 自然日（双变体）**：① **懒重置变体（Lazy）**：仅推进 `DateUtil` 越过下一个 `00:00`，**故意不触发** `PlayerHelper.refreshDay`，逼迫后续直接写协议验证无查询自愈重置；② **事件变体（WithEvent）**：推进越过 `00:00` 后触发 `PlayerHelper.refreshDay(player)`（派发 `EventTypeEnum.NewDay`）；
    - **跨 `05:00` 业务日（双变体）**：① **懒重置变体（Lazy）**：推进 `DateUtil` 越过下一个 `05:00` 且不调刷新；② **事件变体（WithEvent）**：推进越过 `05:00` 并触发 `PlayerHelper.refreshFiveDay(player)`（派发 `EventTypeEnum.NewDay5`）；
-   - **精准边界毫秒推进（Boundary Millis）**：针对模块声明的关键时间戳（如活动结束时间、礼包过期时间 `T`），精准跳转至 `T - 1ms`、`T`、`T + 1ms`，专门打击 `<` 与 `<=` 差一错误；
+   - **精准边界毫秒推进（Boundary Millis）**：针对模块声明的关键时间戳（如活动结束时间、礼包过期时间 `T`），精准跳转至 `T - 500ms`（为偏移型 `DateUtil` 留墙钟量化余量防假红）、`T`、`T + 1ms`，专门打击 `<` 与 `<=` 差一错误；
    - **刷盘冷重载替换内存（Flush & Cold Reload）**：严格复刻 `PlayerDataSnapshot` 捕获逻辑与 `CborSnappyUtil.compress` → `decompress` 往返，销毁原 `Player` 内存对象并从冷读字节流构造全新 `Player` 实例重新注册至 `PlayerManager` 与 `GameClientManager`（支持业务模块与测试夹具扩展冷重载钩子）；
    - **模拟断线重登（Disconnect & Relogin）**：模拟离线标记 + 重连，在玩家邮箱与 `PlayerWriteGuard` 内依次执行 `PlayerHelper.refresh(player)`、派发 `EventTypeEnum.LoginStart` / `LoginFinish` / `LoginSuccess` 并回调各模块 `onLogin()`；
    - **连续重发上一条业务协议（Replay Last Protocol）**：原样重放最近一次捕获的业务请求（`msgId + payload`），集中打击重复领奖、超限购买与非幂等状态推进。

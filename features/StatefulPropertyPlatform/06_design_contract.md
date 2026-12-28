@@ -27,7 +27,7 @@
 |---|---|---|---|---|
 | `INV-01` | 确定性重放守恒 | 给定相同 `trialSeed` 与相同动作工厂集合，两次独立运行产生的动作序列、虚拟时钟推进轨迹与最终状态结论 `100%` 逐位一致 | `DeterministicRng` + `StatefulPropertyEngine` 种子重放断言 | `FATAL` |
 | `INV-02` | 路径坍缩有效性守恒 | 坍缩产物满足：$1 \le |\text{shrunkSteps}| \le |\text{originalPrefix}|$，且从全新干净状态重放 `shrunkSteps` 必然触发失败 | `SequenceShrinker#shrink` 终态重放确认 | `FATAL` |
-| `INV-03` | 全局环境零残留守恒 | 任意单次试验或坍缩重放退出后：`DateUtil.getTimeOffsetMillis() == 0`、`Rnd` 复位为非受控态、沙盒玩家已从 `PlayerManager` 移除 | `PlayerStatefulContext#close` `finally` 清理与回归断言 | `FATAL` |
+| `INV-03` | 全局环境零残留守恒 | 任意单次试验或坍缩重放退出后：`DateUtil` 偏移、`Rnd` 受控随机源与沙盒静音标记均恢复为调用前快照（调用前默认未设偏移与非受控随机时归零/复位非受控），且沙盒玩家已从 `PlayerManager` 与 `GameClientManager` 彻底移除 | `PlayerStatefulContext#close` `finally` 清理与回归断言 | `FATAL` |
 | `INV-04` | 业务差分与持久化守恒 | 在每一步之后均成立：$\text{extractSutState}(\text{SUT}) == \text{model.snapshotState}() \land \forall I \in \text{Invariants}: I(\text{SUT}, \text{MODEL})$；冷重载前后业务可观测状态严格等价 | `StatefulPropertyEngine` 逐步核验 + `EVIL_FLUSH_AND_COLD_RELOAD` | `FATAL` |
 
 ### 表 3：持久化与故障恢复语义声明表（Persistence & Failure Semantics, `PFS-*`）
@@ -45,7 +45,7 @@
 
 | 能力领域 | 复用的既有组件 | 复用方式 |
 |---|---|---|
-| 虚拟时钟与可控随机源 | `DateUtil`（`setTimeOffsetMillis` / `resetTimeOffset` / `getDay` / `getDayCustom`）、`Rnd`（`setControlledSeed` / `resetControlledRandom`） | `PlayerStatefulContext` 锚定确定性本地初始时间戳（默认 `2026-06-15 10:00:00`），按需精准跳越 `00:00`、`05:00` 与 `T ± 1ms` 边界，试验结束无条件还原。 |
+| 虚拟时钟与可控随机源 | `DateUtil`（`setTimeOffsetMillis` / `resetTimeOffset` / `getDay` / `getDayCustom`）、`Rnd`（`setControlledRandomSeed` / `resetControlledRandom`） | `PlayerStatefulContext` 锚定确定性本地初始时间戳（默认 `2026-06-15 10:00:00`），按需精准跳越 `00:00`、`05:00` 与 `T ± 1ms` 边界，试验结束无条件还原调用前快照。 |
 | 协议分发与沙盒隔离 | `InProcessAcceptanceKit`、`SandboxExecutionGuard`、`ConditionSatisfier`、`CostProvisioner`、`VirtualGameClient` | 业务协议统一走 `InProcessAcceptanceKit.invokeProto` 并自动记录最近一次请求供 `EVIL_REPLAY_LAST_PROTOCOL` 重放；沙盒玩家号段与静音作用域确保零 DB/Redis 污染。 |
 | 真实存档冷重载 | `CborSnappyUtil`、`PlayerData`、`Player#initPlayerModule`、`PlayerManager`、`MailboxExecutionScope` | 在 `ExemptionReason.SAVE_SNAPSHOT` / `INIT_AND_LOAD` 合规豁免域下执行与 `PlayerDataSnapshot` 等价的完整主表字段拷贝与模块图压缩/解压冷重建。 |
 | 一/二阶段零缺陷底座协同 | `ModuleMailboxGuardInstaller`、`ArchitectureInvariantError`、`InJvmMutationEngine`、`JUnit5ProbeRunner` | 引擎启动即激活第一阶段 `FAIL_FAST` 串行域与持久化/奖励对账守卫；基座基于标准 JUnit 5 `@Test`，可直接被第二阶段内存热变异引擎作为探针驱动。 |
@@ -57,7 +57,7 @@
 2. `DeterministicRng.java`：64-bit SplitMix64 确定性伪随机数生成器（含权重抽取、区间取值、子流派生）。
 3. `StatefulRunConfig.java`：不可变执行配置与 Builder（支持在 `honorSystemPropertyOverrides(true)` 时通过 `-Dstateful.pbt.tries/maxSteps/seed/maxShrinkAttempts` 覆盖）。
 4. `ActionOutcome.java`：单步动作执行结果（`errorCode`、`responseMap`、`skipped`、`summary`、`payload`）。
-5. `StatefulAction.java`：不可变具体动作契约（支持 `canApply`、`applyToSut`、`applyToModel`、`shrinkCandidates`）。
+5. `StatefulAction.java`：不可变具体动作契约（支持 `canApply`、`applyToSut`、`applyToModelAndVerifyOutcome`、`shrinkCandidates`）。
 6. `StatefulActionFactory.java`：动作生成器与权重注册项（`ActionRegistry`）。
 7. `ShadowModel.java`：极简影子参考模型接口（含时钟推进、跨自然日/业务日刷新、冷重载与重登标准回调）。
 8. `ShadowInvariant.java`：全局业务守恒不变量命名断言接口。
@@ -65,13 +65,13 @@
 10. `SequenceShrinker.java`：四阶段确定性自动路径坍缩器（前缀截断 → `ddmin` 分块删除 → 逆向单步删除 → 动作参数坍缩）。
 11. `StatefulPropertyEngine.java`：通用有状态属性测试驱动引擎（含 `RunMode` 阻断、零步防假绿、逐步三层校验、异常透传与坍缩编排）。
 12. `PlayerStatefulContext.java`：游戏服沙盒玩家运行上下文（封装邮箱作用域执行、协议调用与重放缓冲、虚拟时钟单调推进、真 CBOR 冷重载替换 `PlayerManager` 实例与断线重登生命周期模拟）。
-13. `PlayerStatefulTestBase.java`：面向业务模块的极简抽象测试基座（内置全部 6 类环境恶魔动作注册开关、一次初始化引导、低代码模板方法）。
-14. `SampleStatefulGiftModule.java` & `BuggyStatefulGiftModule.java`：纯净无缺陷限购礼包模块夹具（用于第二阶段内存热变异协同，门禁阈值 `minMutationScore >= 0.85` 且 `0` 关键幸存者）与解耦的 6 模式缺陷注入校准子类。
-15. `StatefulPropertyPlatformTest.java`：第三阶段平台核心 JUnit 5 回归套件（含 `TC-SPT-01`~`TC-SPT-07`：路径坍缩与种子确定性复现、5 类经典状态 Bug 注入自动捕获校准、真实 `Player` 冷重载与重登自检、真实宿主 `ShopHandler`/`ShopModule` 长序列属性测试实战（含余额不足拦截与奖励物品增量守恒）、第二阶段 `InJvmMutationEngine` 变异协同、`PRODUCTION`/零步 Fail-Closed 防护以及首轮对抗审计全量加固回归）。
+13. `PlayerStatefulTestBase.java`：面向业务模块的极简抽象测试基座（标注 `@Isolated`，内置全部 6 类环境恶魔动作注册开关、一次初始化引导、低代码模板方法）。
+14. `SampleStatefulGiftModule.java` & `BuggyStatefulGiftModule.java`：纯净无缺陷限购礼包模块夹具（用于第二阶段内存热变异协同，全类定向变异门禁阈值 `minMutationScore >= 0.85` 且 `0` 关键幸存者；因第 2 轮加固将 `unitGoldReward * count` 改为 `Math.multiplyExact` 防溢出，字节码算术变异位点由 `34` 调整为 `33`，保持 `33/33` `100%` 杀死率）与解耦的 6 模式缺陷注入校准子类。
+15. `StatefulPropertyPlatformTest.java`：第三阶段平台核心 JUnit 5 回归套件（含 `TC-SPT-01`~`TC-SPT-08`：路径坍缩与种子确定性复现、5 类经典状态 Bug 注入自动捕获校准、真实 `Player` 冷重载与重登自检、真实宿主 `ShopHandler`/`ShopModule` 长序列属性测试实战（含余额不足拦截与奖励物品增量守恒）、第二阶段 `InJvmMutationEngine` 全类变异协同、`PRODUCTION`/零步 Fail-Closed 防护、首轮/二轮对抗审计全量加固回归，以及 `EX-04` `ArchitectureInvariantError` 穿透/坍缩保真与第三轮对抗审计加固回归）。
 
 #### B. 第 3 层工作区知识与工具仓（`ai-workspace.git`）
 1. `.ai-workspace/scripts/run-stateful-pbt.ps1` & `.ai-workspace/scripts/stateful-pbt.tests.ps1`：SOP `stateful-pbt` 验证脚本（支持无参平台自检与 `-TestClass/-Tries/-MaxSteps/-Seed/-MaxShrinkAttempts/-ExpectedTestsFile` 靶向重放模式）及脚本单测回归（已接入 `tooling.tests.ps1`）。
-2. `.ai-workspace/context/test-suites/stateful-pbt.json`：`StatefulPropertyPlatformTest` 精确 7 方法零跳过核对清单。
+2. `.ai-workspace/context/test-suites/stateful-pbt.json`：`StatefulPropertyPlatformTest` 精确 8 方法零跳过核对清单。
 3. `.ai-workspace/skills/stateful-pbt-tester/SKILL.md`：本服自建「有状态属性测试与影子参考模型专家」Skill 真源。
 4. 更新 `.ai-workspace/context/verification-commands.json`、`.ai-workspace/context/project-tooling.md`、`.ai-workspace/context/state-integrity-testing.md`、`.ai-workspace/context/README.md`、`.ai-workspace/skills/feature-acceptance-gate/SKILL.md`、`.ai-workspace/skills/clean-room-test-generator/SKILL.md`。
 
