@@ -4,7 +4,7 @@
   "requirementArtifact": "01_server_rules.md",
   "requirementSha256": "1e2c0fac5113744e611129e410b9d448707b05b14062e516b8c06fdec5ad115b",
   "designArtifact": "06_design_contract.md",
-  "designSha256": "849d2b4a93c55e6fc6a3eec2a9c1ae104b257fef9dabb79dbb1f15f74a9efc01",
+  "designSha256": "4ba0374b0bea9456d362fbd6c8a6224a0d234b93417d4c807253d49d60869972",
   "testPlanArtifact": "05_test_plan.md",
   "testPlanSha256": "6ed87f1aa7428b85682df95787708a3c0dd613c61558996d6ff030d88bdea9fc",
   "cases": [
@@ -454,24 +454,23 @@
       ],
       "automationCarrier": "game/src/test/java/cn/game/games/core/dst/DeterministicSimulationPlatformTest.java#testSharedMemoryConcurrencyModelCheckingCalibration",
       "entryPointIds": [
-        "DAO#insert"
+        "ActorMailbox#offerTask",
+        "ActorMailbox#compareAndSetProcessing",
+        "ActorMailbox#retireIfIdle",
+        "PlayerSaveCoordinator#beginMutation",
+        "PlayerSaveCoordinator#submit",
+        "PlayerSaveCoordinator#release"
       ],
       "variantKeys": [
         "JDK25_DETERMINISTIC_INTERLEAVING",
+        "VIRTUAL_THREAD_LINEARIZABILITY",
+        "PRODUCTION_BYTECODE_MUTATION",
         "COMMITTED",
         "NOT_WRITTEN",
-        "UNKNOWN",
-        "NOT_COMMITTED",
-        "POWER_LOSS_FIVE_CUTPOINTS",
-        "POWER_LOSS_CUTPOINT",
-        "AFTER_DEDUCT",
-        "AFTER_REWARD",
-        "BEFORE_MAIN_SAVE",
-        "BEFORE_STANDALONE_DAO",
-        "AFTER_COMMIT_BEFORE_RESPONSE"
+        "UNKNOWN"
       ],
       "facetIds": [
-        "PERSIST",
+        "CONCURRENCY",
         "VALIDATE"
       ]
     },

@@ -12,8 +12,8 @@
   "design": {
     "artifact": "06_design_contract.md",
     "status": "APPROVED",
-    "sha256": "849d2b4a93c55e6fc6a3eec2a9c1ae104b257fef9dabb79dbb1f15f74a9efc01",
-    "approvedAt": "2026-12-26T19:43:02.2583819+00:00",
+    "sha256": "9079a6107f744168e4c49e5a754fa476a1430cb2aa799ad073dafa5ba965af33",
+    "approvedAt": "2026-12-27T03:43:02.2583819+08:00",
     "approvedBy": "user"
   },
   "baseline": "5e643e83fb07902251b403c1868286120259fdc2"

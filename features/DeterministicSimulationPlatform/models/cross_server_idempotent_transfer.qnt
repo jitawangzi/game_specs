@@ -141,7 +141,8 @@ module CrossServerIdempotentTransfer {
     txCommitCount' = txCommitCount,
   }
 
-  // 对账路径 B：幂等重试在 CrossServer 首次入账并确认（要求既未提交也未写入取消墓碑）
+  // 对账路径 B：幂等重试在 CrossServer 首次入账并确认（要求既未提交也未写入取消墓碑；
+  // 保留网络中可能仍滞留的原始延迟消息 pendingMsgs，使 delayedRpcAfterCommitIgnored 真实可达并校验重复到达幂等丢弃）
   action reconcileIdempotentRetryCommit(txId: str): bool = all {
     txStatus.get(txId) == "UNKNOWN_TIMEOUT",
     not(committedTxs.contains(txId)),
@@ -150,7 +151,7 @@ module CrossServerIdempotentTransfer {
     frozenEscrow' = frozenEscrow - TX_AMOUNT,
     crossBalance' = crossBalance + TX_AMOUNT,
     committedTxs' = committedTxs.union(Set(txId)),
-    pendingMsgs' = pendingMsgs.exclude(Set(txId)),
+    pendingMsgs' = pendingMsgs,
     txCommitCount' = txCommitCount.set(txId, txCommitCount.get(txId) + 1),
     txStatus' = txStatus.set(txId, "CONFIRMED"),
     gameBalance' = gameBalance,
