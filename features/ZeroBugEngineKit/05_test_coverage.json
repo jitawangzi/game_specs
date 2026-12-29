@@ -1,0 +1,527 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ZeroBugEngineKit",
+  "requirementArtifact": "01_server_rules.md",
+  "requirementSha256": "3de0ea92fc6e82e1cc71f252ab770b4ce246f0910704174c5a2a5a87208befd9",
+  "designArtifact": "06_design_contract.md",
+  "designSha256": "de0d2e46da000314ee0e96f3d73efdfdfa843e4bc15c607e7a2a67f5561f1599",
+  "testPlanArtifact": "05_test_plan.md",
+  "testPlanSha256": "d72ece7099dd29bfa4a3444f4e676189035ad60805ddc6da5d33a50df2f8b2b3",
+  "cases": [
+    {
+      "id": "TC-ZBK-01",
+      "title": "商店模块 0x15 多步协议流正例三态视图全等校验（含跨天折算、日切清零与合法空通行证列表）",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-01",
+        "BR-03",
+        "BR-04",
+        "EX-03",
+        "EX-05",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-04",
+        "DC-06",
+        "DC-07",
+        "DR-04",
+        "TW-01",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-ZBK-02",
+        "INV-ZBK-03"
+      ],
+      "entryPointIds": [
+        "ShopItemBuyRequest_15000003",
+        "ShopHeishiRefreshRequest_15000005",
+        "ShopBoxOpenRequest_15000040",
+        "ShopFundPassRewardRequest_15000032",
+        "verifyTriStateEquivalence"
+      ],
+      "variantKeys": [
+        "SHOP_MODULE_ID"
+      ],
+      "facetIds": [
+        "INIT",
+        "QUERY",
+        "MUTATE",
+        "PERSIST",
+        "RESET",
+        "SERIALIZE"
+      ],
+      "testTypes": [
+        "FUNCTIONAL",
+        "STATE_TRANSITION",
+        "COMPATIBILITY",
+        "CHARACTERIZATION"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/view/ClientViewOraclePlatformTest.java#testShopMultiStepTriStateEquivalencePositive",
+      "setup": [
+        "创建隔离沙盒 PlayerStatefulContext 并注册 ShopHandler，显式触发 FuncOpen(Shop)/FuncOpen(Passport)/LoginFinish",
+        "从正式配表动态选取资源付费限购商品、黑市商店与通行证配置，补齐正 int 范围货币并初始化 View A"
+      ],
+      "trigger": [
+        "连续经 ClientViewEquivalenceOracle#dispatchAndVerify 发送 ShopItemBuyRequest_15000003、ShopHeishiRefreshRequest_15000005、ShopBoxOpenRequest_15000040(watchAds=true)、ShopFundPassRewardRequest_15000032，并执行 NewDay 跨天折算、显式 flushAndColdReload 与 verifyTriStateEquivalence"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "allShopResponses.errorCode",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ],
+        "serverState": [
+          {
+            "target": "triStateViewEquivalence(viewA, viewB, viewC)",
+            "operator": "EQ",
+            "expected": "EQUAL_WITH_ZERO_DIFFS"
+          },
+          {
+            "target": "shopModule.checkModuleInvariants",
+            "operator": "EQ",
+            "expected": "NO_VIOLATION_INCLUDING_EMPTY_FUNDPASS_LIST"
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "flushAndColdReload.reloadedPlayer",
+            "operator": "NE",
+            "expected": "oldPlayerInstance",
+            "coldReloadEntity": "PlayerData(CborSnappyUtil.decompress)"
+          }
+        ]
+      },
+      "cleanup": [
+        "try-with-resources 关闭 PlayerStatefulContext 并还原 DateUtil、Rnd、RunMode 与沙盒玩家"
+      ]
+    },
+    {
+      "id": "TC-ZBK-02",
+      "title": "商店模块 0x15 漏推增量 Push 反例校准（精确检出 VIEW_A_VS_B_MISMATCH）",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-03",
+        "BR-04",
+        "EX-02",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-06",
+        "DC-07",
+        "TW-01",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-ZBK-03"
+      ],
+      "entryPointIds": [
+        "ShopItemBuyRequest_15000003"
+      ],
+      "variantKeys": [
+        "CLIENT_VIEW_TRI_STATE_MISMATCH"
+      ],
+      "facetIds": [
+        "MUTATE",
+        "SERIALIZE"
+      ],
+      "testTypes": [
+        "NEGATIVE",
+        "FUNCTIONAL"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/view/ClientViewOraclePlatformTest.java#testDroppedGoodsUpdatePushDetectedAsViewAVsBMismatch",
+      "setup": [
+        "动态选取资源付费商品（PurchaseParameter[0]==1 && PurchaseParameter[2]>0），配置 dispatchResultFilter 丢弃 GoodsUpdatePush_55003501"
+      ],
+      "trigger": [
+        "调用 ClientViewEquivalenceOracle#dispatchAndVerify 发送 ShopItemBuyRequest_15000003"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "exception.invariantCode",
+            "operator": "EQ",
+            "expected": "CLIENT_VIEW_TRI_STATE_MISMATCH"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "exception.contextSummary",
+            "operator": "CONTAINS",
+            "expected": "VIEW_A_VS_B_MISMATCH"
+          },
+          {
+            "target": "exception.contextSummary",
+            "operator": "NOT_CONTAINS",
+            "expected": "VIEW_B_VS_C_MISMATCH"
+          }
+        ]
+      },
+      "cleanup": [
+        "释放 PlayerStatefulContext 并还原环境状态"
+      ]
+    },
+    {
+      "id": "TC-ZBK-03",
+      "title": "商店模块 0x15 重登全量 buildPlayerAllInfo 漏填字段反例校准",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-03",
+        "BR-04",
+        "EX-02",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-06",
+        "DC-07",
+        "TW-01",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-ZBK-03"
+      ],
+      "entryPointIds": [
+        "ShopHeishiRefreshRequest_15000005",
+        "ShopFundPassRewardRequest_15000032",
+        "ShopBoxOpenRequest_15000040",
+        "verifyTriStateEquivalence"
+      ],
+      "variantKeys": [
+        "CLIENT_VIEW_TRI_STATE_MISMATCH"
+      ],
+      "facetIds": [
+        "QUERY",
+        "SERIALIZE"
+      ],
+      "testTypes": [
+        "NEGATIVE",
+        "FUNCTIONAL"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/view/ClientViewOraclePlatformTest.java#testReloginMissingFieldDetectedAsTriStateMismatch",
+      "setup": [
+        "分别构造清除 PlayerAllInfo.heishiFreshTimes、fundPass、nextFreeOpenBoxTime 的缺陷 allInfoBuilder"
+      ],
+      "trigger": [
+        "执行对应商店变更协议后经缺陷 allInfoBuilder 调用 ClientViewEquivalenceOracle#verifyTriStateEquivalence"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "allThreeScenarios.invariantCode",
+            "operator": "EQ",
+            "expected": "CLIENT_VIEW_TRI_STATE_MISMATCH"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "allThreeScenarios.contextSummary",
+            "operator": "CONTAINS",
+            "expected": "VIEW_A_VS_B_MISMATCH"
+          }
+        ]
+      },
+      "cleanup": [
+        "释放 PlayerStatefulContext 并还原环境状态"
+      ]
+    },
+    {
+      "id": "TC-ZBK-04",
+      "title": "商店模块 0x15 冷重载丢字段与真 transient 模块持久化反例校准（精确检出 VIEW_B_VS_C_MISMATCH）",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-03",
+        "BR-04",
+        "EX-02",
+        "EX-03",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-06",
+        "DC-07",
+        "TW-01",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-ZBK-03"
+      ],
+      "entryPointIds": [
+        "ShopHeishiRefreshRequest_15000005",
+        "ShopBoxOpenRequest_15000040",
+        "verifyTriStateEquivalence"
+      ],
+      "variantKeys": [
+        "CLIENT_VIEW_TRI_STATE_MISMATCH"
+      ],
+      "facetIds": [
+        "PERSIST"
+      ],
+      "testTypes": [
+        "NEGATIVE",
+        "RECOVERY"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/view/ClientViewOraclePlatformTest.java#testColdReloadDroppedFieldDetectedAsViewBVsCMismatch",
+      "setup": [
+        "场景 A：配置 postColdReloadHook 在真 CBOR 冷重载新实例上清除 heishiRefreshTimesMap / lastFreeOpenBoxTime",
+        "场景 B：注册含真实 transient 字段的自定义测试 BasePlayerModule 至 registerExtraModule"
+      ],
+      "trigger": [
+        "场景 A 协议变更后调用 verifyTriStateEquivalence；场景 B 在 runInMailbox 内修改 transient 字段并同步 View A 后调用 verifyTriStateEquivalence 与显式 flushAndColdReload"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "exception.invariantCode",
+            "operator": "EQ",
+            "expected": "CLIENT_VIEW_TRI_STATE_MISMATCH"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "exception.contextSummary",
+            "operator": "CONTAINS",
+            "expected": "VIEW_B_VS_C_MISMATCH"
+          },
+          {
+            "target": "exception.contextSummary",
+            "operator": "NOT_CONTAINS",
+            "expected": "VIEW_A_VS_B_MISMATCH"
+          }
+        ],
+        "persistenceColdReload": [
+          {
+            "target": "flushAndColdReload.reloadedPlayer",
+            "operator": "NE",
+            "expected": "oldPlayerInstance",
+            "coldReloadEntity": "PlayerData(CborSnappyUtil.decompress)"
+          }
+        ]
+      },
+      "cleanup": [
+        "释放 PlayerStatefulContext 并还原环境状态"
+      ]
+    },
+    {
+      "id": "TC-ZBK-05",
+      "title": "BasePlayerModule#checkModuleInvariants() 与 ShopModule 四项不变量三触发点及异常策略校准",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "bypassesPriorQuery": true,
+      "requirementIds": [
+        "BR-01",
+        "BR-04",
+        "EX-02",
+        "EX-03",
+        "AC-02",
+        "AC-04"
+      ],
+      "designIds": [
+        "DC-01",
+        "DC-02",
+        "DC-03",
+        "DC-04",
+        "TW-01",
+        "TW-02"
+      ],
+      "invariantIds": [
+        "INV-ZBK-01",
+        "INV-ZBK-02"
+      ],
+      "entryPointIds": [
+        "verifyModuleInvariants",
+        "capture"
+      ],
+      "variantKeys": [
+        "MODULE_INVARIANT_VIOLATION"
+      ],
+      "facetIds": [
+        "INIT",
+        "VALIDATE",
+        "PERSIST",
+        "COMPENSATE"
+      ],
+      "testTypes": [
+        "NEGATIVE",
+        "BOUNDARY",
+        "FUNCTIONAL"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/view/ClientViewOraclePlatformTest.java#testShopModuleInvariantViolationsCaughtAtAllThreeTriggers",
+      "setup": [
+        "构造 ShopModule 全部非法态（负/超限购买次数、负/超限开箱次数、负开箱时间戳、负黑市刷新次数、null 通行证列表、null 列表元素、重复奖励 ID）及自定义抛 AssertionError/RuntimeException/自定义 ArchitectureInvariantError/未初始化模块"
+      ],
+      "trigger": [
+        "分别经 RequestInvariantAuditor#endRequestAndVerify（含失败请求跳过校验）、PlayerDataSnapshot#capture（含压缩前阻断不清空 modules）与 ProtocolAndViewSpi#assertEntityInvariants 触发，并验证 DEV/WARN_ONLY 逐模块限频告警"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "failFastViolation.invariantCode",
+            "operator": "EQ",
+            "expected": "MODULE_INVARIANT_VIOLATION"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "customInvariantError.passthrough",
+            "operator": "EQ",
+            "expected": "SAME_INSTANCE_AND_CODE"
+          },
+          {
+            "target": "devWarnOnly.allViolatingModulesChecked",
+            "operator": "EQ",
+            "expected": true
+          },
+          {
+            "target": "uninitializedModule.skipped",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "恢复 RunMode 与沙盒玩家实例"
+      ]
+    },
+    {
+      "id": "TC-ZBK-06",
+      "title": "生产、压测与未初始化模式绝对零调用短路与本服薄适配 Fail-Closed 验证",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-01",
+        "BR-02",
+        "EX-01",
+        "EX-05",
+        "AC-01",
+        "AC-02"
+      ],
+      "designIds": [
+        "DC-02",
+        "DC-03",
+        "DC-07",
+        "DR-01",
+        "DR-03",
+        "DR-04",
+        "TW-01",
+        "TW-03"
+      ],
+      "invariantIds": [
+        "INV-ZBK-01"
+      ],
+      "entryPointIds": [
+        "verifyModuleInvariants",
+        "capture"
+      ],
+      "variantKeys": [
+        "PRODUCTION",
+        "PRESSURE"
+      ],
+      "facetIds": [
+        "VALIDATE",
+        "COMPENSATE"
+      ],
+      "testTypes": [
+        "NEGATIVE",
+        "COMPATIBILITY",
+        "PERFORMANCE"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/view/ClientViewOraclePlatformTest.java#testProductionAndPressureShortCircuitAndHostFailClosed",
+      "setup": [
+        "挂载计数探针 BasePlayerModule（已初始化）并保存原始 ServerContext RunMode"
+      ],
+      "trigger": [
+        "切换至 RunMode.PRODUCTION、RunMode.PRESSURE 与 runMode == null，分别调用 RequestInvariantAuditor、PlayerDataSnapshot#capture 及 host 包全部公开方法"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "hostAdapters.exception",
+            "operator": "EQ",
+            "expected": "IllegalStateException(HOST_GUARD_MODE_FORBIDDEN)"
+          }
+        ],
+        "serverState": [
+          {
+            "target": "probeModule.checkModuleInvariantsInvocationCount",
+            "operator": "EQ",
+            "expected": 0
+          }
+        ]
+      },
+      "cleanup": [
+        "finally 无条件还原原始 RunMode 并释放沙盒玩家"
+      ]
+    },
+    {
+      "id": "TC-ZBK-07",
+      "title": "S8 五大轻量 SPI 签名、包零业务耦合红线、时钟/并发与差分边界自检",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "requirementIds": [
+        "BR-02",
+        "EX-04",
+        "AC-01",
+        "AC-03"
+      ],
+      "designIds": [
+        "DC-05",
+        "DC-06",
+        "DC-07",
+        "DR-02",
+        "DR-03",
+        "TW-01",
+        "TW-03"
+      ],
+      "invariantIds": [
+        "INV-ZBK-04"
+      ],
+      "entryPointIds": [
+        "verifyTriStateEquivalence"
+      ],
+      "facetIds": [
+        "SERIALIZE"
+      ],
+      "testTypes": [
+        "COMPATIBILITY",
+        "CONCURRENCY"
+      ],
+      "automationCarrier": "game/src/test/java/cn/game/games/core/guard/view/ClientViewOraclePlatformTest.java#testSpiAndViewPackageZeroBusinessCoupling",
+      "setup": [
+        "兼容仓库根与 game/ 子模块双路径定位 spi/ 与 view/ 源码目录"
+      ],
+      "trigger": [
+        "扫描受禁 import 与非注释内联 FQN、反射核对 5 大 SPI 与 ProtocolDispatchResult 签名、验证 DefaultStructuralViewDiffer（含双差与 VIEW_A_VS_C_MISMATCH 兜底）与 HostClockAndRngAdapter / HostActorScopeAdapter / sendProtocolConcurrent(concurrency=4) 边界"
+      ],
+      "assertions": {
+        "protocol": [
+          {
+            "target": "concurrentDispatch.resultsSize",
+            "operator": "EQ",
+            "expected": 4
+          }
+        ],
+        "serverState": [
+          {
+            "target": "spiAndViewForbiddenDependencyCount",
+            "operator": "EQ",
+            "expected": 0
+          },
+          {
+            "target": "spiSignatureMatchesHandshakeDoc",
+            "operator": "EQ",
+            "expected": true
+          }
+        ]
+      },
+      "cleanup": [
+        "finally 卸载固定时钟句柄并释放沙盒玩家"
+      ]
+    }
+  ],
+  "riskExemptions": []
+}

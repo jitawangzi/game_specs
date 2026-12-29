@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "ZeroBugEngineKit",
+  "gateMode": "DUAL",
+  "requirement": {
+    "artifact": "01_server_rules.md",
+    "status": "APPROVED",
+    "sha256": "3de0ea92fc6e82e1cc71f252ab770b4ce246f0910704174c5a2a5a87208befd9",
+    "approvedAt": "2026-12-29T08:03:02.4259267+08:00",
+    "approvedBy": "user"
+  },
+  "design": {
+    "artifact": "06_design_contract.md",
+    "status": "APPROVED",
+    "sha256": "de0d2e46da000314ee0e96f3d73efdfdfa843e4bc15c607e7a2a67f5561f1599",
+    "approvedAt": "2026-12-29T01:18:41.8521772+00:00",
+    "approvedBy": "user"
+  },
+  "baseline": "39cdbbc797e758e6ba4325d494378a8d062b2f90"
+}
